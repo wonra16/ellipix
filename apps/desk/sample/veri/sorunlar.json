@@ -1,0 +1,12 @@
+{
+ "tarih": "2026-10-21T09:00",
+ "engeller": [
+  {
+   "tarih": "2026-10-15",
+   "engel": "Instagram istatistikleri otomatik okunamıyor",
+   "kac": "1",
+   "durum": "Elle giriliyor"
+  }
+ ],
+ "olmayanlar": []
+}

@@ -1,0 +1,35 @@
+# Installable local desk: `uv tool install <this folder>` (later `uv tool install ellipix` once published by the owner).
+# Packs apps/desk (server, front end, sample workspace, local runtime) into one wheel.
+[build-system]
+requires = ["hatchling==1.27.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ellipix"
+version = "0.3.2"
+description = "Ellipix desk on your own computer: projects, plans, agents and evidence, all local."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "PolyForm-Noncommercial-1.0.0"
+# markitdown (MIT, ledger #176) reads Word, PDF, Excel and PowerPoint as text; onnxruntime floor keeps
+# Python 3.14 installable (it comes in through markitdown -> magika).
+dependencies = ["markitdown[docx,pdf,pptx,xlsx]==0.1.8", "onnxruntime>=1.25"]
+
+[project.scripts]
+ellipix = "ellipix_desk.cli:main"
+rotahq = "ellipix_desk.cli:main"  # the name before the rename, kept as an alias
+
+[tool.hatch.build.targets.wheel]
+bypass-selection = true
+
+[tool.hatch.build.targets.wheel.force-include]
+"../../apps/desk/cli.py" = "ellipix_desk/cli.py"
+"../../apps/desk/server.py" = "ellipix_desk/server.py"
+"../../apps/desk/messages.json" = "ellipix_desk/messages.json"
+"../../apps/desk/web" = "ellipix_desk/web"
+"../../apps/desk/sample" = "ellipix_desk/sample"
+"../../apps/desk/yerel" = "ellipix_desk/yerel"
+"init.py" = "ellipix_desk/__init__.py"
+
+[tool.hatch.build.targets.wheel.exclude]
+exclude = ["**/tests/**", "**/__pycache__/**"]

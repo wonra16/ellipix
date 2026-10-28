@@ -1,0 +1,89 @@
+{
+ "toplam_takipci": 18400,
+ "hedef_takipci": 25000,
+ "hedef_gosterim": 1000000,
+ "guncelleme": "2026-10-21",
+ "takipci_gecmis": [
+  {
+   "tarih": "2026-10-01",
+   "takipci": 18020
+  },
+  {
+   "tarih": "2026-10-02",
+   "takipci": 18040
+  },
+  {
+   "tarih": "2026-10-03",
+   "takipci": 18060
+  },
+  {
+   "tarih": "2026-10-04",
+   "takipci": 18080
+  },
+  {
+   "tarih": "2026-10-05",
+   "takipci": 18100
+  },
+  {
+   "tarih": "2026-10-06",
+   "takipci": 18120
+  },
+  {
+   "tarih": "2026-10-07",
+   "takipci": 18140
+  },
+  {
+   "tarih": "2026-10-08",
+   "takipci": 18160
+  },
+  {
+   "tarih": "2026-10-09",
+   "takipci": 18180
+  },
+  {
+   "tarih": "2026-10-10",
+   "takipci": 18200
+  },
+  {
+   "tarih": "2026-10-11",
+   "takipci": 18220
+  },
+  {
+   "tarih": "2026-10-12",
+   "takipci": 18240
+  },
+  {
+   "tarih": "2026-10-13",
+   "takipci": 18260
+  },
+  {
+   "tarih": "2026-10-14",
+   "takipci": 18280
+  },
+  {
+   "tarih": "2026-10-15",
+   "takipci": 18300
+  },
+  {
+   "tarih": "2026-10-16",
+   "takipci": 18320
+  },
+  {
+   "tarih": "2026-10-17",
+   "takipci": 18340
+  },
+  {
+   "tarih": "2026-10-18",
+   "takipci": 18360
+  },
+  {
+   "tarih": "2026-10-19",
+   "takipci": 18380
+  },
+  {
+   "tarih": "2026-10-20",
+   "takipci": 18400
+  }
+ ],
+ "hesap": "ornek"
+}

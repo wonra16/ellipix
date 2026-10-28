@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ellipix</title>
+<!-- Ellipix desk front end (see apps/desk/README.md).
+     Pafta seçimi (sahibi): 11 Valorant = stil ve karakter · 12 Vercel = obje kullanımı · 06 Obsidian = neye yaradığını açık açık göstermesi.
+     Dosya düzeni: ortak.css (stil) · cekirdek.js (dil, menü, ajan, sihirbaz) · obje3d.js (3D obje) · bolumler/<ad>.js (her bölüm kendi dosyasında). -->
+<link rel="stylesheet" href="/v2/fonts.css"><!-- Quicksand, Nunito, DM Mono, embedded: no request leaves the computer -->
+<link rel="stylesheet" href="/v2/ortak.css">
+<link rel="stylesheet" href="/v2/sade.css"><!-- sade masa (defter #280): one accent, quiet labels, few type styles -->
+<link rel="stylesheet" href="/v2/kabuk.css"><!-- Tur 23: the shell (rail, tabs, first screen); places only, values from olcu.css -->
+<link rel="stylesheet" href="/v2/olcu.css"><!-- Tur 23: the one tokens file (8 type sizes, 3 button shapes, 4 radii, ink + amber); loaded last -->
+<script>/* what this browser saved before the rename (rotahq-*) moves once to the new names (ellipix-*) */try{for(const s of [localStorage,sessionStorage])for(const k of Object.keys(s))if(k.startsWith('rotahq-')){const n='ellipix-'+k.slice(7);if(s.getItem(n)===null)s.setItem(n,s.getItem(k));s.removeItem(k);}}catch(_){}</script>
+<script>try{ const s = localStorage.getItem('rota-tema-secim'); document.documentElement.dataset.tema = s === 'sistem' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'gece' : 'gunduz') : (localStorage.getItem('pano2-tema') || 'gunduz'); document.documentElement.dataset.vurgu = localStorage.getItem('rota-vurgu') || 'turkuaz'; }catch(_){ document.documentElement.dataset.tema = 'gunduz'; }</script><!-- first paint: last theme in this browser, else day -->
+</head>
+<body>
+<div class="iskelet">
+  <aside class="ray" id="ray">
+    <!-- the Ellipix wordmark and its small "ix" mark (brand kit): letters take the text colour, the square pixel stays amber -->
+    <div class="marka"><span class="alan-logo" aria-hidden="true"><svg viewBox="0 0 256 256"><g transform="translate(12 4)"><g fill="currentColor"><rect x="28" y="88" width="40" height="120" rx="20"/><rect x="71.43" y="128" width="153.14" height="40" rx="20" transform="rotate(45 148 148)"/><rect x="71.43" y="128" width="153.14" height="40" rx="20" transform="rotate(-45 148 148)"/></g><rect x="26" y="38" width="44" height="44" fill="#F2A33C"/></g></svg></span><b id="alan-ad"><svg class="marka-yazi" viewBox="-16 24 584 244" role="img" aria-label="Ellipix"><g fill="currentColor"><path d="M102.6 160A52 52 0 1 0 88.77 184.77L71.8 167.8A28 28 0 1 1 77.3 160Z"/><rect x="12" y="136" width="90.6" height="24"/><circle cx="80.28" cy="176.28" r="12"/><rect x="134" y="40" width="24" height="160" rx="12"/><rect x="180" y="40" width="24" height="160" rx="12"/><rect x="226" y="96" width="24" height="104" rx="12"/><rect x="398" y="96" width="24" height="104" rx="12"/><rect x="272" y="96" width="24" height="154" rx="12"/><path fill-rule="evenodd" d="M272 148a52 52 0 1 0 104 0a52 52 0 1 0-104 0ZM296 148a28 28 0 1 0 56 0a28 28 0 1 0-56 0Z"/><rect x="417.43" y="136" width="137.14" height="24" rx="12" transform="rotate(45 486 148)"/><rect x="417.43" y="136" width="137.14" height="24" rx="12" transform="rotate(-45 486 148)"/><circle cx="238" cy="60" r="16"/></g><rect x="396" y="46" width="28" height="28" fill="#F2A33C"/></svg></b></div>
+    <!-- Tur 23 (BILGI-MIMARISI.md): "Yeni iş" (one sentence), search, three places + Settings, one agent card -->
+    <!-- Tur 3 PR 4: the rail only opens the palette; the palette itself sits in the middle of the screen (#kpalet) -->
+    <button class="dug ekle-dug" id="ekle-ac" aria-haspopup="dialog"></button>
+    <button class="ara ara-tetik" id="ara-tetik" type="button" aria-haspopup="dialog" aria-controls="kpalet"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="ara-yer" id="ara-yer"></span><kbd>Ctrl K</kbd></button>
+    <nav id="menu"></nav>
+    <div class="alt">
+      <button class="profil-dug" id="profil-ac" aria-haspopup="menu" aria-expanded="false"><span class="avatar" id="profil-harf">S</span><span class="profil-ad" id="profil-ad"></span><span aria-hidden="true">⋯</span></button>
+      <div class="profil-menu" id="profil-menu" role="menu" hidden>
+        <!-- hata avı #2 #3: theme, language, view and the old settings list live in Settings › General; these stay as hidden
+             switches the Settings window clicks -->
+        <span id="canli" hidden></span>
+        <div hidden><div class="dil" id="dil"><button data-dil="en">EN</button><button data-dil="tr">TR</button></div><button class="cip kucuk tema-dug" id="tema" aria-label="theme"></button></div>
+        <!-- 21 Eki kurucu modu: yalnız görünürlük; korumalar iki modda da aynı -->
+        <div class="dil gorunum" id="gorunum" role="group" hidden><button data-gorunum="kurucu"></button><button data-gorunum="kullanici"></button></div>
+        <div class="gorunum-not" id="gorunum-not" hidden></div>
+        <button class="cip" id="ayar-ac" data-t="ayarlar" hidden></button>
+      </div>
+    </div>
+  </aside>
+  <main class="sahne">
+    <div class="ust">
+      <button class="cip mobil-menu" id="menu-ac" aria-label="menu">☰</button>
+      <div class="sayfa-yolu" id="sayfa-yolu"></div>
+      <div class="bosluk"></div>
+      <button class="dug yesil kucuk gizli" id="bildir"></button>
+      <button class="dug ikinci kucuk gizle-mobil" id="fikir-ac" data-t="fikirGonder"></button>
+      <button class="dug ikinci kucuk" id="sef-ac"><span id="sef-dug"></span></button>
+    </div>
+    <div id="acil" class="gizli"></div>
+    <div class="icerik" id="icerik"></div>
+  </main>
+</div>
+
+<!-- Komut paleti (Tur 3 PR 4, §3.7): ortada, arkası kararır; Ctrl K, "/" ya da menüdeki arama düğmesi açar -->
+<div class="kpalet-perde" id="kpalet-perde" hidden></div>
+<div class="kpalet ara-kap" id="kpalet" role="dialog" aria-modal="true" aria-labelledby="ara" hidden>
+  <div class="ara"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="ara" autocomplete="off" aria-label="search" role="combobox" aria-expanded="true" aria-controls="ara-sonuc"><kbd>Esc</kbd></div>
+  <div class="ara-sonuc" id="ara-sonuc" role="listbox"></div>
+  <div class="kpalet-ayak" id="kpalet-ayak" aria-hidden="true"></div>
+</div>
+
+<!-- Asistan paneli (sade masa: A's panel with B's one text box): now running (Watch / Take over), waiting changes, chat, one box -->
+<div class="perde" id="perde"></div>
+<aside class="cekmece" id="cekmece" aria-label="agent" role="dialog">
+  <header>
+    <canvas id="mini-obje" width="96" height="96" style="width:32px;height:32px"></canvas>
+    <div style="flex:1;min-width:0"><div class="b-kucuk" id="ck-ad"></div><div class="etiket" id="ck-alt"></div></div>
+    <button class="cip" id="ck-kapat" aria-label="close">✕</button>
+  </header>
+  <div class="ck-mudahale" id="ck-mudahale" aria-live="polite"></div><!-- always visible while an agent works: Stop / Take over -->
+  <div class="ck-sekmeler" role="tablist" id="ck-sekmeler"><button role="tab" data-cksekme="ayrinti" aria-selected="true"></button><button role="tab" data-cksekme="kitap" aria-selected="false"></button><button role="tab" data-cksekme="calisiyor" aria-selected="false"></button></div>
+  <div class="ck-bolme" id="ck-p-ayrinti" role="tabpanel"><div id="ck-detay"></div><div class="gecmis" id="ck-gecmis" aria-live="polite"></div></div><!-- K-42: agent replies are read out -->
+  <div class="ck-bolme" id="ck-p-kitap" role="tabpanel" hidden></div>
+  <div class="ck-bolme" id="ck-p-calisiyor" role="tabpanel" hidden><section class="ck-simdi" id="ck-simdi" aria-live="polite"></section></div>
+  <div class="yaz">
+    <textarea id="ck-metin" rows="3" aria-label="message"></textarea>
+    <div id="ck-ekler"></div>
+    <div class="ck-secenek">
+      <button class="secenek-dug" id="ck-not" type="button"></button><button class="secenek-dug" id="ck-is" type="button"></button><button class="secenek-dug" id="ck-ajan" type="button" aria-haspopup="listbox">@ ajan</button><label class="secenek-dug" style="cursor:pointer"><span id="ck-resim-et"></span><input type="file" accept="image/*" multiple hidden id="ck-dosya"></label>
+      <span class="bosluk"></span><button class="dug kucuk" id="ck-gonder" data-t="gonder"></button>
+    </div>
+    <div class="ck-ajanlar" id="ck-ajanlar" role="listbox" hidden></div>
+    <details class="ck-daha"><summary id="ck-daha-bas"></summary>
+      <div class="etiket" data-t="neYapsin"></div>
+      <div class="filtre" id="ck-isler" style="margin:0"></div>
+      <div class="filtre" id="ck-etiket" style="margin:0"></div>
+      <span class="soluk" id="ck-ipucu"></span>
+      <span class="soluk" id="ck-yol"></span>
+    </details>
+  </div>
+</aside>
+
+<!-- fikir / katkı penceresi -->
+<div class="pencere" id="pencere"><div class="kutu" id="pencere-kutu"></div></div>
+
+<!-- kurulum sihirbazı -->
+<section class="sihirbaz" id="sihirbaz">
+  <div class="sih-sol" id="sih-sol"></div>
+  <div class="sih-sag"><canvas id="sih-obje"></canvas><div class="alt-yazi"><div class="etiket" id="sih-sag-etiket"></div><div class="b-orta" id="sih-sag-baslik" style="margin-top:8px"></div></div></div>
+</section>
+<div class="tost" id="tost" role="status"></div>
+
+<script type="importmap">{"imports":{"three":"/v2/vendor/three/three.module.js","three/addons/":"/v2/vendor/three/addons/"}}</script>
+<!-- obje3d.js loads on demand (cekirdek.js obje3dYukle) -->
+<script src="/v2/cekirdek.js"></script>
+<script src="/v2/karakter.js"></script><!-- team characters: one shape and colour per agent role -->
+<script src="/v2/okuma.js"></script>
+<script src="/v2/gecmis.js"></script>
+<script src="/v2/dosya-gecmisi.js"></script><!-- Tur 16 d2: project folder history, Undo / Redo of agent file changes --><!-- #413/7 change and status history, #129 meaningful-change notice -->
+<script src="/v2/anlik.js"></script><!-- 20 Eki: UYGULA düğmesi + Anında işler -->
+<!-- bölümler: her biri BOLUM.<ad>'a kaydolur; sıra menü sırasını etkilemez -->
+<script src="/v2/bolumler/bugun.js"></script>
+<script src="/v2/bolumler/projeler.js"></script>
+<script src="/v2/teslim-masa.js"></script><!-- d6: delivery page on the project page (approval, versions, publish) -->
+<script src="/v2/bolumler/proje.js"></script><!-- dilim 2: #proje/<id> adres köprüsü → aynı birleşik proje sayfası -->
+
+<script src="/v2/bolumler/kontrol.js"></script><!-- 20 Eki: İstekler + Rutinler -->
+<script src="/v2/bolumler/radar.js"></script>
+<script src="/v2/bolumler/xmasa.js"></script><!-- Tur 14: Radar > X masasi (#457) -->
+<script src="/v2/bolumler/bilgi.js"></script>
+<script src="/v2/bolumler/icerik.js"></script>
+<script src="/v2/bolumler/plan.js"></script><!-- 20 Eki: Plan masası (İçerik › Plan masası) -->
+<script src="/v2/bolumler/yeni.js"></script><!-- Tur 23: the first screen, one sentence → questions → plan → approval → cards -->
+<script src="/v2/bolumler/kurallar.js"></script>
+<script src="/v2/bolumler/kurulum.js"></script>
+<script src="/v2/bolumler/tanima.js"></script><!-- Ellipix: How I know you (person card, #271) -->
+<script src="/v2/bolumler/yonetim.js"></script><!-- yalnız sahibinde; pakette sunucu boş döner -->
+<script src="/v2/bolumler/ses.js"></script>
+<script src="/v2/bolumler/belgeler.js"></script>
+<script src="/v2/bolumler/arsiv.js"></script>
+<script src="/v2/bolumler/tuval-sozluk.js"></script><!-- the canvas room's words, TR/EN (before tuval.js) -->
+<script src="/v2/bolumler/tuval.js"></script>
+<script src="/v2/bolumler/ajanlar.js"></script><script src="/v2/bolumler/baglantilar.js"></script><script src="/v2/bolumler/yurutucu.js"></script><!-- Tur 2a: Connections (#baglantilar/ajanlar) --><!-- WS-2: Settings › Agents (uyum #5) --><!-- Ellipix: work-flow canvas (tuval.html in a frame) -->
+<script src="/v2/kopya.js"></script><!-- Ellipix: copy banner + honest "disabled in this copy" -->
+<script src="/v2/esitleme.js"></script><!-- #338: synced folder, a second computer, conflict copies -->
+<script src="/v2/zanaat.js"></script><!-- content craft: 10 checks -->
+<script src="/v2/uyari.js"></script><!-- light warnings: 3 levels, 27 cases -->
+<script src="/v2/guncelleme.js"></script><!-- A5: new version strip (portable package only) -->
+<script src="/v2/urun.js"></script><!-- Ellipix: product sentence, skip link, tab title, unknown address page -->
+<script src="/v2/bolumler/ayarlar.js"></script><!-- sade masa: Settings hub (agents, rules, automation, setup, account) -->
+<script src="/v2/sade.js"></script><!-- sade masa: "+ Ekle", Ctrl K actions, Assistant panel, phone bar, old addresses -->
+<script src="/v2/onam.js"></script><!-- #227: read and understood, before an agent is connected -->
+<script src="/v2/ajan-bagla.js"></script><!-- #295: Connect your agent (first run + Settings › Connections), local install only -->
+<script src="/v2/tarama-ajan.js"></script><!-- #296: Settings › Scans and agents (who does which scan, API keys, free models) -->
+<script src="/v2/ilk-deneyim.js"></script><!-- Ellipix: first run for a new, empty workspace (never in an existing one) -->
+<script src="/v2/baslangic.js"></script><!-- Tur 22: clean start, bring earlier work back one by one -->
+<script>baslat();</script>
+</body>
+</html>

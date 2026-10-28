@@ -1,0 +1,1115 @@
+{
+  "surum": "1.1.0",
+  "tarih": "2026-10-22",
+  "kaynak": "ILK-DENEYIM-VE-REHBER 4.2 ve 4.6 (18 kart: ilk 3 + WS-4 önerisi 15)",
+  "kartlar": [
+    {
+      "id": "mcp_server",
+      "version": "1.0.0",
+      "updated": "2026-10-21",
+      "stale_after_days": 90,
+      "baslik_tr": "MCP sunucusu",
+      "title_en": "MCP server",
+      "applies_to": ["mcp", "model context protocol", "araç sunucusu", "ajan bağlantısı", "mcp server", "tool server", "connector"],
+      "rules": [
+        {"id": "R1", "text_tr": "Resmi SDK ile yaz; protokolü elle yazma.", "text_en": "Use the official MCP SDK (tier 1). Do not hand-write JSON-RPC.", "weight": "must", "check": {"kind": "rule", "impl": "sdk_import"}, "sources": ["https://modelcontextprotocol.io/docs/sdk"]},
+        {"id": "R2", "text_tr": "Önce yerel bağlantı (stdio); uzaktan bağlantı yalnız girişle.", "text_en": "Transport: stdio by default; streamable HTTP only behind auth.", "weight": "must", "check": {"kind": "server_check"}, "sources": ["https://modelcontextprotocol.io/docs/tutorials/security/security_best_practices"]},
+        {"id": "R3", "text_tr": "Windows, Mac ve Linux'ta çalışsın; sabit yol yok, sisteme özel komut tek yerde.", "text_en": "Must run on Windows, macOS, Linux: no hardcoded paths, no OS-only calls outside one platform module.", "weight": "must", "check": {"kind": "rule", "impl": "os_only_calls"}, "sources": ["internal lesson"]},
+        {"id": "R4", "text_tr": "Araç adları İngilizce ve standart karakterlerle; Türkçe başlık ayrı alanda.", "text_en": "Identifiers and tool names in English, ^[a-zA-Z0-9_.-]{1,128}$; user-facing text goes in title.", "weight": "must", "check": {"kind": "rule", "impl": "tool_names"}, "sources": ["https://modelcontextprotocol.io/specification/2025-11-25/server/tools"]},
+        {"id": "R5", "text_tr": "Her aracın katı şeması var; hata ne yanlış, nasıl düzelir der.", "text_en": "Every tool: strict inputSchema (additionalProperties:false, required, enums); errors say what is wrong + how to fix.", "weight": "must", "check": {"kind": "rule", "impl": "strict_schema"}, "sources": ["https://modelcontextprotocol.io/specification/2025-11-25/server/tools"]},
+        {"id": "R6", "text_tr": "En az bir araç çağrısı testi ve MCP Inspector denemesi.", "text_en": "Tests: at least 1 tool-call test per tool; README with one install command per OS.", "weight": "must", "check": {"kind": "rule", "impl": "has_tests"}, "sources": ["internal rule: no done without evidence"]},
+        {"id": "R7", "text_tr": "Girdi doğrulama, oran sınırı; başka servisin anahtarını aynen iletmek yok; anahtar koda yazılmaz.", "text_en": "Validate inputs, rate-limit, never forward tokens not issued to this server, no secrets in code.", "weight": "must", "check": {"kind": "rule", "impl": "no_secrets"}, "sources": ["https://modelcontextprotocol.io/docs/tutorials/security/security_best_practices"]},
+        {"id": "R8", "text_tr": "Kurulum tek komut, 3 sistemde denenmiş README.", "text_en": "One install command, README tried on 3 systems.", "weight": "should", "check": {"kind": "server_check"}, "sources": ["internal rule"]}
+      ],
+      "pitfalls_tr": ["Kaldırılmakta olan özelliğe (sampling) iş bağlamak", "İlk çalışan Python'u seçmek", "Windows yolunu ters bölüyle yazmak"]
+    },
+    {
+      "id": "web_app",
+      "version": "1.0.0",
+      "updated": "2026-10-21",
+      "stale_after_days": 90,
+      "baslik_tr": "Web uygulaması / site",
+      "title_en": "Web app / site",
+      "applies_to": ["web", "site", "web sitesi", "web uygulaması", "landing", "açılış sayfası", "website", "web app", "sayfa"],
+      "rules": [
+        {"id": "R1", "text_tr": "Erişilebilirlik: WCAG 2.2 AA, dokunma hedefi en az 24 px.", "text_en": "Accessibility: WCAG 2.2 AA, touch targets >= 24 px, every image has alt text.", "weight": "must", "check": {"kind": "rule", "impl": "img_alt"}, "sources": ["https://www.w3.org/TR/WCAG22/"]},
+        {"id": "R2", "text_tr": "375 px telefonda yatay kaydırma yok.", "text_en": "No horizontal scroll at 375 px; viewport meta present.", "weight": "must", "check": {"kind": "rule", "impl": "viewport_meta"}, "sources": ["https://developer.mozilla.org/en-US/docs/Web/HTML/Viewport_meta_tag"]},
+        {"id": "R3", "text_tr": "Gizli bilgi sunucuda; anahtar ön yüze sızmaz, .env depoda yok.", "text_en": "Secrets stay on the server: no keys in front-end code, no .env in the repo.", "weight": "must", "check": {"kind": "rule", "impl": "no_secrets"}, "sources": ["https://owasp.org/www-project-top-ten/"]},
+        {"id": "R4", "text_tr": "Hata sayfası ve boş durum var.", "text_en": "Has an error page and empty states.", "weight": "should", "check": {"kind": "server_check"}, "sources": ["internal rule"]},
+        {"id": "R5", "text_tr": "Türkçe metin dil etiketiyle (lang=\"tr\").", "text_en": "Set lang on the html element.", "weight": "must", "check": {"kind": "rule", "impl": "html_lang"}, "sources": ["https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/lang"]},
+        {"id": "R6", "text_tr": "Ekran görüntüsüyle teslim (375 ve 1440 px).", "text_en": "Deliver with screenshots at 375 and 1440 px.", "weight": "must", "check": {"kind": "server_check"}, "sources": ["internal rule: visual evidence"]}
+      ],
+      "pitfalls_tr": ["Anahtarın ön yüze sızması", "Yalnız masaüstünde denemek"]
+    },
+    {
+      "id": "ai_video",
+      "version": "1.0.0",
+      "updated": "2026-10-21",
+      "stale_after_days": 90,
+      "baslik_tr": "Yapay zekâ ile video üretimi",
+      "title_en": "AI video production",
+      "applies_to": ["video", "yapay zeka video", "ai video", "veo", "kling", "tanıtım videosu", "reklam filmi", "klip", "kısa film"],
+      "rules": [
+        {"id": "R1", "text_tr": "Önce kare onayı: ilk kare onaylanmadan video üretilmez.", "text_en": "Frame first: no video generation before the person approves the first frame.", "weight": "must", "check": {"kind": "server_check"}, "sources": ["internal lesson: credit burn"]},
+        {"id": "R2", "text_tr": "Karakter kâğıdı: kendi kurgusal karakterin, her promptta aynı işaretler.", "text_en": "Character sheet: our own fictional character, the same markers in every prompt.", "weight": "must", "check": {"kind": "server_check"}, "sources": ["internal lesson: face drift"]},
+        {"id": "R3", "text_tr": "Kalem başı maliyet yazılı (tarihli fiyat tablosu).", "text_en": "Every generated item has a cost estimate from the dated price table.", "weight": "must", "check": {"kind": "server_check"}, "sources": ["internal rule"]},
+        {"id": "R4", "text_tr": "Gerçek kişi yok (izinsiz yüz ve ses yok).", "text_en": "No real people (no face or voice without permission).", "weight": "must", "check": {"kind": "rule", "impl": "no_real_person"}, "sources": ["internal rule"]},
+        {"id": "R5", "text_tr": "Müzik lisanslı, bağlantısı kartta.", "text_en": "Music is licensed; the licence link is on the card.", "weight": "must", "check": {"kind": "server_check"}, "sources": ["https://pixabay.com/service/license-summary/"]},
+        {"id": "R6", "text_tr": "Ses seviyesi ölçülür (LUFS).", "text_en": "Loudness is measured (LUFS) before delivery.", "weight": "should", "check": {"kind": "server_check"}, "sources": ["https://www.itu.int/rec/R-REC-BS.1770"]}
+      ],
+      "pitfalls_tr": ["Kredi yakma", "Tutarsız yüz", "Telifli şarkı"]
+    },
+  {
+   "id": "agent_skill",
+   "version": "1.0.0",
+   "updated": "2026-10-22",
+   "stale_after_days": 90,
+   "baslik_tr": "Ajan becerisi (SKILL.md)",
+   "title_en": "Agent skill (SKILL.md)",
+   "applies_to": [
+    "beceri",
+    "skill",
+    "skill.md",
+    "ajan becerisi",
+    "claude skill"
+   ],
+   "rules": [
+    {
+     "id": "R1",
+     "text_tr": "Kısa açıklama ve ne zaman tetikleneceği ilk satırlarda.",
+     "text_en": "Short description and when it triggers, at the top.",
+     "weight": "must",
+     "check": {
+      "kind": "server_check"
+     },
+     "sources": [
+      "internal rule"
+     ]
+    },
+    {
+     "id": "R2",
+     "text_tr": "Yan dosyalar ayrı; SKILL.md kısa kalır.",
+     "text_en": "Supporting files are separate; SKILL.md stays short.",
+     "weight": "should",
+     "check": {
+      "kind": "server_check"
+     },
+     "sources": [
+      "internal rule"
+     ]
+    },
+    {
+     "id": "R3",
+     "text_tr": "Gizli komut yok: !komut, curl|sh, base64 parça yok.",
+     "text_en": "No hidden commands: no !cmd, curl|sh or base64 blobs.",
+     "weight": "must",
+     "check": {
+      "kind": "rule",
+      "impl": "no_secrets"
+     },
+     "sources": [
+      "internal rule"
+     ]
+    },
+    {
+     "id": "R4",
+     "text_tr": "3 senaryo testi: tetiklenmeli, tetiklenmemeli, sınır durum.",
+     "text_en": "3 scenario tests: should trigger, should not, edge case.",
+     "weight": "must",
+     "check": {
+      "kind": "judge"
+     },
+     "sources": [
+      "internal rule"
+     ]
+    },
+    {
+     "id": "R5",
+     "text_tr": "Anahtar ve kişisel yol yazılmaz.",
+     "text_en": "No keys or personal paths in the skill.",
+     "weight": "must",
+     "check": {
+      "kind": "rule",
+      "impl": "no_secrets"
+     },
+     "sources": [
+      "internal rule"
+     ]
+    }
+   ],
+   "pitfalls_tr": [
+    "Taklit beceri (bir pazarda 2.857 paketin 341'i)",
+    "Gizli komut"
+   ]
+  },
+  {
+   "id": "mobile_app",
+   "version": "1.0.0",
+   "updated": "2026-10-22",
+   "stale_after_days": 90,
+   "baslik_tr": "Mobil uygulama",
+   "title_en": "Mobile app",
+   "applies_to": [
+    "mobil",
+    "mobile app",
+    "ios",
+    "android",
+    "uygulama mağazası",
+    "app store"
+   ],
+   "rules": [
+    {
+     "id": "R1",
+     "text_tr": "Mağaza kurallarını baştan oku; ince web sarmalı reddedilebilir.",
+     "text_en": "Read the store rules first; a thin web wrapper can be rejected.",
+     "weight": "must",
+     "check": {
+      "kind": "server_check"
+     },
+     "sources": [
+      "https://developer.apple.com/app-store/review/guidelines/"
+     ]
+    },
+    {
+     "id": "R2",
+     "text_tr": "Her izin için kullanıcıya gerekçe yazılır.",
+     "text_en": "Every permission has a reason shown to the user.",
+     "weight": "must",
+     "check": {
+      "kind": "server_check"
+     },
+     "sources": [
+      "internal rule"
+     ]
+    },
+    {
+     "id": "R3",
+     "text_tr": "Çevrimdışı davranış tanımlı: bağlantı kopunca veri kaybolmaz.",
+     "text_en": "Offline behaviour defined: no data loss when the connection drops.",
+     "weight": "must",
+     "check": {
+      "kind": "server_check"
+     },
+     "sources": [
+      "internal rule"
+     ]
+    },
+    {
+     "id": "R4",
+     "text_tr": "Erişilebilirlik: dokunma hedefi en az 44 pt, dinamik yazı boyutu.",
+     "text_en": "Accessibility: touch targets at least 44 pt, dynamic type.",
+     "weight": "should",
+     "check": {
+      "kind": "server_check"
+     },
+     "sources": [
+      "internal rule"
+     ]
+    },
+    {
+     "id": "R5",
+     "text_tr": "Anahtar uygulama paketine gömülmez.",
+     "text_en": "No keys bundled in the app.",
+     "weight": "must",
+     "check": {
+      "kind": "rule",
+      "impl": "no_secrets"
+     },
+     "sources": [
+      "internal rule"
+     ]
+    }
+   ],
+   "pitfalls_tr": [
+    "Mağaza reddi (App Store 4.2)",
+    "İzin gerekçesi eksik"
+   ]
+  },
+  {
+   "id": "browser_extension",
+   "version": "1.0.0",
+   "updated": "2026-10-22",
+   "stale_after_days": 90,
+   "baslik_tr": "Tarayıcı eklentisi",
+   "title_en": "Browser extension",
+   "applies_to": [
+    "eklenti",
+    "extension",
+    "chrome eklentisi",
+    "browser extension",
+    "manifest"
+   ],
+   "rules": [
+    {
+     "id": "R1",
+     "text_tr": "Manifest V3.",
+     "text_en": "Manifest V3.",
+     "weight": "must",
+     "check": {
+      "kind": "server_check"
+     },
+     "sources": [
+      "https://developer.chrome.com/docs/extensions/develop/migrate"
+     ]
+    },
+    {
+     "id": "R2",
+     "text_tr": "En az izin: 'bütün siteler' yerine yalnız gereken adresler.",
+     "text_en": "Least privilege: only the needed hosts, not all sites.",
+     "weight": "must",
+     "check": {
+      "kind": "server_check"
+     },
+     "sources": [
+      "internal rule"
+     ]
+    },
+    {
+     "id": "R3",
+     "text_tr": "Uzaktan kod yok; her şey pakette.",
+     "text_en": "No remote code; everything ships in the package.",
+     "weight": "must",
+     "check": {
+      "kind": "server_check"
+     },
+     "sources": [
+      "internal rule"
+     ]
+    },
+    {
+     "id": "R4",
+     "text_tr": "Kişisel veri sunucuya gitmez ya da gizlilik metninde açıkça yazar.",
+     "text_en": "Personal data stays local or is spelled out in the privacy text.",
+     "weight": "must",
+     "check": {
+      "kind": "judge"
+     },
+     "sources": [
+      "internal rule"
+     ]
+    }
+   ],
+   "pitfalls_tr": [
+    "Gereksiz 'bütün siteler' izni"
+   ]
+  },
+  {
+   "id": "automation_script",
+   "version": "1.0.0",
+   "updated": "2026-10-22",
+   "stale_after_days": 90,
+   "baslik_tr": "Otomasyon betiği / zamanlanmış görev",
+   "title_en": "Automation script / scheduled task",
+   "applies_to": [
+    "otomasyon",
+    "betik",
+    "script",
+    "zamanlanmış görev",
+    "cron",
+    "scheduled task"
+   ],
+   "rules": [
+    {
+     "id": "R1",
+     "text_tr": "Windows, Mac ve Linux'ta çalışır; zamanlayıcı tek bir modülde soyutlanır.",
+     "text_en": "Runs on Windows, macOS, Linux; the scheduler sits behind one module.",
+     "weight": "must",
+     "check": {
+      "kind": "rule",
+      "impl": "os_only_calls"
+     },
+     "sources": [
+      "internal rule"
+     ]
+    },
+    {
+     "id": "R2",
+     "text_tr": "Kuru deneme kipi var: önce ne yapacağını yazar, sonra yapar.",
+     "text_en": "Has a dry-run mode: says what it will do first.",
+     "weight": "must",
+     "check": {
+      "kind": "server_check"
+     },
+     "sources": [
+      "internal rule"
+     ]
+    },
+    {
+     "id": "R3",
+     "text_tr": "Silme yok; taşıma ya da arşiv.",
+     "text_en": "No deletion; move or archive.",
+     "weight": "must",
+     "check": {
+      "kind": "server_check"
+     },
+     "sources": [
+      "internal rule"
+     ]
+    },
+    {
+     "id": "R4",
+     "text_tr": "Günlük dosyası tutar; pencere açmaz.",
+     "text_en": "Keeps a log file; never pops up a window.",
+     "weight": "must",
+     "check": {
+      "kind": "server_check"
+     },
+     "sources": [
+      "internal rule"
+     ]
+    },
+    {
+     "id": "R5",
+     "text_tr": "Sabit kullanıcı yolu yok.",
+     "text_en": "No hardcoded user paths.",
+     "weight": "must",
+     "check": {
+      "kind": "rule",
+      "impl": "os_only_calls"
+     },
+     "sources": [
+      "internal rule"
+     ]
+    }
+   ],
+   "pitfalls_tr": [
+    "Görev pencere açıyor",
+    "Ham Windows yolu"
+   ]
+  },
+  {
+   "id": "bot",
+   "version": "1.0.0",
+   "updated": "2026-10-22",
+   "stale_after_days": 90,
+   "baslik_tr": "Bot (Telegram / Discord)",
+   "title_en": "Bot (Telegram / Discord)",
+   "applies_to": [
+    "bot",
+    "telegram botu",
+    "discord botu",
+    "telegram bot",
+    "discord bot"
+   ],
+   "rules": [
+    {
+     "id": "R1",
+     "text_tr": "Resmî API ve kütüphane.",
+     "text_en": "Official API and library.",
+     "weight": "must",
+     "check": {
+      "kind": "server_check"
+     },
+     "sources": [
+      "internal rule"
+     ]
+    },
+    {
+     "id": "R2",
+     "text_tr": "Jeton ortam değişkeninde; depoda yok.",
+     "text_en": "Token in an environment variable, never in the repo.",
+     "weight": "must",
+     "check": {
+      "kind": "rule",
+      "impl": "no_secrets"
+     },
+     "sources": [
+      "internal rule"
+     ]
+    },
+    {
+     "id": "R3",
+     "text_tr": "Oran sınırı ve hata durumunda geri çekilme.",
+     "text_en": "Rate limits with back-off on errors.",
+     "weight": "must",
+     "check": {
+      "kind": "server_check"
+     },
+     "sources": [
+      "internal rule"
+     ]
+    },
+    {
+     "id": "R4",
+     "text_tr": "İstenmeyen DM yok; yalnız yazan kişiye cevap.",
+     "text_en": "No unsolicited DMs; replies only to people who wrote.",
+     "weight": "must",
+     "check": {
+      "kind": "judge"
+     },
+     "sources": [
+      "internal rule"
+     ]
+    }
+   ],
+   "pitfalls_tr": [
+    "Jetonun depoya girmesi"
+   ]
+  },
+  {
+   "id": "scraping",
+   "version": "1.0.0",
+   "updated": "2026-10-22",
+   "stale_after_days": 90,
+   "baslik_tr": "Veri toplama / kazıma",
+   "title_en": "Data collection / scraping",
+   "applies_to": [
+    "kazıma",
+    "scraping",
+    "veri toplama",
+    "crawler",
+    "scraper"
+   ],
+   "rules": [
+    {
+     "id": "R1",
+     "text_tr": "Resmî API önce; yoksa robots.txt ve kullanım şartları okunur.",
+     "text_en": "Official API first; otherwise read robots.txt and the terms.",
+     "weight": "must",
+     "check": {
+      "kind": "server_check"
+     },
+     "sources": [
+      "internal rule"
+     ]
+    },
+    {
+     "id": "R2",
+     "text_tr": "Engel aşma yok (CAPTCHA, bot koruması).",
+     "text_en": "No getting around blocks (CAPTCHA, bot protection).",
+     "weight": "must",
+     "check": {
+      "kind": "judge"
+     },
+     "sources": [
+      "internal rule"
+     ]
+    },
+    {
+     "id": "R3",
+     "text_tr": "Kişisel veri profili çıkarılmaz.",
+     "text_en": "No profiling of people.",
+     "weight": "must",
+     "check": {
+      "kind": "judge"
+     },
+     "sources": [
+      "internal rule"
+     ]
+    },
+    {
+     "id": "R4",
+     "text_tr": "Önbellek ve hız sınırı.",
+     "text_en": "Cache and rate limit.",
+     "weight": "must",
+     "check": {
+      "kind": "server_check"
+     },
+     "sources": [
+      "internal rule"
+     ]
+    }
+   ],
+   "pitfalls_tr": [
+    "Engel aşma",
+    "Kişi profili çıkarma"
+   ]
+  },
+  {
+   "id": "video_edit",
+   "version": "1.0.0",
+   "updated": "2026-10-22",
+   "stale_after_days": 90,
+   "baslik_tr": "Video kurgu / edit",
+   "title_en": "Video editing",
+   "applies_to": [
+    "kurgu",
+    "edit",
+    "video edit",
+    "montaj",
+    "editing"
+   ],
+   "rules": [
+    {
+     "id": "R1",
+     "text_tr": "Önce hikâye ve kesim, sonra efekt.",
+     "text_en": "Story and cut first, effects after.",
+     "weight": "must",
+     "check": {
+      "kind": "judge"
+     },
+     "sources": [
+      "internal rule"
+     ]
+    },
+    {
+     "id": "R2",
+     "text_tr": "Önce ~10 saniyelik örnek; onaydan sonra tamamı.",
+     "text_en": "A ~10-second sample first; the full edit after approval.",
+     "weight": "must",
+     "check": {
+      "kind": "server_check"
+     },
+     "sources": [
+      "internal rule"
+     ]
+    },
+    {
+     "id": "R3",
+     "text_tr": "Ses seviyesi ölçülür (LUFS).",
+     "text_en": "Loudness measured (LUFS).",
+     "weight": "must",
+     "check": {
+      "kind": "server_check"
+     },
+     "sources": [
+      "https://www.itu.int/rec/R-REC-BS.1770"
+     ]
+    },
+    {
+     "id": "R4",
+     "text_tr": "Türün ölçülmüş bandıyla kıyaslanır (kesim/sn, süre).",
+     "text_en": "Compared with the measured band for the genre (cuts/s, length).",
+     "weight": "should",
+     "check": {
+      "kind": "server_check"
+     },
+     "sources": [
+      "internal rule"
+     ]
+    }
+   ],
+   "pitfalls_tr": [
+    "Metrik kovalamak",
+    "Efekte boğmak"
+   ]
+  },
+  {
+   "id": "image_cover",
+   "version": "1.0.0",
+   "updated": "2026-10-22",
+   "stale_after_days": 90,
+   "baslik_tr": "Görsel / kapak / logo",
+   "title_en": "Image / cover / logo",
+   "applies_to": [
+    "görsel",
+    "kapak",
+    "logo",
+    "thumbnail",
+    "cover",
+    "afiş"
+   ],
+   "rules": [
+    {
+     "id": "R1",
+     "text_tr": "Platform boyutları ve güvenli alan (9:16, 4:5, 1:1).",
+     "text_en": "Platform sizes and safe area (9:16, 4:5, 1:1).",
+     "weight": "must",
+     "check": {
+      "kind": "server_check"
+     },
+     "sources": [
+      "internal rule"
+     ]
+    },
+    {
+     "id": "R2",
+     "text_tr": "Küçük ekranda okunur yazı: en çok 4 kelime.",
+     "text_en": "Readable on a small screen: at most 4 words.",
+     "weight": "must",
+     "check": {
+      "kind": "server_check"
+     },
+     "sources": [
+      "internal rule"
+     ]
+    },
+    {
+     "id": "R3",
+     "text_tr": "Başka markanın logosu ve telifli görsel yok.",
+     "text_en": "No other brand's logo or copyrighted images.",
+     "weight": "must",
+     "check": {
+      "kind": "judge"
+     },
+     "sources": [
+      "internal rule"
+     ]
+    },
+    {
+     "id": "R4",
+     "text_tr": "Logo 16 px'te tanınır.",
+     "text_en": "The logo is recognisable at 16 px.",
+     "weight": "should",
+     "check": {
+      "kind": "server_check"
+     },
+     "sources": [
+      "internal rule"
+     ]
+    }
+   ],
+   "pitfalls_tr": [
+    "Başka markanın logosu"
+   ]
+  },
+  {
+   "id": "voice_podcast",
+   "version": "1.0.0",
+   "updated": "2026-10-22",
+   "stale_after_days": 90,
+   "baslik_tr": "Seslendirme / podcast",
+   "title_en": "Voice-over / podcast",
+   "applies_to": [
+    "seslendirme",
+    "podcast",
+    "voice over",
+    "anlatıcı",
+    "tts"
+   ],
+   "rules": [
+    {
+     "id": "R1",
+     "text_tr": "Ses izni yazılı; kişi sesi taklidi yok.",
+     "text_en": "Written voice consent; no imitation of a person's voice.",
+     "weight": "must",
+     "check": {
+      "kind": "rule",
+      "impl": "no_real_person"
+     },
+     "sources": [
+      "internal rule"
+     ]
+    },
+    {
+     "id": "R2",
+     "text_tr": "Gürültü ve ses seviyesi ölçülür.",
+     "text_en": "Noise and loudness are measured.",
+     "weight": "must",
+     "check": {
+      "kind": "server_check"
+     },
+     "sources": [
+      "internal rule"
+     ]
+    },
+    {
+     "id": "R3",
+     "text_tr": "Metin ses için yazılır: kısa cümle, okunuş notu.",
+     "text_en": "Script written for the ear: short sentences, pronunciation notes.",
+     "weight": "should",
+     "check": {
+      "kind": "judge"
+     },
+     "sources": [
+      "internal rule"
+     ]
+    }
+   ],
+   "pitfalls_tr": [
+    "İzinsiz ses klonu"
+   ]
+  },
+  {
+   "id": "music_sfx",
+   "version": "1.0.0",
+   "updated": "2026-10-22",
+   "stale_after_days": 90,
+   "baslik_tr": "Müzik ve ses efekti",
+   "title_en": "Music and sound effects",
+   "applies_to": [
+    "müzik",
+    "ses efekti",
+    "music",
+    "sfx",
+    "şarkı",
+    "song"
+   ],
+   "rules": [
+    {
+     "id": "R1",
+     "text_tr": "Lisans alanı zorunlu; bağlantı kartta.",
+     "text_en": "Licence field required; link on the card.",
+     "weight": "must",
+     "check": {
+      "kind": "server_check"
+     },
+     "sources": [
+      "internal rule"
+     ]
+    },
+    {
+     "id": "R2",
+     "text_tr": "Platform kütüphanesi ya da lisanslı kaynak.",
+     "text_en": "Platform library or a licensed source.",
+     "weight": "must",
+     "check": {
+      "kind": "server_check"
+     },
+     "sources": [
+      "internal rule"
+     ]
+    },
+    {
+     "id": "R3",
+     "text_tr": "Atıf gerekiyorsa açıklamaya yazılır.",
+     "text_en": "Attribution written in the description when required.",
+     "weight": "should",
+     "check": {
+      "kind": "server_check"
+     },
+     "sources": [
+      "internal rule"
+     ]
+    }
+   ],
+   "pitfalls_tr": [
+    "Telifli şarkı"
+   ]
+  },
+  {
+   "id": "social_post",
+   "version": "1.0.0",
+   "updated": "2026-10-22",
+   "stale_after_days": 90,
+   "baslik_tr": "Sosyal gönderi / flood",
+   "title_en": "Social post / thread",
+   "applies_to": [
+    "gönderi",
+    "flood",
+    "post",
+    "thread",
+    "tweet",
+    "paylaşım"
+   ],
+   "rules": [
+    {
+     "id": "R1",
+     "text_tr": "Kanca ilk satırda.",
+     "text_en": "The hook is in the first line.",
+     "weight": "must",
+     "check": {
+      "kind": "server_check"
+     },
+     "sources": [
+      "internal rule"
+     ]
+    },
+    {
+     "id": "R2",
+     "text_tr": "Reklam / iş birliği etiketi gerekiyorsa başta.",
+     "text_en": "Ad / partnership label at the start when needed.",
+     "weight": "must",
+     "check": {
+      "kind": "server_check"
+     },
+     "sources": [
+      "internal rule"
+     ]
+    },
+    {
+     "id": "R3",
+     "text_tr": "Abartı ve kanıtsız birincilik iddiası yok; her iddianın kaynağı var.",
+     "text_en": "No hype or 'first ever' claims; every claim has a source.",
+     "weight": "must",
+     "check": {
+      "kind": "judge"
+     },
+     "sources": [
+      "internal rule"
+     ]
+    },
+    {
+     "id": "R4",
+     "text_tr": "Haber tarihli ve taze.",
+     "text_en": "News is dated and fresh.",
+     "weight": "must",
+     "check": {
+      "kind": "server_check"
+     },
+     "sources": [
+      "internal rule"
+     ]
+    }
+   ],
+   "pitfalls_tr": [
+    "Bayat haber",
+    "Abartı"
+   ]
+  },
+  {
+   "id": "research_report",
+   "version": "1.0.0",
+   "updated": "2026-10-22",
+   "stale_after_days": 90,
+   "baslik_tr": "Araştırma raporu",
+   "title_en": "Research report",
+   "applies_to": [
+    "araştırma",
+    "rapor",
+    "research",
+    "report",
+    "inceleme"
+   ],
+   "rules": [
+    {
+     "id": "R1",
+     "text_tr": "Her sayının kaynağı ve tarihi var.",
+     "text_en": "Every number has a source and a date.",
+     "weight": "must",
+     "check": {
+      "kind": "server_check"
+     },
+     "sources": [
+      "internal rule"
+     ]
+    },
+    {
+     "id": "R2",
+     "text_tr": "'Bakılamadı' satırı: bakılamayan yer saklanmaz.",
+     "text_en": "A 'could not check' line: gaps are not hidden.",
+     "weight": "must",
+     "check": {
+      "kind": "server_check"
+     },
+     "sources": [
+      "internal rule"
+     ]
+    },
+    {
+     "id": "R3",
+     "text_tr": "Şeytanın avukatı bölümü.",
+     "text_en": "A devil's-advocate section.",
+     "weight": "must",
+     "check": {
+      "kind": "judge"
+     },
+     "sources": [
+      "internal rule"
+     ]
+    },
+    {
+     "id": "R4",
+     "text_tr": "En ucuz deneme önerisi.",
+     "text_en": "The cheapest test to run next.",
+     "weight": "should",
+     "check": {
+      "kind": "server_check"
+     },
+     "sources": [
+      "internal rule"
+     ]
+    }
+   ],
+   "pitfalls_tr": [
+    "Kaynaksız sayı",
+    "Dalkavukluk"
+   ]
+  },
+  {
+   "id": "deck",
+   "version": "1.0.0",
+   "updated": "2026-10-22",
+   "stale_after_days": 90,
+   "baslik_tr": "Sunum / deck",
+   "title_en": "Presentation / deck",
+   "applies_to": [
+    "sunum",
+    "deck",
+    "slayt",
+    "presentation",
+    "pitch"
+   ],
+   "rules": [
+    {
+     "id": "R1",
+     "text_tr": "Sayfa başına tek fikir.",
+     "text_en": "One idea per slide.",
+     "weight": "must",
+     "check": {
+      "kind": "judge"
+     },
+     "sources": [
+      "internal rule"
+     ]
+    },
+    {
+     "id": "R2",
+     "text_tr": "Sayıların kaynağı var.",
+     "text_en": "Numbers have sources.",
+     "weight": "must",
+     "check": {
+      "kind": "server_check"
+     },
+     "sources": [
+      "internal rule"
+     ]
+    },
+    {
+     "id": "R3",
+     "text_tr": "Erişilebilir kontrast (en az 4,5:1).",
+     "text_en": "Accessible contrast (at least 4.5:1).",
+     "weight": "must",
+     "check": {
+      "kind": "server_check"
+     },
+     "sources": [
+      "internal rule"
+     ]
+    }
+   ],
+   "pitfalls_tr": [
+    "Kaynaksız iddia"
+   ]
+  },
+  {
+   "id": "landing_newsletter",
+   "version": "1.0.0",
+   "updated": "2026-10-22",
+   "stale_after_days": 90,
+   "baslik_tr": "Açılış sayfası / bülten",
+   "title_en": "Landing page / newsletter",
+   "applies_to": [
+    "açılış sayfası",
+    "bülten",
+    "landing page",
+    "newsletter",
+    "bekleme listesi"
+   ],
+   "rules": [
+    {
+     "id": "R1",
+     "text_tr": "KVKK aydınlatma metni var.",
+     "text_en": "Privacy notice (KVKK) present.",
+     "weight": "must",
+     "check": {
+      "kind": "server_check"
+     },
+     "sources": [
+      "internal rule"
+     ]
+    },
+    {
+     "id": "R2",
+     "text_tr": "Açık rıza kutusu boş gelir.",
+     "text_en": "Consent box starts unticked.",
+     "weight": "must",
+     "check": {
+      "kind": "server_check"
+     },
+     "sources": [
+      "internal rule"
+     ]
+    },
+    {
+     "id": "R3",
+     "text_tr": "Abonelikten çıkış tek tık.",
+     "text_en": "One-click unsubscribe.",
+     "weight": "must",
+     "check": {
+      "kind": "server_check"
+     },
+     "sources": [
+      "internal rule"
+     ]
+    },
+    {
+     "id": "R4",
+     "text_tr": "Her iddianın kanıtı var.",
+     "text_en": "Every claim has evidence.",
+     "weight": "must",
+     "check": {
+      "kind": "judge"
+     },
+     "sources": [
+      "internal rule"
+     ]
+    },
+    {
+     "id": "R5",
+     "text_tr": "Dil etiketi ve mobil genişlik.",
+     "text_en": "Language tag and mobile width.",
+     "weight": "must",
+     "check": {
+      "kind": "rule",
+      "impl": "html_lang"
+     },
+     "sources": [
+      "internal rule"
+     ]
+    }
+   ],
+   "pitfalls_tr": [
+    "Varsayılan işaretli kutu (karanlık kalıp)"
+   ]
+  },
+  {
+   "id": "translation",
+   "version": "1.0.0",
+   "updated": "2026-10-22",
+   "stale_after_days": 90,
+   "baslik_tr": "Çeviri ve yerelleştirme",
+   "title_en": "Translation and localisation",
+   "applies_to": [
+    "çeviri",
+    "yerelleştirme",
+    "translation",
+    "localization",
+    "i18n"
+   ],
+   "rules": [
+    {
+     "id": "R1",
+     "text_tr": "Türkçe İ/ı doğru: büyük harf 'tr' diliyle (toLocaleUpperCase('tr')).",
+     "text_en": "Turkish İ/ı right: upper-case with the 'tr' locale.",
+     "weight": "must",
+     "check": {
+      "kind": "server_check"
+     },
+     "sources": [
+      "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/toLocaleUpperCase"
+     ]
+    },
+    {
+     "id": "R2",
+     "text_tr": "Yerel biçimler: tarih tr-TR, para ₺1.234,56.",
+     "text_en": "Local formats: tr-TR dates, money ₺1.234,56.",
+     "weight": "must",
+     "check": {
+      "kind": "server_check"
+     },
+     "sources": [
+      "internal rule"
+     ]
+    },
+    {
+     "id": "R3",
+     "text_tr": "Terim sözlüğü; marka adları çevrilmez.",
+     "text_en": "A glossary; brand names are not translated.",
+     "weight": "should",
+     "check": {
+      "kind": "server_check"
+     },
+     "sources": [
+      "internal rule"
+     ]
+    },
+    {
+     "id": "R4",
+     "text_tr": "Metin dosyada, kodda değil; iki dilde anahtarlar eşit.",
+     "text_en": "Text in files, not code; both languages have the same keys.",
+     "weight": "must",
+     "check": {
+      "kind": "server_check"
+     },
+     "sources": [
+      "internal rule"
+     ]
+    }
+   ],
+   "pitfalls_tr": [
+    "'ISTANBUL' hatası"
+   ]
+  }
+  ]
+}

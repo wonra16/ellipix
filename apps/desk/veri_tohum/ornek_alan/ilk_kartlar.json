@@ -1,0 +1,981 @@
+{
+  "_not": "First-run sample cards (ILK-DENEYIM 2.1, 18-45 s): 5 Radar-style cards and 3 ideas per goal, shown with the label 'Örnek' until Radar's first night scan brings real ones. Evergreen craft findings, no news, no real people. Scores follow the calibrated scale (9-10 at most 10%, 8+ at most 25%) and carry a range.",
+  "hedefler": {
+    "video": {
+      "kartlar": [
+        {
+          "puan": 9,
+          "kaynak": 14,
+          "tr": {
+            "baslik": "İlk 2 saniyede ses ya da hareketle açılan kısa videolar daha uzun izleniyor",
+            "neden": "Tutunma eğrisi en çok ilk saniyelerde düşüyor; açılış kurgunun yarısı."
+          },
+          "en": {
+            "baslik": "Short videos that open with sound or motion in the first 2 seconds are watched longer",
+            "neden": "Retention drops most in the first seconds; the opening is half the edit."
+          },
+          "aralik": [
+            8,
+            10
+          ]
+        },
+        {
+          "puan": 7,
+          "kaynak": 9,
+          "tr": {
+            "baslik": "Ücretsiz yerel araçlarla altyazı ve ses temizliği artık tek adım",
+            "neden": "Altyazılı videolar sessiz izlemede kaybolmuyor."
+          },
+          "en": {
+            "baslik": "Captions and audio clean-up with free local tools are now one step",
+            "neden": "Captioned videos survive muted viewing."
+          },
+          "aralik": [
+            6,
+            8
+          ]
+        },
+        {
+          "puan": 7,
+          "kaynak": 11,
+          "tr": {
+            "baslik": "Döngüye giren (loop) kapanışlar ikinci izlemeyi artırıyor",
+            "neden": "Son kare ilk kareye bağlanınca izleyici fark etmeden yeniden izliyor."
+          },
+          "en": {
+            "baslik": "Looping endings raise second views",
+            "neden": "When the last frame meets the first, viewers watch again without noticing."
+          },
+          "aralik": [
+            6,
+            8
+          ]
+        },
+        {
+          "puan": 6,
+          "kaynak": 6,
+          "tr": {
+            "baslik": "Önce tek kare: görsel stili onaylatmak üretim maliyetini düşürüyor",
+            "neden": "Yanlış stille 30 saniye üretmek, bir kareyi düzeltmekten pahalı."
+          },
+          "en": {
+            "baslik": "One frame first: approving the look early cuts production cost",
+            "neden": "Making 30 seconds in the wrong style costs more than fixing one frame."
+          },
+          "aralik": [
+            5,
+            7
+          ]
+        },
+        {
+          "puan": 6,
+          "kaynak": 8,
+          "tr": {
+            "baslik": "Gerçek mekân sesi (ambiyans) yapay müzikten daha samimi duruyor",
+            "neden": "His filmlerinde izleyici sesi görüntüden önce hissediyor."
+          },
+          "en": {
+            "baslik": "Real room sound feels warmer than generated music",
+            "neden": "In feeling films people feel the sound before the picture."
+          },
+          "aralik": [
+            5,
+            7
+          ]
+        }
+      ],
+      "fikirler": [
+        {
+          "tur": "sasirtici",
+          "sure": "30 sn",
+          "tr": {
+            "baslik": "Tersten anlatım: önce sonucu göster, sonra nasıl başladığını",
+            "kanca": "İlk kare: bitmiş hâli, üstünde tek kelime 'Nasıl?'"
+          },
+          "en": {
+            "baslik": "Told backwards: show the result first, then how it began",
+            "kanca": "First frame: the finished thing with one word, 'How?'"
+          }
+        },
+        {
+          "tur": "komik",
+          "sure": "20 sn",
+          "tr": {
+            "baslik": "Bir nesnenin gözünden bir gün",
+            "kanca": "İlk kare: nesnenin yakın planı ve iç sesi 'Yine mi sen?'"
+          },
+          "en": {
+            "baslik": "A day through an object's eyes",
+            "kanca": "First frame: close-up of the object, inner voice 'You again?'"
+          }
+        },
+        {
+          "tur": "ust_duzey",
+          "sure": "45 sn",
+          "tr": {
+            "baslik": "Tek planlık his filmi: tek sahne, tek duygu, tek ses",
+            "kanca": "İlk kare: sessizlik, sonra tek bir tanıdık ses"
+          },
+          "en": {
+            "baslik": "One-shot feeling film: one scene, one feeling, one sound",
+            "kanca": "First frame: silence, then one familiar sound"
+          }
+        }
+      ]
+    },
+    "content": {
+      "kartlar": [
+        {
+          "puan": 8,
+          "kaynak": 12,
+          "tr": {
+            "baslik": "İlk satırda soru soran gönderiler daha çok yanıt alıyor",
+            "neden": "Okur, cevabını bildiği soruda durup yazıyor."
+          },
+          "en": {
+            "baslik": "Posts that open with a question get more replies",
+            "neden": "Readers stop and answer when they know the answer."
+          },
+          "aralik": [
+            7,
+            9
+          ]
+        },
+        {
+          "puan": 7,
+          "kaynak": 7,
+          "tr": {
+            "baslik": "Haftada 3 sabit gün, her gün paylaşmaktan daha sürdürülebilir",
+            "neden": "Takvimi tutan hesaplar 3. ayda bırakmıyor."
+          },
+          "en": {
+            "baslik": "Three fixed days a week outlast posting every day",
+            "neden": "Accounts that keep a calendar don't quit in month three."
+          },
+          "aralik": [
+            6,
+            8
+          ]
+        },
+        {
+          "puan": 7,
+          "kaynak": 10,
+          "tr": {
+            "baslik": "Bir içeriği 3 biçime bölmek (kısa video, görsel, yazı) erişimi büyütüyor",
+            "neden": "Aynı fikir her platformda kendi diliyle görünüyor."
+          },
+          "en": {
+            "baslik": "Cutting one piece into 3 formats (short video, image, text) grows reach",
+            "neden": "The same idea speaks each platform's language."
+          },
+          "aralik": [
+            6,
+            8
+          ]
+        },
+        {
+          "puan": 6,
+          "kaynak": 5,
+          "tr": {
+            "baslik": "Kapakta 3 kelimeden uzun yazı küçük ekranda okunmuyor",
+            "neden": "Telefonda kapak bir başparmak büyüklüğünde."
+          },
+          "en": {
+            "baslik": "Cover text longer than 3 words is unreadable on small screens",
+            "neden": "On a phone the cover is the size of a thumb."
+          },
+          "aralik": [
+            5,
+            7
+          ]
+        },
+        {
+          "puan": 6,
+          "kaynak": 6,
+          "tr": {
+            "baslik": "48 saat sonra sayılara bakıp tek ders yazmak bir sonrakini iyileştiriyor",
+            "neden": "Ölçmeden paylaşmak aynı hatayı tekrarlatıyor."
+          },
+          "en": {
+            "baslik": "Looking at the numbers after 48 hours and writing one lesson improves the next post",
+            "neden": "Posting without measuring repeats the same mistake."
+          },
+          "aralik": [
+            5,
+            7
+          ]
+        }
+      ],
+      "fikirler": [
+        {
+          "tur": "sasirtici",
+          "sure": "1 gönderi",
+          "tr": {
+            "baslik": "Herkesin yanlış bildiği tek şey",
+            "kanca": "'Bunu yıllarca yanlış yaptım' cümlesiyle aç"
+          },
+          "en": {
+            "baslik": "The one thing everyone gets wrong",
+            "kanca": "Open with 'I did this wrong for years'"
+          }
+        },
+        {
+          "tur": "komik",
+          "sure": "15 sn",
+          "tr": {
+            "baslik": "Beklenti ve gerçek, iki kare",
+            "kanca": "İlk kare: 'Plan buydu.'"
+          },
+          "en": {
+            "baslik": "Expectation vs reality, two frames",
+            "kanca": "First frame: 'This was the plan.'"
+          }
+        },
+        {
+          "tur": "ust_duzey",
+          "sure": "5 parçalı seri",
+          "tr": {
+            "baslik": "Bir işi baştan sona 5 günde göster",
+            "kanca": "1. gün: 'Bunu 5 günde bitireceğim, takip et.'"
+          },
+          "en": {
+            "baslik": "Show one job start to finish in 5 days",
+            "kanca": "Day 1: 'I'll finish this in 5 days, follow along.'"
+          }
+        }
+      ]
+    },
+    "research": {
+      "kartlar": [
+        {
+          "puan": 9,
+          "kaynak": 8,
+          "tr": {
+            "baslik": "Her iddiaya kaynak, tarih ve sayı eklemek raporun güvenini ikiye katlıyor",
+            "neden": "Okur, kontrol edebildiği cümleye inanıyor."
+          },
+          "en": {
+            "baslik": "Source, date and number for every claim doubles trust in a report",
+            "neden": "Readers believe what they can check."
+          },
+          "aralik": [
+            8,
+            10
+          ]
+        },
+        {
+          "puan": 7,
+          "kaynak": 6,
+          "tr": {
+            "baslik": "Bağımsız ikinci arama yanlış bulguların çoğunu yakalıyor",
+            "neden": "İlk aramanın kör noktası ikinci aramada görünüyor."
+          },
+          "en": {
+            "baslik": "An independent second search catches most wrong findings",
+            "neden": "The first search's blind spot shows up in the second."
+          },
+          "aralik": [
+            6,
+            8
+          ]
+        },
+        {
+          "puan": 7,
+          "kaynak": 9,
+          "tr": {
+            "baslik": "Rakip tablosu: 5 ölçüt, her hücrede tek kanıt",
+            "neden": "Karar verecek kişi tabloyu 1 dakikada okuyor."
+          },
+          "en": {
+            "baslik": "Competitor table: 5 criteria, one piece of evidence per cell",
+            "neden": "The person deciding reads it in a minute."
+          },
+          "aralik": [
+            6,
+            8
+          ]
+        },
+        {
+          "puan": 6,
+          "kaynak": 5,
+          "tr": {
+            "baslik": "Raporu tek cümlelik kararla açmak okunma oranını artırıyor",
+            "neden": "Çoğu okur ilk paragraftan sonra bırakıyor."
+          },
+          "en": {
+            "baslik": "Opening a report with a one-sentence verdict gets it read",
+            "neden": "Most readers stop after the first paragraph."
+          },
+          "aralik": [
+            5,
+            7
+          ]
+        },
+        {
+          "puan": 6,
+          "kaynak": 7,
+          "tr": {
+            "baslik": "Farklı dillerdeki kaynaklar ilk haberi günler önce veriyor",
+            "neden": "Yeni araçlar çoğu zaman önce kendi ülkesinde konuşuluyor."
+          },
+          "en": {
+            "baslik": "Sources in other languages often break news days earlier",
+            "neden": "New tools are discussed at home first."
+          },
+          "aralik": [
+            5,
+            7
+          ]
+        }
+      ],
+      "fikirler": [
+        {
+          "tur": "sasirtici",
+          "sure": "1 sayfa",
+          "tr": {
+            "baslik": "Herkesin önerdiği aracın zayıf yanı",
+            "kanca": "'En popüler olanı denedim, şurada çöktü'"
+          },
+          "en": {
+            "baslik": "The weak spot of the tool everyone recommends",
+            "kanca": "'I tried the popular one; here is where it broke'"
+          }
+        },
+        {
+          "tur": "komik",
+          "sure": "1 tablo",
+          "tr": {
+            "baslik": "10 aracı 1 dakikada sıralayan tablo",
+            "kanca": "'Senin yerine 10'unu da denedim'"
+          },
+          "en": {
+            "baslik": "A table ranking 10 tools in one minute",
+            "kanca": "'I tried all 10 so you don't have to'"
+          }
+        },
+        {
+          "tur": "ust_duzey",
+          "sure": "3 sayfa",
+          "tr": {
+            "baslik": "Kararı veren tek sayfalık rapor",
+            "kanca": "İlk satır: 'Önerim: … çünkü …'"
+          },
+          "en": {
+            "baslik": "A one-page report that makes the call",
+            "kanca": "First line: 'My call: … because …'"
+          }
+        }
+      ]
+    },
+    "software": {
+      "kartlar": [
+        {
+          "puan": 8,
+          "kaynak": 10,
+          "tr": {
+            "baslik": "Küçük ve testli adımlarla ilerleyen ajan işleri daha az bozuluyor",
+            "neden": "Her adımın kanıtı olunca hata erken yakalanıyor."
+          },
+          "en": {
+            "baslik": "Agent work in small, tested steps breaks less",
+            "neden": "When every step has proof, mistakes surface early."
+          },
+          "aralik": [
+            7,
+            9
+          ]
+        },
+        {
+          "puan": 7,
+          "kaynak": 7,
+          "tr": {
+            "baslik": "Önce kabul listesi: 'bitti' ne demek, kodlamadan önce yazılıyor",
+            "neden": "Ölçütsüz iş hiç bitmiyor."
+          },
+          "en": {
+            "baslik": "Acceptance list first: what 'done' means is written before coding",
+            "neden": "Work without a measure never ends."
+          },
+          "aralik": [
+            6,
+            8
+          ]
+        },
+        {
+          "puan": 7,
+          "kaynak": 8,
+          "tr": {
+            "baslik": "Kendi verinde değil, kopyasında dene",
+            "neden": "Deneme gerçek veriyi bozabiliyor."
+          },
+          "en": {
+            "baslik": "Try it on a copy, not on your real data",
+            "neden": "A trial can damage real data."
+          },
+          "aralik": [
+            6,
+            8
+          ]
+        },
+        {
+          "puan": 6,
+          "kaynak": 6,
+          "tr": {
+            "baslik": "Bağımlılık eklemeden önce standart kütüphaneye bak",
+            "neden": "Her yeni paket güncelleme ve güvenlik yükü getiriyor."
+          },
+          "en": {
+            "baslik": "Check the standard library before adding a dependency",
+            "neden": "Every package brings update and security work."
+          },
+          "aralik": [
+            5,
+            7
+          ]
+        },
+        {
+          "puan": 6,
+          "kaynak": 5,
+          "tr": {
+            "baslik": "Telefon genişliğinde (375 px) bakılmayan ekranlar kullanıcı kaybettiriyor",
+            "neden": "Çoğu ilk ziyaret telefondan."
+          },
+          "en": {
+            "baslik": "Screens never checked at phone width (375 px) lose users",
+            "neden": "Most first visits come from a phone."
+          },
+          "aralik": [
+            5,
+            7
+          ]
+        }
+      ],
+      "fikirler": [
+        {
+          "tur": "sasirtici",
+          "sure": "1 gün",
+          "tr": {
+            "baslik": "Bir işi 10 dakikadan 10 saniyeye indiren küçük araç",
+            "kanca": "'Bunu her gün elle yapıyordum'"
+          },
+          "en": {
+            "baslik": "A small tool that turns a 10-minute chore into 10 seconds",
+            "kanca": "'I used to do this by hand every day'"
+          }
+        },
+        {
+          "tur": "komik",
+          "sure": "yarım gün",
+          "tr": {
+            "baslik": "Masandaki bir derdi çözen tek düğmeli sayfa",
+            "kanca": "'Tek düğme. Hepsi bu.'"
+          },
+          "en": {
+            "baslik": "A one-button page that fixes a desk annoyance",
+            "kanca": "'One button. That's it.'"
+          }
+        },
+        {
+          "tur": "ust_duzey",
+          "sure": "1 hafta",
+          "tr": {
+            "baslik": "Müşterinin her hafta kullanacağı küçük panel",
+            "kanca": "İlk ekran: müşterinin en çok sorduğu soru ve cevabı"
+          },
+          "en": {
+            "baslik": "A small dashboard a client uses every week",
+            "kanca": "First screen: the client's most asked question and its answer"
+          }
+        }
+      ]
+    },
+    "business": {
+      "kartlar": [
+        {
+          "puan": 8,
+          "kaynak": 9,
+          "tr": {
+            "baslik": "Satmadan önce 10 kişiye sormak ürünün yarısını değiştiriyor",
+            "neden": "Talep kanıtı, ürünü değil sorunu doğruluyor."
+          },
+          "en": {
+            "baslik": "Asking 10 people before selling changes half the product",
+            "neden": "Demand evidence checks the problem, not the product."
+          },
+          "aralik": [
+            7,
+            9
+          ]
+        },
+        {
+          "puan": 7,
+          "kaynak": 7,
+          "tr": {
+            "baslik": "Tek paket, tek fiyat: ilk satış daha hızlı geliyor",
+            "neden": "Seçenek çoğaldıkça karar gecikiyor."
+          },
+          "en": {
+            "baslik": "One package, one price: the first sale comes faster",
+            "neden": "More options delay the decision."
+          },
+          "aralik": [
+            6,
+            8
+          ]
+        },
+        {
+          "puan": 7,
+          "kaynak": 6,
+          "tr": {
+            "baslik": "Örnek iş göstermek, uzun açıklamadan çok satıyor",
+            "neden": "Alıcı sonucu görmek istiyor."
+          },
+          "en": {
+            "baslik": "Showing a sample sells more than a long description",
+            "neden": "Buyers want to see the result."
+          },
+          "aralik": [
+            6,
+            8
+          ]
+        },
+        {
+          "puan": 6,
+          "kaynak": 5,
+          "tr": {
+            "baslik": "Teklifte süre ve teslim listesi yazmak pazarlığı kısaltıyor",
+            "neden": "Belirsizlik fiyat itirazına dönüşüyor."
+          },
+          "en": {
+            "baslik": "Writing time and deliverables in the offer shortens haggling",
+            "neden": "Uncertainty turns into price objections."
+          },
+          "aralik": [
+            5,
+            7
+          ]
+        },
+        {
+          "puan": 6,
+          "kaynak": 6,
+          "tr": {
+            "baslik": "İlk 3 müşteriden kısa yorum almak sonrakileri kolaylaştırıyor",
+            "neden": "Yeni alıcı önce başkasının deneyimine bakıyor."
+          },
+          "en": {
+            "baslik": "Short reviews from the first 3 clients make the next ones easier",
+            "neden": "New buyers look at others' experience first."
+          },
+          "aralik": [
+            5,
+            7
+          ]
+        }
+      ],
+      "fikirler": [
+        {
+          "tur": "sasirtici",
+          "sure": "1 gün",
+          "tr": {
+            "baslik": "Ücretsiz küçük iş, ücretli büyük işe kapı",
+            "kanca": "'İlk 5 kişiye ücretsiz yapıyorum'"
+          },
+          "en": {
+            "baslik": "A small free job opens the door to a paid one",
+            "kanca": "'Free for the first 5 people'"
+          }
+        },
+        {
+          "tur": "komik",
+          "sure": "1 gönderi",
+          "tr": {
+            "baslik": "Müşterinin en garip isteği ve nasıl çözdük",
+            "kanca": "'Bir müşteri bunu istedi…'"
+          },
+          "en": {
+            "baslik": "A client's strangest request and how we solved it",
+            "kanca": "'A client asked for this…'"
+          }
+        },
+        {
+          "tur": "ust_duzey",
+          "sure": "1 hafta",
+          "tr": {
+            "baslik": "Tek sayfalık teklif + örnek iş + fiyat",
+            "kanca": "İlk satır: 'Bu işi 5 günde, şu fiyata teslim ediyorum'"
+          },
+          "en": {
+            "baslik": "One-page offer + sample + price",
+            "kanca": "First line: 'I deliver this in 5 days for this price'"
+          }
+        }
+      ]
+    },
+    "design": {
+      "kartlar": [
+        {
+          "puan": 8,
+          "kaynak": 8,
+          "tr": {
+            "baslik": "Gerçek sitelerden referans paftası, kurallardan daha hızlı onay alıyor",
+            "neden": "İnsan seçmeyi, tarifi okumaktan kolay buluyor."
+          },
+          "en": {
+            "baslik": "A board of real references gets approval faster than rules",
+            "neden": "People find choosing easier than reading a spec."
+          },
+          "aralik": [
+            7,
+            9
+          ]
+        },
+        {
+          "puan": 7,
+          "kaynak": 7,
+          "tr": {
+            "baslik": "Tek vurgu rengi: ekran başına bir dikkat noktası",
+            "neden": "Her şey kırmızıysa hiçbir şey önemli görünmüyor."
+          },
+          "en": {
+            "baslik": "One accent colour: one point of attention per screen",
+            "neden": "When everything is red nothing looks important."
+          },
+          "aralik": [
+            6,
+            8
+          ]
+        },
+        {
+          "puan": 7,
+          "kaynak": 6,
+          "tr": {
+            "baslik": "Logoyu 16 px'te de tanınır tutmak",
+            "neden": "Sekme simgesi ve telefon bildirimi en küçük hâli gösteriyor."
+          },
+          "en": {
+            "baslik": "Keep the logo recognisable at 16 px",
+            "neden": "Tab icons and phone notifications show the smallest size."
+          },
+          "aralik": [
+            6,
+            8
+          ]
+        },
+        {
+          "puan": 6,
+          "kaynak": 5,
+          "tr": {
+            "baslik": "Gece ve gündüz temasını birlikte tasarlamak sonradan düzeltmeyi bitiriyor",
+            "neden": "Sonradan eklenen tema her ekranda iz bırakıyor."
+          },
+          "en": {
+            "baslik": "Designing night and day themes together ends later fixes",
+            "neden": "A theme added later leaves marks on every screen."
+          },
+          "aralik": [
+            5,
+            7
+          ]
+        },
+        {
+          "puan": 6,
+          "kaynak": 6,
+          "tr": {
+            "baslik": "Türkçe harflerle (İ, ğ, ş) deneme metni tasarımı erkenden sınıyor",
+            "neden": "Büyük harf ve kesilme hataları ancak gerçek metinde görünüyor."
+          },
+          "en": {
+            "baslik": "Test text with Turkish letters (İ, ğ, ş) checks a design early",
+            "neden": "Capital and clipping errors only show with real text."
+          },
+          "aralik": [
+            5,
+            7
+          ]
+        }
+      ],
+      "fikirler": [
+        {
+          "tur": "sasirtici",
+          "sure": "1 gün",
+          "tr": {
+            "baslik": "Aynı markanın 3 farklı dünyada hâli",
+            "kanca": "İlk kare: üç logo yan yana, 'Hangisi?'"
+          },
+          "en": {
+            "baslik": "One brand in 3 different worlds",
+            "kanca": "First frame: three logos side by side, 'Which one?'"
+          }
+        },
+        {
+          "tur": "komik",
+          "sure": "yarım gün",
+          "tr": {
+            "baslik": "Kötü tasarımdan iyiye 5 adım",
+            "kanca": "'Bu kadar kötü başlamıştı'"
+          },
+          "en": {
+            "baslik": "From bad design to good in 5 steps",
+            "kanca": "'It started this bad'"
+          }
+        },
+        {
+          "tur": "ust_duzey",
+          "sure": "1 hafta",
+          "tr": {
+            "baslik": "Tek sayfalık marka kitabı: renk, yazı, ses tonu",
+            "kanca": "İlk sayfa: markanın tek cümlesi"
+          },
+          "en": {
+            "baslik": "A one-page brand book: colour, type, tone",
+            "kanca": "First page: the brand in one sentence"
+          }
+        }
+      ]
+    },
+    "learning": {
+      "kartlar": [
+        {
+          "puan": 8,
+          "kaynak": 9,
+          "tr": {
+            "baslik": "Her gün 20 dakika alıştırma, haftada bir uzun dersten iyi sonuç veriyor",
+            "neden": "Kısa ve sık tekrar hafızada kalıyor."
+          },
+          "en": {
+            "baslik": "20 minutes of practice a day beats one long weekly lesson",
+            "neden": "Short, frequent practice sticks."
+          },
+          "aralik": [
+            7,
+            9
+          ]
+        },
+        {
+          "puan": 7,
+          "kaynak": 7,
+          "tr": {
+            "baslik": "Öğrendiğini birine anlatmak eksikleri gösteriyor",
+            "neden": "Anlatamadığın yer, bilmediğin yer."
+          },
+          "en": {
+            "baslik": "Explaining what you learned to someone shows the gaps",
+            "neden": "Where you can't explain is where you don't know."
+          },
+          "aralik": [
+            6,
+            8
+          ]
+        },
+        {
+          "puan": 7,
+          "kaynak": 6,
+          "tr": {
+            "baslik": "Küçük bir proje, beş ders izlemekten çok şey öğretiyor",
+            "neden": "Takıldığın yer gerçek ders oluyor."
+          },
+          "en": {
+            "baslik": "A small project teaches more than five videos",
+            "neden": "Where you get stuck becomes the real lesson."
+          },
+          "aralik": [
+            6,
+            8
+          ]
+        },
+        {
+          "puan": 6,
+          "kaynak": 5,
+          "tr": {
+            "baslik": "Hata defteri tutmak aynı hatayı tekrarlamayı azaltıyor",
+            "neden": "Yazılan hata bir daha fark ediliyor."
+          },
+          "en": {
+            "baslik": "Keeping a mistakes log cuts repeated mistakes",
+            "neden": "A written mistake gets noticed next time."
+          },
+          "aralik": [
+            5,
+            7
+          ]
+        },
+        {
+          "puan": 6,
+          "kaynak": 6,
+          "tr": {
+            "baslik": "Uzmanların çalışmasını kare kare incelemek tekniği hızla öğretiyor",
+            "neden": "Sonuçtan çok yöntemi görmek işe yarıyor."
+          },
+          "en": {
+            "baslik": "Studying experts' work frame by frame teaches technique fast",
+            "neden": "Seeing the method beats seeing the result."
+          },
+          "aralik": [
+            5,
+            7
+          ]
+        }
+      ],
+      "fikirler": [
+        {
+          "tur": "sasirtici",
+          "sure": "30 gün",
+          "tr": {
+            "baslik": "30 günde sıfırdan bir beceri, her gün tek kayıt",
+            "kanca": "1. gün: 'Hiç bilmiyorum, başlıyorum.'"
+          },
+          "en": {
+            "baslik": "A skill from zero in 30 days, one record a day",
+            "kanca": "Day 1: 'I know nothing, starting now.'"
+          }
+        },
+        {
+          "tur": "komik",
+          "sure": "1 hafta",
+          "tr": {
+            "baslik": "İlk denemem ve 7. denemem",
+            "kanca": "'İlk gün böyleydi…'"
+          },
+          "en": {
+            "baslik": "My first try and my 7th",
+            "kanca": "'Day one looked like this…'"
+          }
+        },
+        {
+          "tur": "ust_duzey",
+          "sure": "2 hafta",
+          "tr": {
+            "baslik": "Öğrendiğinle küçük bir iş teslim et",
+            "kanca": "İlk satır: 'Bunu öğrenip bir müşteriye yaptım'"
+          },
+          "en": {
+            "baslik": "Deliver a small job with what you learned",
+            "kanca": "First line: 'I learned this and did it for a client'"
+          }
+        }
+      ]
+    },
+    "other": {
+      "kartlar": [
+        {
+          "puan": 8,
+          "kaynak": 7,
+          "tr": {
+            "baslik": "Büyük işi önce tek cümlelik hedefe indirmek yarısını çözüyor",
+            "neden": "Net hedef, gereksiz adımları baştan eliyor."
+          },
+          "en": {
+            "baslik": "Turning a big job into a one-sentence goal solves half of it",
+            "neden": "A clear goal cuts needless steps."
+          },
+          "aralik": [
+            7,
+            9
+          ]
+        },
+        {
+          "puan": 7,
+          "kaynak": 6,
+          "tr": {
+            "baslik": "Tek örnek önce: toplu işe girmeden küçük deneme",
+            "neden": "Küçük deneme büyük hatanın maliyetini önlüyor."
+          },
+          "en": {
+            "baslik": "One sample first: a small trial before the batch",
+            "neden": "A small trial avoids the cost of a big mistake."
+          },
+          "aralik": [
+            6,
+            8
+          ]
+        },
+        {
+          "puan": 7,
+          "kaynak": 5,
+          "tr": {
+            "baslik": "Her iş sonunda 'ne öğrendik' satırı bir sonrakini hızlandırıyor",
+            "neden": "Ders yazılmazsa tekrar öğreniliyor."
+          },
+          "en": {
+            "baslik": "A 'what we learned' line after every job speeds up the next",
+            "neden": "Unwritten lessons are learned twice."
+          },
+          "aralik": [
+            6,
+            8
+          ]
+        },
+        {
+          "puan": 6,
+          "kaynak": 6,
+          "tr": {
+            "baslik": "Bütçe tavanını baştan yazmak sürprizi bitiriyor",
+            "neden": "Sınırı olan iş sınırında duruyor."
+          },
+          "en": {
+            "baslik": "Writing the budget cap up front ends surprises",
+            "neden": "Work with a limit stops at the limit."
+          },
+          "aralik": [
+            5,
+            7
+          ]
+        },
+        {
+          "puan": 6,
+          "kaynak": 5,
+          "tr": {
+            "baslik": "İşi kanıtla bitirmek, 'bitti' demekten güven veriyor",
+            "neden": "Görülen sonuç tartışmayı bitiriyor."
+          },
+          "en": {
+            "baslik": "Finishing with proof builds more trust than saying 'done'",
+            "neden": "A visible result ends the argument."
+          },
+          "aralik": [
+            5,
+            7
+          ]
+        }
+      ],
+      "fikirler": [
+        {
+          "tur": "sasirtici",
+          "sure": "1 gün",
+          "tr": {
+            "baslik": "Ertelediğin işi bugün 1 saatte bitir",
+            "kanca": "'Bunu 3 aydır erteliyordum'"
+          },
+          "en": {
+            "baslik": "Finish the job you postponed, in one hour today",
+            "kanca": "'I put this off for 3 months'"
+          }
+        },
+        {
+          "tur": "komik",
+          "sure": "yarım gün",
+          "tr": {
+            "baslik": "Bir işi ajanla ve tek başına yap, farkı göster",
+            "kanca": "'Biri ben, biri ajan. Hangisi?'"
+          },
+          "en": {
+            "baslik": "Do a job with the agent and alone, show the difference",
+            "kanca": "'One is me, one is the agent. Which?'"
+          }
+        },
+        {
+          "tur": "ust_duzey",
+          "sure": "1 hafta",
+          "tr": {
+            "baslik": "Hayalini 6 aşamalı plana çevir ve ilk aşamayı bitir",
+            "kanca": "İlk satır: 'Bu hafta şunu başlatıyorum'"
+          },
+          "en": {
+            "baslik": "Turn your dream into a 6-stage plan and finish stage one",
+            "kanca": "First line: 'This week I'm starting this'"
+          }
+        }
+      ]
+    }
+  }
+}

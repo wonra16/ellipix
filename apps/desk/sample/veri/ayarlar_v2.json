@@ -1,0 +1,27 @@
+{
+ "kurulum_bitti": true,
+ "dil": "tr",
+ "tema": "gece",
+ "ajan": {
+  "ad": "Asistan",
+  "tur": "claude-code",
+  "model": "",
+  "adlar": {
+   "tr": "Asistan",
+   "en": "Assistant"
+  }
+ },
+ "bolumler": [
+  "bugun",
+  "projeler",
+  "radar",
+  "bilgi",
+  "icerik"
+ ],
+ "siklik": {
+  "haber_denetle": "gunluk"
+ },
+ "roller": [
+  "yonetmen"
+ ]
+}

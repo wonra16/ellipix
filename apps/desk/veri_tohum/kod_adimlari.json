@@ -1,0 +1,448 @@
+{
+ "_": "Masanın kendi koştuğu paket adımları (T16, pano_core/kod_adim.py). Kod ASCII kalır; sözcükler ve bölüm listeleri burada. adimlar: paket -> adım -> koşucu. Paketlerdeki her 'kim: ajan, model: gerekmez' adımı burada bir koşucuya bağlı olmalı (tests/contract/test_kod_adim.py).",
+ "adimlar": {
+  "akademik": {
+   "a2": "kaynak_tara",
+   "a4": "kok_kayit",
+   "a5": "kartlara_bol",
+   "a7": "atif_denetimi"
+  },
+  "animasyon-anlatim": {
+   "a2": "ornek_topla",
+   "a4": "kok_kayit",
+   "a6": "render",
+   "a8": "olculu_kontrol"
+  },
+  "hukuk": {
+   "a2": "mevzuat_topla",
+   "a3": "son_gun",
+   "a5": "kok_kayit",
+   "a6": "kartlara_bol",
+   "a8": "taslak_denetimi"
+  },
+  "muhasebe": {
+   "a2": "fatura_topla",
+   "a3": "kapanis_takvimi",
+   "a4": "kok_kayit",
+   "a5": "kartlara_bol",
+   "a6": "kdv_denetimi",
+   "a8": "banka_mutabakati"
+  },
+  "senaryodan-cekime": {
+   "a5": "kartlara_bol",
+   "a8": "tutarlilik_denetimi",
+   "a9": "yapim_dosyasi"
+  },
+  "video": {
+   "a2": "ornek_topla",
+   "a4": "kok_kayit",
+   "a5": "kartlara_bol",
+   "a7": "kurgu",
+   "a8": "teslim_paketi"
+  },
+  "x-icerik-masasi": {
+   "a3": "x_toplama",
+   "a4": "x_kaliplar",
+   "a5": "x_taslak_kartlari",
+   "a9": "x_deney"
+  }
+ },
+ "bolumler": {
+  "akademik": [
+   {
+    "id": "giris",
+    "ad": "Giriş",
+    "bitti": "Giriş yazıldı; kaynak listesi kartta; atıf denetimi hata 0."
+   },
+   {
+    "id": "kuram",
+    "ad": "Kuramsal çerçeve",
+    "bitti": "Kuramsal çerçeve yazıldı; kaynak listesi kartta; atıf denetimi hata 0."
+   },
+   {
+    "id": "yontem",
+    "ad": "Yöntem",
+    "bitti": "Yöntem yazıldı; kaynak listesi kartta; atıf denetimi hata 0."
+   },
+   {
+    "id": "bulgular",
+    "ad": "Bulgular",
+    "bitti": "Bulgular yazıldı; tablolar ve kaynak listesi kartta."
+   },
+   {
+    "id": "tartisma",
+    "ad": "Tartışma",
+    "bitti": "Tartışma yazıldı; kaynak listesi kartta; atıf denetimi hata 0."
+   },
+   {
+    "id": "sonuc",
+    "ad": "Sonuç",
+    "bitti": "Sonuç yazıldı; kaynak listesi kartta."
+   }
+  ],
+  "hukuk": [
+   {
+    "id": "mahkeme",
+    "ad": "Mahkeme",
+    "bitti": "Görevli ve yetkili mahkeme yazılı (HMK m.119/1-a)."
+   },
+   {
+    "id": "taraflar",
+    "ad": "Taraflar ve vekiller",
+    "bitti": "Tarafların rolleri ve adresleri yazılı (HMK m.119/1-b, c)."
+   },
+   {
+    "id": "konu",
+    "ad": "Dava konusu ve değeri",
+    "bitti": "Konu ve değer yazılı (HMK m.119/1-d, e)."
+   },
+   {
+    "id": "aciklamalar",
+    "ad": "Olayların açıklaması",
+    "bitti": "Olaylar sırayla ve tarihleriyle yazılı (HMK m.119/1-e)."
+   },
+   {
+    "id": "deliller",
+    "ad": "Deliller",
+    "bitti": "Her iddianın delili yazılı (HMK m.119/1-f)."
+   },
+   {
+    "id": "hukuki_sebepler",
+    "ad": "Hukuki sebepler",
+    "bitti": "Dayanak maddeler resmî bağlantısıyla yazılı (HMK m.119/1-g)."
+   },
+   {
+    "id": "talep",
+    "ad": "Talep sonucu",
+    "bitti": "Talep açık ve sayıyla yazılı (HMK m.119/1-ğ)."
+   },
+   {
+    "id": "imza",
+    "ad": "İmza",
+    "bitti": "İmza alanı kişiye bırakıldı (HMK m.119/1-h)."
+   }
+  ],
+  "muhasebe": [
+   {
+    "id": "satis",
+    "ad": "Satış faturaları",
+    "bitti": "Satış faturaları denetlendi: hata 0, sıra boşluğu 0."
+   },
+   {
+    "id": "alis",
+    "ad": "Alış faturaları",
+    "bitti": "Alış faturaları denetlendi: hata 0."
+   },
+   {
+    "id": "banka",
+    "ad": "Banka hesabı",
+    "bitti": "Banka mutabakatı: fark 0."
+   },
+   {
+    "id": "kdv",
+    "ad": "KDV beyanı (1 No.lu)",
+    "bitti": "KDV ön hesabı tabloda; ödenecek ve devreden tutar yazılı."
+   }
+  ]
+ },
+ "kok": {
+  "akademik": {
+   "soru": "",
+   "yontem_ozeti": "",
+   "kaynak_kutuphanesi": "",
+   "doi_kayit": "",
+   "terimler": ""
+  },
+  "hukuk": {
+   "taraf_rolleri": "",
+   "olay_tarihleri": "",
+   "dayanak_maddeler": "",
+   "kunyeler": "",
+   "terimler": ""
+  },
+  "muhasebe": {
+   "vkn": "",
+   "fatura_serileri": "",
+   "hesap_plani": "100 Kasa, 102 Bankalar, 120 Alıcılar, 153 Ticari Mallar, 190 Devreden KDV, 191 İndirilecek KDV, 320 Satıcılar, 360 Ödenecek Vergi ve Fonlar, 391 Hesaplanan KDV, 600 Yurt İçi Satışlar",
+   "kdv_oranlari": "10.07.2023'ten beri %1, %10, %20",
+   "donem": "",
+   "donem_kilidi": "Beyandan sonra bu döneme kayıt yok."
+  },
+  "video": {
+   "kok_referans": "",
+   "palet": "",
+   "isik": "",
+   "guvenli_alan": "Üstte ve altta %10 boş; yazılar ortada."
+  },
+  "animasyon-anlatim": {
+   "cozunurluk": "",
+   "fps": "",
+   "sure_sn": "",
+   "renkler": "",
+   "ritim": "",
+   "kamera": ""
+  }
+ },
+ "alan_adlari": {
+  "tr": {
+   "soru": "Araştırma sorusu",
+   "yontem_ozeti": "Yöntem özeti (yazarın kendi sözüyle)",
+   "kaynak_kutuphanesi": "Kaynak kütüphanesi (BibTeX dosyası)",
+   "doi_kayit": "DOI doğrulama kaydı",
+   "terimler": "Terim sözlüğü",
+   "taraf_rolleri": "Taraf rolleri (ad yok, rol var)",
+   "olay_tarihleri": "Olay tarihleri",
+   "dayanak_maddeler": "Dayanak maddeler",
+   "kunyeler": "Doğrulanmış künyeler",
+   "vkn": "VKN",
+   "fatura_serileri": "Fatura serileri",
+   "hesap_plani": "Hesap planı kodları",
+   "kdv_oranlari": "KDV oranları",
+   "donem": "Dönem",
+   "donem_kilidi": "Dönem kilidi",
+   "kok_referans": "Kök referans cümlesi",
+   "palet": "Palet",
+   "isik": "Işık",
+   "guvenli_alan": "Güvenli alan",
+   "cozunurluk": "Çözünürlük",
+   "fps": "Kare hızı (fps)",
+   "sure_sn": "Süre (sn)",
+   "renkler": "Renk kodları",
+   "ritim": "Ritim",
+   "kamera": "Kamera"
+  },
+  "en": {
+   "soru": "Research question",
+   "yontem_ozeti": "Method summary (the author's own words)",
+   "kaynak_kutuphanesi": "Source library (BibTeX file)",
+   "doi_kayit": "DOI check record",
+   "terimler": "Glossary",
+   "taraf_rolleri": "Party roles (roles, no names)",
+   "olay_tarihleri": "Event dates",
+   "dayanak_maddeler": "Legal basis (articles)",
+   "kunyeler": "Verified case citations",
+   "vkn": "Tax number",
+   "fatura_serileri": "Invoice series",
+   "hesap_plani": "Chart of accounts codes",
+   "kdv_oranlari": "VAT rates",
+   "donem": "Period",
+   "donem_kilidi": "Period lock",
+   "kok_referans": "Root reference",
+   "palet": "Palette",
+   "isik": "Light",
+   "guvenli_alan": "Safe area",
+   "cozunurluk": "Resolution",
+   "fps": "Frame rate",
+   "sure_sn": "Length (s)",
+   "renkler": "Colours",
+   "ritim": "Rhythm",
+   "kamera": "Camera"
+  }
+ },
+ "metinler": {
+  "gecti": {
+   "tr": "Masa bu adımı kendisi yaptı.",
+   "en": "The desk ran this step itself."
+  },
+  "uyarili": {
+   "tr": "Masa adımı koştu; kırmızı sorun yok ama {n} uyarı var. Kabul etmeden önce ölçüm kartına bak.",
+   "en": "The desk ran the step; nothing red, but {n} warnings. Look at the check card before you accept."
+  },
+  "kanit_tutmadi": {
+   "tr": "Masa adımı koştu ama çıktı bu adımın bitti kanıtını göstermiyor:",
+   "en": "The desk ran the step, but its output does not show this step's done evidence:"
+  },
+  "kaldi": {
+   "tr": "Masa adımı koştu; kapı geçmedi. Sorunlar dosyada.",
+   "en": "The desk ran the step; the gate did not pass. The problems are in the file."
+  },
+  "girdi": {
+   "tr": "Masa bu adımı koşmak için senden şunu bekliyor:",
+   "en": "To run this step the desk needs this from you:"
+  },
+  "olmadi": {
+   "tr": "Masa bu adımı koşamadı:",
+   "en": "The desk could not run this step:"
+  },
+  "girdi_klasor_yok": {
+   "tr": "Bu çalışma alanının proje klasörü yok; kod adımı dosya yazamaz.",
+   "en": "This workspace has no project folder; a code step cannot write files."
+  },
+  "girdi_kok": {
+   "tr": "Önce kök kayıt adımını çalıştır.",
+   "en": "Run the root record step first."
+  },
+  "girdi_bib": {
+   "tr": "Kaynakçanı proje klasörüne girdi/kaynaklar.bib olarak koy.",
+   "en": "Put your bibliography in the project folder as girdi/kaynaklar.bib."
+  },
+  "girdi_metin": {
+   "tr": "Metnini proje klasörüne girdi/metin.md olarak koy.",
+   "en": "Put your text in the project folder as girdi/metin.md."
+  },
+  "girdi_taslak": {
+   "tr": "Taslağı proje klasörüne girdi/taslak.md olarak koy.",
+   "en": "Put the draft in the project folder as girdi/taslak.md."
+  },
+  "girdi_sure": {
+   "tr": "Tebliğ tarihini ve süreyi girdi/sure.json olarak yaz: {\"baslangic\": \"2026-10-27\", \"sure\": 2, \"birim\": \"hafta\", \"adli_tatil\": false}",
+   "en": "Write the service date and the period as girdi/sure.json: {\"baslangic\": \"2026-10-27\", \"sure\": 2, \"birim\": \"hafta\", \"adli_tatil\": false}"
+  },
+  "girdi_faturalar": {
+   "tr": "Dönemin e-fatura XML dosyalarını girdi/faturalar/ klasörüne, şirketin VKN'sini girdi/sirket.json olarak koy: {\"vkn\": \"...\", \"donem\": \"2026-09\"}",
+   "en": "Put the period's e-invoice XML files in girdi/faturalar/ and the company's tax number in girdi/sirket.json: {\"vkn\": \"...\", \"donem\": \"2026-09\"}"
+  },
+  "girdi_donem": {
+   "tr": "Önce faturaları topla adımını çalıştır (girdi/faturalar/ ve girdi/sirket.json).",
+   "en": "Run the collect invoices step first (girdi/faturalar/ and girdi/sirket.json)."
+  },
+  "girdi_banka": {
+   "tr": "Banka ekstresini ve defter hareketlerini CSV olarak koy: girdi/banka.csv ve girdi/defter.csv (sütunlar: tarih;aciklama;tutar).",
+   "en": "Put the bank statement and the ledger movements as CSV: girdi/banka.csv and girdi/defter.csv (columns: tarih;aciklama;tutar)."
+  },
+  "girdi_senaryo": {
+   "tr": "Çekim senaryosu çıktını girdi/ klasörüne .md olarak koy.",
+   "en": "Put the shooting script output in girdi/ as .md."
+  },
+  "girdi_klipler": {
+   "tr": "Sahne dosyalarını sırayla girdi/sahneler/ klasörüne koy (01.mp4, 02.mp4 ...).",
+   "en": "Put the scene files in order in girdi/sahneler/ (01.mp4, 02.mp4 ...)."
+  },
+  "girdi_cizim": {
+   "tr": "Plan karelerini girdi/cizim/ klasörüne koy (her plan için bir PNG, plan sırasıyla).",
+   "en": "Put the shot frames in girdi/cizim/ (one PNG per shot, in shot order)."
+  },
+  "girdi_render": {
+   "tr": "Önce render adımını çalıştır ya da render dosyanı girdi/render.mp4 olarak koy.",
+   "en": "Run the render step first or put your render as girdi/render.mp4."
+  },
+  "girdi_ffmpeg": {
+   "tr": "Bu bilgisayarda ffmpeg bulunamadı; video adımları için ffmpeg gerekli.",
+   "en": "ffmpeg was not found on this computer; video steps need it."
+  },
+  "girdi_node": {
+   "tr": "Bu bilgisayarda node bulunamadı; bu denetçi node ile çalışır.",
+   "en": "node was not found on this computer; this checker runs on node."
+  },
+  "girdi_x_kurulum": {
+   "tr": "X masasında konuyu ve izlenecek hesapları yaz (Radar › X masası).",
+   "en": "Set the topic and the accounts to watch on the X desk (Radar › X desk)."
+  },
+  "girdi_x_gun": {
+   "tr": "Önce günün toplaması adımını çalıştır.",
+   "en": "Run the day's collection step first."
+  },
+  "girdi_x_kendi": {
+   "tr": "Kendi gönderilerini girdi/kendi.json olarak koy: [{\"id\", \"text\", \"views\", \"posted_at\"}].",
+   "en": "Put your own posts as girdi/kendi.json: [{\"id\", \"text\", \"views\", \"posted_at\"}]."
+  },
+  "girdi_paket_betik": {
+   "tr": "Bu kurulumda paketin betiği yok.",
+   "en": "This install does not carry the pack's script."
+  },
+  "girdi_kisi_alanlari": {
+   "tr": "Kök kayıtta şu alanları sen dolduracaksın:",
+   "en": "You fill these fields of the root record:"
+  },
+  "ornek_az": {
+   "tr": "Yeterli gerçek örnek toplanamadı.",
+   "en": "Not enough real examples were collected."
+  },
+  "yapim_tamam": {
+   "tr": "Yapım dosyası oluştu.",
+   "en": "The production file was made."
+  },
+  "kisi_doldurur": {
+   "tr": "[[KİŞİ: {alan}]]",
+   "en": "[[PERSON: {alan}]]"
+  },
+  "x_taslak_olcut": {
+   "tr": "Taslak yazıldı ({bicim}); kaynak: {kaynak}; hüküm: {hukum}",
+   "en": "Draft written ({bicim}); source: {kaynak}; verdict: {hukum}"
+  }
+ },
+ "rapor": {
+  "kok_baslik": "Kök kayıt",
+  "kartlar_baslik": "Kartlar",
+  "ornekler_baslik": "Tutan örnekler",
+  "ornek_sutun": [
+   "Bağlantı",
+   "Kaynak",
+   "Tarih",
+   "İzlenme",
+   "Başlık"
+  ],
+  "takvim_baslik": "Kapanış takvimi",
+  "takvim_adimlar": [
+   "Fatura denetimi",
+   "Banka mutabakatı",
+   "KDV ön hesabı",
+   "Mali müşavir onayı",
+   "Beyan son günü"
+  ],
+  "takvim_not": "Beyan son günü izleyen ayın 28'i; hafta sonuna denk gelirse ilk iş günü. Diğer tarihler önerimizdir.",
+  "tarama_baslik": "Kaynak taraması (PRISMA akışı)",
+  "tarama_sutun": [
+   "Arama dizgesi",
+   "Dizin",
+   "Bulunan",
+   "Elenen (tekrar ya da DOI'siz)",
+   "Kalan"
+  ],
+  "mutabakat_baslik": "Banka mutabakatı",
+  "paylasim_baslik": "Paylaşım paketi",
+  "paylasim_aciklama": "Açıklama",
+  "paylasim_saat": "Paylaşım saati",
+  "paylasim_kapak": "Kapak",
+  "paylasim_not": "Paylaş düğmesine sen basarsın; masa hiçbir şey paylaşmaz.",
+  "sutun": {
+   "kaynaklar": [
+    "Atıf",
+    "Resmî bağlantı"
+   ],
+   "kartlar": [
+    "Kart",
+    "Kök",
+    "Bitti ölçüsü",
+    "Durum"
+   ],
+   "takvim": [
+    "Adım",
+    "Tarih"
+   ],
+   "faturalar": [
+    "Dosya",
+    "No",
+    "Tarih",
+    "Tür"
+   ],
+   "mutabakat_toplam": [
+    "Banka",
+    "Defter",
+    "Fark"
+   ],
+   "mutabakat": [
+    "Tarih",
+    "Açıklama",
+    "Tutar",
+    "Yalnız"
+   ],
+   "yapim_kartlar": [
+    "Kart",
+    "Durum",
+    "Kanıt"
+   ],
+   "x_ilk10": [
+    "Kaynak",
+    "Hüküm",
+    "İzlenme"
+   ]
+  },
+  "tur": {
+   "satis": "satış",
+   "alis": "alış",
+   "banka": "banka",
+   "defter": "defter"
+  }
+ }
+}

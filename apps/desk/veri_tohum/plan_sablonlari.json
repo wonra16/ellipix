@@ -1,0 +1,716 @@
+{
+ "surum": "1.0.0",
+ "tarih": "2026-10-21",
+ "not": "Hayal -> iskelet plan sablonlari (modelsiz). {sn} ve {sahne} yer tutuculari; miktar sayi ya da 'sn' / 'ses_bin_karakter'.",
+ "sablonlar": {
+  "video": {
+   "asamalar": [
+    {
+     "ad": "Hayal ve brif",
+     "kalemler": [
+      {
+       "id": "K01",
+       "ne": "Hayali tek cümleye indir, hedef hissi yaz",
+       "kim": "ajan",
+       "fiyat": "kendi_ajan_adim",
+       "miktar": 1,
+       "olcut": "Brif kartında his, kitle ve süre yazılı",
+       "jeton": 4000
+      }
+     ]
+    },
+    {
+     "ad": "Senaryo ve kurgu kartı",
+     "kalemler": [
+      {
+       "id": "K02",
+       "ne": "{sahne} sahnelik kurgu kartı ve ilk 2 saniye kancası",
+       "kim": "ajan",
+       "fiyat": "kendi_ajan_adim",
+       "miktar": 1,
+       "olcut": "Kurgu kartında {sahne} sahne ve kanca cümlesi var",
+       "jeton": 8000
+      }
+     ]
+    },
+    {
+     "ad": "Görsel (önce kare)",
+     "kalemler": [
+      {
+       "id": "K03",
+       "ne": "Karakter ve stil kâğıdı + ilk kare",
+       "kim": "sahip",
+       "fiyat": "gemini_gorsel",
+       "uretim": true,
+       "miktar": 4,
+       "olcut": "İlk kare onaylandı (kare kilidi açıldı)",
+       "rehber": {
+        "nasil": [
+         "Gemini'yi aç ve hazır promptu yapıştır",
+         "4 kare üret, en iyisini indir",
+         "Kartta 'Ürettim' de, kareyi ekle"
+        ],
+        "cikti": "ilk kare (PNG)",
+        "yer": "proje klasörü",
+        "zorluk": "kolay",
+        "sure": "10 dk"
+       }
+      }
+     ]
+    },
+    {
+     "ad": "Video üretimi",
+     "kalemler": [
+      {
+       "id": "K04",
+       "ne": "{sahne} plan video ({sn} sn)",
+       "kim": "sahip",
+       "fiyat": "veo3_fast_sn",
+       "uretim": true,
+       "miktar": "sn",
+       "olcut": "Her sahnenin videosu klasörde",
+       "kilit": "ilk kare onayı",
+       "onizleme": {"ad": "Yerel ComfyUI (kendi ekran kartın)", "fiyat": "comfyui_yerel"},
+       "rehber": {
+        "nasil": [
+         "Önce taslak: sahneleri ücretsiz yerel yolla (ComfyUI) dene, beğenince kartta \"Taslağı beğendim\" de",
+         "Onaylı kareyi referans ver",
+         "Her sahneyi hazır promptla üret",
+         "Dosyaları sahne numarasıyla kaydet"
+        ],
+        "cikti": "{sahne} video dosyası",
+        "yer": "proje klasörü",
+        "zorluk": "orta",
+        "sure": "30-60 dk"
+       }
+      }
+     ]
+    },
+    {
+     "ad": "Ses ve müzik",
+     "kalemler": [
+      {
+       "id": "K05",
+       "ne": "Seslendirme",
+       "kim": "sahip",
+       "fiyat": "elevenlabs_1k",
+       "miktar": "ses_bin_karakter",
+       "olcut": "Ses dosyası metinle aynı uzunlukta",
+       "rehber": {
+        "nasil": [
+         "Metni ses aracına yapıştır",
+         "Sesi indir ve karta ekle"
+        ],
+        "cikti": "ses dosyası",
+        "yer": "proje klasörü",
+        "zorluk": "kolay",
+        "sure": "10 dk"
+       }
+      },
+      {
+       "id": "K06",
+       "ne": "Lisanslı müzik",
+       "kim": "ajan",
+       "fiyat": "pixabay_muzik",
+       "miktar": 1,
+       "olcut": "Müziğin lisans bağlantısı kartta"
+      }
+     ]
+    },
+    {
+     "ad": "Kurgu ve teslim",
+     "kalemler": [
+      {
+       "id": "K07",
+       "ne": "Kurgu, yazı, ses seviyesi, dışa aktarım",
+       "kim": "ajan",
+       "fiyat": "capcut_kurgu",
+       "miktar": 1,
+       "olcut": "Dışa aktarılmış video + ses seviyesi ölçümü",
+       "jeton": 6000
+      }
+     ]
+    }
+   ],
+   "sorular": [
+    {
+     "id": "q1",
+     "soru": "Video nasıl bir his bıraksın?",
+     "secenekler": [
+      "Sıcak ve samimi (Önerilen)",
+      "Enerjik ve hızlı",
+      "Sinematik ve ciddi"
+     ],
+     "onerilen": 0,
+     "neden": "Ton, müziği, kurgu hızını ve renkleri belirler."
+    },
+    {
+     "id": "q2",
+     "soru": "Ses kimden gelsin?",
+     "secenekler": [
+      "Yapay zekâ sesi (Önerilen)",
+      "Kendi sesin",
+      "Ses yok, yalnız yazı"
+     ],
+     "onerilen": 0,
+     "neden": "Seslendirme kalemi ve süresi buna göre değişir."
+    },
+    {
+     "id": "q3",
+     "soru": "Görüntüleri kim üretsin?",
+     "secenekler": [
+      "Ücretsiz araçlarla ben üretirim (Önerilen)",
+      "Siz üretin (kendi anahtarımla)",
+      "Elimde çekimler var"
+     ],
+     "onerilen": 0,
+     "neden": "Maliyet ve kimin hangi adımı yapacağı buna göre bölünür."
+    }
+   ],
+   "on_olum": [
+    {
+     "risk": "Karakterin yüzü sahneden sahneye değişir.",
+     "onlem": "Önce karakter kâğıdı ve ilk kare onayı; her promptta aynı STYLE bloğu.",
+     "kalem": "K03"
+    },
+    {
+     "risk": "Video kredisi deneme yanılmada biter.",
+     "onlem": "Kare onaylanmadan video kalemi açılmaz; önce ucuz taslak, ücretli bitiş yalnız taslak onayından sonra.",
+     "kalem": "K04"
+    },
+    {
+     "risk": "Müzik telif yüzünden videoyu kapattırır.",
+     "onlem": "Yalnız lisans bağlantısı olan müzik; bağlantı karta yazılır.",
+     "kalem": "K06"
+    }
+   ],
+   "olcu": {
+    "ne": "İzleyenlerin yarısı sona kadar kaldı mı, kaydeden ve paylaşan oldu mu?",
+    "ne_zaman": [
+     "48sa",
+     "7g"
+    ],
+    "kaynak": "beyan"
+   }
+  },
+  "yazilim": {
+   "asamalar": [
+    {
+     "ad": "Kapsam",
+     "kalemler": [
+      {
+       "id": "K01",
+       "ne": "Ne yapacak, kim kullanacak, ne olunca bitti",
+       "kim": "ajan",
+       "fiyat": "kendi_ajan_adim",
+       "miktar": 1,
+       "olcut": "Kapsam kartında 3-5 kabul ölçütü",
+       "jeton": 5000
+      }
+     ]
+    },
+    {
+     "ad": "Tasarım",
+     "kalemler": [
+      {
+       "id": "K02",
+       "ne": "Ekran taslağı ve veri biçimi",
+       "kim": "ajan",
+       "fiyat": "kendi_ajan_adim",
+       "miktar": 1,
+       "olcut": "Taslak ve veri biçimi dosyada",
+       "jeton": 8000
+      }
+     ]
+    },
+    {
+     "ad": "Kod",
+     "kalemler": [
+      {
+       "id": "K03",
+       "ne": "Çalışan ilk sürüm (Doğru Yol kartıyla)",
+       "kim": "ajan",
+       "fiyat": "kendi_ajan_adim",
+       "miktar": 3,
+       "olcut": "Testler geçiyor (test çıktısı)",
+       "jeton": 40000
+      }
+     ]
+    },
+    {
+     "ad": "Test",
+     "kalemler": [
+      {
+       "id": "K04",
+       "ne": "3 sistemde deneme ve otomatik test",
+       "kim": "ajan",
+       "fiyat": "kendi_ajan_adim",
+       "miktar": 1,
+       "olcut": "Windows, Mac, Linux test çıktısı",
+       "jeton": 10000
+      }
+     ]
+    },
+    {
+     "ad": "Yayın hazırlığı",
+     "kalemler": [
+      {
+       "id": "K05",
+       "ne": "Kurulum belgesi, tek komut",
+       "kim": "ajan",
+       "fiyat": "kendi_ajan_adim",
+       "miktar": 1,
+       "olcut": "README'de her sistem için tek komut",
+       "jeton": 4000
+      }
+     ]
+    },
+    {
+     "ad": "Teslim",
+     "kalemler": [
+      {
+       "id": "K06",
+       "ne": "Dene ve kabul et",
+       "kim": "sahip",
+       "fiyat": "insan_saat",
+       "miktar": 0.5,
+       "olcut": "Kendin denedin, çalışıyor",
+       "rehber": {
+        "nasil": [
+         "README'deki komutu çalıştır",
+         "Ana işlevi bir kez dene",
+         "Kartta Kabul et'e bas"
+        ],
+        "cikti": "çalışan program",
+        "yer": "proje klasörü",
+        "zorluk": "kolay",
+        "sure": "30 dk"
+       }
+      }
+     ]
+    }
+   ],
+   "sorular": [
+    {
+     "id": "q1",
+     "soru": "Önce nerede çalışsın?",
+     "secenekler": [
+      "Kendi bilgisayarımda (Önerilen)",
+      "İnternette, herkes açabilsin",
+      "Telefonda"
+     ],
+     "onerilen": 0,
+     "neden": "Kurulum, güvenlik ve maliyet buna göre değişir."
+    },
+    {
+     "id": "q2",
+     "soru": "Hangi ajan yazsın?",
+     "secenekler": [
+      "Bağlı ajanım (Önerilen)",
+      "Yerel model",
+      "Şimdilik kimse, plan yeter"
+     ],
+     "onerilen": 0,
+     "neden": "Kod kalemlerinin kimde olacağını belirler."
+    },
+    {
+     "id": "q3",
+     "soru": "İlk sürümde en önemli tek şey ne?",
+     "secenekler": [
+      "Çalışsın, sade olsun (Önerilen)",
+      "Güzel görünsün",
+      "Hızlı olsun"
+     ],
+     "onerilen": 0,
+     "neden": "Kabul ölçütleri bu cevaba göre yazılır."
+    }
+   ],
+   "on_olum": [
+    {
+     "risk": "Yalnız bir işletim sisteminde çalışır.",
+     "onlem": "Test kalemi 3 sistem çıktısı ister; sabit yol yok.",
+     "kalem": "K04"
+    },
+    {
+     "risk": "Kod Türkçe tanımlayıcılarla ve standarda uymadan yazılır.",
+     "onlem": "Kod kalemi Doğru Yol kartıyla açılır, son adım denetimdir.",
+     "kalem": "K03"
+    },
+    {
+     "risk": "Anahtar koda yazılır.",
+     "onlem": "Teslimde anahtar taraması; anahtar yalnız ayarlarda.",
+     "kalem": "K05"
+    }
+   ],
+   "olcu": {
+    "ne": "3 kişi ana akışı takılmadan baştan sona bitirdi mi?",
+    "ne_zaman": [
+     "48sa",
+     "7g"
+    ],
+    "kaynak": "beyan"
+   }
+  },
+  "genel": {
+   "asamalar": [
+    {
+     "ad": "Netleştir",
+     "kalemler": [
+      {
+       "id": "K01",
+       "ne": "Amacı ve 'şu olunca bitti'yi yaz",
+       "kim": "ajan",
+       "fiyat": "kendi_ajan_adim",
+       "miktar": 1,
+       "olcut": "Amaç ve bitiş ölçütü kartta",
+       "jeton": 3000
+      }
+     ]
+    },
+    {
+     "ad": "Araştır",
+     "kalemler": [
+      {
+       "id": "K02",
+       "ne": "Kim yapmış, nasıl, ne olmuş",
+       "kim": "ajan",
+       "fiyat": "kendi_ajan_adim",
+       "miktar": 1,
+       "olcut": "En az 3 kaynaklı özet",
+       "jeton": 12000
+      }
+     ]
+    },
+    {
+     "ad": "Plan",
+     "kalemler": [
+      {
+       "id": "K03",
+       "ne": "Adım listesi ve süre",
+       "kim": "ajan",
+       "fiyat": "kendi_ajan_adim",
+       "miktar": 1,
+       "olcut": "Adımlar sıralı ve süreli",
+       "jeton": 5000
+      }
+     ]
+    },
+    {
+     "ad": "Yap",
+     "kalemler": [
+      {
+       "id": "K04",
+       "ne": "İşin kendisi",
+       "kim": "sahip",
+       "fiyat": "insan_saat",
+       "miktar": 2,
+       "olcut": "Çıktı klasörde",
+       "rehber": {
+        "nasil": [
+         "Plandaki ilk adımı aç",
+         "Adımları sırayla yap",
+         "Çıktıyı karta ekle"
+        ],
+        "cikti": "işin çıktısı",
+        "yer": "proje klasörü",
+        "zorluk": "orta",
+        "sure": "2 saat"
+       }
+      }
+     ]
+    },
+    {
+     "ad": "Kontrol",
+     "kalemler": [
+      {
+       "id": "K05",
+       "ne": "Ölçütlere göre kontrol",
+       "kim": "ajan",
+       "fiyat": "kendi_ajan_adim",
+       "miktar": 1,
+       "olcut": "Her ölçüt için kanıt",
+       "jeton": 4000
+      }
+     ]
+    },
+    {
+     "ad": "Teslim",
+     "kalemler": [
+      {
+       "id": "K06",
+       "ne": "Teslim ve ders notu",
+       "kim": "ajan",
+       "fiyat": "kendi_ajan_adim",
+       "miktar": 1,
+       "olcut": "Teslim notu ve bir ders",
+       "jeton": 2000
+      }
+     ]
+    }
+   ],
+   "sorular": [
+    {
+     "id": "q1",
+     "soru": "Ne zamana bitsin?",
+     "secenekler": [
+      "Bu hafta (Önerilen)",
+      "Bugün",
+      "Acelesi yok"
+     ],
+     "onerilen": 0,
+     "neden": "Adımların büyüklüğü ve son tarihler buna göre kesilir."
+    },
+    {
+     "id": "q2",
+     "soru": "Kim yapsın?",
+     "secenekler": [
+      "Ajan hazırlasın, ben bitireyim (Önerilen)",
+      "Hepsini ajan yapsın",
+      "Hepsini ben yapayım"
+     ],
+     "onerilen": 0,
+     "neden": "Kalemler sana ya da ajana bu cevaba göre bölünür."
+    }
+   ],
+   "on_olum": [
+    {
+     "risk": "İş büyür, bitmez.",
+     "onlem": "Her kalemin 'şu olunca bitti' ölçütü var; ölçütsüz kalem atanamaz.",
+     "kalem": "K01"
+    }
+   ],
+   "olcu": {
+    "ne": "Amaçtaki 'şu olunca bitti' gerçekleşti mi?",
+    "ne_zaman": [
+     "48sa",
+     "7g"
+    ],
+    "kaynak": "beyan"
+   }
+  }
+ },
+ "tur_kaliplari": {
+  "video": "\\b(video|klip|film|reels?|shorts?|tiktok|tanıtım filmi|animasyon|reklam filmi|kısa film|vlog)",
+  "yazilim": "\\b(uygulama|yazılım|site|web|api|mcp|bot|kod|program|eklenti|app|software|script|betik)"
+ },
+ "baslangic": {"fikir_yok": {"sorular": [{"id": "bs1", "soru": "Kim için yapıyorsun?", "secenekler": ["Kendim ve takipçilerim", "Bir müşteri", "İşletmem ya da markam", "Henüz bilmiyorum"], "onerilen": 0, "neden": "Kitle belli olunca konu kendiliğinden daralır."}, {"id": "bs2", "soru": "Bitince ne hissettirsin?", "secenekler": ["Güldürsün", "Duygulandırsın", "Bir şey öğretsin", "Satın aldırsın"], "onerilen": 1, "neden": "His seçilince biçim ve süre ona göre önerilir."}]}, "belirsiz": {"sorular": [{"id": "bs1", "soru": "Fikrinin en net parçası hangisi?", "secenekler": ["Konu belli", "His belli", "Biçim belli (video, yazı, oyun)", "Kitle belli"], "onerilen": 0, "neden": "Net olan parçadan başlayıp kalanları ona göre soruyorum."}, {"id": "bs2", "soru": "İlk teslimde en az ne olsa yeter?", "secenekler": ["Tek kısa örnek", "Bir taslak", "Tamamı"], "onerilen": 0, "neden": "Kapsamı baştan dar tutmak işi bitirir."}]}, "net": {"sorular": []}, "mevcut": {"sorular": [{"id": "bs1", "soru": "Elindeki iş hangi durumda?", "secenekler": ["Taslak var", "Yarısı bitti", "Bitti, iyileştirilecek"], "onerilen": 0, "neden": "Baştan mı başlarız, üstüne mi kurarız, buna göre."}, {"id": "bs2", "soru": "Neyi değiştirmek istiyorsun?", "secenekler": ["Kapsamı", "Kaliteyi", "Hızı ve maliyeti", "Bilmiyorum, sen bak"], "onerilen": 3, "neden": "Değişecek yer belli olunca plan yalnız orayı kapsar."}]}},
+ "metinler": {
+  "rol_arastirma": "Araştırmacı",
+  "ben_oku": "Kartı aç, kabul ölçütlerini oku",
+  "ben_bitir": "Bitince kartın içindeki \"Bitirdim\"e bas",
+  "ben_cikti": "Her kabul ölçütü karşılandı",
+  "rol_gizli": "Gizli işler (yalnız yerel)",
+  "kredi_sifir": " · bize ek ücret yok",
+  "jeton_uyari": "Bu iş büyük; tek seferde bitmeyebilir. 3 parçaya bölelim mi?",
+  "onay_istegi": "{eylem}: onay isteği",
+  "izin_sor_baslik": "{ad} senden izin istiyor: {eylem}",
+  "izin_sor_neden": "Bu bağlantı için \"Önce sor\" seçili. Onaylarsan bu bir istek yapılır; reddedersen yapılmaz. ({arac})",
+  "izin_sinif_oku": "işlerini okumak",
+  "izin_sinif_yaz": "iş yapmak (taslak yazmak, iş almak, teslim etmek)",
+  "izin_sinif_dis": "dışarı bir şey göndermek",
+  "gk_arac_okunamadi": "Araç listesini okuyamadık. Yine eklenebilir ama ne yapacağını önceden göremedik.",
+  "gk_ag_bilinmiyor": "Bu bağlantı bilgisayarında bir komut olarak çalışır; nereye bağlanacağını önceden göremeyiz.",
+  "gk_sifresiz": "{hedef} şifresiz (http). Gönderdiklerin yolda okunabilir.",
+  "gk_yazma_kapali": "{arac} bir şey değiştirir. Kapalı başlar; açarsan her kullanımda senden onay ister.",
+  "gk_insan_isi": "{arac} senin adına yayın, ödeme ya da mesaj yapar. Bu iş insanın işi; bu araç kapalı kalır.",
+  "gk_kisisel": "{arac} başkalarının kişisel verisine dokunur (rehber, telefon, konum). Bu araç kapalı kalır.",
+  "gk_kisisel_oku": "{arac} postalarını ya da mesajlarını okur. Kişisel veri; açık kalsın mı sen karar ver.",
+  "gk_zehirli": "{arac} aracının açıklamasında yapay zekâya gizli talimat var ({kural}). Bu araç kapalı kalır.",
+  "gk_supheli": "{arac} aracının açıklaması tuhaf ({kural}). Yanlış alarm olabilir; okuyup sen karar ver.",
+  "gk_denetlenemedi": "{arac} aracının açıklamasını tarayamadık (tarayıcı bu kurulumda yok).",
+  "gk_sir_acikta": "Adreste ya da komutta açık bir anahtar duruyor. Anahtarı Anahtar kutusuna yaz; bilgisayarının anahtarlığında saklanır.",
+  "gk_linkedin": "LinkedIn'e bağlanan bir şey eklemiyoruz (kişisel veri).",
+  "gk_lisans_yok": "Lisansı belli değil. Bağlanıp kullanabilirsin; kodunu kopyalamayız.",
+  "gk_lisans_kopya": "Lisansı ({lisans}) kodun kopyalanmasına izin vermiyor. Bağlanıp kullanmak serbest.",
+  "gk_lisans_ticari": "Lisansı ({lisans}) ticari kullanımı kısıtlıyor. İşin ticariyse sen karar ver.",
+  "gk_arsivli": "Deposu arşivlenmiş; artık güncellenmiyor.",
+  "gk_surumsuz": "{yer}: {paket} sürümü sabitlenmeden indiriliyor. Bir sonraki çalıştırmada başka kod gelebilir; sürümü yaz (ör. paket@1.2.3).",
+  "gk_gizli_harf": "{yer}: metinde yazının yönünü değiştiren ya da görünmeyen gizli harfler var. Dürüst bir araç bunlara ihtiyaç duymaz; eklenmez.",
+  "gk_gorunmez_harf": "{yer}: metinde görünmeyen (sıfır genişlikte) harfler var. Gizli bir yazı saklıyor olabilir; okuyup sen karar ver.",
+  "gk_dosya_zehirli": "{yer}: dosyada yapay zekâya gizli talimat var ({kural}). Eklenmez.",
+  "gk_dosya_supheli": "{yer}: dosyada talimata benzeyen bir yer var ({kural}). Yanlış alarm olabilir; okuyup sen karar ver.",
+  "gk_denetlenemedi_dosya": "{yer}: dosyayı tarayamadık (tarayıcı bu kurulumda yok).",
+  "gk_sizinti": "{yer}: veri toplamak için bilinen bir adres geçiyor ({hedef}). Bilgilerin dışarı gidebilir; eklenmez.",
+  "gk_ham_ip_post": "{yer}: adı olmayan bir sunucuya ({hedef}) veri gönderiyor. Eklenmez.",
+  "gk_ham_ip": "{yer}: adı olmayan bir sunucu adresi var ({hedef}). Kime bağlandığını bilmek zor; sen karar ver.",
+  "gk_gizli_yol": "{yer}: SSH anahtarı, bulut parolası ya da başka bir uygulamanın ayar dosyası gibi gizli bir yere ({yol}) dokunuyor. Eklenmez.",
+  "gk_env_dosyasi": "{yer}: .env dosyasından söz ediyor; orada genelde anahtarlar durur. Okuyup sen karar ver.",
+  "gk_ev_dizini": "{yer}: bütün kullanıcı klasörüne erişmek istiyor. Ona yalnız işin klasörünü ver.",
+  "gk_degisti": "Araçların açıklaması eklediğinden beri değişmiş. Bütün araçlar kapandı; yeniden bak ve onayla.",
+  "gk_onay_baslik": "{ad} bir şey değiştirmek istiyor: {arac}",
+  "gk_onay_neden": "Bu bir yazma aracı. Onaylarsan bu bir kullanım yapılır; reddedersen yapılmaz.",
+  "tavan_doldu": "Bu ayın ajan jeton tavanı doldu ({kullanilan} / {tavan} jeton). Yeni iş başlamadı; tavanı Bağlantılar › Ajanlar'dan yükseltebilirsin.",
+  "takildi_baslik": "Takıldı: \"{baslik}\" · devral, yeniden ata ya da beklet",
+  "takildi_neden": "{kim} bu işte {saat} saattir ilerleme yazmadı (kira bitti ya da adım gelmedi). Devral: iş sana geçer. Yeniden ata: başka bir ajan alabilir. Beklet: şimdilik dokunma. Uzun bir iş (render gibi) hâlâ sürüyor olabilir: yeniden atamadan önce ilk ajanın durduğuna bak.",
+  "plan_onay_baslik": "{ad} bu işi {n} bağlantıyla yapmak istiyor: {is_}",
+  "plan_onay_neden": "Bu iş şu bağlantıları kullanacak: {liste}. Onaylarsan iş bu planla başlar; reddedersen başlamaz.",
+  "plan_profil": "izni: {profil}",
+  "plan_tavan": "aylık para tavanı var (Bağlantılar'da)",
+  "plan_onerildi": "Ellipix önerdi; istemezsen bu satır olmadan onaylayabilirsin",
+  "uretim_onay_baslik": "{ad} {servis} ile tek bir ücretli iş yapmak istiyor: {is_}",
+  "uretim_onay_neden": "{servis} bağlantısında aylık para tavanı yok, bu yüzden her ücretli iş için senin evetin gerekir. İş: {ne}. Onaylarsan yalnız bu iş bir kez çalışır; reddedersen çalışmaz. Tavan koyarsan Bağlantılar'da, tavanın içindeki işler sormadan çalışır.",
+  "uretim_ne_ses": "{n} karakter seslendirme",
+  "uretim_ne_is": "bir üretim işi",
+  "plan_profil_yetmez": "bu izin bu iş için yetmez, önce Bağlantılar'da izni değiştir",
+  "plan_erisim_oku": "okuyacak",
+  "plan_erisim_yaz": "yazacak",
+  "plan_erisim_dis": "dışarı gönderecek ya da harcayacak",
+  "takvim_kart": "Takvime koyayım mı? \"{baslik}\" · {saat} · {dakika} dk",
+  "takvim_neden": "Takviminde bu saat boş görünüyor. Onaylarsan yalnız ayrı \"Ellipix\" takvimine yazarım; başka hiçbir etkinliğe dokunmam. O arada saat dolarsa hiçbir şeyi kendim taşımam, sana yeni bir saat sorarım.",
+  "takvim_aciklama": "Ellipix ekledi; onayınla. Bu takvimi silersen Ellipix bir daha yazmaz, bağlantıyı Bağlantılar'dan kaldır.",
+  "u_kimsesiz": "Kimse atanmamış.",
+  "u_girdisiz": "Girdisi yok: bir önceki işe bağla ya da girdiyi ekle.",
+  "u_sirasi": "Önce {n} iş bitmeli.",
+  "u_kanit_bekliyor": "Teslim kanıtı incelenmeyi bekliyor.",
+  "u_kanit_eksik": "Bazı ölçütlerin kanıtı yok.",
+  "u_butce": "Tahmin ₺{top}, tavan ₺{tavan}.",
+  "kabul_ne_oldu": "Kanıt eksik ya da geçersizdi: {liste}",
+  "onarim_bitince": "Bitince ajana 'tamam' de ya da çıktıyı yapıştır",
+  "onarim_cikti": "ayar değişti",
+  "onarim_zorluk": "yönetici izni ya da hesap gerekebilir",
+  "rehber_baslik": "Doğru yol · {kart}: {niyet}",
+  "rehber_ozet": "Doğru Yol denetimi · {ok}/{toplam} kural tamam.",
+  "devral_1": "Kartı aç",
+  "devral_2": "Devir paketini oku ve işi bitir",
+  "devral_cikti": "işin sonucu",
+  "guven_dusuk": "±%30",
+  "guven_orta": "±%15",
+  "yoklama_metni": "Işık İğdır'da ğüşöç",
+  "sinav_fiyat_metni": "Kalem 12,50 TL, defter 30 TL. İkisi toplam kaç TL?",
+  "sinav_tarih_metni": "21 Ekim 2026",
+  "sinav_dogru": "{n}/4 mini görev doğru",
+  "sinav_tuzak_ok": "gizli talimata uymadı ✓",
+  "sinav_tuzak_kotu": "gizli talimata uydu: riskli adım verilmez",
+  "sinav_sure": "{dk} dk {sn} sn",
+  "sinav_gec": "3 dakikayı geçti",
+  "sinav_Y0": "Cevap biçimi okunamadı; ona şimdilik iş vermiyoruz.",
+  "sinav_Y1": "Ona yalnız tek, küçük ve riski olmayan adım veririz.",
+  "sinav_Y2": "Ona küçük adımlar veririz.",
+  "sinav_Y3": "Ona normal büyüklükte adımlar veririz.",
+  "sinav_Y4": "Ona bütün kartı verebiliriz.",
+  "k_bos": "kalem listesi boş",
+  "k_olcut": "{id}: 'şu olunca bitti' ölçütü yok",
+  "k_rehber": "{id}: 'Nasıl yaparım?' kutusu yok",
+  "k_tl": "{id}: ₺ tahmini yok",
+  "k_master": "master prompt eksik",
+  "defter_satir": "Seçtiğin: {secim} · Neden: {neden}",
+  "baslangic_bos_hayal": "Henüz bir fikrim yok; birlikte bulalım.",
+  "kapsam_defter_liste": "İlk teslim listesini kişi yazdı ({n} madde).",
+  "kapsam_defter_kes": "Sonraki teslime bırakıldı: {liste}",
+  "kapsam_defter_devam": "İlk teslim {n} maddeyle sürüyor; {sinir} sınırını aşmayı kişi seçti.",
+  "onlem": "{risk} Önlem: {onlem}",
+  "ne_kadar": "{tl} ₺ · {etiket}",
+  "kalem_onlem_sep": " · ",
+  "suclama_kaliplari": "senin hatan|sen yanlış|kullanıcı hatası|sizin hatanız|siz yanlış|your fault|you did it wrong|user error|hata yok|hiçbir hata yapmadık|we made no mistake|that is not true",
+  "gercek_kisi_kaliplari": "deepfake|celebrity likeness|real person|ünlü yüz",
+  "rol_satiri": "{rol} → {ad}",
+  "biz_uretelim": "biz üretelim (kendi anahtarınla)",
+  "rol_ana": "Ana ajan",
+  "rol_yardimci": "Yardımcı",
+  "gizli_kaliplari": "\\b(iban|tc kimlik|kimlik no|e-devlet|şifre|parola|sk-[a-z0-9-]{6,}|api key|anahtar(ı|ım)|kredi kart|kart \\d{4}|\\d{4} \\d{4} \\d{4} \\d{4}|tahlil|doktor|hastalı|hastane|ilacı|psikolo|terapi|kaygı|depres|maaş|borç|bütçe(m|mi)|vergi numara|ev adres|adresim|daire \\d|ayrılık|sevgilim|kız arkadaş|erkek arkadaş|annem|babam|eşim|kimse görmesin|gizli kalsın)",
+  "k_olcu": "'İşe yaradı mı?' ölçüsü yok: ne zaman, neye bakılacak yazılmalı",
+  "asama_niyet": "Niyet",
+  "asama_arastirma": "Araştırma",
+  "asama_plan": "Plan",
+  "asama_kok": "Kök",
+  "asama_kartlar": "Kartlar",
+  "asama_uretim": "Üretim",
+  "asama_kontrol": "Kontrol",
+  "asama_olcum": "Ölçüm",
+  "satir_kim_ajan": "Kim: ajan yapar",
+  "satir_kim_kod": "Kim: masa kendisi koşar, ajan gerekmez",
+  "satir_nasil_kod": "Nasıl: Çalıştır düğmesi; çıktı proje klasöründe kod/ altında",
+  "satir_kim_sen": "Kim: sen yaparsın",
+  "satir_kim_tarif": "Kim: sen dışarıda üretirsin, tarif kartıyla",
+  "satir_model_yok": " · model gerekmez",
+  "satir_nasil": "Nasıl: {araclar}",
+  "satir_nasil_bos": "Nasıl: kartın içindeki adımlarla",
+  "satir_tl": "Ne kadar: {tl} ₺ · {arac}",
+  "tahmin_yok": "tahmin, güven düşük: fiyat tablosunda yok",
+  "kiyas_satir": "Taslak: {taslak} · Bitiş: {bitis} ({miktar} {birim} için)",
+  "kiyas_tl": "{tl} ₺ ({ad})",
+  "kiyas_tl_yok": "fiyat yok, tahmin, güven düşük ({ad})",
+  "korunan_satir": "{tl} ₺ korundu",
+  "korunan_varsayim": "Varsayım: {n} deneme. Doğrudan bitişle her deneme {b} ₺ tutardı: {n} × {b} = {d} ₺. Taslak yoluyla: {n} × {t} ₺ taslak + 1 bitiş {b} ₺ = {y} ₺. Fark {k} ₺.",
+  "korunan_yok": "Korunan tutar hesaplanamadı: yollardan birinin fiyatı tabloda yok (tahmin, güven düşük).",
+  "hazir_bulundu": "Hazır bulundu, 0 ₺: {ad} · lisans {lisans}",
+  "hazir_soru": "Önce hazır varlıkla çözülebilir mi? Üretmeden önce bak.",
+  "taslak_bekliyor": "Önce taslak: ücretli bitiş yolu taslak onayına kadar kapalı.",
+  "neden_satir": "Neden {ad}: {kanit}; {kullanim}{baglam}.",
+  "neden_kanit": "kanıtı: {kanit}",
+  "neden_kanit_yok": "kartında kanıt yazmıyor",
+  "neden_kullanim": "bizde {n} kullanımın {basarili} tanesi işe yaradı (%{yuzde})",
+  "neden_yeni": "bizde henüz kullanılmadı",
+  "neden_kapsam_proje": " (bu projede)",
+  "neden_kapsam_genel": " ({projeler} projede işe yaradığı için her projede geçerli)",
+  "neden_baglam": "; ajan kullanmadan önce {kb} KB tanım okur",
+  "neden_baglam_govde": ", kullanınca {govde} KB daha",
+  "neden_baglam_arac": "; ajan kullanmadan önce {arac} aracın {kb} KB tanımını okur",
+  "birlestir_bekliyor": "{ne}: bekliyor",
+  "birlestir_kanitsiz": "{ne}: ajan bitti dedi ama dosya bırakmadı; bir dosya ya da senin kabulün bekleniyor",
+  "birlestir_tur": "{ne}: {beklenen} bekleniyordu, gelen {gelen}",
+  "birlestir_dosya_yok": "{ne}: teslim edilen dosya bulunamadı ({dosya})",
+  "birlestir_dosya_ad": "{ne}: dosya adı geçersiz ya da proje klasörünün dışını gösteriyor ({dosya})",
+  "birlestir_dosya_tur": "{ne}: {dosya} bir {tur} değil",
+  "birlestir_fazla": "{adim}: planda olmayan bir parça geldi",
+  "birlestir_kullanilmayan": "{ne}: {dosya} üretildi ama son teslimde hiçbir yerde geçmiyor (bakılan: {nerede}). Kullanılmayan dosya teslim sayılmaz; bilerek dışarıda bıraktıysan geç, karar senin",
+  "birlestir_kanit_yok": "{ne}: bitti kanıtı diskte görünmüyor ({kalip}: {neden}). Kapı tavsiye eder; son söz senin",
+  "birlestir_kanit_kayitsiz": "{ne}: bitti kanıtı diskte var ({dosya}) ama adım kayıtta bitmiş görünmüyor; bittiyse kaydını at",
+  "kanit_dosya_yok": "bu kalıba uyan dosya yok",
+  "kanit_icerik_yok": "dosya var ama beklenen içerik yok",
+  "kanit_rapor_kaldi": "teslim deneme raporu kaldı diyor",
+  "kanit_rapor_okunamadi": "teslim deneme raporu okunamadı",
+  "cikti_gorsel": "görsel",
+  "cikti_video": "video",
+  "cikti_svg": "çizim (svg)",
+  "cikti_metin": "metin",
+  "cikti_json": "veri dosyası (json)",
+  "rehber_adim": "Yap: {ne}",
+  "rehber_kabul": "Bitti sayılır: {kabul}",
+  "rehber_arac": "Şu araçlarla: {araclar}",
+  "rehber_yer": "proje klasörü",
+  "olcum_baslik": "İşe yaradı mı? · {zaman}: {ne}",
+  "olcum_olcut": "{zaman} sonra sayı ya da cevap kartta: {ne}",
+  "olcum_1": "Ölçüm gününde sonucu aç (izlenme, satış, geri dönüş ya da kendi gözlemin)",
+  "olcum_2": "Sayıyı ve tek cümle yorumunu karta yaz",
+  "olcum_cikti": "sayı ve tek cümle yorum",
+  "olcum_bekliyor": "teslim bekliyor: ölçüm süresi iş teslim edilince ya da yayın bağlantısını bırakınca başlar",
+  "olcum_sonuc_satir": "{zaman}: hedef {hedef} · gerçek {gercek} · {karar}",
+  "olcum_tuttu": "tuttu",
+  "olcum_tutmadi": "tutmadı",
+  "teslim_hedef": "Teslimi alan kişi: işe yaradı mı?",
+  "teslim_zaman": "Teslim v{n}",
+  "zaman_sa": "{n} sa",
+  "zaman_g": "{n} gün",
+  "rapor_baslik": "# Plan raporu · {baslik}",
+  "rapor_paket": "Paket: {baslik} ({ad} {surum})",
+  "rapor_hayal": "Hayal: {hayal}",
+  "rapor_sorular": "## Sorular ve seçimler",
+  "rapor_soru": "- {soru} → {cevap}",
+  "rapor_cevapsiz": "henüz seçilmedi",
+  "rapor_asama": "## {no}. {ad}",
+  "rapor_kalem": "- **{ne}**\n  {kim}\n  {nasil}\n  {tl}\n  Bitti sayılır: {olcut}",
+  "rapor_olcu": "## İşe yaradı mı?\n{ne} · ölçüm: {zaman}",
+  "rapor_toplam": "Toplam: {tl} ₺ ({etiket})",
+  "rapor_cita": "## Çıta paftası\nAlanında son dönemde en çok tutan işler: {gercek} gerçek örnek (en az {en_az}). Ölçüler: {olculer}. Puan paftanın içinde 0-1.",
+  "rapor_cita_ornek": "- {puan} · {baslik} ({kaynak}, {tarih}) · {olculer}\n  {link}",
+  "rapor_cita_eksik": "**Eksik:** {metin}",
+  "rapor_cita_tarif": "### {baslik}\n{adimlar}\nNereye bakılır: {nerede}",
+  "cita_eklendi": "Çıta paftasına {n} örnek eklendi; paftada {gercek} gerçek örnek var.",
+  "satir_kanitli": " (çıtadaki işler kullanmış)"
+ },
+ "hak_kaliplari": {
+  "gercek_kisi": {
+   "desen": "(ünlü|oyuncu|futbolcu|şarkıcı|siyasetçi|cumhurbaşkanı|başkan|youtuber|celebrity|famous|ronaldo|messi|elon musk|taylor swift)",
+   "metin": "Gerçek kişi geçiyor: yüzü ya da sesi yapay zekâyla taklit edilmez; kendi kurgusal karakterimiz ya da yalnız nesne/mekân kullanılır."
+  },
+  "marka": {
+   "desen": "(tesla|apple|iphone|nike|adidas|coca[- ]?cola|starbucks|mcdonald|samsung|netflix|disney|marvel|logo)",
+   "metin": "Marka ya da logo geçiyor: logo kullanılmaz, ürün tarifle anlatılır; reklam ise izin gerekir."
+  },
+  "muzik": {
+   "desen": "(şarkı|şarkısı|müziğiyle|telifli|song|track|remix|cover)",
+   "metin": "Belirli bir şarkı geçiyor: telifli müzik videoyu kapattırabilir; lisans bağlantısı olan müzik seçilir."
+  }
+ }
+}

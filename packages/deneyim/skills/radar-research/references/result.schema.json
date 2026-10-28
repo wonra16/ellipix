@@ -1,0 +1,269 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ellipix.app/schemas/radar-result.v1.json",
+  "title": "Radar result (Tur 2 §4.5)",
+  "description": "What radar_search returns and the radar-research skill presents, in this field order. Every claim carries its sources; what could not be read goes into bosluklar, never left out. v1.2 (#413-1, #119-#124): optional evidence grade, source class, trail, author count, conflict per finding, and the review block (finder is not the verifier, reviewer pass, refutation round).",
+  "type": "object",
+  "required": [
+    "anladigim",
+    "cevap",
+    "bulgular",
+    "senin_icin",
+    "ne_yapabilirsin",
+    "sana_uygunluk",
+    "bosluklar",
+    "kaynaklar"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "anladigim": {
+      "type": "string",
+      "minLength": 1,
+      "description": "What I understood, one sentence."
+    },
+    "cevap": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The answer, one sentence."
+    },
+    "bulgular": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "iddia",
+          "kaynaklar",
+          "guven",
+          "yeni_mi"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "iddia": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kaynaklar": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "url",
+                "tarih"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "pattern": "^https?://"
+                },
+                "tarih": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "son_guncelleme": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "ilk_kaynak": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "guven": {
+            "enum": [
+              "yuksek",
+              "orta",
+              "dusuk"
+            ]
+          },
+          "yeni_mi": {
+            "enum": [
+              "gecen_taramadan_beri",
+              "bilinen"
+            ]
+          },
+          "kanit_notu": {
+            "enum": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "description": "A: primary source read + an independent second; B: primary only; C: secondary reporting; D: single forum post or seller claim."
+          },
+          "etiket": {
+            "enum": [
+              "kesin",
+              "tahmin",
+              "satici_beyani",
+              "bulunamadi",
+              "bakilamadi"
+            ],
+            "description": "#121 label for the claim sentence."
+          },
+          "kaynak_sinifi": {
+            "enum": [
+              "ozgun",
+              "haber",
+              "forum",
+              "yeniden_paylasim",
+              "seo"
+            ]
+          },
+          "izlenen_yol": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The trail from the repost to the original (SIFT)."
+          },
+          "n_yazar": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "How many different authors say it (not posts)."
+          },
+          "alinti": {
+            "type": "string",
+            "maxLength": 400,
+            "description": "The primary source's own words that support the claim (#119), short."
+          },
+          "celiski": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "url",
+                "ne_diyor"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "pattern": "^https?://"
+                },
+                "ne_diyor": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "#123 sources that disagree, side by side."
+          }
+        }
+      }
+    },
+    "senin_icin": {
+      "type": "string",
+      "description": "1-2 sentences from the person card."
+    },
+    "ne_yapabilirsin": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "projeye_cevir",
+          "tuvale_koy",
+          "takip_et"
+        ]
+      }
+    },
+    "sana_uygunluk": {
+      "type": "string",
+      "description": "Why it suits the person or not, in words; never a score."
+    },
+    "bosluklar": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Each source that could not be read, and why."
+    },
+    "kaynaklar": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^https?://"
+      }
+    },
+    "inceleme": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "bulan",
+        "dogrulayan",
+        "curutme"
+      ],
+      "description": "Review block (#119, #124): who found, who verified (never the same pass), the reviewer's notes and the refutation round.",
+      "properties": {
+        "bulan": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The pass or agent that found the sources."
+        },
+        "dogrulayan": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The pass or agent that opened every source again and checked claim against quote; must differ from bulan."
+        },
+        "dogrulanan": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "fark": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "#122 '14 checked, 1 differs' stamp."
+        },
+        "hakem_notlari": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "curutme": {
+          "type": "object",
+          "required": [
+            "soruldu",
+            "itirazlar"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "soruldu": {
+              "type": "boolean"
+            },
+            "itirazlar": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "itiraz",
+                  "puan",
+                  "sonuc"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "itiraz": {
+                    "type": "string"
+                  },
+                  "puan": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 5,
+                    "description": "Strength of the objection after the rebuttal, 1-5."
+                  },
+                  "sonuc": {
+                    "enum": [
+                      "kabul_edildi",
+                      "reddedildi"
+                    ],
+                    "description": "Conceded only at 4 or 5."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

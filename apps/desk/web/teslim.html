@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Ellipix</title>
+<link rel="stylesheet" href="/v2/fonts.css">
+<!-- d6 delivery page: one file, four views. Desk preview (/v2/teslim.html?id=), published page (/t/<id>), gallery
+     (/galeri) and the cloud's upload page (/yayinla); the cloud sets window.TESLIM. Every text comes from the data
+     as text (textContent), never as markup; a web delivery runs in a sandboxed frame with no origin. -->
+<style>
+:root{
+  --zemin:#FFFFFF; --zemin2:#F7F7F7; --zemin3:#F0F0F0; --cizgi:#EBEBEB; --cizgi2:#D9D9D9;
+  --yazi:#0D0D0D; --yazi2:#454545; --soluk:#5C5C5C; --vurgu:#12B3A4; --vurgu-yazi:#0B7366; --vurgu-z:#E3F6F4;
+  --iyi:#0E7A49; --iyi-z:#E5F5EC; --uyari:#8F5F00; --uyari-z:#FFF4DB; --kotu:#B42318; --kotu-z:#FDECEA;
+  --golge:0 1px 2px rgba(0,0,0,.04),0 12px 32px -12px rgba(0,0,0,.12);
+  --baslik:"Inter Tight","Inter",system-ui,sans-serif; --govde:"Inter",system-ui,sans-serif;
+  color-scheme:light;
+}
+:root[data-tema="gece"]{
+  --zemin:#111111; --zemin2:#151515; --zemin3:#1E1E1E; --cizgi:#2A2A2A; --cizgi2:#3B3B3B;
+  --yazi:#F4F4F4; --yazi2:#C4C4C4; --soluk:#A8A8A8; --vurgu:#2FD9E6; --vurgu-yazi:#2FD9E6; --vurgu-z:#0E2A2D;
+  --iyi:#5BE39A; --iyi-z:#15301F; --uyari:#FFC53D; --uyari-z:#2E2510; --kotu:#FF6B78; --kotu-z:#341518;
+  --golge:0 1px 2px rgba(0,0,0,.3),0 16px 40px -14px rgba(0,0,0,.6);
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--zemin);color:var(--yazi);font:16px/1.55 var(--govde);-webkit-font-smoothing:antialiased}
+a{color:var(--vurgu-yazi)}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--vurgu);outline-offset:2px}
+.ust{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1080px;margin:0 auto;padding:18px 24px}
+.marka{font:650 15px/1 var(--baslik);letter-spacing:.01em;color:var(--yazi);text-decoration:none;display:flex;gap:8px;align-items:center}
+.marka i{width:10px;height:10px;border-radius:50%;background:var(--vurgu);display:inline-block}
+.sayfa{max-width:1080px;margin:0 auto;padding:8px 24px 64px}
+h1{font:650 clamp(28px,4.4vw,44px)/1.1 var(--baslik);letter-spacing:-.01em;margin:6px 0 10px;overflow-wrap:anywhere;padding-top:.06em}
+h2{font:650 18px/1.25 var(--baslik);margin:0 0 10px}
+.etiket{font-size:12.5px;color:var(--soluk);letter-spacing:.02em}
+.aciklama{white-space:pre-wrap;color:var(--yazi2);max-width:72ch;font-size:16.5px}
+.serit{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 22px}
+.cip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--cizgi2);background:var(--zemin);border-radius:999px;padding:5px 12px;font-size:13.5px;text-decoration:none;color:var(--yazi);cursor:pointer;min-height:34px}
+.cip[aria-current="true"]{background:var(--vurgu-z);border-color:var(--vurgu);color:var(--vurgu-yazi);font-weight:600}
+.cip.durgun{cursor:default}
+.not{border:1px solid var(--cizgi);background:var(--zemin2);border-radius:12px;padding:12px 14px;font-size:14px;color:var(--yazi2);margin:0 0 18px}
+.not.vurgu{border-color:var(--vurgu);background:var(--vurgu-z)}
+.not.uyari{border-color:var(--uyari);background:var(--uyari-z);color:var(--yazi)}
+.izgara{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:18px;align-items:start}
+.kart{border:1px solid var(--cizgi);border-radius:18px;background:var(--zemin);box-shadow:var(--golge);overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.kart.genis{grid-column:1/-1}
+.kart.kapak .medya{background:var(--zemin3)}
+.kart.kapak .medya img,.kart.kapak .medya video{max-height:78vh}
+.surumler{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 22px}
+.surumler .cip{flex-direction:column;align-items:flex-start;gap:0;border-radius:14px;padding:6px 14px;line-height:1.3}
+.surumler .cip b{font-weight:650}
+.surumler .cip small{font-size:12px;color:var(--soluk)}
+.surumler .cip[aria-current="true"] small{color:var(--vurgu-yazi)}
+.medya{background:var(--zemin3);display:flex;align-items:center;justify-content:center}
+.medya video,.medya img{display:block;width:100%;max-height:72vh;object-fit:contain;background:#000}
+.medya img{background:var(--zemin3)}
+.medya iframe{display:block;width:100%;height:min(78vh,900px);border:0;background:#fff}
+.medya audio{width:calc(100% - 32px);margin:28px 16px}
+.medya pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.55 var(--govde);color:var(--yazi2);padding:18px;width:100%;max-height:60vh;overflow:auto;background:var(--zemin2)}
+.alt{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;font-size:14px;min-width:0}
+.alt b{overflow-wrap:anywhere;font-weight:600}
+.dug{border:0;border-radius:999px;padding:10px 18px;min-height:44px;font-weight:600;cursor:pointer;background:var(--yazi);color:var(--zemin)}
+.dug.iyi{background:var(--vurgu);color:#06201E}
+.dug[aria-disabled="true"]{cursor:help}
+.dug.ikinci{background:var(--zemin);color:var(--yazi);border:1px solid var(--cizgi2)}
+.dug:disabled{opacity:.5;cursor:not-allowed}
+.geri{margin-top:30px;border:1px solid var(--vurgu);border-radius:18px;padding:24px;background:linear-gradient(180deg,var(--vurgu-z),var(--zemin2) 70%);box-shadow:var(--golge)}
+.geri h2{font-size:22px}
+.geri .dugmeler{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.geri .dug{min-height:52px;padding:12px 24px;font-size:16px}
+.geri textarea{width:100%;min-height:84px;border:1px solid var(--cizgi2);border-radius:12px;background:var(--zemin);padding:10px 12px}
+.rapor{margin-top:22px;border-left:3px solid var(--vurgu);padding:6px 0 6px 14px;font-size:14.5px;color:var(--yazi2)}
+.bos{padding:48px 0;color:var(--soluk);text-align:center}
+.gkart{text-decoration:none;color:inherit}
+.gkart .medya{aspect-ratio:16/10}
+.gkart .medya img,.gkart .medya video{height:100%;max-height:none;object-fit:cover}
+.gkart .alt{flex-direction:column;align-items:flex-start;gap:2px}
+form.yukle{display:flex;flex-direction:column;gap:14px;max-width:640px}
+form.yukle label{display:flex;gap:10px;align-items:flex-start}
+.durum{min-height:24px;font-size:14px}
+.durum.kotu{color:var(--kotu)} .durum.iyi{color:var(--iyi)}
+.kopya{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.kopya input{flex:1 1 260px;min-width:0;border:1px solid var(--cizgi2);border-radius:10px;padding:9px 12px;background:var(--zemin)}
+footer{max-width:1080px;margin:0 auto;padding:0 24px 32px;font-size:12.5px;color:var(--soluk)}
+@media (max-width:640px){.ust,.sayfa,footer{padding-left:16px;padding-right:16px}.medya iframe{height:70vh}.alt{flex-wrap:wrap}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="ust"><a class="marka" href="/" id="marka"><i aria-hidden="true"></i>Ellipix</a><span class="etiket" id="ustNot"></span></header>
+<main class="sayfa" id="ana" aria-live="polite"></main>
+<footer id="alt"></footer>
+<script>
+(() => {
+const M = {
+  tr:{ yukleniyor:'Yükleniyor…', yok:'Bu teslim bulunamadı ya da bu linkle açılamıyor.', hata:'Bir şey ters gitti. Sayfayı yenile.', cokCevap:'Bu sayfaya bu saat çok cevap geldi. Biraz sonra yeniden dene.',
+       teslim:'Teslim', surum:n=>`v${n}`, enSon:'en son', eskiNot:n=>`Eski bir sürüme bakıyorsun (v${n}).`, enSonaGit:'En son sürüme git',
+       onizleme:'Yerel önizleme: bu sayfa henüz hiçbir yere gitmedi. Yayınla düğmesine sen basana kadar dışarı çıkmaz.',
+       yayinda:'Yayında:', indir:'İndir', ac:'Ayrı sekmede aç', dosyaSay:n=>`${n} dosya`,
+       rapor:'Teslim denemesi', geriBas:'İşe yaradı mı?', geriAlt:'Tek tıkla söyle; istersen bir not ekle. Cevabın işi yapan ekibe gider.',
+       yaradi:'İşe yaradı', duzeltme:'Düzeltme lazım', notPh:'Not (isteğe bağlı): neyi beğendin, neyi değiştirelim?', gonderildi:'Teşekkürler, cevabın iletildi.',
+       onizGeri:'Bu kutuyu teslimi alan kişi görür; cevabı projenin “İşe yaradı mı?” adımına düşer.', onizBas:'Önizlemedesin: bu düğmeye teslimi alan kişi basar.',
+       galeri:'Galeri', galeriAlt:'Sahiplerinin herkese açtığı teslimler.', galeriBos:'Galeride henüz iş yok.',
+       yukleBas:'Teslim paketini yayınla', yukleAlt:'Masandan indirdiğin teslim paketini (.zip) seç. Yayınla düğmesine basmadan hiçbir şey yayınlanmaz.',
+       paket:'Teslim paketi (.zip)', davetli:'Yalnız linki olanlar açabilir (davetli)', herkes:'Herkese açık', galeriAc:'Galeride de göster (isteğe bağlı)',
+       yayinla:'Yayınla', yayinlaniyor:'Yayınlanıyor…', yayinlandi:'Yayınlandı. Link hep aynı kalır; yeni sürüm aynı linkte görünür.', kopyala:'Kopyala', kopyalandi:'Kopyalandı',
+       hataKod:{SURUM_VAR:'Bu sürüm zaten yayında; masanda yeni bir sürüm mühürle.', SIR:'Pakette anahtar gibi görünen bir şey var; çıkarılmadan yayınlanmaz.', GIZLI:'Pakette dışarı çıkmaması gereken bir dosya var.', MUHUR:'Paket mühürlendikten sonra değişmiş.', ZIP:'Bu bir teslim paketi değil.', BUYUK:'Paket çok büyük.', MASKE:'Kişisel veri maskelenmemiş.'},
+       imza:'Ellipix ile teslim edildi' },
+  en:{ yukleniyor:'Loading…', yok:'This delivery was not found or cannot be opened with this link.', hata:'Something went wrong. Reload the page.', cokCevap:'This page has had many answers this hour. Try again a little later.',
+       teslim:'Delivery', surum:n=>`v${n}`, enSon:'latest', eskiNot:n=>`You are looking at an older version (v${n}).`, enSonaGit:'Go to the latest version',
+       onizleme:'Local preview: this page has not gone anywhere yet. Nothing leaves until you press Publish.',
+       yayinda:'Live:', indir:'Download', ac:'Open in a new tab', dosyaSay:n=>`${n} files`,
+       rapor:'Delivery check', geriBas:'Did it work?', geriAlt:'Tell us in one click; add a note if you like. Your answer goes to the team that did the work.',
+       yaradi:'It worked', duzeltme:'Needs a fix', notPh:'Note (optional): what you liked, what to change?', gonderildi:'Thank you, your answer was sent.',
+       onizGeri:'The person who gets the delivery sees this box; the answer lands in the project’s “Did it work?” step.', onizBas:'This is the preview: the person who gets the delivery presses this button.',
+       galeri:'Gallery', galeriAlt:'Deliveries their owners opened to everyone.', galeriBos:'No work in the gallery yet.',
+       yukleBas:'Publish a delivery pack', yukleAlt:'Pick the delivery pack (.zip) you downloaded from your desk. Nothing is published until you press Publish.',
+       paket:'Delivery pack (.zip)', davetli:'Only people with the link can open it (invited)', herkes:'Open to everyone', galeriAc:'Also show it in the gallery (optional)',
+       yayinla:'Publish', yayinlaniyor:'Publishing…', yayinlandi:'Published. The link stays the same; a new version shows on the same link.', kopyala:'Copy', kopyalandi:'Copied',
+       hataKod:{SURUM_VAR:'This version is already out; seal a new version on your desk.', SIR:'The pack holds something that looks like a key; it is not published until it is removed.', GIZLI:'The pack holds a file that must not leave.', MUHUR:'The pack changed after it was sealed.', ZIP:'This is not a delivery pack.', BUYUK:'The pack is too large.', MASKE:'Personal data was not masked.'},
+       imza:'Delivered with Ellipix' } };
+const q = new URLSearchParams(location.search);
+const dil = q.get('dil') || ((navigator.language || '').toLowerCase().startsWith('en') ? 'en' : 'tr');
+const T = M[dil] || M.tr;
+document.documentElement.lang = dil;
+const tema = q.get('tema') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'gece' : 'gunduz');
+document.documentElement.dataset.tema = tema === 'gece' ? 'gece' : 'gunduz';
+const C = window.TESLIM || {kip:'onizleme', id:q.get('id') || ''};
+const ana = document.getElementById('ana');
+const el = (tag, attrs, ...kids) => { const e = document.createElement(tag); for(const [k, v] of Object.entries(attrs || {})){ if(v == null || v === false) continue; if(k === 'text') e.textContent = v; else if(k.startsWith('on')) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v === true ? '' : v); } for(const c of kids.flat()) if(c != null) e.append(c); return e; };
+const tarih = s => { try{ return new Date(s).toLocaleString(dil === 'en' ? 'en-GB' : 'tr-TR', {dateStyle:'medium', timeStyle:'short'}); }catch(_){ return s || ''; } };
+const boyut = b => b >= 1048576 ? `${(b/1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(b/1024))} KB`;
+const kk = q.get('k') || '';
+const api = {
+  paket: v => C.kip === 'onizleme' ? `/api/v2/teslim/paket?id=${encodeURIComponent(C.id)}${v ? '&v=' + v : ''}` : `/api/v2/yayin/${encodeURIComponent(C.id)}?k=${encodeURIComponent(kk)}${v ? '&v=' + v : ''}`,
+  // the web frame's folder: a page's relative styles, scripts and pictures resolve here (the frame has no cookie, so
+  // the address carries the access: the desk's signature for this version, or the invite key in the cloud)
+  cerceve: (d, n) => C.kip === 'onizleme' ? d.cerceve : `/api/v2/yayin/${encodeURIComponent(C.id)}/cerceve/${n}/${encodeURIComponent(kk || '-')}/`,
+  dosya: (n, ad) => C.kip === 'onizleme' ? `/api/v2/teslim/dosya?id=${encodeURIComponent(C.id)}&v=${n}&ad=${encodeURIComponent(ad)}` : `/api/v2/yayin/${encodeURIComponent(C.id)}/dosya/${n}/${ad.split('/').map(encodeURIComponent).join('/')}?k=${encodeURIComponent(kk)}`,
+};
+const veri = j => (j && j.data) || j || {};
+function sayfaAdresi(v){ const u = new URL(location.href); v ? u.searchParams.set('v', v) : u.searchParams.delete('v'); return u.pathname + u.search; }
+
+// a web delivery reports its own height, so the box fits the page instead of leaving a tall empty frame
+const OLC = '<script>new ResizeObserver(()=>parent.postMessage({rotaYukseklik:Math.ceil(document.documentElement.getBoundingClientRect().height)},"*")).observe(document.documentElement)<\/script>';
+addEventListener('message', e => {
+  const h = e.data && e.data.rotaYukseklik; if(!Number.isFinite(h)) return;
+  const f = [...document.querySelectorAll('.medya iframe')].find(x => x.contentWindow === e.source);
+  if(f) f.style.height = Math.min(Math.max(h, 120), 900) + 'px';
+});
+
+// <base> first in the page, after its doctype (a tag before the doctype would drop it into quirks mode)
+function tabanli(t, taban){
+  const b = `<base href="${taban.replace(/"/g, '&quot;')}">`, m = /<head\b[^>]*>/i.exec(t) || /<!doctype[^>]*>/i.exec(t);
+  return m ? t.slice(0, m.index + m[0].length) + b + t.slice(m.index + m[0].length) : b + t;
+}
+
+function medya(n, d, kok){
+  const src = api.dosya(n, d.ad), ad = d.ad.split('/').pop();
+  const ac = d.tur === 'web' && kok ? location.origin + kok + d.ad.split('/').map(encodeURIComponent).join('/') : src;
+  let ic;
+  if(d.tur === 'video') ic = el('video', {src, controls:true, playsinline:true, preload:'metadata', 'aria-label':ad});
+  else if(d.tur === 'gorsel') ic = el('img', {src, alt:ad, loading:'lazy'});
+  else if(d.tur === 'pdf') ic = el('iframe', {src, title:ad, loading:'lazy'});
+  else if(d.tur === 'web'){
+    // the page goes in as srcdoc: the cloud front door sends X-Frame-Options DENY, so framing the file address
+    // showed an empty box; the sandbox (no allow-same-origin) still gives it no origin, no cookie, no API of ours
+    ic = el('iframe', {title:ad, sandbox:'allow-scripts', referrerpolicy:'no-referrer'});
+    const taban = kok ? location.origin + kok + d.ad.split('/').slice(0, -1).map(x => encodeURIComponent(x) + '/').join('') : '';
+    fetch(src).then(r => r.ok ? r.text() : Promise.reject()).then(t => { ic.srcdoc = (taban ? tabanli(t, taban) : t) + OLC; }).catch(() => { ic.replaceWith(el('p', {class:'bos', text:T.hata})); });
+  }
+  else if(d.tur === 'ses') ic = el('audio', {src, controls:true, preload:'metadata', 'aria-label':ad});
+  else { ic = el('pre', {text:T.yukleniyor}); fetch(src).then(r => r.text()).then(t => { ic.textContent = t; }).catch(() => { ic.textContent = T.hata; }); }
+  const genis = d.tur === 'pdf' || d.tur === 'web' || d.tur === 'video';
+  return el('article', {class:'kart' + (genis ? ' genis' : ''), 'data-tur':d.tur, 'data-ad':d.ad},
+    el('div', {class:'medya'}, ic),
+    el('div', {class:'alt'}, el('b', {text:ad}),
+      el('span', {class:'serit', style:'margin:0'}, el('span', {class:'etiket', text:boyut(d.boyut)}),
+        (d.tur === 'pdf' || d.tur === 'web') ? el('a', {class:'cip', href:ac, target:'_blank', rel:'noopener noreferrer', text:T.ac}) : null,
+        el('a', {class:'cip', href:src, download:ad, text:T.indir}))));
+}
+
+function geriKutu(n){
+  const durum = el('div', {class:'durum', role:'status'});
+  const not = el('textarea', {placeholder:T.notPh, 'aria-label':T.notPh, maxlength:'500'});
+  const onizleme = C.kip === 'onizleme';
+  const bilgi = () => { durum.className = 'durum'; durum.textContent = T.onizBas; };  // the desk preview never sends an answer
+  const gonder = sonuc => async () => {
+    kutu.querySelectorAll('button').forEach(b => { b.disabled = true; });
+    try{
+      const r = await fetch(`/api/v2/yayin/${encodeURIComponent(C.id)}/geri-bildirim`, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({sonuc, not:not.value, k:kk, v:n})});
+      if(!r.ok) throw new Error(String(r.status));
+      durum.className = 'durum iyi'; durum.textContent = T.gonderildi; not.disabled = true;
+    }catch(e){ durum.className = 'durum kotu'; durum.textContent = e.message === '429' ? T.cokCevap : T.hata; kutu.querySelectorAll('button').forEach(b => { b.disabled = false; }); }
+  };
+  const kutu = el('section', {class:'geri', 'aria-labelledby':'geriBas', 'data-test':'geri-bildirim'},
+    el('h2', {id:'geriBas', text:T.geriBas}), el('p', {class:'etiket', text:onizleme ? T.onizGeri : T.geriAlt}),
+    el('div', {class:'dugmeler'},
+      el('button', {class:'dug iyi', type:'button', 'aria-disabled':onizleme ? 'true' : null, onclick:onizleme ? bilgi : gonder('yaradi'), text:'✓ ' + T.yaradi}),
+      el('button', {class:'dug ikinci', type:'button', 'aria-disabled':onizleme ? 'true' : null, onclick:onizleme ? bilgi : gonder('duzeltme'), text:'✎ ' + T.duzeltme})),
+    not, durum);
+  if(onizleme) not.disabled = true;
+  return kutu;
+}
+
+async function teslim(){
+  const v = q.get('v');
+  const r = await fetch(api.paket(v));
+  if(!r.ok){ ana.replaceChildren(el('p', {class:'bos', text:T.yok})); return; }
+  const d = veri(await r.json()), s = d.surum, son = Math.max(...(d.surumler || []).map(x => x.n));
+  document.title = (d.baslik || T.teslim) + ' · Ellipix';
+  const kids = [];
+  if(C.kip === 'onizleme'){
+    kids.push(el('div', {class:'not vurgu', 'data-test':'onizleme-not'}, T.onizleme,
+      d.yayin && d.yayin.link ? el('div', {style:'margin-top:6px'}, el('b', {text:T.yayinda + ' '}), el('a', {href:d.yayin.link, target:'_blank', rel:'noopener noreferrer', text:d.yayin.link})) : null));
+  }
+  if(s.n !== son) kids.push(el('div', {class:'not uyari', 'data-test':'eski-surum'}, T.eskiNot(s.n), ' ', el('a', {href:sayfaAdresi(''), text:T.enSonaGit})));
+  kids.push(el('div', {class:'etiket', text:`${T.teslim} · ${tarih(s.tarih)} · ${T.dosyaSay(s.dosyalar.length)}`}));
+  kids.push(el('h1', {text:d.baslik || T.teslim}));
+  if(s.aciklama) kids.push(el('p', {class:'aciklama', text:s.aciklama}));
+  kids.push(el('nav', {class:'surumler', 'aria-label':'v', 'data-test':'surumler'},
+    [...(d.surumler || [])].sort((a, b) => b.n - a.n).map(x => el('a', {class:'cip', href:sayfaAdresi(x.n === son ? '' : x.n), 'aria-current':x.n === s.n ? 'true' : null, 'data-surum':x.n, title:tarih(x.tarih)},
+      el('b', {text:T.surum(x.n) + (x.n === son ? ' · ' + T.enSon : '')}), el('small', {text:tarih(x.tarih)})))));
+  // the work first: the first picture or video opens the page at full width, the rest follow
+  // a web page's own styles, scripts and fonts show inside the page, not as cards of their own
+  const site = s.dosyalar.some(f => f.tur === 'web'), kart = s.dosyalar.filter(f => !(site && (f.tur === 'parca' || f.tur === 'font')));
+  const k = kart.findIndex(f => f.tur === 'gorsel' || f.tur === 'video'), sira = k > 0 ? [kart[k], ...kart.filter((_, i) => i !== k)] : kart;
+  const kok = api.cerceve(d, s.n);
+  kids.push(el('div', {class:'izgara'}, sira.map((f, i) => { const a = medya(s.n, f, kok); if(i === 0 && k >= 0){ a.classList.add('genis', 'kapak'); } return a; })));
+  if(s.rapor && (s.rapor.ozet || s.rapor.durum)) kids.push(el('div', {class:'rapor', 'data-test':'rapor'}, el('b', {text:T.rapor + (s.rapor.durum ? ' · ' + s.rapor.durum : '') + ': '}), s.rapor.ozet || ''));
+  kids.push(geriKutu(s.n));
+  ana.replaceChildren(...kids);
+}
+
+async function galeri(){
+  document.title = T.galeri + ' · Ellipix';
+  const r = await fetch('/api/v2/galeri'), L = r.ok ? (veri(await r.json()).isler || []) : [];
+  ana.replaceChildren(el('h1', {text:T.galeri}), el('p', {class:'aciklama', text:T.galeriAlt}), el('div', {style:'height:18px'}),
+    L.length ? el('div', {class:'izgara'}, L.map(x => el('a', {class:'kart gkart', href:`/t/${encodeURIComponent(x.id)}`},
+      el('div', {class:'medya'}, x.kapak ? el('img', {src:`/api/v2/yayin/${encodeURIComponent(x.id)}/dosya/${x.surum}/${x.kapak.split('/').map(encodeURIComponent).join('/')}`, alt:'', loading:'lazy'})
+        : x.video ? el('video', {src:`/api/v2/yayin/${encodeURIComponent(x.id)}/dosya/${x.surum}/${x.video.split('/').map(encodeURIComponent).join('/')}#t=0.5`, muted:true, preload:'metadata'}) : el('span', {class:'etiket', text:x.turler.join(' · ')})),
+      el('div', {class:'alt'}, el('b', {text:x.baslik || T.teslim}), el('span', {class:'etiket', text:`${T.surum(x.surum)} · ${tarih(x.tarih)}`}))))) : el('p', {class:'bos', text:T.galeriBos}));
+}
+
+function yukle(){
+  document.title = T.yukleBas + ' · Ellipix';
+  const durum = el('div', {class:'durum', role:'status'}), sonuc = el('div');
+  const dosya = el('input', {type:'file', accept:'.zip,application/zip', required:true, 'aria-label':T.paket});
+  const galeriK = el('input', {type:'checkbox', name:'galeri', disabled:true});
+  const erisim = v => el('input', {type:'radio', name:'erisim', value:v, checked:v === 'davetli', onchange:() => { galeriK.disabled = v !== 'herkes'; if(galeriK.disabled) galeriK.checked = false; }});
+  const form = el('form', {class:'yukle', onsubmit:async e => {
+    e.preventDefault(); const f = dosya.files[0]; if(!f) return;
+    const b = form.querySelector('button'); b.disabled = true; durum.className = 'durum'; durum.textContent = T.yayinlaniyor;
+    const er = form.querySelector('input[name=erisim]:checked').value;
+    try{
+      const r = await fetch(`/api/v2/yayin?erisim=${er}&galeri=${galeriK.checked}`, {method:'POST', headers:{'Content-Type':'application/zip'}, body:f});
+      const j = await r.json();
+      if(!r.ok) throw new Error((T.hataKod[j.kod] || (j.error || {}).message || T.hata));
+      const link = veri(j).link, kutu = el('input', {value:link, readonly:true, 'aria-label':'link'});
+      durum.className = 'durum iyi'; durum.textContent = T.yayinlandi;
+      sonuc.replaceChildren(el('div', {class:'kopya'}, kutu, el('button', {class:'dug ikinci', type:'button', onclick:async ev => { await navigator.clipboard.writeText(link).catch(() => {}); ev.target.textContent = T.kopyalandi; }, text:T.kopyala}), el('a', {class:'cip', href:link, target:'_blank', rel:'noopener', text:T.ac})));
+    }catch(err){ durum.className = 'durum kotu'; durum.textContent = err.message || T.hata; }
+    b.disabled = false; }},
+    el('label', {}, dosya), el('label', {}, erisim('davetli'), T.davetli), el('label', {}, erisim('herkes'), T.herkes), el('label', {}, galeriK, T.galeriAc),
+    el('div', {}, el('button', {class:'dug iyi', type:'submit', text:T.yayinla})), durum, sonuc);
+  ana.replaceChildren(el('h1', {text:T.yukleBas}), el('p', {class:'aciklama', text:T.yukleAlt}), el('div', {style:'height:18px'}), form);
+}
+
+document.getElementById('alt').textContent = T.imza;
+ana.textContent = T.yukleniyor;
+(C.kip === 'galeri' ? galeri() : C.kip === 'yukle' ? Promise.resolve(yukle()) : teslim()).catch(() => { ana.replaceChildren(el('p', {class:'bos', text:T.hata})); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+{
+ "$schema": "../mercek.schema.json",
+ "id": "N11",
+ "surum": 1,
+ "ad": "kural_lisans",
+ "weights": {
+  "alaka": 0.4,
+  "kanit": 0.4,
+  "tazelik": 0,
+  "uygulanabilirlik": 0.1,
+  "firsat": 0.1
+ },
+ "primary_plus": [
+  "gov",
+  "gov.tr",
+  "europa.eu",
+  "who.int",
+  "un.org",
+  "resmigazete.gov.tr",
+  "mevzuat.gov.tr",
+  "eur-lex.europa.eu",
+  "legislation.gov.uk",
+  "choosealicense.com",
+  "opensource.org",
+  "creativecommons.org",
+  "spdx.org"
+ ],
+ "kontrol": "yururluk",
+ "tazelik": "yururluk",
+ "iskelet": [
+  "karar",
+  "kontrol",
+  "kanit",
+  "kaynaklar"
+ ],
+ "bicim": "liste",
+ "kaynaklar": [
+  "resmi",
+  "haber",
+  "openalex"
+ ]
+}

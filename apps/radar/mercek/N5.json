@@ -1,0 +1,31 @@
+{
+ "$schema": "../mercek.schema.json",
+ "id": "N5",
+ "surum": 1,
+ "pencere_gun": 730,
+ "ad": "talep",
+ "weights": {
+  "alaka": 0.35,
+  "kanit": 0.3,
+  "tazelik": 0.1,
+  "uygulanabilirlik": 0.1,
+  "firsat": 0.15
+ },
+ "primary_plus": [
+  "reddit.com",
+  "medium.com",
+  "substack.com"
+ ],
+ "tazelik": "ay",
+ "iskelet": [
+  "alintilar",
+  "karar",
+  "kaynaklar"
+ ],
+ "bicim": "liste",
+ "kaynaklar": [
+  "hn",
+  "haber",
+  "reddit"
+ ]
+}

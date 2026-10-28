@@ -1,0 +1,40 @@
+Ellipix - Windows paketi (kurulum yok)
+=====================================
+
+Bu klasörde ihtiyacın olan her şey var. Python, Node ya da başka bir program kurman gerekmez.
+Verilerin bu klasörde değil, kendi kullanıcı klasöründe durur (AppData\Local\Ellipix).
+
+1. Klasörü yerleştir
+   Zip'i aç ve Ellipix klasörünü kalıcı bir yere koy (örnek: Belgeler\Ellipix).
+   Ajanını bağladıktan sonra klasörün yerini değiştirme; ajanının kancaları buradaki programı kullanır.
+
+2. Çift tıkla: Ellipix.cmd
+   Masan tarayıcıda açılır. İlk açılış 10-20 saniye sürebilir.
+   Boş, sana ait bir çalışma alanı açılır: önce 3 kısa tanıtım ekranı, sonra ilk planını kuran birkaç soru.
+   Önce nasıl göründüğüne bakmak istersen "Önce örnekle bak": uydurma verili örnek ayrı bir sekmede ve ayrı
+   klasörde açılır, senin verine karışmaz. Sonra da Ayarlar > Verin > "Örnek alanı aç" ile açabilirsin.
+   Windows "güvenlik uyarısı" ya da "bilgisayarınız korundu" derse: "Ek bilgi" > "Yine de çalıştır".
+   (Paket henüz imzalı değil; bu yüzden uyarı çıkar.)
+
+3. Giriş yap
+   Masada Hesap bölümünü aç, "Giriş yap" düğmesine bas, açılan sayfada (beta.getrotahq.com) kodu onayla.
+   Henüz hesabın yoksa önce davet bağlantınla hesabını aç, sonra Giriş yap'a dön.
+   Giriş olmadan da masa, Radar ve ajan bağlantısı bu bilgisayarda tam çalışır.
+
+4. Klasörünü seç
+   Yine Hesap bölümünde çalışma klasörünü seç. Dosyaların yalnız okunur, hiçbiri değiştirilmez.
+
+5. Ajanını bağla: Ellipix-Baglan.cmd
+   Claude Code, Codex ya da Cursor bu bilgisayarda varsa onu bulur.
+   Önce hangi dosyaya ne yazacağını gösterir. "e" yazıp Enter'a basarsan yazar, başka bir şeye basarsan hiçbir şey yazmaz.
+   Ardından deneyim paketini (beceriler, kancalar, hafıza, kişi kartı) listeler. İstersen yine "e" ile kurarsın.
+
+6. Ajanını aç
+   Ajanın açıksa bir kez kapatıp aç. Sonra şunu yaz: session_info çağır
+   Ajanın Ellipix'i görüyorsa bağlantı tamam.
+
+7. Geri almak istersen: Ellipix-Paketi-Geri-Al.cmd
+   Deneyim paketini ajanından çıkarır. Dosyalar silinmez, .ellipix\archive klasörüne taşınır. Ajan bağlantısı yerinde kalır.
+
+Bir şey ters giderse: AppData\Local\Ellipix\veri klasöründeki ellipix-sunucu.log ve ellipix-mcp.log dosyalarına bak
+ya da bu iki dosyayı bize gönder.

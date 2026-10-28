@@ -1,0 +1,4 @@
+{
+ "_about": "Expert channels (denetim GECE 27): on expert-capable hosts (YouTube, Vimeo; rules.json niyet.*.uzman_plus) only a channel listed here counts as a primary source; any other video gets evidence at most 5. Entries: the channel name as in the source list (\"YouTube <ad>\" without the prefix), an @handle or a channel id found in the URL. Empty on purpose: the list comes from a profession lens or the person, never from us guessing.",
+ "kanallar": []
+}

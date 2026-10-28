@@ -1,0 +1,72 @@
+{
+ "_about": "Measurement set (SIRA-25EKI 6): 3 requests per intent, the third a trap (a word that points to another intent, or a request that should be asked about). beklenen = the intent a careful person would pick; \"\" = the Radar should ask, not decide. Scored offline by olcum.py.",
+ "sorular": [
+  {"niyet": "N0", "metin": "türkiyenin nüfusu kaç", "beklenen": "N0"},
+  {"niyet": "N0", "metin": "what is the capital of australia", "beklenen": "N0"},
+  {"niyet": "N0", "metin": "yeni yıl ne zaman", "beklenen": "N0", "tuzak": "\"yeni\" and \"ne zaman\" are not pulse news"},
+
+  {"niyet": "N1", "metin": "bu hafta yapay zeka gündemi", "beklenen": "N1"},
+  {"niyet": "N1", "metin": "latest video model news this week", "beklenen": "N1"},
+  {"niyet": "N1", "metin": "yeni başlayanlar için kurgu programı", "beklenen": "", "tuzak": "\"yeni başlayan\" is not news"},
+
+  {"niyet": "N2", "metin": "davinci resolve renk düzeltme nasıl yapılır", "beklenen": "N2"},
+  {"niyet": "N2", "metin": "how to light a night scene tutorial", "beklenen": "N2"},
+  {"niyet": "N2", "metin": "yeni başlayanlar için renk düzeltme nasıl yapılır", "beklenen": "N2", "tuzak": "beginner words, still a timeless technique"},
+
+  {"niyet": "N3", "metin": "kısa film afişi için ilham örnekleri", "beklenen": "N3"},
+  {"niyet": "N3", "metin": "moodboard reference for a sci-fi game ui", "beklenen": "N3"},
+  {"niyet": "N3", "metin": "örnek sözleşme metni", "beklenen": "N11", "tuzak": "\"örnek\" asks for a contract, a rule text"},
+
+  {"niyet": "N4", "metin": "notion rakipleri ve fiyatları", "beklenen": "N4"},
+  {"niyet": "N4", "metin": "competitors of canva market share", "beklenen": "N4"},
+  {"niyet": "N4", "metin": "rakip oyunun hatası çalışmıyor", "beklenen": "N16", "tuzak": "\"rakip\" but a bug to fix"},
+
+  {"niyet": "N5", "metin": "kullanıcılar capcut hakkında neden şikayet ediyor", "beklenen": "N5"},
+  {"niyet": "N5", "metin": "what do people complain about in figma", "beklenen": "N5"},
+  {"niyet": "N5", "metin": "şikayet dilekçesi nasıl yazılır", "beklenen": "N11", "tuzak": "a complaint letter is a legal form, not market complaints"},
+
+  {"niyet": "N6", "metin": "capcut vs davinci hangisi", "beklenen": "N6"},
+  {"niyet": "N6", "metin": "blender or maya which is better for animation", "beklenen": "N6"},
+  {"niyet": "N6", "metin": "vs code eklentisi nasıl yazılır", "beklenen": "N2", "tuzak": "\"vs\" inside a product name"},
+
+  {"niyet": "N7", "metin": "bu iddia doğru mu kahve kansere yol açar", "beklenen": "N7"},
+  {"niyet": "N7", "metin": "is it true that einstein failed math", "beklenen": "N7"},
+  {"niyet": "N7", "metin": "doğru renk profili hangisi", "beklenen": "", "tuzak": "\"doğru\" is not a fact check"},
+
+  {"niyet": "N8", "metin": "renk düzeltme konusunda takip edilecek uzmanlar", "beklenen": "N8"},
+  {"niyet": "N8", "metin": "who are the best people to follow on game audio", "beklenen": "N8"},
+  {"niyet": "N8", "metin": "kişi kartı nasıl doldurulur", "beklenen": "N2", "tuzak": "\"kişi\" in a how-to"},
+
+  {"niyet": "N9", "metin": "hipertansiyon kılavuzu nasıl değişti", "beklenen": "N9"},
+  {"niyet": "N9", "metin": "meta analysis on spaced repetition", "beklenen": "N9"},
+  {"niyet": "N9", "metin": "makale başlığı nasıl atılır", "beklenen": "N2", "tuzak": "\"makale\" in a writing how-to"},
+
+  {"niyet": "N10", "metin": "kadıköyde kahve dükkanı açmak için yerel pazar", "beklenen": "N10"},
+  {"niyet": "N10", "metin": "local demand for yoga studios in izmir", "beklenen": "N10"},
+  {"niyet": "N10", "metin": "yerel değişken nedir python", "beklenen": "N0", "tuzak": "\"yerel\" in programming"},
+
+  {"niyet": "N11", "metin": "kira artışı yasal sınırı", "beklenen": "N11"},
+  {"niyet": "N11", "metin": "gdpr data retention rules", "beklenen": "N11"},
+  {"niyet": "N11", "metin": "lisans tezi konusu önerileri", "beklenen": "N3", "tuzak": "\"lisans\" means a degree here"},
+
+  {"niyet": "N12", "metin": "nft dalgası nasıl yükselip söndü", "beklenen": "N12"},
+  {"niyet": "N12", "metin": "history of the clubhouse hype", "beklenen": "N12"},
+  {"niyet": "N12", "metin": "dalga efekti nasıl yapılır after effects", "beklenen": "N2", "tuzak": "\"dalga\" is a visual effect"},
+
+  {"niyet": "N13", "metin": "kasım ayındaki oyun fuarları takvimi", "beklenen": "N13"},
+  {"niyet": "N13", "metin": "film festival submission deadlines 2027", "beklenen": "N13"},
+  {"niyet": "N13", "metin": "takvim uygulaması nasıl yapılır", "beklenen": "N2", "tuzak": "a calendar app is a build question"},
+
+  {"niyet": "N14", "metin": "ücretsiz ses efekti paketi", "beklenen": "N14"},
+  {"niyet": "N14", "metin": "free cc0 textures for blender", "beklenen": "N14"},
+  {"niyet": "N14", "metin": "ses neden gelmiyor obs", "beklenen": "N16", "tuzak": "\"ses\" in a troubleshooting question"},
+
+  {"niyet": "N16", "metin": "premiere pro 2025 export hatası", "beklenen": "N16"},
+  {"niyet": "N16", "metin": "obs not working black screen fix", "beklenen": "N16"},
+  {"niyet": "N16", "metin": "hata payı nasıl hesaplanır", "beklenen": "N2", "tuzak": "\"hata payı\" is statistics"},
+
+  {"niyet": "N17", "metin": "kesirleri nasıl öğretirim", "beklenen": "N17"},
+  {"niyet": "N17", "metin": "learning path for 3d modeling from zero", "beklenen": "N17"},
+  {"niyet": "N17", "metin": "yeni öğrenen biri için python haberleri", "beklenen": "N1", "tuzak": "a learner asking for news"}
+ ]
+}

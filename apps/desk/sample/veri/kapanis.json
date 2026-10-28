@@ -1,0 +1,25 @@
+{
+ "tarih": "2026-10-21T09:00:00",
+ "kartlar": {
+  "p-kafe-pera": {
+   "ad": "Kafe Pera · 3 Reels'lik lansman serisi",
+   "elimizde": "1. video kurgusu bitti, çekim tamam.",
+   "eksik": "2 kurgu ve müzik seçimi; müzik senin seçimini bekliyor.",
+   "secenekler": [
+    {
+     "tur": "daha_iyisi",
+     "metin": "Üç videoyu aynı kanca sesiyle bağlayıp seri hissi verelim."
+    },
+    {
+     "tur": "is_akisi",
+     "metin": "Müzik seçimini müşteriye 3 adayla bırakalım, kurguyu beklemeden ilerletelim."
+    }
+   ],
+   "oneri": "Önerim: müzik adaylarını bugün seç; kurgular 2 günde biter.",
+   "kanit": [
+    "projeler: 1. video kurgusu bitti"
+   ],
+   "uyari": ""
+  }
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "anladigim": "Şöyle anladım: yeni açık video modelinin 8 GB ekran kartında çalışıp çalışmadığını soruyorsun.",
+ "cevap": "Evet, 8 GB kartta düşük çözünürlükte çalışıyor; tam çözünürlük 16 GB istiyor.",
+ "bulgular": [
+  {"iddia": "Model 8 GB kartta 480p üretiyor.", "kaynaklar": [{"url": "https://example.org/model/readme", "tarih": "2026-10-20", "ilk_kaynak": true}, {"url": "https://example.net/test-8gb", "tarih": "2026-10-22"}],
+   "guven": "yuksek", "yeni_mi": "gecen_taramadan_beri", "kanit_notu": "A", "etiket": "kesin", "alinti": "480p generation fits in 8 GB VRAM with offloading.", "kaynak_sinifi": "ozgun", "n_yazar": 2},
+  {"iddia": "720p için en az 16 GB gerekiyor.", "kaynaklar": [{"url": "https://example.org/model/readme", "tarih": "2026-10-20", "ilk_kaynak": true}],
+   "guven": "orta", "yeni_mi": "gecen_taramadan_beri", "kanit_notu": "B", "etiket": "kesin", "alinti": "720p requires 16 GB or more.", "kaynak_sinifi": "ozgun", "n_yazar": 1},
+  {"iddia": "Bazı kullanıcılar 8 GB'ta yavaşlık bildiriyor.", "kaynaklar": [{"url": "https://example.com/forum/123", "tarih": "2026-10-23"}],
+   "guven": "dusuk", "yeni_mi": "gecen_taramadan_beri", "kanit_notu": "D", "etiket": "tahmin", "kaynak_sinifi": "forum", "n_yazar": 1}
+ ],
+ "senin_icin": "Reklam kliplerini kendi bilgisayarında denemek istiyordun; 480p taslak için yeter.",
+ "ne_yapabilirsin": ["projeye_cevir", "takip_et"],
+ "sana_uygunluk": "Taslak için uygun; teslim kalitesi için daha büyük kart ya da bulut gerekir.",
+ "bosluklar": ["Resmî Discord: giriş istedi, kendi oturumunla okumadım (denenen: API, sayfa)."],
+ "kaynaklar": ["https://example.org/model/readme", "https://example.net/test-8gb", "https://example.com/forum/123"],
+ "inceleme": {"bulan": "arastirmaci-1", "dogrulayan": "dogrulayici (taze bağlam)", "dogrulanan": 3, "fark": 0,
+  "hakem_notlari": ["Forum iddiası tek yazar: düşük güvende bırakıldı."],
+  "curutme": {"soruldu": true, "itirazlar": [{"itiraz": "README iyimser olabilir, bağımsız test tek.", "puan": 2, "sonuc": "reddedildi"}]}}
+}

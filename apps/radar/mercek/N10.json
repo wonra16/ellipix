@@ -1,0 +1,9 @@
+{
+ "$schema": "../mercek.schema.json",
+ "id": "N10",
+ "surum": 1,
+ "pencere_gun": 365,
+ "ad": "yerel_pazar",
+ "notr": true,
+ "tazelik": "hafta"
+}

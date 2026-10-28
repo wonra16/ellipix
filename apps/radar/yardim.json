@@ -1,0 +1,72 @@
+{
+ "_about": "Search helpers (ARASTIRMA-402 §D, defter #402/4 and /6): sample questions per field (shown under an empty box, a click only writes the text, the person edits it), follow-up questions under a result, and the names the short brief uses. Help is never a gate: the box stays free text and \"Search as I wrote it\" is always there. At most 4 samples and 3 follow-ups (§D.2 anti-pattern 5).",
+ "ornek": {
+  "_genel": {
+   "tr": ["Bu hafta yapay zekâ araçlarında ne değişti?", "Kısa video kurgusu için ücretsiz araçlar hangileri?", "Bu iddia doğru mu: \"…\"", "Bir konuyu ilk kim ortaya attı?"],
+   "en": ["What changed in AI tools this week?", "Which free tools are good for short-video editing?", "Is this claim true: \"…\"", "Who first brought up this topic?"]
+  },
+  "avukat": {
+   "tr": ["Konut kira artışında yasal sınır nedir?", "KVKK'da açık rıza ne zaman gerekir?", "Son bir yılda iş hukukunda değişen kurallar", "Yargıtay'ın kıdem tazminatı üzerine son kararları"],
+   "en": ["What is the legal cap on residential rent increases?", "When is explicit consent needed under GDPR?", "Employment law rules that changed in the last year", "Recent court rulings on severance pay"]
+  },
+  "doktor": {
+   "tr": ["Tip 2 diyabette son kılavuz değişiklikleri", "Aralıklı orucun etkisi üzerine meta analizler", "Bu tedavi iddiası doğru mu: \"…\"", "Hasta eğitimi için güvenilir kaynaklar"],
+   "en": ["Latest guideline changes for type 2 diabetes", "Meta-analyses on intermittent fasting", "Is this treatment claim true: \"…\"", "Trustworthy sources for patient education"]
+  },
+  "arastirmaci": {
+   "tr": ["Uzaktan çalışma ve verimlilik üzerine sistematik derlemeler", "Bu alanda takip edilecek araştırmacılar", "Bu makalenin bulgusu tekrarlandı mı?", "Önümüzdeki konferansların son başvuru tarihleri"],
+   "en": ["Systematic reviews on remote work and productivity", "Researchers to follow in this field", "Has this paper's finding been replicated?", "Submission deadlines for upcoming conferences"]
+  },
+  "eticaret": {
+   "tr": ["Rakip mağazaların fiyatları ve kampanyaları", "Müşterilerin bu ürün hakkında en çok şikâyet ettiği şey", "Avrupa'ya satışta yeni etiket kuralları", "Kasım indirim takvimi"],
+   "en": ["Competitor stores' prices and promotions", "What customers complain about most for this product", "New labelling rules for selling into the EU", "November sales calendar"]
+  },
+  "kurgucu": {
+   "tr": ["DaVinci Resolve'da renk eşleştirme nasıl yapılır?", "Premiere export hatası için çözüm", "Kısa film açılışı için referans örnekler", "Ücretsiz geçiş ve ses efekti paketleri"],
+   "en": ["How to match colour in DaVinci Resolve", "Fix for a Premiere export error", "Reference examples for a short film opening", "Free transition and sound effect packs"]
+  },
+  "icerik": {
+   "tr": ["Bu hafta Türkiye'de konuşulan teknoloji konuları", "Kısa videoda izleyiciyi ilk 3 saniyede tutma teknikleri", "Bu trendi ilk kim başlattı?", "Kanalım için ilham verici örnek videolar"],
+   "en": ["Tech topics people are talking about this week", "Techniques to hold viewers in the first 3 seconds", "Who started this trend?", "Inspiring example videos for my channel"]
+  },
+  "yazilimci": {
+   "tr": ["Python 3.13 ile gelen değişiklikler", "Bu hata için çözüm: \"…\"", "Hangi açık kaynak kütüphane daha iyi: A mı B mi?", "Bu kütüphanenin lisansı ticari kullanıma uygun mu?"],
+   "en": ["What changed in Python 3.13", "Fix for this error: \"…\"", "Which open-source library is better: A or B?", "Is this library's licence fine for commercial use?"]
+  },
+  "ogretmen": {
+   "tr": ["Ortaokulda kodlama öğretmek için yol haritası", "Ders için ücretsiz görsel ve şablonlar", "Ödev yükü ve başarı üzerine araştırmalar", "Bu dönemin sınav ve tatil takvimi"],
+   "en": ["A roadmap for teaching coding in middle school", "Free images and templates for a lesson", "Research on homework load and achievement", "This term's exam and holiday calendar"]
+  },
+  "tasarimci": {
+   "tr": ["Minimal logo tasarımı için referanslar", "Ticari kullanıma açık ücretsiz yazı tipleri", "Figma mı Penpot mu?", "Bu yılın arayüz tasarımı eğilimleri"],
+   "en": ["References for minimal logo design", "Free fonts cleared for commercial use", "Figma or Penpot?", "This year's interface design trends"]
+  }
+ },
+ "takip": {
+  "_genel": {"tr": "{konu}: son 7 günde ne değişti?", "en": "{konu}: what changed in the last 7 days?"},
+  "_yer": {"tr": "{konu}: {yer} için ne var?", "en": "{konu}: what is there for {yer}?"},
+  "N2": {"tr": "{konu}: adım adım bir örnek", "en": "{konu}: a step-by-step example"},
+  "N3": {"tr": "{konu}: farklı tarzda 5 örnek", "en": "{konu}: 5 examples in different styles"},
+  "N4": {"tr": "{konu}: rakiplerin fiyatları", "en": "{konu}: competitors' prices"},
+  "N5": {"tr": "{konu}: insanların en çok istediği şey", "en": "{konu}: what people ask for most"},
+  "N6": {"tr": "{konu}: fiyat ve lisans karşılaştırması", "en": "{konu}: price and licence comparison"},
+  "N9": {"tr": "{konu}: sistematik derleme ya da meta analiz var mı?", "en": "{konu}: is there a systematic review or meta-analysis?"},
+  "N11": {"tr": "{konu}: yürürlükteki metin ve son değişiklik", "en": "{konu}: the text in force and its last change"},
+  "N16": {"tr": "{konu}: aynı sorunu yaşayanların çözümü", "en": "{konu}: how others with the same problem fixed it"},
+  "N17": {"tr": "{konu}: 30 günlük öğrenme planı", "en": "{konu}: a 30-day learning plan"}
+ },
+ "ad": {
+  "niyet": {
+   "tr": {"N0": "Hızlı bilgi", "N1": "Nabız / trend", "N2": "Teknik öğren", "N3": "Referans / ilham", "N4": "Rakip ve pazar", "N5": "Talep ve şikâyet", "N6": "Araç karşılaştırma", "N7": "Doğrulama", "N8": "Kişi ve kaynak keşfi", "N9": "Derin literatür", "N10": "Yerel pazar", "N11": "Kural ve lisans", "N12": "Geçmiş dalgalar", "N13": "Takvim", "N14": "Varlık bul", "N16": "Sorun giderme", "N17": "Öğrenme yolu"},
+   "en": {"N0": "Quick fact", "N1": "Pulse / trend", "N2": "Learn a technique", "N3": "Reference / inspiration", "N4": "Competitors and market", "N5": "Demand and complaints", "N6": "Tool comparison", "N7": "Fact check", "N8": "People and sources", "N9": "Deep literature", "N10": "Local market", "N11": "Rules and licences", "N12": "Past waves", "N13": "Calendar", "N14": "Find assets", "N16": "Troubleshooting", "N17": "Learning path"}
+  },
+  "kaynak": {
+   "tr": {"hn": "Hacker News", "openalex": "OpenAlex (makaleler)", "haber": "haber siteleri", "resmi": "resmî metinler", "meslek": "alanının siteleri", "github": "GitHub", "hf": "Hugging Face", "reddit": "Reddit"},
+   "en": {"hn": "Hacker News", "openalex": "OpenAlex (papers)", "haber": "news sites", "resmi": "official texts", "meslek": "your field's sites", "github": "GitHub", "hf": "Hugging Face", "reddit": "Reddit"}
+  },
+  "tazelik": {
+   "tr": {"saat": "son saatler", "gun": "son günler", "hafta": "son hafta", "ay": "son aylar", "yil": "son yıllar", "zamansiz": "tarih sınırı yok", "surum": "güncel sürüm", "iddia": "iddianın tarihi", "yururluk": "yürürlükteki metin", "guncel": "güncel", "": "tarih sınırı yok"},
+   "en": {"saat": "the last hours", "gun": "the last days", "hafta": "the last week", "ay": "the last months", "yil": "the last years", "zamansiz": "no date limit", "surum": "the current version", "iddia": "the claim's date", "yururluk": "the text in force", "guncel": "current", "": "no date limit"}
+  }
+ }
+}

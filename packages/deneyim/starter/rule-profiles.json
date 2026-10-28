@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "_note": "Starting values for rule layers 1-4. The user picks one profile on the first day; every value can be changed later. Layer 0 (core safety) is not here: it is enforced in code and cannot be switched off.",
+  "profiles": [
+    {
+      "id": "careful",
+      "name": {"tr": "Temkinli", "en": "Careful"},
+      "for": {"tr": "İlk kez ajanla çalışan, kod bilmeyen", "en": "First time working with an agent, doesn't code"},
+      "outside_actions": "ask_every_time",
+      "daily_spend_cap_try": 50,
+      "interrogate_before": "every_job",
+      "one_sample_first": true,
+      "evidence": "every_item",
+      "review": "fresh_eyes_every_item",
+      "how_to_box": true,
+      "notify": "end_of_day_summary"
+    },
+    {
+      "id": "fast",
+      "name": {"tr": "Hızlı", "en": "Fast"},
+      "for": {"tr": "Deneyimli, tek kişi", "en": "Experienced, working alone"},
+      "outside_actions": "standing_permission_small",
+      "daily_spend_cap_try": 300,
+      "interrogate_before": "jobs_over_2_hours",
+      "one_sample_first": false,
+      "evidence": "end_of_job",
+      "review": "before_publishing",
+      "how_to_box": false,
+      "notify": "stuck_and_approvals"
+    },
+    {
+      "id": "agency",
+      "name": {"tr": "Ajans", "en": "Agency"},
+      "for": {"tr": "Müşteriye iş teslim eden ekip", "en": "A team delivering work to clients"},
+      "outside_actions": "client_approval_every_delivery",
+      "daily_spend_cap_try": "project_budget",
+      "interrogate_before": "every_new_client_job",
+      "one_sample_first": true,
+      "evidence": "acceptance_list_shown_to_client",
+      "review": "internal_and_client",
+      "how_to_box": true,
+      "notify": "approvals_and_delays"
+    },
+    {
+      "id": "researcher",
+      "name": {"tr": "Araştırmacı", "en": "Researcher"},
+      "for": {"tr": "Bilgi toplayan, rapor yazan", "en": "Collects information, writes reports"},
+      "outside_actions": "no_publishing",
+      "daily_spend_cap_try": 100,
+      "interrogate_before": "every_research",
+      "one_sample_first": false,
+      "evidence": "source_link_date_number",
+      "review": "independent_second_search",
+      "how_to_box": false,
+      "notify": "when_report_ready"
+    }
+  ]
+}

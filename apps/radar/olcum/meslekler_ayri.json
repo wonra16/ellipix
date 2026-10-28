@@ -1,0 +1,15 @@
+{
+ "_about": "Held-out profession set (DENETIM-25EKI-TUR7 #13): written from what a person in that field would name as their first source, NOT from rules.json meslek_kaynak. kor=false marks a person whose answer reached the dictionary in the same change (kurgucu sites, the EU fallback): counted apart, never in the blind number (DENETIM-25EKI-TUR7 7b-5). It measures PLANNING (would the scan ask the right sites), not results. Run with no intent given (the guess path) and with profiles that do not name the profession. A hit = one beklenen_site among the planned profession or official sites.",
+ "kisiler": [
+  {"ad": "avukat-IT", "kor": false, "profil": {"dil": "en", "ulke": "IT", "meslek": "avukat"}, "metin": "aumento affitto limite legale", "beklenen_site": ["eur-lex.europa.eu", "normattiva.it", "gazzettaufficiale.it"]},
+  {"ad": "kurgucu-TR", "kor": false, "profil": {"dil": "tr", "ulke": "TR", "hedefler": ["video"]}, "metin": "davinci resolve 19 render hatası", "beklenen_site": ["forum.blackmagicdesign.com", "liftgammagain.com"]},
+  {"ad": "muhasebeci-TR", "profil": {"dil": "tr", "ulke": "TR", "meslek": "muhasebeci"}, "metin": "kdv oranı değişti mi", "beklenen_site": ["gib.gov.tr", "mevzuat.gov.tr", "resmigazete.gov.tr"]},
+  {"ad": "doktor-US-meslek-yok", "profil": {"dil": "en", "ulke": "US", "hedefler": ["research"]}, "metin": "statin guideline changes", "beklenen_site": ["pubmed.ncbi.nlm.nih.gov", "acc.org", "ahajournals.org"]},
+  {"ad": "eticaret-TR", "profil": {"dil": "tr", "ulke": "TR", "meslek": "eticaret"}, "metin": "trendyol iade süresi kuralı", "beklenen_site": ["ticaret.gov.tr", "mevzuat.gov.tr"]},
+  {"ad": "mimar-TR", "profil": {"dil": "tr", "ulke": "TR", "meslek": "mimar"}, "metin": "deprem yönetmeliği betonarme kuralları", "beklenen_site": ["mevzuat.gov.tr", "resmigazete.gov.tr", "csb.gov.tr"]},
+  {"ad": "ogretmen-GB", "profil": {"dil": "en", "ulke": "GB", "meslek": "ogretmen"}, "metin": "how to teach fractions year 4", "beklenen_site": ["ncetm.org.uk", "gov.uk", "oakacademy.org"]},
+  {"ad": "yazilimci-meslek-yok", "profil": {"dil": "en", "hedefler": ["software"]}, "metin": "python 3.13 asyncio error fix", "beklenen_site": ["stackoverflow.com", "docs.python.org", "github.com"]},
+  {"ad": "gazeteci-US", "profil": {"dil": "en", "ulke": "US", "meslek": "gazeteci"}, "metin": "is it true this viral flood photo is real", "beklenen_site": ["snopes.com", "apnews.com", "reuters.com"]},
+  {"ad": "arastirmaci-TR", "profil": {"dil": "tr", "ulke": "TR", "meslek": "arastirmaci"}, "metin": "türkiyede göç literatürü makale", "beklenen_site": ["dergipark.org.tr", "tez.yok.gov.tr"]}
+ ]
+}

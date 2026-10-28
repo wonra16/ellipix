@@ -1,0 +1,37 @@
+{
+ "$schema": "../mercek.schema.json",
+ "id": "N17",
+ "surum": 1,
+ "ad": "ogrenme_yolu",
+ "weights": {
+  "alaka": 0.4,
+  "kanit": 0.3,
+  "tazelik": 0,
+  "uygulanabilirlik": 0.2,
+  "firsat": 0.1
+ },
+ "primary_plus": [
+  "coursera.org",
+  "edx.org",
+  "khanacademy.org"
+ ],
+ "uzman_plus": [
+  "youtube.com",
+  "youtu.be",
+  "vimeo.com"
+ ],
+ "tazelik": "zamansiz",
+ "iskelet": [
+  "adimlar",
+  "kaynaklar",
+  "karar"
+ ],
+ "bicim": "liste",
+ "kaynaklar": [
+  "openalex",
+  "hn",
+  "github",
+  "haber",
+  "reddit"
+ ]
+}

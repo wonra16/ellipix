@@ -1,0 +1,72 @@
+[
+ {
+  "id": "o-20261020184100-101",
+  "proje": "p-kafe-pera",
+  "is": "",
+  "baslik": "Kafe Pera 1. video (mekân turu, 14 sn) müşteriye gitsin mi?",
+  "neden": "Kurgu bitti. İlk 2 saniyede kapı açılış sesi + fincan yakın plan; son karede kafenin adresi.",
+  "onaylarsa": "Video ve açıklama metni müşteriye gönderilmek üzere hazırlanır (gönderimi sen yaparsın).",
+  "reddederse": "Notuna göre ikinci kurgu yapılır.",
+  "kim": "sahibi",
+  "onizleme": [
+   {
+    "tur": "metin",
+    "metin": "0-2 sn: kapı zili + kapı açılır (ses önde)\n2-6 sn: fincan yakın plan, buhar\n6-11 sn: mekân turu, tek kayan çekim\n11-14 sn: imza tatlı + adres yazısı",
+    "etiket": "Kurgu planı"
+   }
+  ],
+  "sonra": {
+   "onay": [
+    {
+     "metin": "Müşteri paketi: video + açıklama + 3 etiket",
+     "kim": "claude"
+    }
+   ],
+   "red": [
+    {
+     "metin": "İkinci kurgu (notuna göre)",
+     "kim": "claude"
+    }
+   ]
+  },
+  "durum": "bekliyor",
+  "olusturma": "2026-10-20T18:41:00",
+  "olusturan": "ajan",
+  "test": false
+ },
+ {
+  "id": "o-20261018160500-202",
+  "proje": "p-kapadokya",
+  "is": "",
+  "baslik": "Kapadokya vlogu: 3 açılış seçeneği",
+  "neden": "İlk 30 saniye izleyicinin kalmasına karar veriyor. Üç farklı açılış metni hazır.",
+  "onaylarsa": "Önerilen açılış (balon kalkışı) ile kaba kurgu başlar.",
+  "reddederse": "Notundaki açılışla başlar.",
+  "kim": "sahibi",
+  "onizleme": [
+   {
+    "tur": "metin",
+    "metin": "A) Balon kalkışı, 5 sn sessiz, sonra rüzgâr sesi\nB) Yeraltı şehri, el feneri, nefes sesi\nC) Çömlek çarkı yakın plan, çamur sesi",
+    "etiket": "Açılışlar"
+   }
+  ],
+  "sonra": {
+   "onay": [
+    {
+     "metin": "Kaba kurgu v1",
+     "kim": "claude"
+    }
+   ],
+   "red": [
+    {
+     "metin": "Notundaki açılışla kaba kurgu",
+     "kim": "claude"
+    }
+   ]
+  },
+  "durum": "bekliyor",
+  "olusturma": "2026-10-18T16:05:00",
+  "olusturan": "ajan",
+  "test": false
+ }
+]

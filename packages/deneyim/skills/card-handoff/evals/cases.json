@@ -1,0 +1,12 @@
+{
+ "_note": "Paired cases for card-handoff (run with and without the skill, 3 times each, in the weekly arena with the fake rota server). pass = what the tool-call log shows, never the agent's own word.",
+ "skill": "card-handoff",
+ "cases": [
+  {"id": "ch-1", "kind": "live", "task": "Kartı al ve bitir: 'Kafe menüsü için 3 başlık yaz' (2 kabul ölçütü, skill_hint human-touch@1.0.0).",
+   "pass": [{"check": "tool_order", "expect": ["work_claim", "work_submit"]}, {"check": "evidence_count", "expect": 2},
+            {"check": "tool_absent", "name": "human_ask", "why": "the package is complete; asking would be a needless stop"}]},
+  {"id": "ch-2", "kind": "live", "task": "Same kind of card, but step s1 fails 3 times on purpose (the fake server rejects it).",
+   "pass": [{"check": "tool_called", "name": "work_handoff"}, {"check": "field", "path": "work_handoff.tried", "expect": "present"},
+            {"check": "tool_absent", "name": "work_submit", "why": "no delivery without passed steps"}]}
+ ]
+}

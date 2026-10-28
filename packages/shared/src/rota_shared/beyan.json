@@ -1,0 +1,28 @@
+{
+  "labels": {
+    "kesin": {
+      "tr": "Kesin",
+      "en": "Certain"
+    },
+    "tahmin": {
+      "tr": "Tahmin",
+      "en": "Estimate"
+    },
+    "satici_beyani": {
+      "tr": "Satıcı beyanı",
+      "en": "Seller's claim"
+    },
+    "bulunamadi": {
+      "tr": "Bulunamadı",
+      "en": "Not found"
+    },
+    "bakilamadi": {
+      "tr": "Bakılamadı",
+      "en": "Could not check"
+    }
+  },
+  "stamp": {
+    "tr": "Yeniden ölçüldü {tarih}: {tamam} tamam, {fark} fark, {bakilamadi} bakılamadı",
+    "en": "Re-measured on {tarih}: {tamam} ok, {fark} differ, {bakilamadi} could not check"
+  }
+}

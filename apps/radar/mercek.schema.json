@@ -1,0 +1,43 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://ellipix.app/schemas/mercek.schema.json",
+ "title": "Radar lens (intent recipe)",
+ "description": "One intent's recipe as a readable, shareable lens file (ARAMA-NIYETI 11, TASARIM 153): time window, sources, weights, filters. A person or an expert can publish their own lens in the same shape.",
+ "type": "object",
+ "required": ["id", "surum", "ad", "tazelik"],
+ "additionalProperties": false,
+ "properties": {
+  "$schema": {"type": "string"},
+  "id": {"type": "string", "pattern": "^N([0-9]|1[0-7])$"},
+  "surum": {"type": "integer", "minimum": 1},
+  "ad": {"type": "string", "pattern": "^[a-z_]+$"},
+  "notr": {"type": "boolean", "description": "true: scores with the neutral default, this file adds its own fields on top"},
+  "tazelik": {"type": "string", "enum": ["saat", "gun", "hafta", "ay", "yil", "zamansiz", "surum", "iddia", "yururluk"]},
+  "pencere_gun": {"type": "integer", "minimum": 1, "description": "days the quick scan looks back; absent = no date filter"},
+  "weights": {
+   "type": "object",
+   "required": ["alaka", "kanit", "tazelik", "uygulanabilirlik", "firsat"],
+   "additionalProperties": false,
+   "properties": {
+    "alaka": {"type": "number"}, "kanit": {"type": "number"}, "tazelik": {"type": "number"},
+    "uygulanabilirlik": {"type": "number"}, "firsat": {"type": "number"}
+   }
+  },
+  "primary_plus": {"type": "array", "items": {"type": "string", "minLength": 2}, "maxItems": 20},
+  "uzman_plus": {"type": "array", "items": {"type": "string", "minLength": 2}, "maxItems": 20},
+  "noise_plus": {"type": "array", "items": {"type": "string", "minLength": 2}, "maxItems": 20},
+  "etki_kanit": {"type": "boolean"},
+  "eylemli": {"type": "boolean"},
+  "kontrol": {"type": "string"},
+  "iskelet": {
+   "type": "array", "minItems": 1,
+   "items": {"type": "string", "enum": ["karar", "maddeler", "adimlar", "alintilar", "kanit", "tablo", "kontrol", "kaynaklar"]}
+  },
+  "bicim": {"type": "string", "enum": ["liste", "tablo", "paragraf", "rapor", "sunum"]},
+  "kaynaklar": {
+   "type": "array", "minItems": 1,
+   "items": {"type": "string", "enum": ["hn", "openalex", "haber", "resmi", "github", "hf", "reddit", "meslek"]}
+  },
+  "surum_esle": {"type": "boolean", "description": "a tool name + version in the query narrows sources to that version"}
+ }
+}

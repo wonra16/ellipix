@@ -1,0 +1,33 @@
+{
+ "$schema": "../mercek.schema.json",
+ "id": "N2",
+ "surum": 1,
+ "ad": "teknik",
+ "weights": {
+  "alaka": 0.4,
+  "kanit": 0.3,
+  "tazelik": 0,
+  "uygulanabilirlik": 0.2,
+  "firsat": 0.1
+ },
+ "uzman_plus": [
+  "youtube.com",
+  "youtu.be",
+  "vimeo.com"
+ ],
+ "tazelik": "zamansiz",
+ "eylemli": true,
+ "iskelet": [
+  "karar",
+  "adimlar",
+  "kaynaklar"
+ ],
+ "bicim": "liste",
+ "kaynaklar": [
+  "hn",
+  "github",
+  "haber",
+  "openalex",
+  "reddit"
+ ]
+}

@@ -1,0 +1,19 @@
+[
+ {
+  "id": "i-1",
+  "tarih": "2026-10-15T10:00",
+  "metin": "Her projenin bütçesini tek yerde görmek istiyorum.",
+  "kaynak": "sen",
+  "durum": "bekliyor",
+  "gecmis": []
+ },
+ {
+  "id": "i-2",
+  "tarih": "2026-10-12T10:00",
+  "metin": "Müşteri onayları ayrı bir listede dursun.",
+  "kaynak": "sen",
+  "durum": "yapildi",
+  "kanit": "Bugün > Onay kartları",
+  "gecmis": []
+ }
+]

@@ -1,0 +1,267 @@
+{
+ "radar_onemli": {
+  "tarih": "2026-10-21",
+  "dagilim": {
+   "10": 1,
+   "9": 3,
+   "8": 9,
+   "7": 14,
+   "6": 20,
+   "5": 11
+  },
+  "liste": [
+   {
+    "id": "r1",
+    "puan2": 10,
+    "puan": 9,
+    "url": "https://example.com/radar/1",
+    "baslik": "Yemek Reels'lerinde \"sesle açılış\" son 30 günde 2 kat arttı",
+    "neden": "Kaydedilen ilk 50 videonun 23'ü ilk saniyede tanıdık bir sesle açılıyor.",
+    "akibet": "kart d-001",
+    "kaynak": "Kısa video taraması",
+    "etki": 840,
+    "kanit": "50 videoluk örneklem, tarihli liste raporda",
+    "fikir": "Tek tava serisinde cızırtıyla aç.",
+    "tur": "yeni_dalga",
+    "bizde": {
+     "id": "d-001",
+     "ad": "Reels ilk 2 saniye kanca kalıpları"
+    }
+   },
+   {
+    "id": "r2",
+    "puan2": 9,
+    "puan": 8,
+    "url": "https://example.com/radar/2",
+    "baslik": "Ücretsiz kurgu programına Türkçe otomatik altyazı geldi",
+    "neden": "Altyazı süresini yarıya indirir.",
+    "akibet": "",
+    "kaynak": "Araç haberleri",
+    "etki": 310,
+    "kanit": "Sürüm notu",
+    "fikir": "Kafe Pera altyazılarında dene.",
+    "tur": "arac",
+    "bizde": null
+   },
+   {
+    "id": "r3",
+    "puan2": 9,
+    "puan": 7,
+    "url": "https://example.com/radar/3",
+    "baslik": "Seyahat Shorts'ta \"tek çekim yürüyüş\" kalıbı yükselişte",
+    "neden": "Ortalama izlenme süresi %70'in üstünde.",
+    "akibet": "",
+    "kaynak": "Kısa video taraması",
+    "etki": 220,
+    "kanit": "30 örnek",
+    "fikir": "Yeraltı şehri Shorts'u tek çekim olsun.",
+    "tur": "yeni_dalga",
+    "bizde": null
+   },
+   {
+    "id": "r4",
+    "puan2": 9,
+    "puan": 8,
+    "url": "https://example.com/radar/4",
+    "baslik": "Kafe hesaplarında barista POV videoları en çok paylaşılan tür",
+    "neden": "Paylaşım oranı ortalamanın 3 katı.",
+    "akibet": "",
+    "kaynak": "Rakip taraması",
+    "etki": 160,
+    "kanit": "12 hesap",
+    "fikir": "Kafe Pera 3. video POV çekilsin.",
+    "tur": "rakip",
+    "bizde": null
+   }
+  ]
+ },
+ "gundem": {
+  "tarih": "2026-10-21T08:00:00",
+  "hata": [],
+  "liste": [
+   {
+    "tur": "Arama trendi TR",
+    "baslik": "kestane şekeri tarifi",
+    "trafik": "20.000+",
+    "tarih": "Wed, 21 Oct 2026 04:00:00 +0000",
+    "link": "https://example.com/gundem/1",
+    "haberler": [
+     {
+      "baslik": "Mevsimin tatlısı geri döndü",
+      "link": "https://example.com/gundem/1",
+      "kaynak": "Örnek Haber"
+     }
+    ],
+    "uygun": true,
+    "elek": ""
+   },
+   {
+    "tur": "Arama trendi TR",
+    "baslik": "kapadokya balon fiyatları",
+    "trafik": "5.000+",
+    "tarih": "Wed, 21 Oct 2026 04:00:00 +0000",
+    "link": "https://example.com/gundem/2",
+    "haberler": [
+     {
+      "baslik": "Ekim'de balon turu ne kadar?",
+      "link": "https://example.com/gundem/2",
+      "kaynak": "Örnek Gazete"
+     }
+    ],
+    "uygun": true,
+    "elek": ""
+   },
+   {
+    "tur": "Arama trendi TR",
+    "baslik": "deplasman maçı saat kaçta",
+    "trafik": "50.000+",
+    "tarih": "Wed, 21 Oct 2026 04:00:00 +0000",
+    "link": "https://example.com/gundem/3",
+    "haberler": [],
+    "uygun": false,
+    "elek": "bizim alanla bağı yok"
+   }
+  ]
+ },
+ "rutinler": [
+  {
+   "id": "sabah-radar",
+   "ad": "Sabah radarı",
+   "tur": "yerel",
+   "gorev": "radar",
+   "saat": "07:30",
+   "siklik": "her gün",
+   "ne": "Takip edilen konuları tarar, puanlar, en güçlüleri karta çevirir.",
+   "grup": "rutin",
+   "aktif": true,
+   "sira": 1,
+   "durum": "uygulandi",
+   "gecmis": [],
+   "son_kosu": "2026-10-21T07:41",
+   "son_not": "57 bulgu tarandı, 4 güçlü",
+   "gercek": "örnek",
+   "sonraki": "2026-10-22T07:30:00"
+  },
+  {
+   "id": "aksam-ozet",
+   "ad": "Akşam özeti",
+   "tur": "yerel",
+   "gorev": "ozet",
+   "saat": "21:00",
+   "siklik": "her gün",
+   "ne": "Günün bitenleri ve yarın seni bekleyenler.",
+   "grup": "rutin",
+   "aktif": true,
+   "sira": 2,
+   "durum": "uygulandi",
+   "gecmis": [],
+   "son_kosu": "2026-10-20T21:02",
+   "son_not": "3 iş bitti, 4 iş sende",
+   "gercek": "örnek",
+   "sonraki": "2026-10-21T21:00:00"
+  }
+ ],
+ "konular": {
+  "son_tarama": {
+   "tarih": "2026-10-21",
+   "rapor": "2026-10-21.md",
+   "toplanan": "57",
+   "puanlanan": "57",
+   "yeni": "41",
+   "iyi": 13,
+   "guclu": 4,
+   "kart": 1,
+   "kapi": "57 temiz"
+  },
+  "konular": [
+   {
+    "id": "konu-1",
+    "tur": "konu",
+    "ad": "Yemek kısa videoları",
+    "anahtar": [
+     "tarif",
+     "reels",
+     "yemek"
+    ],
+    "durum": "aktif",
+    "neden": "",
+    "eklendi": "2026-10-01T10:00:00",
+    "gecmis": []
+   },
+   {
+    "id": "konu-2",
+    "tur": "konu",
+    "ad": "Seyahat vlogu",
+    "anahtar": [
+     "vlog",
+     "seyahat",
+     "shorts"
+    ],
+    "durum": "aktif",
+    "neden": "",
+    "eklendi": "2026-10-01T10:00:00",
+    "gecmis": []
+   },
+   {
+    "id": "konu-3",
+    "tur": "konu",
+    "ad": "Podcast ekipmanı",
+    "anahtar": [
+     "podcast",
+     "mikrofon"
+    ],
+    "durum": "durduruldu",
+    "neden": "Podcast projesi durdu",
+    "eklendi": "2026-09-20T10:00:00",
+    "gecmis": []
+   }
+  ],
+  "otopsi": [],
+  "kaynaklar": [
+   {
+    "id": "k-1",
+    "grup": "Kısa video taraması",
+    "ad": "Yemek etiketleri",
+    "kesif": false,
+    "durum": "aktif",
+    "neden": ""
+   },
+   {
+    "id": "k-2",
+    "grup": "Araç haberleri",
+    "ad": "Kurgu programı sürüm notları",
+    "kesif": false,
+    "durum": "aktif",
+    "neden": ""
+   }
+  ],
+  "acik_otopsi": 0
+ },
+ "uygula": {
+  "istekler": []
+ },
+ "metrikler": [
+  {
+   "tarih": "2026-10-14",
+   "gonderi": "Altyazı şablon paketim çıktı",
+   "gosterim": "5400",
+   "begeni": "120",
+   "yanit": "9",
+   "kaydetme": "44",
+   "profil": "?",
+   "takipci": "?",
+   "not": ""
+  }
+ ],
+ "denetim": {},
+ "kural": {},
+ "karar_izi": [],
+ "nobetci": {},
+ "telegram_tercih": {},
+ "takvim": {
+  "gun": {
+   "2026-10-24": "Kafe Pera faturası",
+   "2026-10-27": "Tek tava bölüm 1 yayında"
+  }
+ }
+}

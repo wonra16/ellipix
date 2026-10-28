@@ -1,0 +1,23 @@
+[
+ {
+  "id": "g-1",
+  "baslik": "Kafe Pera faturasını kes",
+  "aciklama": "İlk ödeme (yüzde 50).",
+  "kategori": "İş",
+  "oncelik": 1,
+  "son_tarih": "2026-10-24",
+  "yapildi": false,
+  "kaynak": "sen"
+ },
+ {
+  "id": "g-2",
+  "baslik": "Kapadokya drone izin belgesini arşivle",
+  "aciklama": "",
+  "kategori": "Genel",
+  "oncelik": 2,
+  "son_tarih": "",
+  "yapildi": true,
+  "yapildi_tarih": "2026-10-13",
+  "kaynak": "sen"
+ }
+]

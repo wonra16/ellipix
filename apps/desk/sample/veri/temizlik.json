@@ -1,0 +1,13 @@
+[
+ {
+  "id": "t-1",
+  "tur": "kart",
+  "hedef": "d-006,d-011",
+  "neden": "İki kart aynı konuya bakıyor (kesim hızlandırma).",
+  "eylem": "kart-birlestir",
+  "aciklama": "Kartlar tek kartta birleşir, diğeri arşive gider.",
+  "durum": "oneri",
+  "tarih": "2026-10-20",
+  "kaynak": "sistem kontrolü"
+ }
+]

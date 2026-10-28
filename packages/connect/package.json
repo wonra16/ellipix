@@ -1,0 +1,22 @@
+{
+  "name": "ellipix",
+  "version": "0.1.0",
+  "description": "Connect your own agent (Claude Code, Codex, Cursor) to Ellipix with one command.",
+  "type": "module",
+  "bin": {
+    "ellipix": "bin/ellipix.mjs",
+    "rotahq": "bin/ellipix.mjs"
+  },
+  "files": [
+    "bin/",
+    "pack/"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "prepack": "node -e \"const f=require('node:fs'),p=require('node:path');f.rmSync('pack',{recursive:true,force:true});f.cpSync('../deneyim','pack',{recursive:true,filter:s=>!['server','__pycache__'].includes(p.basename(s))})\""
+  }
+}

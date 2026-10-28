@@ -1,0 +1,25 @@
+{
+ "$schema": "../mercek.schema.json",
+ "id": "N1",
+ "surum": 1,
+ "pencere_gun": 2,
+ "ad": "nabiz",
+ "etki_kanit": true,
+ "noise_plus": [
+  "kurs",
+  "course sale"
+ ],
+ "tazelik": "saat",
+ "iskelet": [
+  "karar",
+  "maddeler",
+  "kaynaklar"
+ ],
+ "bicim": "liste",
+ "kaynaklar": [
+  "hn",
+  "github",
+  "haber",
+  "hf"
+ ]
+}

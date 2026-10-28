@@ -1,0 +1,28 @@
+[
+ {
+  "id": "m-1",
+  "tarih": "2026-10-19T09:10:00",
+  "yazan": "sen",
+  "metin": "Kafe Pera müziği için müşteri \"jazzy\" dedi, telifsiz olsun.",
+  "ekler": [],
+  "etiket": "Soru",
+  "okundu": true,
+  "yanitlar": [
+   {
+    "tarih": "2026-10-19T09:30:00",
+    "yazan": "claude",
+    "metin": "Not aldım. 3 aday seçmen için adım açtım (Projeler > Kafe Pera)."
+   }
+  ]
+ },
+ {
+  "id": "m-2",
+  "tarih": "2026-10-20T21:00:00",
+  "yazan": "sen",
+  "metin": "Kapadokya açılışında balon olsun ama sessiz başlasın.",
+  "ekler": [],
+  "etiket": "Fikir",
+  "okundu": false,
+  "yanitlar": []
+ }
+]

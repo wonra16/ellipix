@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ellipix.app/schemas/work-package.v1.json",
+  "title": "Work package: a card handed to an agent (Tur 2 §5.3)",
+  "description": "What work_claim gives the agent and the card-handoff skill reads. baglam.ozet is at most 1,500 tokens (checked here as 6,000 characters); skill_hint names skills as name@version.",
+  "type": "object",
+  "required": ["work_id", "hedef", "kabul", "baglam", "izin", "kira"],
+  "additionalProperties": false,
+  "properties": {
+    "work_id": { "type": "string", "pattern": "^w_" },
+    "hedef": { "type": "string", "minLength": 1, "description": "The goal, one sentence." },
+    "his": { "type": "string", "description": "What the viewer or reader should feel." },
+    "kabul": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+    "kanit_turu": { "type": "array", "items": { "enum": ["dosya", "gorsel", "video", "ses", "test", "baglanti", "olcum"] } },
+    "baglam": {
+      "type": "object",
+      "required": ["ozet"],
+      "additionalProperties": false,
+      "properties": {
+        "ozet": { "type": "string", "maxLength": 6000 },
+        "dosyalar": { "type": "array", "items": { "type": "string" } },
+        "cerceve": { "type": "string", "description": "Canvas frame id." }
+      }
+    },
+    "skill_hint": { "type": "array", "items": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*@[0-9]+(\\.[0-9]+){0,2}$" } },
+    "izin": {
+      "type": "object",
+      "required": ["okusun", "is_yapsin", "disari_gondersin"],
+      "additionalProperties": false,
+      "properties": {
+        "okusun": { "$ref": "#/$defs/izin" },
+        "is_yapsin": { "$ref": "#/$defs/izin" },
+        "disari_gondersin": { "$ref": "#/$defs/izin" }
+      }
+    },
+    "kira": {
+      "type": "object",
+      "required": ["lease_id", "bitis_dk"],
+      "additionalProperties": false,
+      "properties": {
+        "lease_id": { "type": "string", "minLength": 1 },
+        "bitis_dk": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "cikti_yeri": { "type": "string" }
+  },
+  "$defs": { "izin": { "enum": ["izin", "once_sor", "kapali"] } }
+}

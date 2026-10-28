@@ -1,0 +1,5 @@
+# LF everywhere in the repo, on every OS (MCP-MIMARISI-v2 sec. 4.3).
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.woff2 binary

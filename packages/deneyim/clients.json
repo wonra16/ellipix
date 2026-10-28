@@ -1,0 +1,165 @@
+{
+  "version": 1,
+  "_note": "The one list of agents the pack installs into (install.mjs reads it). skills = the folder we copy into (under the home folder); also_seen = other folders that client reads, so a skill already there is not copied twice; plugin = the client's own plugin gate tried first ('claude' is built in install.mjs), null = folder copy only; source = where the folders were checked. connect = the short name the connect command uses (null: no MCP entry written yet, skills only); detect = how the app sees the client on this computer when connect cannot (a command on PATH or a folder under home). mcp = where the client keeps its MCP servers (paths under home, the servers key), read only by `install.mjs doctor` to say whether Ellipix's 'rota' entry is there.",
+  "clients": {
+    "claude-code": {
+      "label": "Claude Code",
+      "skills": ".claude/skills",
+      "also_seen": [],
+      "plugin": "claude",
+      "source": "https://code.claude.com/docs/en/plugin-marketplaces (24 Oct 2026)",
+      "connect": "claude",
+      "mcp": {
+        "paths": [
+          ".claude.json"
+        ],
+        "key": "mcpServers"
+      }
+    },
+    "codex": {
+      "label": "Codex",
+      "skills": ".agents/skills",
+      "also_seen": [],
+      "plugin": null,
+      "source": "Codex skills docs (21 Oct 2026)",
+      "connect": "codex",
+      "mcp": {
+        "paths": [
+          ".codex/config.toml"
+        ],
+        "key": "mcp_servers"
+      }
+    },
+    "cursor": {
+      "label": "Cursor",
+      "skills": ".agents/skills",
+      "also_seen": [
+        ".claude/skills",
+        ".cursor/skills"
+      ],
+      "plugin": null,
+      "source": "Cursor skills docs (21 Oct 2026)",
+      "connect": "cursor",
+      "mcp": {
+        "paths": [
+          ".cursor/mcp.json"
+        ],
+        "key": "mcpServers"
+      }
+    },
+    "vscode": {
+      "label": "VS Code (Copilot)",
+      "skills": ".agents/skills",
+      "also_seen": [
+        ".copilot/skills",
+        ".claude/skills"
+      ],
+      "plugin": null,
+      "source": "https://code.visualstudio.com/docs/copilot/customization/agent-skills (24 Oct 2026)",
+      "connect": null,
+      "detect": {
+        "command": "code",
+        "path": ".vscode"
+      },
+      "mcp": {
+        "paths": [
+          "AppData/Roaming/Code/User/mcp.json",
+          ".config/Code/User/mcp.json",
+          "Library/Application Support/Code/User/mcp.json"
+        ],
+        "key": "servers"
+      }
+    },
+    "opencode": {
+      "label": "OpenCode",
+      "skills": ".agents/skills",
+      "also_seen": [
+        ".claude/skills",
+        ".config/opencode/skills"
+      ],
+      "plugin": null,
+      "source": "https://opencode.ai/docs/skills (24 Oct 2026)",
+      "connect": "opencode",
+      "mcp": {
+        "paths": [
+          ".config/opencode/opencode.json"
+        ],
+        "key": "mcp"
+      }
+    },
+    "antigravity": {
+      "label": "Antigravity CLI",
+      "skills": ".gemini/antigravity-cli/skills",
+      "also_seen": [],
+      "plugin": null,
+      "source": "https://antigravity.google/docs/skills (24 Oct 2026): global ~/.gemini/antigravity-cli/skills, plugins ~/.gemini/antigravity-cli/plugins/<name>/skills",
+      "connect": null,
+      "detect": {
+        "command": "agy",
+        "path": ".gemini/antigravity-cli"
+      },
+      "mcp": {
+        "paths": [
+          ".gemini/config/mcp_config.json",
+          ".gemini/antigravity-cli/mcp_config.json"
+        ],
+        "key": "mcpServers"
+      }
+    },
+    "gemini-cli": {
+      "label": "Gemini CLI",
+      "skills": ".agents/skills",
+      "also_seen": [
+        ".gemini/skills"
+      ],
+      "plugin": null,
+      "legacy": true,
+      "source": "https://geminicli.com/docs/cli/skills (24 Oct 2026)",
+      "connect": "gemini",
+      "mcp": {
+        "paths": [
+          ".gemini/settings.json"
+        ],
+        "key": "mcpServers"
+      }
+    },
+    "windsurf": {
+      "label": "Windsurf",
+      "skills": ".codeium/windsurf/skills",
+      "also_seen": [],
+      "plugin": null,
+      "source": "https://docs.windsurf.com/windsurf/cascade/skills (25 Oct 2026): global ~/.codeium/windsurf/skills/<name>/SKILL.md; MCP docs now at docs.devin.ai/desktop/cascade/mcp",
+      "connect": null,
+      "detect": {
+        "command": "windsurf",
+        "path": ".codeium/windsurf"
+      },
+      "mcp": {
+        "paths": [
+          ".codeium/windsurf/mcp_config.json",
+          ".config/devin/mcp_config.json",
+          "AppData/Roaming/devin/mcp_config.json"
+        ],
+        "key": "mcpServers"
+      }
+    },
+    "hermes-agent": {
+      "label": "Hermes Agent",
+      "skills": ".hermes/skills",
+      "also_seen": [],
+      "plugin": null,
+      "source": "https://hermes-agent.nousresearch.com (25 Oct 2026): skills in ~/.hermes/skills (Agent Skills format), MCP servers under mcp_servers in ~/.hermes/config.yaml",
+      "connect": null,
+      "detect": {
+        "command": "hermes",
+        "path": ".hermes"
+      },
+      "mcp": {
+        "paths": [
+          ".hermes/config.yaml"
+        ],
+        "key": "mcp_servers"
+      }
+    }
+  }
+}

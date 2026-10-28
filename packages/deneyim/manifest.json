@@ -1,0 +1,916 @@
+{
+ "version": 1,
+ "_note": "What `ellipix connect` sets up in the user's agent. install.mjs reads this list, shows it, and writes nothing without --yes. Items with \"optional\" install only with --with <name>; a mastery door (packages/deneyim/kapilar, tier \"mastery\"; the method itself stays on the server, #415) installs only when chosen by name, never by default. Client folders live in clients.json. Every item can be undone with `install.mjs uninstall`. The server/ folder is never installed (research method stays server side, #51).",
+ "words": {
+  "tr": {
+   "new": "eklenir",
+   "add": "eklenir",
+   "update": "güncellenir",
+   "connect": "connect adımı yazar",
+   "skip": "atlanır",
+   "dry_run": "(kuru çalıştırma: hiçbir şey yazılmadı; uygulamak için --yes)",
+   "skip:optional:examples": "isteğe bağlı (örnekler)",
+   "skip:optional:semantic": "isteğe bağlı (anlamsal hafıza)",
+   "plugin": "eklentiyle kurulur",
+   "skip:not-bundled": "bu sürümde yok",
+   "skip:optional:senaryodan-cekime": "uzmanlık paketi (seçilirse)"
+  },
+  "en": {
+   "new": "add",
+   "add": "add",
+   "update": "update",
+   "connect": "written by connect",
+   "skip": "skip",
+   "dry_run": "(dry run: nothing was written; add --yes to apply)",
+   "skip:optional:examples": "optional (examples)",
+   "skip:optional:semantic": "optional (semantic memory)",
+   "plugin": "install as plugin",
+   "skip:not-bundled": "not in this build",
+   "skip:optional:senaryodan-cekime": "expertise pack (when chosen)"
+  }
+ },
+ "items": [
+  {
+   "id": "mcp",
+   "kind": "mcp",
+   "clients": [
+    "claude-code",
+    "codex",
+    "cursor",
+    "opencode",
+    "gemini-cli"
+   ],
+   "tr": "Ellipix MCP sunucusu (rota): işler, plan, Radar, bilgi, karar defteri. connect adımı yazar.",
+   "en": "Ellipix MCP server (rota): work items, plans, Radar, knowledge, decision ledger. Written by the connect step."
+  },
+  {
+   "id": "agents-md",
+   "kind": "section",
+   "source": "instructions/AGENTS.section.md",
+   "target": "{project}/AGENTS.md",
+   "clients": [
+    "claude-code",
+    "codex",
+    "cursor",
+    "opencode",
+    "vscode"
+   ],
+   "tr": "Proje klasöründeki AGENTS.md dosyasına Ellipix kuralları bölümü (işaretli, tek parça).",
+   "en": "A marked Ellipix rules section in the project's AGENTS.md."
+  },
+  {
+   "id": "claude-md",
+   "kind": "line",
+   "line": "@AGENTS.md",
+   "target": "{project}/CLAUDE.md",
+   "clients": [
+    "claude-code"
+   ],
+   "tr": "CLAUDE.md içinde AGENTS.md'ye işaret eden tek satır (yoksa).",
+   "en": "One line in CLAUDE.md pointing to AGENTS.md (if missing)."
+  },
+  {
+   "id": "cursor-rules",
+   "kind": "file",
+   "source": "instructions/cursor-rules.mdc",
+   "target": "{project}/.cursor/rules/ellipix.mdc",
+   "clients": [
+    "cursor"
+   ],
+   "tr": "Cursor kural dosyası (her zaman geçerli).",
+   "en": "Cursor rule file (always applied)."
+  },
+  {
+   "id": "skill-ellipix-workspace",
+   "kind": "skill",
+   "source": "skills/ellipix-workspace",
+   "equivalent": [
+    "rotahq-workspace"
+   ],
+   "clients": [
+    "claude-code",
+    "codex",
+    "cursor",
+    "opencode",
+    "gemini-cli",
+    "vscode",
+    "antigravity",
+    "windsurf",
+    "hermes-agent"
+   ],
+   "tr": "Beceri: Ellipix çalışma alanında çalışma (önce prova, istenince seçenek, kanıtla bitir).",
+   "en": "Skill: work in the Ellipix workspace (preview first, options on request, finish with evidence)."
+  },
+  {
+   "id": "skill-interrogate",
+   "kind": "skill",
+   "source": "skills/interrogate",
+   "equivalent": [
+    "sorgula"
+   ],
+   "clients": [
+    "claude-code",
+    "codex",
+    "cursor",
+    "opencode",
+    "gemini-cli",
+    "vscode",
+    "antigravity",
+    "windsurf",
+    "hermes-agent"
+   ],
+   "tr": "Beceri: plandan önce sorgulama (seçenekli, önerili sorular).",
+   "en": "Skill: question the plan before building."
+  },
+  {
+   "id": "skill-proof-gate",
+   "kind": "skill",
+   "source": "skills/proof-gate",
+   "equivalent": [
+    "kanit-kapisi"
+   ],
+   "clients": [
+    "claude-code",
+    "codex",
+    "cursor",
+    "opencode",
+    "gemini-cli",
+    "vscode",
+    "antigravity",
+    "windsurf",
+    "hermes-agent"
+   ],
+   "tr": "Beceri: kanıtsız bitti yok + sistemli hata ayıklama.",
+   "en": "Skill: no done without proof + systematic debugging."
+  },
+  {
+   "id": "skill-preflight",
+   "kind": "skill",
+   "source": "skills/preflight",
+   "equivalent": [
+    "on-ucus"
+   ],
+   "clients": [
+    "claude-code",
+    "codex",
+    "cursor",
+    "opencode",
+    "gemini-cli",
+    "vscode",
+    "antigravity",
+    "windsurf",
+    "hermes-agent"
+   ],
+   "tr": "Beceri: yeni araç/işten önce ön-uçuş notu.",
+   "en": "Skill: preflight note before trying something new."
+  },
+  {
+   "id": "skill-raise-the-bar",
+   "kind": "skill",
+   "source": "skills/raise-the-bar",
+   "equivalent": [
+    "yukselt"
+   ],
+   "clients": [
+    "claude-code",
+    "codex",
+    "cursor",
+    "opencode",
+    "gemini-cli",
+    "vscode",
+    "antigravity",
+    "windsurf",
+    "hermes-agent"
+   ],
+   "tr": "Beceri: çıtayı somut yükseltme (merdiven, en iyinin yöntemi, dış hakem).",
+   "en": "Skill: raise the bar (ladder, master's method, outside judge)."
+  },
+  {
+   "id": "skill-job-kickoff",
+   "kind": "skill",
+   "source": "skills/job-kickoff",
+   "equivalent": [
+    "is-acilis"
+   ],
+   "clients": [
+    "claude-code",
+    "codex",
+    "cursor",
+    "opencode",
+    "gemini-cli",
+    "vscode",
+    "antigravity",
+    "windsurf",
+    "hermes-agent"
+   ],
+   "tr": "Beceri: yeni iş açılışı (brif, yetkinlik, ön-ölüm, plan).",
+   "en": "Skill: job kickoff (brief, skill check, pre-mortem, plan)."
+  },
+  {
+   "id": "skill-get-to-know",
+   "kind": "skill",
+   "source": "skills/get-to-know",
+   "equivalent": [
+    "tanisma"
+   ],
+   "clients": [
+    "claude-code",
+    "codex",
+    "cursor",
+    "opencode",
+    "gemini-cli",
+    "vscode",
+    "antigravity",
+    "windsurf",
+    "hermes-agent"
+   ],
+   "tr": "Beceri: tanışma + arama kelimesi düzeltme.",
+   "en": "Skill: get to know the user + query correction."
+  },
+  {
+   "id": "skill-bring-in-earlier-work",
+   "kind": "skill",
+   "source": "skills/bring-in-earlier-work",
+   "equivalent": [
+    "toparla"
+   ],
+   "clients": [
+    "claude-code",
+    "codex",
+    "cursor",
+    "opencode",
+    "gemini-cli",
+    "vscode",
+    "antigravity",
+    "windsurf",
+    "hermes-agent"
+   ],
+   "tr": "Beceri: eski işleri salt okur tarayıp bağlama/kopyalama.",
+   "en": "Skill: bring in earlier work, read-only, link or copy."
+  },
+  {
+   "id": "skill-learn-from-work",
+   "kind": "skill",
+   "source": "skills/learn-from-work",
+   "equivalent": [],
+   "clients": [
+    "claude-code",
+    "codex",
+    "cursor",
+    "opencode",
+    "gemini-cli",
+    "vscode",
+    "antigravity",
+    "windsurf",
+    "hermes-agent"
+   ],
+   "tr": "Beceri: düzeltmeyi kalıcı derse ve kural önerisine çevirme.",
+   "en": "Skill: turn corrections into lessons and rule proposals."
+  },
+  {
+   "id": "skill-radar-research",
+   "kind": "skill",
+   "source": "skills/radar-research",
+   "clients": [
+    "claude-code",
+    "codex",
+    "cursor",
+    "opencode",
+    "gemini-cli",
+    "vscode",
+    "antigravity",
+    "windsurf",
+    "hermes-agent"
+   ],
+   "tr": "Radar araştırması: her iddia kaynağı ve tarihiyle, senin için ne anlama geldiği, bakılamayan yerler.",
+   "en": "Radar research: every claim with source and date, what it means for you, what could not be checked."
+  },
+  {
+   "id": "skill-yazi-denetcisi",
+   "kind": "skill",
+   "source": "skills/yazi-denetcisi",
+   "clients": [
+    "claude-code",
+    "codex",
+    "cursor",
+    "opencode",
+    "gemini-cli",
+    "vscode",
+    "antigravity",
+    "windsurf",
+    "hermes-agent"
+   ],
+   "tr": "Yazı denetçisi: kalıp söz, dolgu, kaynaksız iddia ve teslim sözleşmesi kontrolü (TR ve EN).",
+   "en": "Writing check: stock phrases, filler, claims without a source and the delivery contract (TR and EN)."
+  },
+  {
+   "id": "skill-card-handoff",
+   "kind": "skill",
+   "source": "skills/card-handoff",
+   "clients": [
+    "claude-code",
+    "codex",
+    "cursor",
+    "opencode",
+    "gemini-cli",
+    "vscode",
+    "antigravity",
+    "windsurf",
+    "hermes-agent"
+   ],
+   "tr": "Kartı iş paketi olarak alma ve devretme: hedef, his, kabul ölçütü, bağlam, izinler, kira.",
+   "en": "Take a card as a work package and hand it on: goal, feeling, acceptance, context, permissions, lease."
+  },
+  {
+   "id": "skill-tool-guides",
+   "kind": "skill",
+   "source": "skills/tool-guides",
+   "clients": [
+    "claude-code",
+    "codex",
+    "cursor",
+    "opencode",
+    "gemini-cli",
+    "vscode",
+    "antigravity",
+    "windsurf",
+    "hermes-agent"
+   ],
+   "tr": "Bağladığın dış araçların doğru kullanımı (Higgsfield, Figma, Blender, GitHub, Playwright, Google Workspace).",
+   "en": "The right way to use the outside tools you connected (Higgsfield, Figma, Blender, GitHub, Playwright, Google Workspace)."
+  },
+  {
+   "id": "skill-human-touch",
+   "kind": "skill",
+   "source": "skills/human-touch",
+   "equivalent": [
+    "humanizer"
+   ],
+   "clients": [
+    "claude-code",
+    "codex",
+    "cursor",
+    "vscode",
+    "antigravity",
+    "opencode",
+    "gemini-cli",
+    "windsurf",
+    "hermes-agent"
+   ],
+   "tr": "Beceri: insan dokunuşu, her teslimin son adımı (doğal yazı TR/EN, ses kartı, \"neden böyle\" satırı, görsel/videoda YZ kokusu listesi).",
+   "en": "Skill: human touch, the last step of every delivery (natural writing TR/EN, voice card, a \"why this way\" line, AI-smell checklist for image and video)."
+  },
+  {
+   "id": "skill-novice-guard",
+   "kind": "skill",
+   "source": "skills/novice-guard",
+   "clients": [
+    "claude-code",
+    "codex",
+    "cursor",
+    "opencode",
+    "gemini-cli",
+    "vscode",
+    "antigravity",
+    "windsurf",
+    "hermes-agent"
+   ],
+   "tr": "Beceri: acemi koruması, 27 durumda tek ve suçlamayan uyarı (Dur seviyesi kapatılamaz).",
+   "en": "Skill: novice protection, one blame-free warning across 27 cases (stop cannot be switched off)."
+  },
+  {
+   "id": "skill-expert-answer",
+   "kind": "skill",
+   "source": "skills/expert-answer",
+   "clients": [
+    "claude-code",
+    "codex",
+    "cursor",
+    "opencode",
+    "gemini-cli",
+    "vscode",
+    "antigravity",
+    "windsurf",
+    "hermes-agent"
+   ],
+   "tr": "Beceri: varsayılan cevap yerine uzmanın cevabı; alan başına güvenilir kaynak sınıfı ve acemi tuzakları.",
+   "en": "Skill: the practitioner's answer instead of the default; trusted source classes and novice traps per field."
+  },
+  {
+   "id": "mastery-senaryodan-cekime",
+   "kind": "skill",
+   "source": "kapilar/senaryodan-cekime",
+   "optional": "senaryodan-cekime",
+   "tier": "mastery",
+   "clients": [
+    "claude-code",
+    "codex",
+    "cursor",
+    "vscode",
+    "antigravity",
+    "opencode",
+    "gemini-cli",
+    "windsurf",
+    "hermes-agent"
+   ],
+   "tr": "Uzmanlık paketi: Senaryodan çekime (metni sahne sahne çekime hazırlar). Yalnız seçilirse kurulur: --with senaryodan-cekime.",
+   "en": "Expertise pack: Script to shoot (turns a text into a shoot-ready plan, scene by scene). Installs only when chosen: --with senaryodan-cekime."
+  },
+  {
+   "id": "agent-fresh-eyes",
+   "kind": "agent",
+   "source": "agents/fresh-eyes.md",
+   "clients": [
+    "claude-code"
+   ],
+   "tr": "Yardımcı ajan: göstermeden önce taze göz incelemesi.",
+   "en": "Sub-agent: fresh-eyes review before showing."
+  },
+  {
+   "id": "agent-verifier",
+   "kind": "agent",
+   "source": "agents/verifier.md",
+   "clients": [
+    "claude-code"
+   ],
+   "tr": "Yardımcı ajan: ölçümü çalıştırıp kanıt dosyası yazar.",
+   "en": "Sub-agent: runs checks, writes evidence files."
+  },
+  {
+   "id": "agent-devils-advocate",
+   "kind": "agent",
+   "source": "agents/devils-advocate.md",
+   "clients": [
+    "claude-code"
+   ],
+   "tr": "Yardımcı ajan: şeytanın avukatı (kanıtlı itiraz).",
+   "en": "Sub-agent: devil's advocate with evidence."
+  },
+  {
+   "id": "agent-researcher",
+   "kind": "agent",
+   "source": "agents/researcher.md",
+   "clients": [
+    "claude-code"
+   ],
+   "tr": "Yardımcı ajan: tek mercekle kanıt notlu araştırma.",
+   "en": "Sub-agent: one-lens research with evidence grades."
+  },
+  {
+   "id": "agent-weekly-review",
+   "kind": "agent",
+   "source": "agents/weekly-review.md",
+   "clients": [
+    "claude-code"
+   ],
+   "tr": "Yardımcı ajan: haftalık sistem gözden geçirme (yalnız önerir).",
+   "en": "Sub-agent: weekly system review (proposes only)."
+  },
+  {
+   "id": "agent-research-lead",
+   "kind": "agent",
+   "source": "agents/research-lead.md",
+   "clients": [
+    "claude-code"
+   ],
+   "tr": "Yardımcı ajan: araştırma lideri (planlar, denetler, karşı arama, kanıt notu).",
+   "en": "Sub-agent: research lead (plans, audits, counter-search, grades evidence)."
+  },
+  {
+   "id": "agent-librarian",
+   "kind": "agent",
+   "source": "agents/librarian.md",
+   "clients": [
+    "claude-code"
+   ],
+   "tr": "Yardımcı ajan: kütüphaneci (bilgi merkezine çift kayıtsız işler, karar taslağı).",
+   "en": "Sub-agent: librarian (knowledge base without duplicates, decision drafts)."
+  },
+  {
+   "id": "hook-session",
+   "kind": "hook",
+   "event": "SessionStart",
+   "matcher": "",
+   "mode": "session",
+   "clients": [
+    "claude-code"
+   ],
+   "tr": "Kanca: oturum başında kısa bağlam (session_info, kaldığı yer, kişi kartı).",
+   "en": "Hook: short context at session start (session_info, resume, person card)."
+  },
+  {
+   "id": "hook-devir",
+   "kind": "hook",
+   "event": "PreCompact",
+   "matcher": "",
+   "mode": "devir",
+   "clients": [
+    "claude-code"
+   ],
+   "tr": "Kanca: sıkıştırmadan önce projenin .rota/DEVIR.md dosyasına kaldığımız yeri yazar (gizli projede yazmaz).",
+   "en": "Hook: before compaction, writes where we left off to the project's .rota/DEVIR.md (never in a private project)."
+  },
+  {
+   "id": "hook-learn",
+   "kind": "hook",
+   "event": "UserPromptSubmit",
+   "matcher": "",
+   "mode": "learn",
+   "clients": [
+    "claude-code"
+   ],
+   "tr": "Kanca: düzeltme cümlelerini yerel hafızaya (corrections.jsonl) yazar.",
+   "en": "Hook: keeps your correction sentences in local memory (corrections.jsonl)."
+  },
+  {
+   "id": "hook-proof",
+   "kind": "hook",
+   "event": "Stop",
+   "matcher": "",
+   "mode": "proof",
+   "clients": [
+    "claude-code"
+   ],
+   "tr": "Kanca: kanıt kapısı (hiç araç çalışmadan 'bitti' denirse bir kez geri çevirir).",
+   "en": "Hook: proof gate (a 'done' claim with no tool run is sent back once)."
+  },
+  {
+   "id": "hook-usage",
+   "kind": "hook",
+   "event": "Stop",
+   "matcher": "",
+   "mode": "usage",
+   "clients": [
+    "claude-code"
+   ],
+   "tr": "Kanca: teslim edilen her Ellipix işinin kaç jeton harcadığını oturum dökümünden okur, kartına yazdırır.",
+   "en": "Hook: reads how many tokens each delivered Ellipix job used from the session transcript, for its card."
+  },
+  {
+   "id": "hook-write",
+   "kind": "hook",
+   "event": "PreToolUse",
+   "matcher": "Write|Edit",
+   "mode": "write",
+   "clients": [
+    "claude-code"
+   ],
+   "tr": "Kanca: bozuk .py/.json ya da görünmez karakterli yazımı durdurur.",
+   "en": "Hook: stops broken .py/.json or invisible-character writes."
+  },
+  {
+   "id": "hook-read",
+   "kind": "hook",
+   "event": "PreToolUse",
+   "matcher": "Read|Grep|Glob|NotebookRead",
+   "mode": "read",
+   "clients": [
+    "claude-code"
+   ],
+   "tr": "Kanca: Ellipix'in bağlantı anahtarlarını, kasasını ve onay bekleyen araç açıklamalarını ajana okutmaz.",
+   "en": "Hook: keeps Ellipix's connection keys, vault and tools waiting for approval out of the agent's reads."
+  },
+  {
+   "id": "hook-install",
+   "kind": "hook",
+   "event": "PreToolUse",
+   "matcher": "Bash|PowerShell",
+   "mode": "install",
+   "clients": [
+    "claude-code"
+   ],
+   "tr": "Kanca: kurulum/indirme komutunda her zaman sana sorar.",
+   "en": "Hook: always asks you before an install or download command."
+  },
+  {
+   "id": "hook-recall",
+   "kind": "hook",
+   "event": "UserPromptSubmit",
+   "matcher": "",
+   "mode": "recall",
+   "clients": [
+    "claude-code"
+   ],
+   "tr": "Kanca: mesajına en yakın dersleri/kararları yerel hafızadan hatırlatır.",
+   "en": "Hook: reminds the closest lessons and decisions from local memory."
+  },
+  {
+   "id": "hook-notify",
+   "kind": "hook",
+   "event": "Notification",
+   "matcher": "",
+   "mode": "notify",
+   "clients": [
+    "claude-code"
+   ],
+   "tr": "Kanca: ajan seni beklerken masaüstü bildirimi (Windows, macOS, Linux).",
+   "en": "Hook: a desktop notification when the agent waits for you (Windows, macOS, Linux)."
+  },
+  {
+   "id": "hook-index",
+   "kind": "hook",
+   "event": "Stop",
+   "matcher": "",
+   "mode": "index",
+   "optional": "semantic",
+   "clients": [
+    "claude-code"
+   ],
+   "tr": "Kanca (anlamsal hafıza): 15 dakikada en çok bir kez, işlemci boşsa arka planda dizinler.",
+   "en": "Hook (semantic memory): background re-index at most every 15 minutes, only when the CPU is idle."
+  },
+  {
+   "id": "memory",
+   "kind": "memory",
+   "source": "memory",
+   "clients": [
+    "claude-code",
+    "codex",
+    "cursor",
+    "opencode",
+    "gemini-cli",
+    "vscode",
+    "antigravity",
+    "windsurf",
+    "hermes-agent"
+   ],
+   "tr": "Hafıza şablonları: kişi kartı, karar defteri, dersler, dizin (var olanın üstüne yazılmaz).",
+   "en": "Memory templates: person card, decision ledger, lessons, index (never over existing files)."
+  },
+  {
+   "id": "tool-check-sources",
+   "kind": "tool",
+   "source": "tools/check_sources.mjs",
+   "clients": [
+    "claude-code",
+    "codex",
+    "cursor",
+    "opencode",
+    "gemini-cli",
+    "vscode",
+    "antigravity",
+    "windsurf",
+    "hermes-agent"
+   ],
+   "tr": "Araç: araştırma raporundaki bağlantılar açılıyor mu, sayılar sayfada geçiyor mu.",
+   "en": "Tool: do report links open, do the numbers appear on the page."
+  },
+  {
+   "id": "tool-rota-memory",
+   "kind": "tool",
+   "source": "tools/rota_memory.mjs",
+   "clients": [
+    "claude-code",
+    "codex",
+    "cursor",
+    "opencode",
+    "gemini-cli",
+    "vscode",
+    "antigravity",
+    "windsurf",
+    "hermes-agent"
+   ],
+   "tr": "Araç: proje hafızası (.rota/) her ajanın kendi dosyasına derlenir; kaldığımız yer kartı oturum açılışında ve sıkıştırmadan sonra geri gelir.",
+   "en": "Tool: project memory (.rota/) compiled into each agent's own file; the where-we-left-off card comes back at session start and after compaction."
+  },
+  {
+   "id": "tool-pioneer",
+   "kind": "tool",
+   "source": "tools/pioneer.mjs",
+   "clients": [
+    "claude-code",
+    "codex",
+    "cursor",
+    "opencode",
+    "gemini-cli",
+    "vscode",
+    "antigravity",
+    "windsurf",
+    "hermes-agent"
+   ],
+   "tr": "Araç: öncü kaynak döngüsü; bir konuyu ilk ve doğru getiren kaynak bir kez takibe önerilir.",
+   "en": "Tool: pioneer loop; a source that is first and right on a topic is offered once for following."
+  },
+  {
+   "id": "tool-semantic",
+   "kind": "tool",
+   "source": "tools/semantic.mjs",
+   "optional": "semantic",
+   "clients": [
+    "claude-code",
+    "codex",
+    "cursor",
+    "opencode",
+    "gemini-cli",
+    "vscode",
+    "antigravity",
+    "windsurf",
+    "hermes-agent"
+   ],
+   "tr": "Eklenti: anlamsal hafıza (kapalı başlar; küçük yerel model, boştayken, ekran kartı sınırı). Ollama'yı sen kurarsın.",
+   "en": "Add-on: semantic memory (off by default; small local model, idle only, GPU cap). You install Ollama."
+  },
+  {
+   "id": "example-skill-visual-critique",
+   "kind": "skill",
+   "source": "examples/skills/visual-critique",
+   "optional": "examples",
+   "equivalent": [],
+   "clients": [
+    "claude-code",
+    "codex",
+    "cursor",
+    "opencode",
+    "gemini-cli",
+    "vscode",
+    "antigravity",
+    "windsurf",
+    "hermes-agent"
+   ],
+   "tr": "Örnek beceri: kör eleştiri döngüsüyle görsel/video ustalığı.",
+   "en": "Example skill: visual craft with blind critique rounds."
+  },
+  {
+   "id": "example-skill-story-and-feeling",
+   "kind": "skill",
+   "source": "examples/skills/story-and-feeling",
+   "optional": "examples",
+   "equivalent": [],
+   "clients": [
+    "claude-code",
+    "codex",
+    "cursor",
+    "opencode",
+    "gemini-cli",
+    "vscode",
+    "antigravity",
+    "windsurf",
+    "hermes-agent"
+   ],
+   "tr": "Örnek beceri: hikâye, kanca, his geçişi, ters köşe.",
+   "en": "Example skill: story, hook, turn of feeling, twist."
+  },
+  {
+   "id": "example-skill-ai-voice",
+   "kind": "skill",
+   "source": "examples/skills/ai-voice",
+   "optional": "examples",
+   "equivalent": [],
+   "clients": [
+    "claude-code",
+    "codex",
+    "cursor",
+    "opencode",
+    "gemini-cli",
+    "vscode",
+    "antigravity",
+    "windsurf",
+    "hermes-agent"
+   ],
+   "tr": "Örnek beceri: duygulu YZ seslendirme (kendi anahtarınla).",
+   "en": "Example skill: AI voice-over with feeling (your own keys)."
+  },
+  {
+   "id": "example-skill-free-tools-production",
+   "kind": "skill",
+   "source": "examples/skills/free-tools-production",
+   "optional": "examples",
+   "equivalent": [],
+   "clients": [
+    "claude-code",
+    "codex",
+    "cursor",
+    "opencode",
+    "gemini-cli",
+    "vscode",
+    "antigravity",
+    "windsurf",
+    "hermes-agent"
+   ],
+   "tr": "Örnek beceri: ücretsiz araçlarla yapım sırası.",
+   "en": "Example skill: production order with free tools."
+  },
+  {
+   "id": "example-skill-finding-to-post",
+   "kind": "skill",
+   "source": "examples/skills/finding-to-post",
+   "optional": "examples",
+   "equivalent": [],
+   "clients": [
+    "claude-code",
+    "codex",
+    "cursor",
+    "opencode",
+    "gemini-cli",
+    "vscode",
+    "antigravity",
+    "windsurf",
+    "hermes-agent"
+   ],
+   "tr": "Örnek beceri: bulguyu paylaşıma çevirme (yayını sen yaparsın).",
+   "en": "Example skill: turn a finding into a post (you publish)."
+  },
+  {
+   "id": "example-agent-content-producer",
+   "kind": "agent",
+   "source": "examples/agents/content-producer.md",
+   "optional": "examples",
+   "clients": [
+    "claude-code"
+   ],
+   "tr": "Örnek yardımcı ajan: içerik paketi (paylaşmaz).",
+   "en": "Example sub-agent: content package (never publishes)."
+  },
+  {
+   "id": "example-morning-tidy",
+   "kind": "doc",
+   "source": "examples/routines/morning-tidy.md",
+   "dest": "examples",
+   "optional": "examples",
+   "clients": [
+    "claude-code",
+    "codex",
+    "cursor",
+    "opencode",
+    "gemini-cli",
+    "vscode",
+    "antigravity",
+    "windsurf",
+    "hermes-agent"
+   ],
+   "tr": "Örnek rutin: sabah düzeni.",
+   "en": "Example routine: morning tidy."
+  },
+  {
+   "id": "example-daily-growth",
+   "kind": "doc",
+   "source": "examples/routines/daily-growth.md",
+   "dest": "examples",
+   "optional": "examples",
+   "clients": [
+    "claude-code",
+    "codex",
+    "cursor",
+    "opencode",
+    "gemini-cli",
+    "vscode",
+    "antigravity",
+    "windsurf",
+    "hermes-agent"
+   ],
+   "tr": "Örnek rutin: günlük gelişim.",
+   "en": "Example routine: daily growth."
+  },
+  {
+   "id": "example-monthly-cleanup",
+   "kind": "doc",
+   "source": "examples/routines/monthly-cleanup.md",
+   "dest": "examples",
+   "optional": "examples",
+   "clients": [
+    "claude-code",
+    "codex",
+    "cursor",
+    "opencode",
+    "gemini-cli",
+    "vscode",
+    "antigravity",
+    "windsurf",
+    "hermes-agent"
+   ],
+   "tr": "Örnek rutin: aylık temizlik önerisi.",
+   "en": "Example routine: monthly cleanup suggestions."
+  },
+  {
+   "id": "example-video-editing",
+   "kind": "doc",
+   "source": "examples/checklists/video-editing.md",
+   "dest": "examples",
+   "optional": "examples",
+   "clients": [
+    "claude-code",
+    "codex",
+    "cursor",
+    "opencode",
+    "gemini-cli",
+    "vscode",
+    "antigravity",
+    "windsurf",
+    "hermes-agent"
+   ],
+   "tr": "Örnek dolu kontrol listesi: kısa video kurgusu.",
+   "en": "Example filled checklist: short video editing."
+  },
+  {
+   "id": "example-statusline",
+   "kind": "tool",
+   "source": "examples/statusline.mjs",
+   "optional": "examples",
+   "clients": [
+    "claude-code"
+   ],
+   "tr": "Örnek durum satırı (paket durumu, haftanın dersleri).",
+   "en": "Example status line (pack state, this week's lessons)."
+  }
+ ]
+}

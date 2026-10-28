@@ -1,0 +1,9 @@
+{
+ "$schema": "../mercek.schema.json",
+ "id": "N13",
+ "surum": 1,
+ "pencere_gun": 30,
+ "ad": "takvim",
+ "notr": true,
+ "tazelik": "gun"
+}

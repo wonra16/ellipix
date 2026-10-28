@@ -1,0 +1,320 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ellipix.app/schemas/paket.v2.json",
+  "title": "Mastery pack, format 2 (packages/ustalik/<name>/paket.json)",
+  "description": "One profession pack as data: questions (the first 3 are shown), an 8-stage road map whose every step says when it is done (kabul), who does it (kim: ajan | kisi | tarif = the person makes it in an outside tool from a recipe card) and whether a model is needed, code and human gates, the root kind, the 'did it work' measure, the delivery shape and the Turkish compliance gates. Rules the schema cannot say (every stage present, gate ids known, recommended option inside the list) live in rota_shared.paket.",
+  "type": "object",
+  "required": ["bicim", "ad", "surum", "baslik", "ozet", "sektorler", "tetik", "sorular", "adimlar", "kok_turu", "olcu", "teslim"],
+  "properties": {
+    "bicim": { "const": 2 },
+    "ad": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "surum": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "baslik": { "type": "string", "pattern": "\\S" },
+    "ozet": { "type": "string", "pattern": "\\S" },
+    "sektorler": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "\\S" } },
+    "uzmanlar": { "type": "array", "items": { "$ref": "#/$defs/uzman" } },
+    "tetik": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "\\S" } },
+    "sorular": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/soru" } },
+    "adimlar": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/adim" } },
+    "kapilar": { "type": "array", "items": { "$ref": "#/$defs/kapi" } },
+    "kok_turu": { "enum": ["senaryo", "marka", "kod", "veri", "metin", "medya"] },
+    "olcu": {
+      "type": "object",
+      "required": ["ne", "ne_zaman", "kaynak"],
+      "properties": {
+        "ne": { "type": "string", "pattern": "\\S" },
+        "ne_zaman": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^[1-9][0-9]*(sa|g)$" } },
+        "kaynak": { "enum": ["api", "beyan"] }
+      }
+    },
+    "teslim": {
+      "type": "object",
+      "required": ["bicim", "gorsel_zorunlu"],
+      "properties": {
+        "bicim": { "type": "string", "pattern": "\\S" },
+        "bolumler": { "type": "array", "items": { "type": "string", "pattern": "\\S" } },
+        "gorsel_zorunlu": { "type": "boolean" }
+      }
+    },
+    "tr_kapilari": { "type": "array", "items": { "type": "string", "pattern": "\\S" } },
+    "sinav": { "type": "string" },
+    "lisans_notu": { "type": "string" },
+    "cita": { "$ref": "#/$defs/cita" },
+    "yonetmen": { "$ref": "#/$defs/yonetmen" },
+    "olcu_karti": { "$ref": "#/$defs/olcu_karti" }
+  },
+  "$defs": {
+    "yonetmen": {
+      "type": "object",
+      "description": "Optional measured director card (Tur 15 U4): what the agent asks first (girdiler), the exact settings (resolution, fps, length, colour codes, rhythm, camera, particles), the bible (characters, places, rules; keyed like the root record in pano_core.kok_harita) and the house rules every prompt is checked against by code (yasak: must not appear, zorunlu: must appear). Every prompt and take is logged next to the root (kok_harita.istem_kaydet / cekim_kaydet).",
+      "required": ["ortam", "girdiler", "ayarlar", "bible", "ev_kurallari"],
+      "additionalProperties": false,
+      "properties": {
+        "ortam": { "enum": ["video", "ses", "foto"] },
+        "girdiler": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/girdi" } },
+        "ayarlar": { "$ref": "#/$defs/ayarlar" },
+        "bible": { "$ref": "#/$defs/bible" },
+        "ev_kurallari": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/ev_kurali" } }
+      }
+    },
+    "girdi": {
+      "type": "object",
+      "required": ["id", "soru", "tur", "zorunlu"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "\\S" },
+        "soru": { "type": "string", "pattern": "\\S" },
+        "tur": { "enum": ["metin", "sayi", "secim", "dosya", "evet_hayir"] },
+        "secenekler": { "type": "array", "minItems": 2, "items": { "type": "string", "pattern": "\\S" } },
+        "zorunlu": { "type": "boolean" },
+        "neden": { "type": "string" }
+      },
+      "if": { "properties": { "tur": { "const": "secim" } } },
+      "then": { "required": ["secenekler"] }
+    },
+    "ayarlar": {
+      "type": "object",
+      "description": "Every setting is optional here; the medium (yonetmen.ortam) says which ones the card must have (rota_shared.paket.ORTAM_AYARLARI).",
+      "additionalProperties": false,
+      "properties": {
+        "cozunurluk": { "type": "string", "pattern": "^[1-9][0-9]{2,4}x[1-9][0-9]{2,4}$" },
+        "fps": { "type": "integer", "minimum": 1 },
+        "sure_sn": {
+          "type": "object",
+          "required": ["en_az", "en_cok"],
+          "additionalProperties": false,
+          "properties": { "en_az": { "type": "integer", "minimum": 1 }, "en_cok": { "type": "integer", "minimum": 1 } }
+        },
+        "renkler": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["ad", "hex"],
+            "additionalProperties": false,
+            "properties": { "ad": { "type": "string", "pattern": "\\S" }, "hex": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" }, "rol": { "type": "string" } }
+          }
+        },
+        "ritim": {
+          "type": "object",
+          "required": ["bpm", "kesim_vurus"],
+          "additionalProperties": false,
+          "properties": {
+            "bpm": { "type": "integer", "minimum": 1 },
+            "kesim_vurus": { "type": "integer", "minimum": 1 },
+            "not": { "type": "string" }
+          }
+        },
+        "kamera": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["ad", "hareket"],
+            "additionalProperties": false,
+            "properties": {
+              "ad": { "type": "string", "pattern": "\\S" },
+              "hareket": { "type": "string", "pattern": "\\S" },
+              "lens_mm": { "type": "integer", "minimum": 1 },
+              "sure_sn": { "type": "integer", "minimum": 1 }
+            }
+          }
+        },
+        "parcacik": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["ad", "adet"],
+            "additionalProperties": false,
+            "properties": {
+              "ad": { "type": "string", "pattern": "\\S" },
+              "adet": { "type": "integer", "minimum": 1 },
+              "boyut_px": { "type": "integer", "minimum": 1 },
+              "renk": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+              "not": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "bible": {
+      "type": "object",
+      "required": ["karakterler", "mekanlar", "kurallar"],
+      "additionalProperties": false,
+      "properties": {
+        "karakterler": { "type": "object", "additionalProperties": { "$ref": "#/$defs/bible_karakter" } },
+        "mekanlar": { "type": "object", "additionalProperties": { "$ref": "#/$defs/bible_mekan" } },
+        "kurallar": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "\\S" } }
+      }
+    },
+    "bible_karakter": {
+      "type": "object",
+      "description": "One bible character, keyed by id like the root record. kaynak 'kendi': our own character; 'kisinin_kendisi': the person themself, only with their consent (onay: true). Never a third party.",
+      "required": ["ad", "kaynak", "gorunus"],
+      "additionalProperties": false,
+      "properties": {
+        "ad": { "type": "string", "pattern": "\\S" },
+        "kaynak": { "enum": ["kendi", "kisinin_kendisi"] },
+        "onay": { "const": true },
+        "gorunus": { "type": "string", "pattern": "\\S" },
+        "iz": { "type": "string" },
+        "renk": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" }
+      },
+      "if": { "properties": { "kaynak": { "const": "kisinin_kendisi" } } },
+      "then": { "required": ["onay"] }
+    },
+    "bible_mekan": {
+      "type": "object",
+      "required": ["ad"],
+      "additionalProperties": false,
+      "properties": { "ad": { "type": "string", "pattern": "\\S" }, "gorunus": { "type": "string" } }
+    },
+    "ev_kurali": {
+      "type": "object",
+      "required": ["id", "kural"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "\\S" },
+        "kural": { "type": "string", "pattern": "\\S" },
+        "yasak": { "type": "array", "items": { "type": "string", "pattern": "\\S" } },
+        "zorunlu": { "type": "array", "items": { "type": "string", "pattern": "\\S" } }
+      }
+    },
+    "olcu_karti": {
+      "type": "object",
+      "description": "Optional content measure card (Tur 15 U12): what the field's best work shows in numbers, retold in our words, with its source, evidence grade and limits; karakter.onerilen asks the bible for that many own characters.",
+      "required": ["kaynak", "kanit", "bulgular", "sinirlar"],
+      "additionalProperties": false,
+      "properties": {
+        "kaynak": { "type": "string", "pattern": "\\S" },
+        "kanit": { "enum": ["A", "B", "C", "D"] },
+        "bulgular": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["id", "bulgu", "uyarlama"],
+            "additionalProperties": false,
+            "properties": { "id": { "type": "string", "pattern": "\\S" }, "bulgu": { "type": "string", "pattern": "\\S" }, "sayi": { "type": "string" }, "uyarlama": { "type": "string", "pattern": "\\S" } }
+          }
+        },
+        "karakter": {
+          "type": "object",
+          "required": ["onerilen", "kural"],
+          "additionalProperties": false,
+          "properties": { "onerilen": { "type": "integer", "minimum": 1 }, "kural": { "type": "string", "pattern": "\\S" } }
+        },
+        "aciklama_kaliplari": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["id", "ad", "kalip"],
+            "additionalProperties": false,
+            "properties": { "id": { "type": "string", "pattern": "\\S" }, "ad": { "type": "string", "pattern": "\\S" }, "kalip": { "type": "string", "pattern": "\\S" } }
+          }
+        },
+        "seri": {
+          "type": "object",
+          "required": ["ayni_kalip_adet", "karar"],
+          "additionalProperties": false,
+          "properties": { "ayni_kalip_adet": { "type": "integer", "minimum": 1 }, "karar": { "type": "string", "pattern": "\\S" } }
+        },
+        "saat": {
+          "type": "object",
+          "required": ["sabit", "deneme", "saat_dilimi"],
+          "additionalProperties": false,
+          "properties": { "sabit": { "type": "string", "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$" }, "deneme": { "type": "string", "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$" }, "saat_dilimi": { "type": "string", "pattern": "\\S" }, "not": { "type": "string" } }
+        },
+        "sinirlar": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "\\S" } }
+      }
+    },
+    "cita": {
+      "type": "object",
+      "description": "Optional quality bar board (#455 U8): where the radar looks for the field's best recent work (collected by code, #450), which measures count, how many real examples a plan needs before it can be approved (default 5) and the jury's criteria for the delivery.",
+      "required": ["kaynaklar", "olculer", "olcutler"],
+      "additionalProperties": false,
+      "properties": {
+        "kaynaklar": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/cita_kaynak" } },
+        "olculer": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "enum": ["izlenme", "begeni", "yorum", "paylasim", "kaydetme", "satis", "yildiz", "indirme", "atif"] }
+        },
+        "en_az_ornek": { "type": "integer", "minimum": 3 },
+        "tazelik_gun": { "type": "integer", "minimum": 1 },
+        "olcutler": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "\\S" } }
+      }
+    },
+    "cita_kaynak": {
+      "type": "object",
+      "required": ["tur", "sorgu"],
+      "additionalProperties": false,
+      "properties": {
+        "tur": { "enum": ["youtube_ara", "x_ara", "url"] },
+        "sorgu": { "type": "string", "pattern": "\\S" },
+        "adet": { "type": "integer", "minimum": 1 },
+        "not": { "type": "string" }
+      }
+    },
+    "uzman": {
+      "type": "object",
+      "required": ["id", "ad"],
+      "properties": {
+        "id": { "type": "string", "pattern": "\\S" },
+        "ad": { "type": "string", "pattern": "\\S" }
+      }
+    },
+    "soru": {
+      "type": "object",
+      "required": ["id", "soru", "secenekler", "onerilen", "neden"],
+      "properties": {
+        "id": { "type": "string", "pattern": "\\S" },
+        "soru": { "type": "string", "pattern": "\\S" },
+        "secenekler": { "type": "array", "minItems": 2, "items": { "type": "string", "pattern": "\\S" } },
+        "onerilen": { "type": "integer", "minimum": 0 },
+        "neden": { "type": "string", "pattern": "\\S" }
+      }
+    },
+    "adim": {
+      "type": "object",
+      "required": ["id", "asama", "ad", "kim", "model", "kabul"],
+      "properties": {
+        "id": { "type": "string", "pattern": "\\S" },
+        "asama": { "enum": ["niyet", "arastirma", "plan", "kok", "kartlar", "uretim", "kontrol", "olcum"] },
+        "ad": { "type": "string", "pattern": "\\S" },
+        "kim": { "enum": ["ajan", "kisi", "tarif"] },
+        "model": { "enum": ["gerekir", "gerekmez"] },
+        "yetenek": { "type": "array", "items": { "type": "string", "pattern": "\\S" } },
+        "kabul": { "type": "string", "pattern": "\\S" },
+        "kapilar": { "type": "array", "items": { "type": "string" } },
+        "cikti_turu": { "enum": ["gorsel", "video", "svg", "metin", "json"] },
+        "bitti_kaniti": { "$ref": "#/$defs/bitti_kaniti" }
+      }
+    },
+    "bitti_kaniti": {
+      "type": "object",
+      "description": "d5: how a step's done shows on disk, read by code (merge gate, next_action): a file pattern inside the project folder, optionally a text pattern one of those files must contain, and optionally a delivery try report (a JSON file; its gecti false counts against). Advice only: the person has the last word.",
+      "required": ["dosya"],
+      "additionalProperties": false,
+      "properties": {
+        "dosya": { "type": "string", "pattern": "\\S" },
+        "icerik": { "type": "string", "minLength": 1 },
+        "rapor": { "type": "string", "pattern": "\\S" }
+      }
+    },
+    "kapi": {
+      "type": "object",
+      "required": ["id", "ad", "tur", "aciklama"],
+      "properties": {
+        "id": { "type": "string", "pattern": "\\S" },
+        "ad": { "type": "string", "pattern": "\\S" },
+        "tur": { "enum": ["kod", "insan"] },
+        "betik": { "type": "string", "pattern": "^scripts/[^\\\\]+\\.(mjs|py)$" },
+        "aciklama": { "type": "string", "pattern": "\\S" }
+      },
+      "if": { "properties": { "tur": { "const": "kod" } } },
+      "then": { "required": ["betik"] }
+    }
+  }
+}

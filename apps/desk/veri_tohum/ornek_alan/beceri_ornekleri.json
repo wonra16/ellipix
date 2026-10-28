@@ -1,0 +1,17 @@
+{
+ "_not": "Beceri 'Dene' düğmesinin örnek metinleri (Paperclip boşluğu 6). Gerçek veri değil; deneme hiçbir kayda yazmaz.",
+ "human-touch": {
+  "ad_tr": "İnsan dokunuşu",
+  "ad_en": "Human touch",
+  "ne_tr": "Bir işte metni insan gibi yeniden yazar. Burada önce neyi değiştireceğini gösterir: yapay zekâ izlerini metnin içinde işaretler.",
+  "ne_en": "In a job it rewrites the text the way a person would. Here it shows what it would change first: it marks the AI tells inside the text.",
+  "ornek": "Günümüzde yapay zekâ, iş dünyasında önemli bir rol oynamaktadır. Bu sadece bir araç değil, aynı zamanda bir ortak. Gelin birlikte bakalım: kusursuz, hızlı ve benzersiz bir deneyim sizi bekliyor — hem de bir tık uzağınızda!"
+ },
+ "yazi-denetcisi": {
+  "ad_tr": "Yazı denetçisi",
+  "ad_en": "Writing check",
+  "ne_tr": "Teslimden önce kalıp sözleri, dolgu giriş ve kapanışları, sohbet artığını ve kaynaksız otoriteyi işaretler.",
+  "ne_en": "Before delivery, flags stock phrases, filler openers and closers, chat residue and borrowed authority.",
+  "ornek": "Sonuç olarak, uzmanlara göre bu yöntem çığır açan bir gelişmedir. Bu bağlamda katma değer büyüktür. Umarım yardımcı olur!"
+ }
+}

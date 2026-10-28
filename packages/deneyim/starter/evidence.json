@@ -1,0 +1,83 @@
+{
+ "_note": "What the first run says from our own use (#273). A claim enters only with checks against our own files; scripts/evidence_check.py runs them (roots: radar = the Radar folder, team = the team reports folder). No check, no sentence. Never a person's name, account or path in the text.",
+ "claims": [
+  {
+   "id": "radar-13-days",
+   "agents": ["all"],
+   "step": "kaynak",
+   "en": "We ran Radar on our own work for 13 days in a row: it collected 3,305 finds and scored 2,990 of them.",
+   "tr": "Radar'ı kendi işimizde 13 gün üst üste çalıştırdık: 3.305 bulgu topladı, 2.990'ını puanladı.",
+   "checks": [
+    {"glob": "radar/raporlar/2026-10-[0-3][0-9].md", "count": 13},
+    {"glob": "radar/raporlar/2026-10-[0-3][0-9].md", "pattern": "^Toplanan: (\\d+)", "total": 3305},
+    {"glob": "radar/raporlar/2026-10-[0-3][0-9].md", "pattern": "Puanlanan: (\\d+)", "total": 2990}
+   ]
+  },
+  {
+   "id": "radar-last-scan",
+   "agents": ["all"],
+   "step": "kaynak",
+   "en": "Its daily scan on 21 October scored all 665 finds; 136 scored 6 or more and made the short list.",
+   "tr": "21 Ekim'deki günlük taraması 665 bulgunun hepsini puanladı; 136'sı 6 ve üstü alıp kısa listeye girdi.",
+   "checks": [
+    {"file": "radar/raporlar/2026-10-21.md", "text": "Toplanan: 665 · Puanlanan: 665"},
+    {"file": "radar/raporlar/2026-10-21.md", "text": "6+ kart: 136"}
+   ]
+  },
+  {
+   "id": "own-folder-import",
+   "agents": ["all"],
+   "step": "kim",
+   "en": "We brought our own working folder into Ellipix: the acceptance test passed 7 of 7, with the same 25 projects and 512 knowledge items.",
+   "tr": "Kendi çalışma klasörümüzü Ellipix'e getirdik: kabul testi 7'de 7 geçti, aynı 25 proje ve 512 bilgi kaydıyla.",
+   "checks": [
+    {"file": "team/WS-7.md", "text": "**7/7 geçti**"},
+    {"file": "team/WS-7.md", "text": "25 proje"},
+    {"file": "team/WS-7.md", "text": "512 Bilgi Merkezi kaydı"}
+   ]
+  },
+  {
+   "id": "claude-connect",
+   "agents": ["claude"],
+   "step": "kim",
+   "en": "We ran the full connect for Claude Code on a clean test profile: it set up the link and the experience pack first, and one undo command took the pack back out.",
+   "tr": "Claude Code için bağlantıyı temiz bir deneme profilinde baştan sona çalıştırdık: önce bağlantıyı, sonra deneyim paketini kurdu; tek geri alma komutu paketi kaldırdı.",
+   "checks": [
+    {"file": "team/WS-8.md", "text": "connect --local --client claude --lang tr --yes"},
+    {"file": "team/WS-8.md", "text": "`--uninstall-pack` paketi geri aldı"}
+   ]
+  },
+  {
+   "id": "codex-paths",
+   "agents": ["codex"],
+   "step": "kim",
+   "en": "We checked where Codex keeps skills and settings against Codex's own documentation. We have not tried it in a real Codex app yet, so tell us what you see.",
+   "tr": "Codex'in becerileri ve ayarları nerede tuttuğunu Codex'in kendi belgelerinden doğruladık. Gerçek Codex uygulamasında henüz denemedik; gördüğünü bize yaz.",
+   "checks": [
+    {"file": "team/WS-8.md", "text": "Codex `~/.agents/skills`"},
+    {"file": "team/WS-8.md", "text": "Codex ve Cursor gerçek istemcide **denenmedi**"}
+   ]
+  },
+  {
+   "id": "cursor-paths",
+   "agents": ["cursor"],
+   "step": "kim",
+   "en": "We checked where Cursor keeps skills and rules against Cursor's own documentation. We have not tried it in a real Cursor app yet, so tell us what you see.",
+   "tr": "Cursor'ın becerileri ve kuralları nerede tuttuğunu Cursor'ın kendi belgelerinden doğruladık. Gerçek Cursor uygulamasında henüz denemedik; gördüğünü bize yaz.",
+   "checks": [
+    {"file": "team/WS-8.md", "text": "Cursor `~/.agents/skills` + `.cursor/rules` + AGENTS.md"},
+    {"file": "team/WS-8.md", "text": "Codex ve Cursor gerçek istemcide **denenmedi**"}
+   ]
+  },
+  {
+   "id": "local-ollama",
+   "agents": ["local"],
+   "step": "kim",
+   "en": "We connected a real local Ollama in Settings › Agents: the connection test answered in 4.6 seconds and cost nothing.",
+   "tr": "Ayarlar › Ajanlar'da gerçek bir yerel Ollama bağladık: bağlantı testi 4,6 saniyede cevap verdi, hiçbir ücret çıkmadı.",
+   "checks": [
+    {"file": "team/WS-2.md", "text": "Gerçek Ollama ile \"Bağlantıyı test et\" 200 döndü (4,6 sn, ücretsiz)"}
+   ]
+  }
+ ]
+}

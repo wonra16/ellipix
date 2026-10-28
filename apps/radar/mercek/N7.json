@@ -1,0 +1,32 @@
+{
+ "$schema": "../mercek.schema.json",
+ "id": "N7",
+ "surum": 1,
+ "ad": "dogrulama",
+ "weights": {
+  "alaka": 0.35,
+  "kanit": 0.45,
+  "tazelik": 0.1,
+  "uygulanabilirlik": 0.05,
+  "firsat": 0.05
+ },
+ "primary_plus": [
+  "gov",
+  "gov.tr",
+  "europa.eu",
+  "who.int",
+  "un.org"
+ ],
+ "tazelik": "iddia",
+ "iskelet": [
+  "karar",
+  "kanit",
+  "kaynaklar"
+ ],
+ "bicim": "liste",
+ "kaynaklar": [
+  "haber",
+  "openalex",
+  "hn"
+ ]
+}

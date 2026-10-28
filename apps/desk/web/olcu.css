@@ -1,0 +1,115 @@
+/* Ellipix · ÖLÇÜ: the one tokens file (Tur 23, marka/tasarim-denetim REFERANS.md + yön (a) "Sakin tam genişlik").
+   Every screen reads its sizes, radii and colours from here; a component never invents its own number.
+   Loaded last (after ortak.css, sade.css, and in the canvas room after tuval.css), so these values win.
+   - 8 type sizes app-wide: 11 (keys only) · 12 · 13 · 14 · 16 · 20 · 26 · 40
+   - 3 button shapes: main (ink, filled) · second (outlined) · text (no box); a chip is a choice, not an action
+   - 4 radii: 4 · 7 · 10 · 14
+   - colours: ink + amber; amber square = the agent's work, round ink dot = your approval; no teal accent
+   - depth and motion only in four moments (UC-BOYUT.md), all inside prefers-reduced-motion: no-preference
+   scripts/design_audit.mjs (the design gate) measures that the screens keep to this. */
+
+:root, :root[data-tema="gunduz"]{
+  /* type scale */
+  --t-1:11px; --t-2:12px; --t-3:13px; --t-4:14px; --t-5:16px; --t-6:20px; --t-7:26px; --t-8:40px;
+  /* radii */
+  --r-1:4px; --r-2:7px; --r-3:10px; --r-4:14px;
+  /* colours (yön a) */
+  --zemin:#FBFAF7; --zemin-k:#F6F4EF; --yan:#F3F1EC; --yuzey:#FFFFFF; --secili:#E9E6DF;
+  --yazi:#0E1418; --yazi2:#33404A; --soluk:#56626C; --cizgi-a:#E4E0D8; --cizgi-b:#D3CEC4;
+  --amber:#F2A33C; --amber-hale:rgba(242,163,60,.18); --amber-yazi:#8F5304;
+  --onay:#0E1418; --onay-ustu:#FFFFFF; --yesil:#2F9E6B; --yesil-yazi:#1F7A50;
+  --birincil:#0E1418; --birincil-ustu:#FFFFFF;
+  --kart-golge:0 1px 2px rgba(14,20,24,.05); --golge-k:0 1px 3px rgba(14,20,24,.06); --golge-b:0 24px 60px rgba(14,20,24,.18);
+  --perde-renk:rgba(14,20,24,.28);
+  /* families */
+  --baslik-font:"Quicksand",system-ui,sans-serif; --govde-font:"Nunito",system-ui,sans-serif; --mono-font:"DM Mono",ui-monospace,monospace;
+  /* widths (BILGI-MIMARISI.md › Genişlik kuralı) */
+  --ray-g:248px; --asistan-g:336px; --okuma-g:720px; --kenar-g:32px;
+}
+@media (min-width:1800px){:root{--asistan-g:390px}}
+:root[data-tema="gece"]{
+  /* yön (c) colours, kept for the later "Koyu" theme and the delivery strip */
+  --zemin:#0E1418; --zemin-k:#111A20; --yan:#0B1014; --yuzey:#141D24; --secili:#1C2730;
+  --yazi:#EAF1F4; --yazi2:#C3D0D7; --soluk:#93A6B2; --cizgi-a:#26343E; --cizgi-b:#3A4B57;
+  --amber:#F2A33C; --amber-hale:rgba(242,163,60,.22); --amber-yazi:#F2A33C;
+  --onay:#EAF1F4; --onay-ustu:#0E1418; --yesil:#57C48F; --yesil-yazi:#7FD8AB;
+  --birincil:#EAF1F4; --birincil-ustu:#0E1418;
+  --kart-golge:none; --golge-k:none; --golge-b:0 30px 80px rgba(0,0,0,.55); --perde-renk:rgba(5,8,10,.62);
+}
+
+/* ---- the older token names read the new values (one source; nothing else sets a colour or a size) ---- */
+:root, :root[data-tema], :root[data-tema][data-vurgu]{
+  --lac:var(--zemin); --lac2:var(--yan); --lac3:var(--secili); --lac4:var(--cizgi-b);
+  --kemik:var(--yazi); --kemik2:var(--yazi2); --gri:var(--soluk); --gri2:var(--soluk);
+  --cizgi:var(--cizgi-a); --cizgi2:var(--cizgi-b); --ust-bg:var(--zemin);
+  --murekkep:var(--birincil); --murekkep-ustu:var(--birincil-ustu); --murekkep2:var(--yazi2);
+  --okuma-yazi:var(--yazi2); --okuma-baslik:var(--yazi); --okuma-bag:var(--yazi);
+  /* no teal: the accent is ink; amber is only the agent's work */
+  --vurgu:var(--yazi); --vurgu-yazi:var(--yazi); --vurgu-dolgu:var(--birincil); --vurgu-ustu:var(--birincil-ustu);
+  --vurgu-ince:color-mix(in srgb,var(--yazi) 7%,transparent);
+  --an:var(--amber); --nefes:var(--amber-yazi); --kanit:var(--yesil-yazi); --kanit-z:color-mix(in srgb,var(--yesil) 12%,var(--yuzey));
+  --k-asistan:var(--amber);
+  --golge:var(--golge-k);
+  --yuvarlak:var(--r-3); --yuvarlak-k:var(--r-2); --hap:999px;
+  --baslik-font:"Quicksand",system-ui,sans-serif; --baslik:var(--baslik-font); --baslik-agirlik:700;
+  --govde:var(--govde-font); --okuma:var(--govde-font); --mono:var(--mono-font);
+  --ray:var(--ray-g);
+  --kap-liste:none; --kap-form:640px;  /* a window or box keeps 640; the Settings column itself is full width (kabuk.css) */ --kap-okuma:var(--okuma-g);
+  --y-sayfa:var(--t-7); --y-bolum:var(--t-6); --y-kart:var(--t-5); --y-govde:var(--t-4); --y-kucuk:var(--t-3); --y-etiket:var(--t-2);
+  --gecis:background-color 80ms ease,color 80ms ease,border-color 80ms ease;
+}
+
+/* ---- type ---- */
+html,body{background:var(--zemin);color:var(--yazi);font:400 var(--t-4)/1.5 var(--govde-font);-webkit-font-smoothing:antialiased}
+.icerik,.ray,.cekmece,.ekle-pen{font-size:var(--t-4)}
+h1,.b-sayfa,.b-dev,.bolum-bas h1,.b-karar,.karar-bas .b-karar{font-family:var(--baslik-font)!important;font-weight:700!important;letter-spacing:-.01em!important}
+.b-sayfa,.bolum-bas h1,.b-karar,.karar-bas .b-karar{font-size:var(--t-7)!important}
+.b-orta,.icerik h2,.blok-bas h2,.panel h2{font-family:var(--baslik-font);font-weight:700}
+.icerik .b-orta,.icerik h2,.blok-bas h2,.ay-ic h2{font-size:var(--t-5)!important}
+.icerik h3,.kart h3,.b-kucuk{font-size:var(--t-4)}
+.icerik .soluk,.icerik small,.satir .alt,.etiket,.cip,.cip.kucuk,.dug.kucuk,.metin-dug,.rz,.kim{font-size:var(--t-3)}
+.bolum-bas .neden,.sayfa-bas .neden{font-size:var(--t-4);color:var(--soluk);max-width:none}
+kbd,.kisa-rozet{font:500 var(--t-1)/1 var(--mono-font)!important}
+.mono,.sayi{font-family:var(--mono-font)}
+
+/* ---- the three button shapes ---- */
+.dug,.dug.kucuk{border-radius:var(--r-2)!important;font-family:var(--govde-font);font-weight:700;background:var(--birincil);color:var(--birincil-ustu);outline:0;border:1px solid var(--birincil)}
+.dug{font-size:var(--t-4);padding:8px 14px}
+.dug.kucuk{font-size:var(--t-3);padding:6px 12px}
+.dug:hover{background:var(--yazi2);border-color:var(--yazi2)}
+.dug.ikinci,.dug.yesil,.dug[aria-pressed="true"],.bl-ajanlar .dug.kucuk[data-abac]:not([data-abonar]){background:transparent;color:var(--yazi);border:1px solid var(--cizgi-b);outline:0;box-shadow:none}
+.dug.ikinci:hover,.dug.yesil:hover{background:var(--secili);border-color:var(--cizgi-b)}
+.dug.tehlike{background:var(--yuzey);color:var(--kir2,#B42318);border:1px solid currentColor}
+.metin-dug{border-radius:var(--r-2)!important;background:transparent;color:var(--yazi2);font-weight:600}
+.metin-dug:hover{background:var(--secili);color:var(--yazi)}
+.cip,.secenek-dug{border-radius:999px;border:1px solid var(--cizgi-b);background:var(--yuzey);color:var(--yazi2);font-weight:600}
+.cip.on,.cip[aria-pressed="true"],.cip[aria-selected="true"]{background:var(--yazi);color:var(--zemin);border-color:var(--yazi)}
+#ck-gonder,.ekle-pen #ekle-kaydet{background:var(--birincil);color:var(--birincil-ustu);box-shadow:none!important}
+:focus-visible:not(.excalidraw *){outline:2px solid var(--yazi)!important;outline-offset:2px}
+
+/* ---- radii: cards 10, windows 14, fields 7 ---- */
+.panel,.kart,.satir,.not-kutu,.acil-kart,.karar-liste,.liste,.ayar-liste,.sohbet-kart,.makbuz,.hu-satir,.bos,.calisma-bos,.izgara .kart,[data-rota="canli-adimlar"]{border-radius:var(--r-3)}
+.pencere .kutu,.ekle-pen .kutu,.ekle-pen.genis-pen .kutu,.kpalet,.profil-menu,.sekme-daha-ic,.hu-kart .kutu{border-radius:var(--r-4)}
+input:not([type=checkbox]):not([type=radio]):not([type=file]):not(.excalidraw *),select:not(.excalidraw *),textarea:not(.excalidraw *),.ray .ara{border-radius:var(--r-2)!important}
+.panel,.kart,.izgara .kart{background:var(--yuzey);border:1px solid var(--cizgi-a);box-shadow:var(--kart-golge)}
+
+/* ---- the brand marks: amber square = agent's work, round dot = your approval (also inside the canvas room, whose reset outranks plain classes) ---- */
+:is(#tvk#tvk,body) .kare-i{display:inline-block;width:9px;height:9px;background:var(--amber);flex:none}
+:is(#tvk#tvk,body) .nokta-i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--onay);flex:none}
+:is(#tvk#tvk,body) .bos-nokta-i{display:inline-block;width:9px;height:9px;border-radius:50%;border:1.5px solid var(--soluk);flex:none}
+:is(#tvk#tvk,body) .yesil-i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--yesil);flex:none}
+.durum-nokta.calisiyor{background:var(--amber);border-radius:0}
+.durum-nokta.bekliyor{background:var(--onay)}
+
+/* ---- width rule: work screens use the full width; a reading column only for long prose ---- */
+:root{--kenar:var(--kenar-g)}
+.icerik{max-width:none!important;margin-inline:0;padding-inline:var(--kenar)}
+.okuma,.md,.okuyucu .md{max-width:var(--okuma-g)}
+.ayar-sayfa .ay-ic,.ay-ic.ay-gomulu{max-width:none!important}
+
+/* ---- motion: a hover colour (80 ms), a window fades in (120 ms); nothing else moves unless the person allows it ---- */
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html.hareket-az *,html.hareket-az *::before,html.hareket-az *::after{animation:none!important;transition:none!important}
+
+/* METIN.md rule 7: capitals only in abbreviations (the old mono capital labels read as shouting) */
+*:not(kbd){text-transform:none!important}

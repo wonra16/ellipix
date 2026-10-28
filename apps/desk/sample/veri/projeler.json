@@ -1,0 +1,466 @@
+[
+ {
+  "id": "p-gelen",
+  "ad": "Gelen kutusu",
+  "ozel": "gelen",
+  "amac": "Hiçbir projeye oturmayan işler ve sorular önce buraya düşer.",
+  "his": "",
+  "durum": "yapiliyor",
+  "asama": 1,
+  "baslangic": "2026-10-01",
+  "olcut": "",
+  "raporlar": [],
+  "depo": [],
+  "sonuc": "",
+  "sonuc_notu": "",
+  "sonuc_tarih": "",
+  "notlar": [],
+  "adimlar": [
+   {
+    "id": "a1760900000001",
+    "metin": "Selin'in ilettiği yeni müşteri e-postası: pastane zinciri için 4 haftalık Reels paketi soruyorlar. Fiyat teklifi hazırlansın mı?",
+    "kim": "sen",
+    "yapildi": false,
+    "olusturma": "2026-10-20T10:12:00",
+    "secenekler": [
+     "Evet, teklif hazırla",
+     "Önce kısa görüşme ayarla",
+     "Bu ay yoğunuz, sonra"
+    ],
+    "rehber": {
+     "nasil": [
+      "E-postayı Bilgi > Kaynaklar > \"Pastane zinciri talebi\" kartında oku",
+      "Aşağıdaki seçeneklerden birini seç ya da kendi cevabını yaz"
+     ],
+     "cikti": "Teklif taslağı ya da görüşme önerisi hazırlanır",
+     "sure": "2 dk",
+     "zorluk": "Bütçe belli değilse \"önce görüşme\" seç",
+     "yer": "-"
+    }
+   }
+  ]
+ },
+ {
+  "id": "p-kafe-pera",
+  "ad": "Kafe Pera · 3 Reels'lik lansman serisi",
+  "amac": "Yeni açılan kafenin ilk ayında 3 kısa video: mekân, imza tatlı, barista. Hedef: kafenin hesabında 3 videoda toplam 150 bin izlenme.",
+  "his": "Sıcak, davetkâr; \"bu hafta sonu gitmeliyim\" hissi",
+  "durum": "yapiliyor",
+  "asama": 6,
+  "baslangic": "2026-10-08",
+  "olcut": "3 videoda toplam 150 bin izlenme, 400+ kayıt",
+  "raporlar": [
+   "2026-10-21.md",
+   "rakip-kafe-hesaplari-KARAR.md"
+  ],
+  "depo": [
+   "Reels ilk 2 saniye kanca kalıpları"
+  ],
+  "sonuc": "",
+  "sonuc_notu": "",
+  "sonuc_tarih": "",
+  "kaynak": "sen",
+  "oncelik": "acil",
+  "notlar": [
+   {
+    "tarih": "2026-10-20T18:40:00",
+    "yazan": "claude",
+    "metin": "1. video (mekân turu) kurgusu bitti; 14 sn, ilk 2 saniyede kapı açılış sesi + fincan yakın plan. Onay kartı açtım.",
+    "ekler": [],
+    "okundu": false
+   },
+   {
+    "tarih": "2026-10-19T09:05:00",
+    "yazan": "sen",
+    "metin": "Müşteri müzikte telifsiz ama \"jazzy\" bir şey istiyor.",
+    "ekler": [],
+    "okundu": true
+   }
+  ],
+  "adimlar": [
+   {
+    "id": "a1",
+    "metin": "Brif: mekân, imza tatlı, barista; her video 12-15 sn, 9:16",
+    "kim": "claude",
+    "yapildi": true,
+    "tarih": "2026-10-08"
+   },
+   {
+    "id": "a2",
+    "metin": "Rakip kafe hesaplarında son 30 günün en çok kaydedilen 20 Reels'i (rapor)",
+    "kim": "claude",
+    "yapildi": true,
+    "tarih": "2026-10-09"
+   },
+   {
+    "id": "a3",
+    "metin": "KARAR: Seri kancası hangisi olsun?",
+    "kim": "sen",
+    "yapildi": true,
+    "tarih": "2026-10-10",
+    "secenekler": [
+     "Kapı açılışı + ses",
+     "Tatlı kesim anı (yakın plan)",
+     "Barista \"sıradaki!\" diyor"
+    ],
+    "cevap": "Kapı açılışı + ses",
+    "cevap_tarih": "2026-10-10T11:20:00"
+   },
+   {
+    "id": "a4",
+    "metin": "Çekim listesi ve günü: Salı 09:00, gün ışığı",
+    "kim": "claude",
+    "yapildi": true,
+    "tarih": "2026-10-11"
+   },
+   {
+    "id": "a5",
+    "metin": "Çekim (Ece + Mert, 2 saat)",
+    "kim": "sen",
+    "yapildi": true,
+    "tarih": "2026-10-14"
+   },
+   {
+    "id": "a6",
+    "metin": "1. video kurgusu (mekân turu, 14 sn)",
+    "kim": "claude",
+    "yapildi": true,
+    "tarih": "2026-10-20"
+   },
+   {
+    "id": "a1760990000006",
+    "metin": "Telifsiz \"jazzy\" müzikten 3 aday seç, müşteriye sor",
+    "kim": "sen",
+    "yapildi": false,
+    "olusturma": "2026-10-20T19:00:00",
+    "sure": "10 dk",
+    "rehber": {
+     "nasil": [
+      "Bilgi > Kaynaklar > \"Telifsiz müzik kütüphaneleri\" kartını aç",
+      "Her kütüphanede \"jazz cafe\" ara, 3 parça dinle",
+      "Beğendiğin 3 parçanın linkini bu adıma not yaz"
+     ],
+     "cikti": "3 müzik adayı müşteriye gider",
+     "sure": "10 dk",
+     "zorluk": "Hepsi benzer gelirse tempoya göre seç: biri yavaş, biri orta, biri hızlı",
+     "yer": "-"
+    }
+   },
+   {
+    "id": "a1760990000007",
+    "metin": "2. video kurgusu (imza tatlı, 12 sn)",
+    "kim": "claude",
+    "yapildi": false,
+    "olusturma": "2026-10-21T08:00:00"
+   },
+   {
+    "id": "a1760990000008",
+    "metin": "3. video kurgusu (barista)",
+    "kim": "claude",
+    "yapildi": false,
+    "olusturma": "2026-10-21T08:00:00"
+   },
+   {
+    "id": "a1760990000009",
+    "metin": "Yayın takvimi ve açıklama metinleri (müşteri paylaşır)",
+    "kim": "claude",
+    "yapildi": false,
+    "olusturma": "2026-10-21T08:00:00"
+   }
+  ]
+ },
+ {
+  "id": "p-kapadokya",
+  "ad": "Kapadokya vlogu + 3 Shorts",
+  "amac": "Balon sabahı, yeraltı şehri, çömlek atölyesi. Uzun video kanal büyütür, Shorts yeni izleyici getirir.",
+  "his": "Sakin hayranlık; izleyici kendini sabah 5'te balon sepetinde hissetsin",
+  "durum": "yapiliyor",
+  "asama": 5,
+  "baslangic": "2026-10-02",
+  "olcut": "Uzun videoda %45+ ortalama izlenme süresi; Shorts'tan 300+ yeni abone",
+  "raporlar": [
+   "derin-2026-10-18-seyahat-vlog-yapisi.md"
+  ],
+  "depo": [
+   "Seyahat vlogu açılış yapısı (ilk 30 sn)",
+   "DaVinci Resolve ücretsiz renk akışı"
+  ],
+  "sonuc": "",
+  "sonuc_notu": "",
+  "sonuc_tarih": "",
+  "notlar": [
+   {
+    "tarih": "2026-10-18T16:00:00",
+    "yazan": "claude",
+    "metin": "Ham görüntüden 41 dakikalık seçki çıktı. Açılış için 3 seçenek hazırladım (onay kartında).",
+    "ekler": [],
+    "okundu": true
+   }
+  ],
+  "adimlar": [
+   {
+    "id": "a1",
+    "metin": "Seyahat vlogu yapısı araştırması (açılış, bölüm geçişleri, kapanış)",
+    "kim": "claude",
+    "yapildi": true,
+    "tarih": "2026-10-03"
+   },
+   {
+    "id": "a2",
+    "metin": "Çekim planı ve ekipman listesi",
+    "kim": "claude",
+    "yapildi": true,
+    "tarih": "2026-10-04"
+   },
+   {
+    "id": "a3",
+    "metin": "Çekim (3 gün)",
+    "kim": "sen",
+    "yapildi": true,
+    "tarih": "2026-10-12"
+   },
+   {
+    "id": "a4",
+    "metin": "Ham görüntü seçkisi (41 dk)",
+    "kim": "claude",
+    "yapildi": true,
+    "tarih": "2026-10-18"
+   },
+   {
+    "id": "a1760800000005",
+    "metin": "KARAR: Uzun videonun açılışı hangisi olsun?",
+    "kim": "sen",
+    "yapildi": false,
+    "olusturma": "2026-10-18T16:05:00",
+    "secenekler": [
+     "Balon kalkışı, sessiz 5 sn",
+     "Yeraltı şehrinde el feneri",
+     "Çömlek çarkı yakın plan + ses"
+    ],
+    "rehber": {
+     "nasil": [
+      "Projeler > Kapadokya > onay kartındaki 3 açılış metnini oku",
+      "Birini seç ya da kendi fikrini yaz"
+     ],
+     "cikti": "Seçtiğin açılışla kaba kurgu başlar",
+     "sure": "3 dk",
+     "zorluk": "Kararsızsan \"Balon\" seç: izleyicinin beklediği an",
+     "yer": "-"
+    }
+   },
+   {
+    "id": "a1760800000006",
+    "metin": "Kaba kurgu v1 (8 dk)",
+    "kim": "claude",
+    "yapildi": false,
+    "olusturma": "2026-10-18T16:05:00"
+   },
+   {
+    "id": "a1760800000007",
+    "metin": "Renk ve ses (DaVinci, ücretsiz sürüm)",
+    "kim": "claude",
+    "yapildi": false,
+    "olusturma": "2026-10-18T16:05:00"
+   },
+   {
+    "id": "a1760800000008",
+    "metin": "3 Shorts kesimi (balon, yeraltı, çömlek)",
+    "kim": "claude",
+    "yapildi": false,
+    "olusturma": "2026-10-18T16:05:00"
+   }
+  ]
+ },
+ {
+  "id": "p-tek-tava",
+  "ad": "Haftalık \"Tek tava tarif\" serisi",
+  "amac": "Her pazartesi 30 sn'lik tek tavada tarif. Sabit kalıp: malzeme düşer, tava cızırdar, son tabak.",
+  "his": "Kolaylık ve iştah: \"bunu bu akşam yaparım\"",
+  "durum": "yapiliyor",
+  "asama": 4,
+  "baslangic": "2026-10-13",
+  "olcut": "4 bölümde ortalama 50 bin izlenme, kayıt oranı %2+",
+  "raporlar": [],
+  "depo": [
+   "Yemek videosu ses tasarımı (ASMR cızırtı)"
+  ],
+  "sonuc": "",
+  "sonuc_notu": "",
+  "sonuc_tarih": "",
+  "notlar": [],
+  "adimlar": [
+   {
+    "id": "a1",
+    "metin": "Seri kalıbı: 3 sahne + son tabak, 30 sn",
+    "kim": "claude",
+    "yapildi": true,
+    "tarih": "2026-10-13"
+   },
+   {
+    "id": "a2",
+    "metin": "İlk 4 tarifin listesi",
+    "kim": "claude",
+    "yapildi": true,
+    "tarih": "2026-10-14"
+   },
+   {
+    "id": "a1760700000003",
+    "metin": "Tarif listesini onayla ya da değiştir",
+    "kim": "sen",
+    "yapildi": false,
+    "olusturma": "2026-10-14T12:00:00",
+    "rehber": {
+     "nasil": [
+      "Projeler > Tek tava > notlardaki 4 tarifi oku",
+      "Değiştirmek istediğini bu adıma not yaz, yoksa \"Yaptım\" de"
+     ],
+     "cikti": "Çekim listesi kesinleşir",
+     "sure": "5 dk",
+     "zorluk": "Malzemesi pahalı tarif varsa daha ucuz bir tarifle değiştir",
+     "yer": "-"
+    }
+   },
+   {
+    "id": "a1760700000004",
+    "metin": "Bölüm 1 çekimi: menemen",
+    "kim": "sen",
+    "yapildi": false,
+    "olusturma": "2026-10-14T12:00:00"
+   },
+   {
+    "id": "a1760700000005",
+    "metin": "Bölüm 1 kurgu + altyazı",
+    "kim": "claude",
+    "yapildi": false,
+    "olusturma": "2026-10-14T12:00:00"
+   }
+  ]
+ },
+ {
+  "id": "p-sablon",
+  "ad": "Altyazı şablon paketi (satış denemesi)",
+  "amac": "10 hareketli altyazı şablonu; ücretsiz kurgu programlarında çalışır. Küçük bir dijital ürün olarak satış denemesi.",
+  "his": "Pratiklik: \"tek tıkla profesyonel görünüm\"",
+  "durum": "sonuc_bekleniyor",
+  "asama": 9,
+  "baslangic": "2026-09-28",
+  "olcut": "30 günde 40 satış",
+  "raporlar": [],
+  "depo": [],
+  "sonuc": "",
+  "sonuc_notu": "",
+  "sonuc_tarih": "",
+  "notlar": [
+   {
+    "tarih": "2026-10-17T10:00:00",
+    "yazan": "claude",
+    "metin": "Satış sayfası yayında (Ece paylaştı). 7 günde 11 satış. 30. günde ölçüp sonuç yazacağım.",
+    "ekler": [],
+    "okundu": true
+   }
+  ],
+  "adimlar": [
+   {
+    "id": "a1",
+    "metin": "10 şablon tasarımı",
+    "kim": "claude",
+    "yapildi": true,
+    "tarih": "2026-10-02"
+   },
+   {
+    "id": "a2",
+    "metin": "Satış sayfası metni ve görselleri",
+    "kim": "claude",
+    "yapildi": true,
+    "tarih": "2026-10-06"
+   },
+   {
+    "id": "a3",
+    "metin": "Satış sayfasını yayınla (sen yaparsın)",
+    "kim": "sen",
+    "yapildi": true,
+    "tarih": "2026-10-10"
+   }
+  ]
+ },
+ {
+  "id": "p-site",
+  "ad": "Mavi Kare web sitesi yenileme",
+  "amac": "Ajansın sitesine iş örnekleri ve fiyat sayfası. Selin'in müşteriye link atabileceği tek sayfa.",
+  "his": "Güven: \"bunlar işini biliyor\"",
+  "durum": "fikir",
+  "asama": 1,
+  "baslangic": "2026-10-19",
+  "olcut": "",
+  "raporlar": [],
+  "depo": [],
+  "adimlar": [],
+  "sonuc": "",
+  "sonuc_notu": "",
+  "sonuc_tarih": "",
+  "notlar": [],
+  "kaynak": "sen"
+ },
+ {
+  "id": "p-podcast",
+  "ad": "İçerik üreticileri ekonomisi podcast denemesi",
+  "amac": "Ayda 2 bölüm, üreticilerle sohbet.",
+  "his": "Samimi",
+  "durum": "durduruldu",
+  "asama": 2,
+  "baslangic": "2026-09-20",
+  "olcut": "",
+  "raporlar": [],
+  "depo": [],
+  "sonuc": "",
+  "sonuc_notu": "",
+  "sonuc_tarih": "",
+  "notlar": [],
+  "durdurma": {
+   "tarih": "2026-10-05T10:00:00",
+   "neden": "Kafe Pera ve Kapadokya bitene kadar zaman yok",
+   "yazan": "sen",
+   "onceki_durum": "yapiliyor"
+  },
+  "adimlar": [
+   {
+    "id": "a1",
+    "metin": "Konuk listesi (10 kişi)",
+    "kim": "claude",
+    "yapildi": true,
+    "tarih": "2026-09-22"
+   },
+   {
+    "id": "a2",
+    "metin": "Mikrofon kararı",
+    "kim": "sen",
+    "yapildi": false
+   }
+  ]
+ },
+ {
+  "id": "p-ramazan",
+  "ad": "Ramazan sofrası kampanyası (bitti)",
+  "amac": "Market zinciri için 6 video.",
+  "his": "Bereket",
+  "durum": "tuttu",
+  "asama": 10,
+  "baslangic": "2026-03-01",
+  "olcut": "6 videoda 1 milyon izlenme",
+  "raporlar": [],
+  "depo": [],
+  "sonuc": "tuttu",
+  "sonuc_notu": "1,4 milyon izlenme; müşteri yeniledi.",
+  "sonuc_tarih": "2026-04-15",
+  "notlar": [],
+  "adimlar": [
+   {
+    "id": "a1",
+    "metin": "6 video teslim",
+    "kim": "claude",
+    "yapildi": true,
+    "tarih": "2026-04-01"
+   }
+  ]
+ }
+]

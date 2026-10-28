@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "_note": "Public, account-free starting sources for a new user's Radar. Proposal for the Radar profile owner to verify and adopt; every source must be reachable without login and without bypassing bot protection.",
+  "sources": [
+    {"id": "hn-front", "name": "Hacker News", "kind": "rss", "url": "https://news.ycombinator.com/rss", "topics": ["tools", "ai"], "lang": "en"},
+    {"id": "gh-trending", "name": "GitHub Trending", "kind": "web", "url": "https://github.com/trending", "topics": ["tools", "code"], "lang": "en"},
+    {"id": "hf-papers", "name": "Hugging Face Daily Papers", "kind": "web", "url": "https://huggingface.co/papers", "topics": ["ai", "models"], "lang": "en"},
+    {"id": "arxiv-cs-ai", "name": "arXiv cs.AI", "kind": "rss", "url": "https://export.arxiv.org/rss/cs.AI", "topics": ["ai", "research"], "lang": "en"},
+    {"id": "producthunt", "name": "Product Hunt", "kind": "rss", "url": "https://www.producthunt.com/feed", "topics": ["products"], "lang": "en"},
+    {"id": "reddit-localllama", "name": "r/LocalLLaMA", "kind": "rss", "url": "https://www.reddit.com/r/LocalLLaMA/.rss", "topics": ["ai", "local-models"], "lang": "en"},
+    {"id": "qiita-popular", "name": "Qiita popular", "kind": "rss", "url": "https://qiita.com/popular-items/feed", "topics": ["tools", "code"], "lang": "ja"},
+    {"id": "zenn", "name": "Zenn", "kind": "rss", "url": "https://zenn.dev/feed", "topics": ["tools", "code"], "lang": "ja"}
+  ]
+}

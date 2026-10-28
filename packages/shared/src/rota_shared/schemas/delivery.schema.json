@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ellipix.app/schemas/radar-delivery.v1.json",
+  "title": "Radar delivery (RADAR-UCTAN-UCA §1.4, §9.6, §9.9)",
+  "description": "One delivery: the output contract, a status and the items. 'cabuk' items need only bulgu and guven; standart and derin need the full item; sonraki_adim is required only when the intent is actionable. A delivery that is not 'hazir' says why: yok (looked, nothing worth it), erisilemedi (with the paths tried) or bitmedi.",
+  "type": "object",
+  "required": ["sozlesme", "durum", "eylemli", "maddeler"],
+  "additionalProperties": false,
+  "properties": {
+    "sozlesme": { "$ref": "#/$defs/contract" },
+    "durum": { "enum": ["hazir", "yok", "erisilemedi", "bitmedi"] },
+    "eylemli": { "type": "boolean", "description": "The intent asks for action (build, apply, try); learning and inspiration do not." },
+    "tried_paths": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "maddeler": { "type": "array", "items": { "$ref": "#/$defs/item" } }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "durum": { "const": "erisilemedi" } } },
+      "then": { "required": ["tried_paths"], "properties": { "tried_paths": { "minItems": 1 } } }
+    },
+    {
+      "if": { "properties": { "durum": { "const": "hazir" } } },
+      "then": { "properties": { "maddeler": { "minItems": 1 } } }
+    },
+    {
+      "if": { "properties": { "sozlesme": { "properties": { "derinlik": { "enum": ["standart", "derin"] } } } } },
+      "then": {
+        "properties": {
+          "maddeler": {
+            "items": { "required": ["sana_ne_demek", "neden", "yenilik", "as_of", "kaynaklar"], "properties": { "kaynaklar": { "minItems": 1 } } }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": { "eylemli": { "const": true }, "sozlesme": { "properties": { "derinlik": { "enum": ["standart", "derin"] } } } }
+      },
+      "then": { "properties": { "maddeler": { "items": { "required": ["sonraki_adim"] } } } }
+    }
+  ],
+  "$defs": {
+    "contract": {
+      "type": "object",
+      "required": ["uzunluk", "derinlik", "bicim", "okur", "karar"],
+      "additionalProperties": false,
+      "properties": {
+        "uzunluk": { "type": "integer", "minimum": 1, "description": "Word ceiling for the whole delivery." },
+        "derinlik": { "enum": ["cabuk", "standart", "derin"] },
+        "bicim": { "enum": ["paragraf", "liste", "tablo", "rapor", "sunum", "tuval", "kart"] },
+        "okur": { "type": "string", "minLength": 1 },
+        "karar": { "type": "string", "minLength": 1, "description": "The decision sentence the delivery opens with." }
+      }
+    },
+    "item": {
+      "type": "object",
+      "required": ["bulgu", "guven"],
+      "additionalProperties": false,
+      "properties": {
+        "bulgu": { "type": "string", "minLength": 1 },
+        "sana_ne_demek": { "type": "string", "minLength": 1 },
+        "sonraki_adim": { "type": "string", "minLength": 1 },
+        "guven": {
+          "type": "object",
+          "required": ["not", "bagimsiz_kaynak"],
+          "additionalProperties": false,
+          "properties": {
+            "not": { "enum": ["A", "B", "C", "D"] },
+            "bagimsiz_kaynak": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "neden": { "type": "string", "minLength": 1, "description": "Why you see this, one line." },
+        "yenilik": { "type": "string", "minLength": 1, "description": "What is new against what you knew." },
+        "as_of": { "type": "string", "pattern": "^([0-9]{4}-[0-9]{2}-[0-9]{2})?$", "description": "The find's own date; empty = date unknown (never the reading date)." },
+        "kaynaklar": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["url"],
+            "additionalProperties": false,
+            "properties": {
+              "url": { "type": "string", "pattern": "^https?://" },
+              "tarih": { "type": "string", "format": "date" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

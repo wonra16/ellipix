@@ -1,0 +1,49 @@
+{
+ "_note": "Writing checker phrase lists (RADAR-UCTAN-UCA §2, R0). Category skeleton after blader/humanizer (MIT); every phrase and suggestion here is ours. A phrase matches at a word start and may take a suffix (\"oynar\" also catches \"oynamaktadır\" only when written as the shared stem). Add phrases freely; packages/deneyim/skills/yazi-denetcisi/references/rules.json must stay an exact copy (a test checks).",
+ "tr": {
+  "banned": {
+   "suggestion": "Kalıp söz. Somut bilgiyi yaz ya da cümleyi çıkar.",
+   "phrases": ["önemli bir rol oyna", "günümüzde", "bu bağlamda", "hayati önem taşı", "dikkat çekmekte", "çığır açan", "devrim niteliğinde", "oyunun kurallarını değiştir", "büyük bir potansiyel", "dönüm noktası", "parlak bir gelecek", "kritik öneme sahip", "göz ardı edilmemeli", "son derece önemli", "katma değer", "sinerji", "geleceğe hoş geldin", "inanamayacaksın", "aklınızı uçur", "aklını uçur", "çağ atlatan", "bu her şeyi değiştir"]
+  },
+  "filler": {
+   "suggestion": "Dolgu giriş ya da kapanış. Doğrudan konuya gir, son somut bilgiyle bitir.",
+   "phrases": ["sonuç olarak", "unutmamak gerekir ki", "özetle", "kısacası", "toparlamak gerekirse", "gelin birlikte bakalım", "hemen konuya girelim", "açık konuşmak gerekirse", "şunu belirtmek gerekir ki", "bilindiği üzere", "işte fark bu", "mesele tam da bu"]
+  },
+  "chat": {
+   "suggestion": "Sohbet artığı. Sarmalayıcıyı çıkar, içeriği bırak.",
+   "phrases": ["harika soru", "harika bir soru", "tabii ki!", "elbette!", "umarım yardımcı olur", "umarım bu yardımcı olur", "başka bir şey ister misin", "kesinlikle haklısın", "son güncellememe göre"]
+  },
+  "authority": {
+   "suggestion": "Ödünç otorite. Kaynağı adıyla ve bağlantısıyla yaz ya da çıkar.",
+   "phrases": ["uzmanlara göre", "uzmanlar diyor", "araştırmalar gösteriyor", "araştırmalara göre", "birçok kaynağa göre", "bilim insanlarına göre"]
+  },
+  "triad": "ve",
+  "long_sentence": "Cümle çok uzun ({n} kelime). İkiye böl.",
+  "same_start": "Üst üste {n} cümle aynı sözle başlıyor. Birleştir ya da eylemle başla.",
+  "triad_overuse": "Çok fazla üçleme ({n}). Gerçekten üç şey yoksa ikiye indir.",
+  "no_source": "Kaynaksız iddia. Bağlantı ekle ya da \"kaynak yok\" diye yaz."
+ },
+ "en": {
+  "banned": {
+   "suggestion": "Stock phrase. State the concrete fact or cut the sentence.",
+   "phrases": ["delve", "in today's fast-paced world", "in today's digital age", "game-changer", "game changer", "game-changing", "tapestry", "testament to", "pivotal moment", "plays a key role", "plays a crucial role", "plays a vital role", "ever-evolving landscape", "evolving landscape", "groundbreaking", "unlock the power", "seamlessly", "leverage", "the future looks bright", "in today's fast-paced", "the future is here", "this changes everything", "buckle up", "a must-see", "you won't believe", "mind-blowing", "revolutioniz"]
+  },
+  "filler": {
+   "suggestion": "Filler opener or closer. Start with the point, end on the last concrete fact.",
+   "phrases": ["it's important to note", "it is important to note", "it's worth noting", "it is worth noting", "in conclusion", "in summary", "let's dive in", "let's delve", "here's the thing", "without further ado", "let that sink in", "at the end of the day"]
+  },
+  "chat": {
+   "suggestion": "Chat residue. Remove the wrapper, keep the content.",
+   "phrases": ["great question", "certainly!", "of course!", "i hope this helps", "let me know if", "would you like me to", "happy to help", "as of my last update", "as an ai"]
+  },
+  "authority": {
+   "suggestion": "Borrowed authority. Name the source with a link, or cut it.",
+   "phrases": ["experts say", "experts agree", "experts believe", "studies show", "research shows", "according to experts", "many sources"]
+  },
+  "triad": "and",
+  "long_sentence": "Sentence too long ({n} words). Split it.",
+  "same_start": "{n} sentences in a row start the same way. Merge or start with the action.",
+  "triad_overuse": "Too many lists of three ({n}). Keep three only when there are three things.",
+  "no_source": "Claim without a source. Add a link or say there is none."
+ }
+}

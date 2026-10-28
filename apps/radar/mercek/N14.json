@@ -1,0 +1,33 @@
+{
+ "$schema": "../mercek.schema.json",
+ "id": "N14",
+ "surum": 1,
+ "ad": "varlik",
+ "weights": {
+  "alaka": 0.4,
+  "kanit": 0.25,
+  "tazelik": 0,
+  "uygulanabilirlik": 0.25,
+  "firsat": 0.1
+ },
+ "primary_plus": [
+  "itch.io",
+  "freesound.org",
+  "polyhaven.com",
+  "fonts.google.com",
+  "opengameart.org"
+ ],
+ "tazelik": "zamansiz",
+ "eylemli": true,
+ "iskelet": [
+  "tablo",
+  "kaynaklar",
+  "karar"
+ ],
+ "bicim": "tablo",
+ "kaynaklar": [
+  "github",
+  "hf",
+  "haber"
+ ]
+}

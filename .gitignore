@@ -1,0 +1,40 @@
+# secrets: never committed
+.env
+.env.*
+!.env.example
+
+# python
+.venv*/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# node
+node_modules/
+apps/web/dist/
+
+# os / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# e2e output
+apps/desk/e2e/test-results/
+test-results/
+audit-out/
+
+# connect pack copy made by prepack (packages/connect)
+packages/connect/pack/
+packages/connect/ustalik/
+
+# karar #376: the built-in Google client slot is written at build time, never committed
+apps/desk/google_istemci.json
+
+# server-only data (method read log, expert packs, uses, statements): never committed (#415)
+.sunucu/

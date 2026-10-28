@@ -1,0 +1,64 @@
+{
+ "guncelleme": "2026-10-20",
+ "bolumler": [
+  {
+   "id": "kanca-viral",
+   "ad": "Kanca ve viral",
+   "aciklama": "İlk 2 saniye, izlenme süresi, kayıt oranı.",
+   "sira": 1,
+   "ders": [
+    "Kayıt oranı izlenmeden daha iyi bir kalite işareti.",
+    "İlk 2 saniyede ses, görüntüden daha çok tutuyor (kafe denemesi)."
+   ],
+   "yanlis": "İlk iki videoda kanca 4. saniyedeydi.",
+   "kaynaklar": [],
+   "ders_kartlari": []
+  },
+  {
+   "id": "kurgu",
+   "ad": "Kurgu ve renk",
+   "aciklama": "Kesim ritmi, renk, ücretsiz araçlar.",
+   "sira": 2,
+   "ders": [
+    "Ücretsiz DaVinci yeter; renk için tek LUT + elle düzeltme."
+   ],
+   "yanlis": "",
+   "kaynaklar": [],
+   "ders_kartlari": []
+  },
+  {
+   "id": "ses-muzik",
+   "ad": "Ses ve müzik",
+   "aciklama": "Telifsiz müzik, ses efekti, seslendirme.",
+   "sira": 3,
+   "ders": [
+    "Müşteri işinde müzik lisansını yazılı sakla."
+   ],
+   "yanlis": "",
+   "kaynaklar": [],
+   "ders_kartlari": []
+  },
+  {
+   "id": "yz-araclar",
+   "ad": "Yapay zekâ araçları",
+   "aciklama": "Altyazı, görsel, ses ayırma, kesim hızlandırma.",
+   "sira": 4,
+   "ders": [],
+   "yanlis": "",
+   "kaynaklar": [],
+   "ders_kartlari": []
+  },
+  {
+   "id": "is-para",
+   "ad": "İş ve para",
+   "aciklama": "Fiyat, teklif, sözleşme, dijital ürün.",
+   "sira": 5,
+   "ders": [
+    "Paket fiyat (3 video) tek videodan daha kolay satılıyor."
+   ],
+   "yanlis": "",
+   "kaynaklar": [],
+   "ders_kartlari": []
+  }
+ ]
+}

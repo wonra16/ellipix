@@ -1,0 +1,17 @@
+{
+ "manifest_version": 3,
+ "name": "Ellipix Radar · Radar'a kaydet",
+ "version": "0.1.0",
+ "description": "Gezdiğin sayfadaki öğeyi Radar'a not olarak kaydeder. Yalnız sen tıklayınca; kendi başına gezmez, kaydırmaz.",
+ "permissions": ["storage"],
+ "host_permissions": ["http://127.0.0.1/*", "http://localhost/*"],
+ "background": {"service_worker": "background.js"},
+ "content_scripts": [
+  {
+   "matches": ["https://x.com/*", "https://twitter.com/*", "https://www.youtube.com/*", "https://github.com/*"],
+   "js": ["content.js"],
+   "run_at": "document_idle"
+  }
+ ],
+ "options_page": "options.html"
+}

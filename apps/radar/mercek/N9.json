@@ -1,0 +1,12 @@
+{
+ "$schema": "../mercek.schema.json",
+ "id": "N9",
+ "surum": 1,
+ "ad": "literatur",
+ "notr": true,
+ "tazelik": "yil",
+ "kaynaklar": [
+  "openalex",
+  "haber"
+ ]
+}

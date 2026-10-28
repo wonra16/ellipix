@@ -1,0 +1,67 @@
+[
+ {
+  "id": "kisa-video",
+  "ad": "Kısa video (Reels, Shorts)",
+  "sektor": "icerik-uretimi",
+  "durum": "aktif",
+  "ozet": "Yemek ve seyahat kısa videolarında kanca, kurgu ritmi ve ses.",
+  "seviye": 3,
+  "seviye_neden": "Kalıp oturdu, kayıt oranı ölçülüyor.",
+  "sonraki_seviye": "4 bölümlük seride kayıt oranı %2'nin üstünde kalsın.",
+  "ustalar": [
+   {
+    "ad": "Örnek yemek üreticisi",
+    "link": "",
+    "ne": "Tek tava kalıbı: malzeme düşer, cızırtı, son tabak",
+    "imza": "Hep aynı açı ve aynı ses",
+    "araclar": [
+     "Telefon",
+     "Ücretsiz kurgu"
+    ],
+    "kanit": "30 sn videolarda ortalama 400 bin izlenme",
+    "kaynak": "",
+    "dogrulandi": true
+   }
+  ],
+  "yontemler": [
+   {
+    "baslik": "Ses önce",
+    "ozet": "İlk 2 saniyede tanıdık bir ses (kapı, cızırtı) görüntüden daha çok tutuyor.",
+    "durum": "oturdu",
+    "kanit": "Kafe Pera 1. video taslağı",
+    "kaynak": "",
+    "ustalar_ornek": [],
+    "anahtar_noktalar": [
+     "Sesi ayrı mikrofonla kaydet"
+    ],
+    "sik_hatalar": [
+     "Müziği sesin üstüne koymak"
+    ],
+    "denemeler": []
+   }
+  ],
+  "kaynaklar": [],
+  "skill": [],
+  "klasor": "",
+  "urun_fikirleri": [
+   "Kısa video kanca kartları (dijital ürün)"
+  ],
+  "olcutler": [
+   "Kayıt oranı %2+"
+  ],
+  "hesaplar": [],
+  "guncelleme": "2026-10-20",
+  "sayilar": {
+   "kayit": 6,
+   "duzeltme": 1,
+   "usta": 1,
+   "kaynak": 2,
+   "yontem": 1,
+   "yontem_tuttu": 1,
+   "yontem_ogreniliyor": 0,
+   "hata_md": 0,
+   "basari_md": 0
+  },
+  "son_kayitlar": []
+ }
+]

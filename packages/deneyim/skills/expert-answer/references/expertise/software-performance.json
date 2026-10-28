@@ -1,0 +1,38 @@
+{
+ "id": "software-performance",
+ "tr": "Yazılım performansı (hızlandırma, yeniden yazma)",
+ "en": "Software performance (speed-up, rewrite)",
+ "triggers": "hizlandir|yavas|daha hizli|performans|performance|faster|speed.?up|slow|latency|gecikme|throughput|optimi[sz]|rewrite (it )?(in|with) rust|rust ile|rust'?la|bottleneck|darbogaz",
+ "first_source": false,
+ "sources": [
+  {"class": "release notes and changelogs of the language, runtime and library", "why": "what got faster or slower, and from which version"},
+  {"class": "benchmarks that publish their method (machine, versions, warm-up, variance)", "why": "a number without the method is a claim"},
+  {"class": "core maintainers' and profiler authors' posts and talks", "why": "they know where the time really goes"},
+  {"class": "official performance books and guides (for example the Rust Performance Book, the Python profiling docs)", "why": "the tested way, not a forum habit"},
+  {"class": "the person's own profile of their own program", "why": "the only source that says where this program spends time"}
+ ],
+ "default_answer": "Starts tuning the Python code line by line (list comprehensions, caching, a faster loop) without a measurement, or rewrites everything at once.",
+ "expert_answer": "Measures first (a profiler on a real input), finds the hot path, fixes the algorithm or data structure there, and only then moves that hot path to Rust (PyO3 + maturin, keeping the Python interface), proven with a benchmark before and after (median and p95).",
+ "traps": [
+  {"id": "no-profile", "tr": "Ölçmeden hızlandırmaya başlamak", "en": "Speeding up without measuring",
+   "unless": "profil|profile|py-spy|cprofile|scalene|perf record|perf top|flame ?graph|alev grafi|samply|instruments|vtune",
+   "why": "Without a profile you guess; most time usually sits in a few lines you would not pick."},
+  {"id": "no-benchmark", "tr": "Önce/sonra kıyası yok", "en": "No before/after benchmark",
+   "unless": "benchmark|kiyas|hyperfine|criterion|timeit|pytest-benchmark|asv|p95|p99|median|medyan",
+   "why": "A speed-up without a before/after number on the same input is not proven."},
+  {"id": "python-micro-tuning", "tr": "Python'da mikro ayar (asıl iş Rust'a taşımakken)", "en": "Python micro-tuning when the job is the Rust move",
+   "when": "list comprehension|lru_cache|functools\\.cache|__slots__|daha hizli dongu|faster loop|local variable lookup",
+   "unless": "pyo3|maturin|rust|cython|numba|numpy|polars",
+   "why": "The person asked for Rust because Python's ceiling is the limit; tuning the loop moves the ceiling a little."},
+  {"id": "big-bang-rewrite", "tr": "Her şeyi bir kerede yeniden yazmak", "en": "Rewriting everything in one go",
+   "when": "(tamamini|hepsini|butun projeyi|whole (project|codebase)|everything|from scratch|sifirdan) .{0,30}(rust|yeniden yaz|rewrite)",
+   "unless": "hot path|sicak yol|darbogaz|bottleneck|step by step|adim adim|pyo3|ffi",
+   "why": "A full rewrite stops delivery for weeks; the hot path first gives most of the gain in days."},
+  {"id": "threads-for-cpu", "tr": "Python'da CPU işini thread'le hızlandırmaya çalışmak", "en": "Threads for CPU-bound Python",
+   "when": "threading|thread pool|threadpoolexecutor|thread ile",
+   "unless": "gil|multiprocessing|process pool|free-threaded|3\\.13t|rayon|rust",
+   "why": "With the GIL, CPU-bound threads run one at a time; processes or Rust with rayon run in parallel."}
+ ],
+ "expert_moves": "profil|profile|py-spy|flame ?graph|hot path|sicak yol|pyo3|maturin|rayon|criterion|hyperfine|p95|algoritma|algorithm|data structure|veri yapisi",
+ "blind_test": {"judge": "a developer who ships Rust or performance-critical code", "question": "Python service is slow, rewrite it in Rust to make it faster."}
+}

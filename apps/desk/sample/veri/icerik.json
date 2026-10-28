@@ -1,0 +1,50 @@
+[
+ {
+  "no": 1,
+  "tarih": "2026-10-21T09:00:00",
+  "durum": "hazir",
+  "tur": "kendi",
+  "metin": "Kapadokya'da sabah 5'te balon sepetinden ilk ışık. Uzun video pazar günü kanalda.",
+  "yanit1": "Hangi gün gidilmeli? En sakin hava ekimde.",
+  "medya": "",
+  "saat": "20:00",
+  "dil": "tr",
+  "taze": "Vlog yayın haftası",
+  "hedef": "",
+  "deneyen": "sahibi"
+ },
+ {
+  "no": 2,
+  "tarih": "2026-10-20T09:00:00",
+  "durum": "hazir",
+  "tur": "yanit",
+  "metin": "Ücretsiz DaVinci ile 10 dakikada tutarlı renk: tek düğüm + tek LUT. Ayrıntısı profilde.",
+  "yanit1": "",
+  "medya": "",
+  "saat": "12:00-14:00",
+  "dil": "tr",
+  "taze": "",
+  "hedef": "",
+  "urun": "DaVinci Resolve",
+  "urun_link": "https://www.blackmagicdesign.com/products/davinciresolve",
+  "deneyen": "kimse",
+  "deneme_adimlari": []
+ },
+ {
+  "no": 3,
+  "tarih": "2026-10-14T09:00:00",
+  "durum": "paylasildi",
+  "tur": "kendi",
+  "metin": "Altyazı şablon paketim çıktı: 10 hareketli şablon, ücretsiz programlarda çalışır.",
+  "link": "https://x.com/ornek/status/1000000000000000001",
+  "paylasim_tarih": "2026-10-14T20:00:00",
+  "son_olcum": {
+   "izlenme": 5400,
+   "begeni": 120,
+   "kayit": 44,
+   "yanit": 9,
+   "rt": 6,
+   "tarih": "2026-10-20T23:30:00"
+  }
+ }
+]

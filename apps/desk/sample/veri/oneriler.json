@@ -1,0 +1,44 @@
+[
+ {
+  "id": "o-20261020-1",
+  "tarih": "2026-10-20",
+  "durum": "bekliyor",
+  "tur": "İçerik",
+  "sure": "1 gün hazırlık · 1 hafta yayın",
+  "maliyet": "0 TL",
+  "baslik": "\"Bir kafe nasıl açılır\" perde arkası mini serisi",
+  "ne_yapacagiz": "Kafe Pera çekiminden kalan perde arkası görüntülerle Ece'nin kendi hesabında 3 bölümlük mini seri.",
+  "his": "Merak ve samimiyet",
+  "neden": "Perde arkası içerikler kendi hesabında son 60 günde en çok kaydedilen tür (ortalama %3,1 kayıt).",
+  "ornekler": [
+   {
+    "ne": "Kafe açılışı perde arkası serisi (yemek üreticisi)",
+    "sayi": "3 bölümde 410 bin izlenme",
+    "link": ""
+   }
+  ],
+  "nasil_icerik": "Her bölüm 25 sn: sorun, çözüm, sonuç.",
+  "gerekenler": [
+   "Müşteriden perde arkası izni (Selin sorar)"
+  ],
+  "riskler": "Müşteri izin vermeyebilir.",
+  "olcut": "3 bölümde toplam 100 bin izlenme",
+  "adimlar": [
+   {
+    "metin": "Müşteriden izin al",
+    "kim": "sen"
+   },
+   {
+    "metin": "Perde arkası seçkisi",
+    "kim": "claude"
+   },
+   {
+    "metin": "3 bölüm kurgu",
+    "kim": "claude"
+   }
+  ],
+  "kaynaklar": [
+   "2026-10-21.md"
+  ]
+ }
+]

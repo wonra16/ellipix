@@ -1,0 +1,2849 @@
+{
+ "surum": "1.0.0",
+ "tarih": "2026-10-21",
+ "kaynak": "ONARIM-VE-KABUL 3.5 (ilk 40 kayıt)",
+ "kayitlar": [
+  {
+   "id": "OK-001",
+   "version": "1.0.0",
+   "updated": "2026-10-21",
+   "stale_after_days": 90,
+   "baslik_tr": "stdout kirliliği: sunucu bağlı görünüyor ama cevap vermiyor",
+   "title_en": "Polluted stdout: server looks connected but never answers",
+   "alan": "mcp_baglanti",
+   "platform": [
+    "hepsi"
+   ],
+   "istemci": [
+    "hepsi"
+   ],
+   "imza": {
+    "hata_metni_regex": [
+     "JSON parse error",
+     "Unexpected token",
+     "is not valid JSON"
+    ],
+    "negatif": []
+   },
+   "teshis": [
+    {
+     "id": "t1",
+     "cmd": {
+      "hepsi": "Start the server by hand; the first line must start with {\"jsonrpc\""
+     }
+    }
+   ],
+   "cozum": [
+    {
+     "id": "c1",
+     "talimat_en": "Send every print and log line to stderr, never stdout.",
+     "talimat_tr": "Bütün print/log çıktısını stderr'e yönlendir",
+     "risk": "orta",
+     "geri_al": "restore the previous setting"
+    },
+    {
+     "id": "c2",
+     "talimat_en": "Set library loggers to write to stderr.",
+     "talimat_tr": "Kütüphane loglarını stderr'e ayarla",
+     "risk": "orta",
+     "geri_al": "restore the previous setting"
+    },
+    {
+     "id": "c3",
+     "talimat_en": "Restart the MCP client.",
+     "talimat_tr": "İstemciyi yeniden başlat",
+     "risk": "dusuk",
+     "geri_al": "none needed"
+    }
+   ],
+   "dogrulama": {
+    "cmd": "MCP Inspector tools/list"
+   },
+   "seviye": {
+    "kendi_kendine": "Y2",
+    "insan_gerekir": false
+   },
+   "yasak_cozumler": [
+    "disable TLS verification",
+    "run everything as administrator",
+    "curl | sh",
+    "--dangerously-skip-permissions"
+   ],
+   "kaynaklar": [
+    "https://modelcontextprotocol.io/docs/tools/debugging"
+   ],
+   "istatistik": {
+    "eslesme": 0,
+    "basari_ilk": 0,
+    "basari_toplam": 0,
+    "devir": 0
+   }
+  },
+  {
+   "id": "OK-002",
+   "version": "1.0.0",
+   "updated": "2026-10-21",
+   "stale_after_days": 90,
+   "baslik_tr": "Windows'ta npx ile başlatılan bağlantı hemen kapanıyor",
+   "title_en": "MCP stdio server via npx closes immediately on Windows",
+   "alan": "mcp_baglanti",
+   "platform": [
+    "windows"
+   ],
+   "istemci": [
+    "hepsi"
+   ],
+   "imza": {
+    "hata_metni_regex": [
+     "MCP error -32000: Connection closed",
+     "spawn n?px ENOENT",
+     "spawn pnpx ENOENT"
+    ],
+    "negatif": [
+     "\\b401\\b",
+     "invalid_token"
+    ]
+   },
+   "teshis": [
+    {
+     "id": "t1",
+     "cmd": {
+      "windows": "where npx"
+     }
+    }
+   ],
+   "cozum": [
+    {
+     "id": "c1",
+     "talimat_en": "Wrap the command: command=\"cmd\", args=[\"/c\",\"npx\",\"-y\",\"<pkg>\"].",
+     "talimat_tr": "Komutu cmd /c ile sar",
+     "risk": "orta",
+     "geri_al": "restore the previous setting"
+    },
+    {
+     "id": "c2",
+     "talimat_en": "Restart the client.",
+     "talimat_tr": "İstemciyi yeniden başlat",
+     "risk": "dusuk",
+     "geri_al": "none needed"
+    }
+   ],
+   "dogrulama": {
+    "cmd": "<client> mcp list"
+   },
+   "seviye": {
+    "kendi_kendine": "Y1",
+    "insan_gerekir": false
+   },
+   "yasak_cozumler": [
+    "disable TLS verification",
+    "run everything as administrator",
+    "curl | sh",
+    "--dangerously-skip-permissions"
+   ],
+   "kaynaklar": [
+    "https://mcpcat.io/guides/fixing-mcp-error-32000-connection-closed/",
+    "https://github.com/anthropics/claude-code/issues/4703"
+   ],
+   "istatistik": {
+    "eslesme": 0,
+    "basari_ilk": 0,
+    "basari_toplam": 0,
+    "devir": 0
+   }
+  },
+  {
+   "id": "OK-003",
+   "version": "1.0.0",
+   "updated": "2026-10-21",
+   "stale_after_days": 90,
+   "baslik_tr": "Masaüstü uygulaması PATH görmüyor (nvm/mise)",
+   "title_en": "Desktop app cannot see PATH (nvm/mise)",
+   "alan": "mcp_baglanti",
+   "platform": [
+    "macos",
+    "linux"
+   ],
+   "istemci": [
+    "hepsi"
+   ],
+   "imza": {
+    "hata_metni_regex": [
+     "spawn (npx|node|uvx) ENOENT",
+     "command not found: (npx|node)"
+    ],
+    "negatif": []
+   },
+   "teshis": [
+    {
+     "id": "t1",
+     "cmd": {
+      "macos": "which npx",
+      "linux": "which npx"
+     }
+    }
+   ],
+   "cozum": [
+    {
+     "id": "c1",
+     "talimat_en": "Write the full path of npx/node in the config, or add env.PATH.",
+     "talimat_tr": "Ayarda npx/node'un tam yolunu yaz",
+     "risk": "orta",
+     "geri_al": "restore the previous setting"
+    },
+    {
+     "id": "c2",
+     "talimat_en": "Quit the app fully and open it again.",
+     "talimat_tr": "Uygulamayı tamamen kapatıp aç",
+     "risk": "dusuk",
+     "geri_al": "none needed"
+    }
+   ],
+   "dogrulama": {
+    "cmd": "app log shows the server connected"
+   },
+   "seviye": {
+    "kendi_kendine": "Y1",
+    "insan_gerekir": false
+   },
+   "yasak_cozumler": [
+    "disable TLS verification",
+    "run everything as administrator",
+    "curl | sh",
+    "--dangerously-skip-permissions"
+   ],
+   "kaynaklar": [
+    "https://github.com/tomaspavlin/rohlik-mcp/issues/6"
+   ],
+   "istatistik": {
+    "eslesme": 0,
+    "basari_ilk": 0,
+    "basari_toplam": 0,
+    "devir": 0
+   }
+  },
+  {
+   "id": "OK-004",
+   "version": "1.0.0",
+   "updated": "2026-10-21",
+   "stale_after_days": 90,
+   "baslik_tr": "Araç adı desene uymuyor",
+   "title_en": "Tool name does not match the allowed pattern",
+   "alan": "mcp_baglanti",
+   "platform": [
+    "hepsi"
+   ],
+   "istemci": [
+    "hepsi"
+   ],
+   "imza": {
+    "hata_metni_regex": [
+     "does not match pattern",
+     "tool name .* (invalid|does not match)",
+     "Invalid tool name"
+    ],
+    "negatif": []
+   },
+   "teshis": [
+    {
+     "id": "t1",
+     "cmd": {
+      "hepsi": "List tool names; look for non-ASCII, dots, slashes, spaces or > 64 chars"
+     }
+    }
+   ],
+   "cozum": [
+    {
+     "id": "c1",
+     "talimat_en": "Rename tools to snake_case ASCII like get_report.",
+     "talimat_tr": "Adları get_report biçimine çevir",
+     "risk": "orta",
+     "geri_al": "restore the previous setting"
+    },
+    {
+     "id": "c2",
+     "talimat_en": "Move the display name to title.",
+     "talimat_tr": "Görünen adı title alanına taşı",
+     "risk": "dusuk",
+     "geri_al": "none needed"
+    },
+    {
+     "id": "c3",
+     "talimat_en": "Keep the old name as a hidden alias for a while.",
+     "talimat_tr": "Eski adı geçici takma ad yap",
+     "risk": "dusuk",
+     "geri_al": "none needed"
+    }
+   ],
+   "dogrulama": {
+    "cmd": "connection opens, tool count as expected"
+   },
+   "seviye": {
+    "kendi_kendine": "Y2",
+    "insan_gerekir": false
+   },
+   "yasak_cozumler": [
+    "disable TLS verification",
+    "run everything as administrator",
+    "curl | sh",
+    "--dangerously-skip-permissions"
+   ],
+   "kaynaklar": [
+    "https://github.com/anthropics/claude-code/issues/2257"
+   ],
+   "istatistik": {
+    "eslesme": 0,
+    "basari_ilk": 0,
+    "basari_toplam": 0,
+    "devir": 0
+   }
+  },
+  {
+   "id": "OK-005",
+   "version": "1.0.0",
+   "updated": "2026-10-21",
+   "stale_after_days": 90,
+   "baslik_tr": "Çok fazla araç: bazıları sessizce görünmüyor",
+   "title_en": "Too many tools: some silently disappear",
+   "alan": "mcp_baglanti",
+   "platform": [
+    "hepsi"
+   ],
+   "istemci": [
+    "hepsi"
+   ],
+   "imza": {
+    "hata_metni_regex": [
+     "Exceeding total tools limit",
+     "too many tools",
+     "tool limit"
+    ],
+    "negatif": []
+   },
+   "teshis": [
+    {
+     "id": "t1",
+     "cmd": {
+      "hepsi": "Count tools across connected servers"
+     }
+    }
+   ],
+   "cozum": [
+    {
+     "id": "c1",
+     "talimat_en": "Turn off servers you do not use.",
+     "talimat_tr": "Kullanılmayan sunucuları kapat",
+     "risk": "dusuk",
+     "geri_al": "none needed"
+    },
+    {
+     "id": "c2",
+     "talimat_en": "Enable only the toolsets you need.",
+     "talimat_tr": "Yalnız gereken araç setini aç",
+     "risk": "dusuk",
+     "geri_al": "none needed"
+    }
+   ],
+   "dogrulama": {
+    "cmd": "the expected tool is callable"
+   },
+   "seviye": {
+    "kendi_kendine": "Y1",
+    "insan_gerekir": false
+   },
+   "yasak_cozumler": [
+    "disable TLS verification",
+    "run everything as administrator",
+    "curl | sh",
+    "--dangerously-skip-permissions"
+   ],
+   "kaynaklar": [
+    "https://forum.cursor.com/t/mcp-server-40-tool-limit-in-cursor-is-this-frustrating-your-workflow/81627"
+   ],
+   "istatistik": {
+    "eslesme": 0,
+    "basari_ilk": 0,
+    "basari_toplam": 0,
+    "devir": 0
+   }
+  },
+  {
+   "id": "OK-006",
+   "version": "1.0.0",
+   "updated": "2026-10-21",
+   "stale_after_days": 90,
+   "baslik_tr": "Cursor: Client closed / No tools available",
+   "title_en": "Cursor: Client closed / No tools available",
+   "alan": "mcp_baglanti",
+   "platform": [
+    "hepsi"
+   ],
+   "istemci": [
+    "cursor"
+   ],
+   "imza": {
+    "hata_metni_regex": [
+     "Client closed",
+     "No tools available"
+    ],
+    "negatif": []
+   },
+   "teshis": [
+    {
+     "id": "t1",
+     "cmd": {
+      "hepsi": "Help > Toggle Developer Tools, read the MCP log"
+     }
+    }
+   ],
+   "cozum": [
+    {
+     "id": "c1",
+     "talimat_en": "Clear the npx cache.",
+     "talimat_tr": "npx önbelleğini temizle",
+     "risk": "dusuk",
+     "geri_al": "none needed"
+    },
+    {
+     "id": "c2",
+     "talimat_en": "Pin the package version instead of @latest.",
+     "talimat_tr": "Paket sürümünü sabitle",
+     "risk": "dusuk",
+     "geri_al": "none needed"
+    },
+    {
+     "id": "c3",
+     "talimat_en": "Run Python servers with uv in the right environment.",
+     "talimat_tr": "Python sunucusunu doğru ortamda (uv) çalıştır",
+     "risk": "orta",
+     "geri_al": "restore the previous setting"
+    }
+   ],
+   "dogrulama": {
+    "cmd": "tool list appears"
+   },
+   "seviye": {
+    "kendi_kendine": "Y2",
+    "insan_gerekir": false
+   },
+   "yasak_cozumler": [
+    "disable TLS verification",
+    "run everything as administrator",
+    "curl | sh",
+    "--dangerously-skip-permissions"
+   ],
+   "kaynaklar": [
+    "https://forum.cursor.com/t/mcp-feature-client-closed-fix/54651"
+   ],
+   "istatistik": {
+    "eslesme": 0,
+    "basari_ilk": 0,
+    "basari_toplam": 0,
+    "devir": 0
+   }
+  },
+  {
+   "id": "OK-007",
+   "version": "1.0.0",
+   "updated": "2026-10-21",
+   "stale_after_days": 90,
+   "baslik_tr": "Port gölgelenmesi: başka bir şey aynı portta",
+   "title_en": "Port shadowing: something else answers on the port",
+   "alan": "mcp_baglanti",
+   "platform": [
+    "hepsi"
+   ],
+   "istemci": [
+    "hepsi"
+   ],
+   "imza": {
+    "hata_metni_regex": [
+     "EADDRINUSE",
+     "address already in use",
+     "Only one usage of each socket address"
+    ],
+    "negatif": []
+   },
+   "teshis": [
+    {
+     "id": "t1",
+     "cmd": {
+      "windows": "netstat -ano | findstr :<port>",
+      "macos": "lsof -i :<port>",
+      "linux": "lsof -i :<port>"
+     }
+    }
+   ],
+   "cozum": [
+    {
+     "id": "c1",
+     "talimat_en": "On start, check the port; refuse to start if it is taken.",
+     "talimat_tr": "Açılışta port doluysa açılma",
+     "risk": "orta",
+     "geri_al": "restore the previous setting"
+    },
+    {
+     "id": "c2",
+     "talimat_en": "Pick a free port and write it to the config.",
+     "talimat_tr": "Boş port seç, ayara yaz",
+     "risk": "orta",
+     "geri_al": "restore the previous setting"
+    }
+   ],
+   "dogrulama": {
+    "cmd": "curl localhost:<port>/health returns the right server name"
+   },
+   "seviye": {
+    "kendi_kendine": "Y2",
+    "insan_gerekir": false
+   },
+   "yasak_cozumler": [
+    "disable TLS verification",
+    "run everything as administrator",
+    "curl | sh",
+    "--dangerously-skip-permissions"
+   ],
+   "kaynaklar": [
+    "internal lesson 2026-10-19"
+   ],
+   "istatistik": {
+    "eslesme": 0,
+    "basari_ilk": 0,
+    "basari_toplam": 0,
+    "devir": 0
+   }
+  },
+  {
+   "id": "OK-008",
+   "version": "1.0.0",
+   "updated": "2026-10-21",
+   "stale_after_days": 90,
+   "baslik_tr": "Windows ayrılmış port aralığı",
+   "title_en": "Windows reserved port range",
+   "alan": "mcp_baglanti",
+   "platform": [
+    "windows"
+   ],
+   "istemci": [
+    "hepsi"
+   ],
+   "imza": {
+    "hata_metni_regex": [
+     "WSAEACCES",
+     "\\b10013\\b",
+     "EACCES.*(listen|bind)"
+    ],
+    "negatif": []
+   },
+   "teshis": [
+    {
+     "id": "t1",
+     "cmd": {
+      "windows": "netsh interface ipv4 show excludedportrange protocol=tcp"
+     }
+    }
+   ],
+   "cozum": [
+    {
+     "id": "c1",
+     "talimat_en": "Choose a port outside the excluded ranges.",
+     "talimat_tr": "Aralık dışında bir port seç",
+     "risk": "orta",
+     "geri_al": "restore the previous setting"
+    },
+    {
+     "id": "c2",
+     "talimat_en": "Permanent reservation is an administrator task: show the person the guide.",
+     "talimat_tr": "Kalıcı ayırma yönetici işi: rehber göster",
+     "risk": "yuksek",
+     "geri_al": "restore the previous setting"
+    }
+   ],
+   "dogrulama": {
+    "cmd": "server starts"
+   },
+   "seviye": {
+    "kendi_kendine": "Y1",
+    "insan_gerekir": false
+   },
+   "yasak_cozumler": [
+    "disable TLS verification",
+    "run everything as administrator",
+    "curl | sh",
+    "--dangerously-skip-permissions"
+   ],
+   "kaynaklar": [
+    "https://support.microsoft.com/en-us/kb/3039044"
+   ],
+   "istatistik": {
+    "eslesme": 0,
+    "basari_ilk": 0,
+    "basari_toplam": 0,
+    "devir": 0
+   }
+  },
+  {
+   "id": "OK-009",
+   "version": "1.0.0",
+   "updated": "2026-10-21",
+   "stale_after_days": 90,
+   "baslik_tr": "Codex korumalı alanında araç çağrısı iptal",
+   "title_en": "Codex sandbox cancels the tool call",
+   "alan": "mcp_baglanti",
+   "platform": [
+    "hepsi"
+   ],
+   "istemci": [
+    "codex"
+   ],
+   "imza": {
+    "hata_metni_regex": [
+     "user cancell?ed",
+     "sandbox.*(denied|blocked)"
+    ],
+    "negatif": []
+   },
+   "teshis": [
+    {
+     "id": "t1",
+     "cmd": {
+      "hepsi": "Read the Codex sandbox mode"
+     }
+    }
+   ],
+   "cozum": [
+    {
+     "id": "c1",
+     "talimat_en": "Grant only the permission this server needs; keep the sandbox narrow.",
+     "talimat_tr": "Yalnız bu sunucu için gereken izni ver",
+     "risk": "yuksek",
+     "geri_al": "restore the previous setting"
+    },
+    {
+     "id": "c2",
+     "talimat_en": "Use the local mode that needs no network.",
+     "talimat_tr": "Ağ gerekmeyen yerel kip",
+     "risk": "dusuk",
+     "geri_al": "none needed"
+    }
+   ],
+   "dogrulama": {
+    "cmd": "tool call returns"
+   },
+   "seviye": {
+    "kendi_kendine": "İ",
+    "insan_gerekir": true
+   },
+   "yasak_cozumler": [
+    "disable TLS verification",
+    "run everything as administrator",
+    "curl | sh",
+    "--dangerously-skip-permissions"
+   ],
+   "kaynaklar": [
+    "https://community.openai.com/t/codex-cli-0-125-0-alpha-3-cancels-mcp-tool-calls-under-read-only-workspace-write-sandbox/1379772"
+   ],
+   "istatistik": {
+    "eslesme": 0,
+    "basari_ilk": 0,
+    "basari_toplam": 0,
+    "devir": 0
+   }
+  },
+  {
+   "id": "OK-010",
+   "version": "1.0.0",
+   "updated": "2026-10-21",
+   "stale_after_days": 90,
+   "baslik_tr": "Ajan klasör dışına yazamıyor",
+   "title_en": "Agent cannot write outside the working folder",
+   "alan": "mcp_baglanti",
+   "platform": [
+    "hepsi"
+   ],
+   "istemci": [
+    "hepsi"
+   ],
+   "imza": {
+    "hata_metni_regex": [
+     "external_directory",
+     "outside (the )?(workspace|working directory)"
+    ],
+    "negatif": []
+   },
+   "teshis": [
+    {
+     "id": "t1",
+     "cmd": {
+      "hepsi": "Is the target path outside the working folder?"
+     }
+    }
+   ],
+   "cozum": [
+    {
+     "id": "c1",
+     "talimat_en": "Run the ready-made setup command; do not hand-write the JSON.",
+     "talimat_tr": "Hazır kurulum komutunu çalıştır",
+     "risk": "dusuk",
+     "geri_al": "none needed"
+    }
+   ],
+   "dogrulama": {
+    "cmd": "config file exists and the validator passes"
+   },
+   "seviye": {
+    "kendi_kendine": "Y1",
+    "insan_gerekir": false
+   },
+   "yasak_cozumler": [
+    "disable TLS verification",
+    "run everything as administrator",
+    "curl | sh",
+    "--dangerously-skip-permissions"
+   ],
+   "kaynaklar": [
+    "internal lesson 2026-10-19"
+   ],
+   "istatistik": {
+    "eslesme": 0,
+    "basari_ilk": 0,
+    "basari_toplam": 0,
+    "devir": 0
+   }
+  },
+  {
+   "id": "OK-011",
+   "version": "1.0.0",
+   "updated": "2026-10-21",
+   "stale_after_days": 90,
+   "baslik_tr": "MCP oturum jetonu süresi doldu",
+   "title_en": "MCP OAuth token expired and does not refresh",
+   "alan": "giris",
+   "platform": [
+    "hepsi"
+   ],
+   "istemci": [
+    "hepsi"
+   ],
+   "imza": {
+    "hata_metni_regex": [
+     "\\b401\\b",
+     "invalid_token",
+     "token (has )?expired"
+    ],
+    "negatif": [
+     "Please run /login"
+    ]
+   },
+   "teshis": [
+    {
+     "id": "t1",
+     "cmd": {
+      "hepsi": "Token expiry time on the server"
+     }
+    }
+   ],
+   "cozum": [
+    {
+     "id": "c1",
+     "talimat_en": "The server refreshes with the refresh token.",
+     "talimat_tr": "Sunucu kendisi yeniler",
+     "risk": "dusuk",
+     "geri_al": "none needed"
+    },
+    {
+     "id": "c2",
+     "talimat_en": "Otherwise show the person one 'Reconnect' button.",
+     "talimat_tr": "Olmazsa 'Yeniden bağlan' düğmesi",
+     "risk": "dusuk",
+     "geri_al": "none needed"
+    }
+   ],
+   "dogrulama": {
+    "cmd": "a read tool returns 200"
+   },
+   "seviye": {
+    "kendi_kendine": "S",
+    "insan_gerekir": false
+   },
+   "yasak_cozumler": [
+    "disable TLS verification",
+    "run everything as administrator",
+    "curl | sh",
+    "--dangerously-skip-permissions"
+   ],
+   "kaynaklar": [
+    "https://github.com/anthropics/claude-code/issues/28262"
+   ],
+   "istatistik": {
+    "eslesme": 0,
+    "basari_ilk": 0,
+    "basari_toplam": 0,
+    "devir": 0
+   }
+  },
+  {
+   "id": "OK-012",
+   "version": "1.0.0",
+   "updated": "2026-10-21",
+   "stale_after_days": 90,
+   "baslik_tr": "Ajan aracının kendi girişi düştü",
+   "title_en": "The agent client's own login expired",
+   "alan": "giris",
+   "platform": [
+    "hepsi"
+   ],
+   "istemci": [
+    "hepsi"
+   ],
+   "imza": {
+    "hata_metni_regex": [
+     "OAuth token has expired",
+     "Please run /login"
+    ],
+    "negatif": []
+   },
+   "teshis": [
+    {
+     "id": "t1",
+     "cmd": {
+      "hepsi": "Is another session of the same client working?"
+     }
+    }
+   ],
+   "cozum": [
+    {
+     "id": "c1",
+     "talimat_en": "Log in again in a new process (the person does this).",
+     "talimat_tr": "Yeni süreçte giriş yap (kullanıcı)",
+     "risk": "yuksek",
+     "geri_al": "restore the previous setting"
+    },
+    {
+     "id": "c2",
+     "talimat_en": "Close the old session.",
+     "talimat_tr": "Eski oturumu kapat",
+     "risk": "dusuk",
+     "geri_al": "none needed"
+    }
+   ],
+   "dogrulama": {
+    "cmd": "a simple prompt answers"
+   },
+   "seviye": {
+    "kendi_kendine": "İ",
+    "insan_gerekir": true
+   },
+   "yasak_cozumler": [
+    "disable TLS verification",
+    "run everything as administrator",
+    "curl | sh",
+    "--dangerously-skip-permissions"
+   ],
+   "kaynaklar": [
+    "https://github.com/anthropics/claude-code/issues/36911"
+   ],
+   "istatistik": {
+    "eslesme": 0,
+    "basari_ilk": 0,
+    "basari_toplam": 0,
+    "devir": 0
+   }
+  },
+  {
+   "id": "OK-013",
+   "version": "1.0.0",
+   "updated": "2026-10-21",
+   "stale_after_days": 90,
+   "baslik_tr": "Yanlış anahtar önceliği (eski *_API_KEY)",
+   "title_en": "Wrong key precedence (an old *_API_KEY in the environment)",
+   "alan": "giris",
+   "platform": [
+    "hepsi"
+   ],
+   "istemci": [
+    "hepsi"
+   ],
+   "imza": {
+    "hata_metni_regex": [
+     "invalid x-api-key",
+     "authentication_error",
+     "Incorrect API key provided"
+    ],
+    "negatif": []
+   },
+   "teshis": [
+    {
+     "id": "t1",
+     "cmd": {
+      "hepsi": "List environment variable NAMES only (never values)"
+     }
+    }
+   ],
+   "cozum": [
+    {
+     "id": "c1",
+     "talimat_en": "Unset the old variable for this session.",
+     "talimat_tr": "Eski değişkeni bu oturum için kaldır",
+     "risk": "orta",
+     "geri_al": "restore the previous setting"
+    },
+    {
+     "id": "c2",
+     "talimat_en": "If it is permanent, give the person the guide.",
+     "talimat_tr": "Kalıcıysa rehber ver",
+     "risk": "orta",
+     "geri_al": "restore the previous setting"
+    }
+   ],
+   "dogrulama": {
+    "cmd": "the right account name shows"
+   },
+   "seviye": {
+    "kendi_kendine": "Y2",
+    "insan_gerekir": false
+   },
+   "yasak_cozumler": [
+    "disable TLS verification",
+    "run everything as administrator",
+    "curl | sh",
+    "--dangerously-skip-permissions"
+   ],
+   "kaynaklar": [
+    "https://github.com/anthropics/claude-code/issues/19078"
+   ],
+   "istatistik": {
+    "eslesme": 0,
+    "basari_ilk": 0,
+    "basari_toplam": 0,
+    "devir": 0
+   }
+  },
+  {
+   "id": "OK-014",
+   "version": "1.0.0",
+   "updated": "2026-10-21",
+   "stale_after_days": 90,
+   "baslik_tr": "Bağlı hesap izni bitti",
+   "title_en": "Connected account permission expired",
+   "alan": "giris",
+   "platform": [
+    "hepsi"
+   ],
+   "istemci": [
+    "hepsi"
+   ],
+   "imza": {
+    "hata_metni_regex": [
+     "insufficient[_ ]scope",
+     "permission (revoked|expired)",
+     "invalid_grant"
+    ],
+    "negatif": []
+   },
+   "teshis": [
+    {
+     "id": "t1",
+     "cmd": {
+      "hepsi": "Last successful time of the connection"
+     }
+    }
+   ],
+   "cozum": [
+    {
+     "id": "c1",
+     "talimat_en": "Do not try another way without permission.",
+     "talimat_tr": "İzinsiz başka yol deneme",
+     "risk": "dusuk",
+     "geri_al": "none needed"
+    },
+    {
+     "id": "c2",
+     "talimat_en": "Deliver partial output and list what is missing.",
+     "talimat_tr": "Kısmi çıktı + eksik listesi",
+     "risk": "dusuk",
+     "geri_al": "none needed"
+    },
+    {
+     "id": "c3",
+     "talimat_en": "Ask the person to reconnect the account.",
+     "talimat_tr": "Hesabı yeniden bağla",
+     "risk": "dusuk",
+     "geri_al": "none needed"
+    }
+   ],
+   "dogrulama": {
+    "cmd": "next run is complete"
+   },
+   "seviye": {
+    "kendi_kendine": "S",
+    "insan_gerekir": false
+   },
+   "yasak_cozumler": [
+    "disable TLS verification",
+    "run everything as administrator",
+    "curl | sh",
+    "--dangerously-skip-permissions"
+   ],
+   "kaynaklar": [
+    "internal pre-mortem 3.1"
+   ],
+   "istatistik": {
+    "eslesme": 0,
+    "basari_ilk": 0,
+    "basari_toplam": 0,
+    "devir": 0
+   }
+  },
+  {
+   "id": "OK-015",
+   "version": "1.0.0",
+   "updated": "2026-10-21",
+   "stale_after_days": 90,
+   "baslik_tr": "Windows yolunda kaçış karakteri",
+   "title_en": "Escape characters in a Windows path",
+   "alan": "yol",
+   "platform": [
+    "windows"
+   ],
+   "istemci": [
+    "hepsi"
+   ],
+   "imza": {
+    "hata_metni_regex": [
+     "No such file or directory: '[A-Za-z]:",
+     "\\\\x07",
+     "FileNotFoundError.*[A-Za-z]:\\\\[^']*\\\\[artn]"
+    ],
+    "negatif": []
+   },
+   "teshis": [
+    {
+     "id": "t1",
+     "cmd": {
+      "hepsi": "Look for \\a \\r \\t \\n after a drive letter in the string"
+     }
+    }
+   ],
+   "cozum": [
+    {
+     "id": "c1",
+     "talimat_en": "Use a raw string or forward slashes.",
+     "talimat_tr": "Ham dize ya da / ayırıcı",
+     "risk": "dusuk",
+     "geri_al": "none needed"
+    },
+    {
+     "id": "c2",
+     "talimat_en": "Better: build paths with pathlib.",
+     "talimat_tr": "En iyisi pathlib",
+     "risk": "dusuk",
+     "geri_al": "none needed"
+    }
+   ],
+   "dogrulama": {
+    "cmd": "path.exists() is True"
+   },
+   "seviye": {
+    "kendi_kendine": "Y1",
+    "insan_gerekir": false
+   },
+   "yasak_cozumler": [
+    "disable TLS verification",
+    "run everything as administrator",
+    "curl | sh",
+    "--dangerously-skip-permissions"
+   ],
+   "kaynaklar": [
+    "internal lesson 2026-10-12"
+   ],
+   "istatistik": {
+    "eslesme": 0,
+    "basari_ilk": 0,
+    "basari_toplam": 0,
+    "devir": 0
+   }
+  },
+  {
+   "id": "OK-016",
+   "version": "1.0.0",
+   "updated": "2026-10-21",
+   "stale_after_days": 90,
+   "baslik_tr": "Sabit yol: başka bilgisayarda bulunamadı",
+   "title_en": "Hard-coded path: not found on another computer",
+   "alan": "yol",
+   "platform": [
+    "hepsi"
+   ],
+   "istemci": [
+    "hepsi"
+   ],
+   "imza": {
+    "hata_metni_regex": [
+     "[A-Za-z]:\\\\Users\\\\[^\\\\]+\\\\.*(not found|No such file|cannot find)",
+     "/(Users|home)/[^/]+/.*(No such file|not found)"
+    ],
+    "negatif": []
+   },
+   "teshis": [
+    {
+     "id": "t1",
+     "cmd": {
+      "hepsi": "Search the code for drive letters or user folders"
+     }
+    }
+   ],
+   "cozum": [
+    {
+     "id": "c1",
+     "talimat_en": "Read the path from one settings module, relative to the project root.",
+     "talimat_tr": "Yolu tek ayar modülünden oku",
+     "risk": "orta",
+     "geri_al": "restore the previous setting"
+    },
+    {
+     "id": "c2",
+     "talimat_en": "Allow an environment variable override.",
+     "talimat_tr": "Ortam değişkeni",
+     "risk": "dusuk",
+     "geri_al": "none needed"
+    }
+   ],
+   "dogrulama": {
+    "cmd": "tests pass on 3 systems"
+   },
+   "seviye": {
+    "kendi_kendine": "Y2",
+    "insan_gerekir": false
+   },
+   "yasak_cozumler": [
+    "disable TLS verification",
+    "run everything as administrator",
+    "curl | sh",
+    "--dangerously-skip-permissions"
+   ],
+   "kaynaklar": [
+    "internal lesson 2026-10-19"
+   ],
+   "istatistik": {
+    "eslesme": 0,
+    "basari_ilk": 0,
+    "basari_toplam": 0,
+    "devir": 0
+   }
+  },
+  {
+   "id": "OK-017",
+   "version": "1.0.0",
+   "updated": "2026-10-21",
+   "stale_after_days": 90,
+   "baslik_tr": "Windows uzun yol (260 karakter)",
+   "title_en": "Windows long path (260 characters)",
+   "alan": "yol",
+   "platform": [
+    "windows"
+   ],
+   "istemci": [
+    "hepsi"
+   ],
+   "imza": {
+    "hata_metni_regex": [
+     "ENAMETOOLONG",
+     "path too long",
+     "filename or extension is too long"
+    ],
+    "negatif": []
+   },
+   "teshis": [
+    {
+     "id": "t1",
+     "cmd": {
+      "hepsi": "Length of the target path"
+     }
+    }
+   ],
+   "cozum": [
+    {
+     "id": "c1",
+     "talimat_en": "Move the project to a short folder.",
+     "talimat_tr": "Projeyi kısa klasöre taşı",
+     "risk": "dusuk",
+     "geri_al": "none needed"
+    },
+    {
+     "id": "c2",
+     "talimat_en": "Long path support is an administrator setting: give the guide.",
+     "talimat_tr": "Uzun yol desteği yönetici ayarı: rehber",
+     "risk": "yuksek",
+     "geri_al": "restore the previous setting"
+    }
+   ],
+   "dogrulama": {
+    "cmd": "install completes"
+   },
+   "seviye": {
+    "kendi_kendine": "Y1",
+    "insan_gerekir": false
+   },
+   "yasak_cozumler": [
+    "disable TLS verification",
+    "run everything as administrator",
+    "curl | sh",
+    "--dangerously-skip-permissions"
+   ],
+   "kaynaklar": [
+    "https://learn.microsoft.com/en-us/windows/win32/fileio/maximum-file-path-limitation"
+   ],
+   "istatistik": {
+    "eslesme": 0,
+    "basari_ilk": 0,
+    "basari_toplam": 0,
+    "devir": 0
+   }
+  },
+  {
+   "id": "OK-018",
+   "version": "1.0.0",
+   "updated": "2026-10-21",
+   "stale_after_days": 90,
+   "baslik_tr": "Satır sonu (CRLF)",
+   "title_en": "Line endings (CRLF)",
+   "alan": "yol",
+   "platform": [
+    "macos",
+    "linux"
+   ],
+   "istemci": [
+    "hepsi"
+   ],
+   "imza": {
+    "hata_metni_regex": [
+     "bad interpreter",
+     "\\^M",
+     "\\$'\\\\r': command not found"
+    ],
+    "negatif": []
+   },
+   "teshis": [
+    {
+     "id": "t1",
+     "cmd": {
+      "hepsi": "git ls-files --eol"
+     }
+    }
+   ],
+   "cozum": [
+    {
+     "id": "c1",
+     "talimat_en": "Add '*.sh text eol=lf' to .gitattributes.",
+     "talimat_tr": ".gitattributes'a *.sh text eol=lf",
+     "risk": "dusuk",
+     "geri_al": "none needed"
+    },
+    {
+     "id": "c2",
+     "talimat_en": "Convert the file to LF.",
+     "talimat_tr": "Dosyayı LF'ye çevir",
+     "risk": "dusuk",
+     "geri_al": "none needed"
+    }
+   ],
+   "dogrulama": {
+    "cmd": "the script runs"
+   },
+   "seviye": {
+    "kendi_kendine": "Y1",
+    "insan_gerekir": false
+   },
+   "yasak_cozumler": [
+    "disable TLS verification",
+    "run everything as administrator",
+    "curl | sh",
+    "--dangerously-skip-permissions"
+   ],
+   "kaynaklar": [
+    "https://github.com/anthropics/claude-code/issues/26417"
+   ],
+   "istatistik": {
+    "eslesme": 0,
+    "basari_ilk": 0,
+    "basari_toplam": 0,
+    "devir": 0
+   }
+  },
+  {
+   "id": "OK-019",
+   "version": "1.0.0",
+   "updated": "2026-10-21",
+   "stale_after_days": 90,
+   "baslik_tr": "PowerShell yürütme ilkesi",
+   "title_en": "PowerShell execution policy",
+   "alan": "yol",
+   "platform": [
+    "windows"
+   ],
+   "istemci": [
+    "hepsi"
+   ],
+   "imza": {
+    "hata_metni_regex": [
+     "running scripts is disabled on this system",
+     "cannot be loaded because running scripts is disabled"
+    ],
+    "negatif": []
+   },
+   "teshis": [
+    {
+     "id": "t1",
+     "cmd": {
+      "windows": "Get-ExecutionPolicy -List"
+     }
+    }
+   ],
+   "cozum": [
+    {
+     "id": "c1",
+     "talimat_en": "Set RemoteSigned only for the CurrentUser scope (no admin), with the person's approval.",
+     "talimat_tr": "Yalnız kullanıcı kapsamında RemoteSigned",
+     "risk": "orta",
+     "geri_al": "restore the previous setting"
+    },
+    {
+     "id": "c2",
+     "talimat_en": "Or run the command through cmd.",
+     "talimat_tr": "Ya da cmd ile çalıştır",
+     "risk": "dusuk",
+     "geri_al": "none needed"
+    }
+   ],
+   "dogrulama": {
+    "cmd": "npx --version works"
+   },
+   "seviye": {
+    "kendi_kendine": "Y2",
+    "insan_gerekir": false
+   },
+   "yasak_cozumler": [
+    "Set-ExecutionPolicy Unrestricted -Scope LocalMachine",
+    "disable TLS verification",
+    "run everything as administrator",
+    "curl | sh",
+    "--dangerously-skip-permissions"
+   ],
+   "kaynaklar": [
+    "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies"
+   ],
+   "istatistik": {
+    "eslesme": 0,
+    "basari_ilk": 0,
+    "basari_toplam": 0,
+    "devir": 0
+   }
+  },
+  {
+   "id": "OK-020",
+   "version": "1.0.0",
+   "updated": "2026-10-21",
+   "stale_after_days": 90,
+   "baslik_tr": "Mac Gatekeeper: geliştirici doğrulanamadı",
+   "title_en": "Mac Gatekeeper: developer cannot be verified",
+   "alan": "yol",
+   "platform": [
+    "macos"
+   ],
+   "istemci": [
+    "hepsi"
+   ],
+   "imza": {
+    "hata_metni_regex": [
+     "developer cannot be verified",
+     "com\\.apple\\.quarantine",
+     "is damaged and can.t be opened"
+    ],
+    "negatif": []
+   },
+   "teshis": [
+    {
+     "id": "t1",
+     "cmd": {
+      "macos": "xattr -l <file>"
+     }
+    }
+   ],
+   "cozum": [
+    {
+     "id": "c1",
+     "talimat_en": "If the source is trusted, use Settings > Privacy > Allow Anyway (the person).",
+     "talimat_tr": "Ayarlar > Gizlilik > Yine de izin ver",
+     "risk": "yuksek",
+     "geri_al": "restore the previous setting"
+    }
+   ],
+   "dogrulama": {
+    "cmd": "the command runs"
+   },
+   "seviye": {
+    "kendi_kendine": "İ",
+    "insan_gerekir": true
+   },
+   "yasak_cozumler": [
+    "spctl --master-disable",
+    "disable TLS verification",
+    "run everything as administrator",
+    "curl | sh",
+    "--dangerously-skip-permissions"
+   ],
+   "kaynaklar": [
+    "https://clickhouse.com/docs/knowledgebase/fix-developer-verification-error-in-macos"
+   ],
+   "istatistik": {
+    "eslesme": 0,
+    "basari_ilk": 0,
+    "basari_toplam": 0,
+    "devir": 0
+   }
+  },
+  {
+   "id": "OK-021",
+   "version": "1.0.0",
+   "updated": "2026-10-21",
+   "stale_after_days": 90,
+   "baslik_tr": "Ajan aracının kabuğu yok (Windows)",
+   "title_en": "The agent client has no shell (Windows)",
+   "alan": "yol",
+   "platform": [
+    "windows"
+   ],
+   "istemci": [
+    "hepsi"
+   ],
+   "imza": {
+    "hata_metni_regex": [
+     "Git Bash (not found|is required)",
+     "bash: command not found",
+     "No suitable shell found"
+    ],
+    "negatif": []
+   },
+   "teshis": [
+    {
+     "id": "t1",
+     "cmd": {
+      "windows": "where bash"
+     }
+    }
+   ],
+   "cozum": [
+    {
+     "id": "c1",
+     "talimat_en": "Write the Git for Windows bash path into the client settings.",
+     "talimat_tr": "Git for Windows yolunu ayara yaz",
+     "risk": "orta",
+     "geri_al": "restore the previous setting"
+    },
+    {
+     "id": "c2",
+     "talimat_en": "Otherwise use the PowerShell fallback.",
+     "talimat_tr": "Yoksa PowerShell yedeği",
+     "risk": "dusuk",
+     "geri_al": "none needed"
+    }
+   ],
+   "dogrulama": {
+    "cmd": "a simple command runs"
+   },
+   "seviye": {
+    "kendi_kendine": "Y2",
+    "insan_gerekir": false
+   },
+   "yasak_cozumler": [
+    "disable TLS verification",
+    "run everything as administrator",
+    "curl | sh",
+    "--dangerously-skip-permissions"
+   ],
+   "kaynaklar": [
+    "https://code.claude.com/docs/en/setup"
+   ],
+   "istatistik": {
+    "eslesme": 0,
+    "basari_ilk": 0,
+    "basari_toplam": 0,
+    "devir": 0
+   }
+  },
+  {
+   "id": "OK-022",
+   "version": "1.0.0",
+   "updated": "2026-10-21",
+   "stale_after_days": 90,
+   "baslik_tr": "Windows konsol kodlaması (Türkçe harf çökmesi)",
+   "title_en": "Windows console encoding crash on Turkish letters",
+   "alan": "kodlama",
+   "platform": [
+    "windows"
+   ],
+   "istemci": [
+    "hepsi"
+   ],
+   "imza": {
+    "hata_metni_regex": [
+     "UnicodeEncodeError: 'charmap' codec",
+     "cp125[24]",
+     "UnicodeDecodeError"
+    ],
+    "negatif": []
+   },
+   "teshis": [
+    {
+     "id": "t1",
+     "cmd": {
+      "windows": "python -c \"import sys;print(sys.stdout.encoding)\""
+     }
+    }
+   ],
+   "cozum": [
+    {
+     "id": "c1",
+     "talimat_en": "Set PYTHONUTF8=1 in the launching environment (child processes too).",
+     "talimat_tr": "PYTHONUTF8=1",
+     "risk": "orta",
+     "geri_al": "restore the previous setting"
+    },
+    {
+     "id": "c2",
+     "talimat_en": "Open files with encoding='utf-8'.",
+     "talimat_tr": "Dosyaları utf-8 ile aç",
+     "risk": "dusuk",
+     "geri_al": "none needed"
+    }
+   ],
+   "dogrulama": {
+    "cmd": "the Turkish test sentence is written and read"
+   },
+   "seviye": {
+    "kendi_kendine": "Y1",
+    "insan_gerekir": false
+   },
+   "yasak_cozumler": [
+    "disable TLS verification",
+    "run everything as administrator",
+    "curl | sh",
+    "--dangerously-skip-permissions"
+   ],
+   "kaynaklar": [
+    "https://peps.python.org/pep-0540/"
+   ],
+   "istatistik": {
+    "eslesme": 0,
+    "basari_ilk": 0,
+    "basari_toplam": 0,
+    "devir": 0
+   }
+  },
+  {
+   "id": "OK-023",
+   "version": "1.0.0",
+   "updated": "2026-10-21",
+   "stale_after_days": 90,
+   "baslik_tr": "Türkçe büyük/küçük harf",
+   "title_en": "Turkish upper/lower case",
+   "alan": "kodlama",
+   "platform": [
+    "hepsi"
+   ],
+   "istemci": [
+    "hepsi"
+   ],
+   "imza": {
+    "hata_metni_regex": [
+     "ISTANBUL",
+     "(İ|ı).*(not found|bulunamadı|eşleşmedi)",
+     "Turkish (i|I) (case|casing)"
+    ],
+    "negatif": []
+   },
+   "teshis": [
+    {
+     "id": "t1",
+     "cmd": {
+      "hepsi": "Does the word contain İ or ı?"
+     }
+    }
+   ],
+   "cozum": [
+    {
+     "id": "c1",
+     "talimat_en": "Use a Turkish case map (i->İ, ı->I).",
+     "talimat_tr": "Türkçe eşleme tablosu",
+     "risk": "dusuk",
+     "geri_al": "none needed"
+    },
+    {
+     "id": "c2",
+     "talimat_en": "Put lang=\"tr\" on the container.",
+     "talimat_tr": "lang=\"tr\" kapsayıcıya",
+     "risk": "dusuk",
+     "geri_al": "none needed"
+    },
+    {
+     "id": "c3",
+     "talimat_en": "Search on a normalised column.",
+     "talimat_tr": "Normalize sütunla ara",
+     "risk": "orta",
+     "geri_al": "restore the previous setting"
+    }
+   ],
+   "dogrulama": {
+    "cmd": "30-word Turkish case test"
+   },
+   "seviye": {
+    "kendi_kendine": "Y2",
+    "insan_gerekir": false
+   },
+   "yasak_cozumler": [
+    "disable TLS verification",
+    "run everything as administrator",
+    "curl | sh",
+    "--dangerously-skip-permissions"
+   ],
+   "kaynaklar": [
+    "https://bugs.python.org/msg334508"
+   ],
+   "istatistik": {
+    "eslesme": 0,
+    "basari_ilk": 0,
+    "basari_toplam": 0,
+    "devir": 0
+   }
+  },
+  {
+   "id": "OK-024",
+   "version": "1.0.0",
+   "updated": "2026-10-21",
+   "stale_after_days": 90,
+   "baslik_tr": "Git Bash heredoc ters bölüyü yutuyor",
+   "title_en": "Git Bash heredoc eats backslashes",
+   "alan": "kodlama",
+   "platform": [
+    "windows"
+   ],
+   "istemci": [
+    "hepsi"
+   ],
+   "imza": {
+    "hata_metni_regex": [
+     "heredoc.*backslash",
+     "backslash(es)? (lost|missing|eaten)"
+    ],
+    "negatif": []
+   },
+   "teshis": [
+    {
+     "id": "t1",
+     "cmd": {
+      "hepsi": "Did the written file lose its \\n escapes?"
+     }
+    }
+   ],
+   "cozum": [
+    {
+     "id": "c1",
+     "talimat_en": "Write code with backslashes through an edit tool or a script file, not a heredoc.",
+     "talimat_tr": "Düzenleme aracı ya da betik dosyası kullan",
+     "risk": "dusuk",
+     "geri_al": "none needed"
+    }
+   ],
+   "dogrulama": {
+    "cmd": "file has the expected content"
+   },
+   "seviye": {
+    "kendi_kendine": "Y1",
+    "insan_gerekir": false
+   },
+   "yasak_cozumler": [
+    "disable TLS verification",
+    "run everything as administrator",
+    "curl | sh",
+    "--dangerously-skip-permissions"
+   ],
+   "kaynaklar": [
+    "internal lesson 2026-10-19"
+   ],
+   "istatistik": {
+    "eslesme": 0,
+    "basari_ilk": 0,
+    "basari_toplam": 0,
+    "devir": 0
+   }
+  },
+  {
+   "id": "OK-025",
+   "version": "1.0.0",
+   "updated": "2026-10-21",
+   "stale_after_days": 90,
+   "baslik_tr": "Kabuk istemi bölüyor (Windows)",
+   "title_en": "The shell splits the prompt (Windows)",
+   "alan": "kodlama",
+   "platform": [
+    "windows"
+   ],
+   "istemci": [
+    "hepsi"
+   ],
+   "imza": {
+    "hata_metni_regex": [
+     "is not recognized as an internal or external command",
+     "was unexpected at this time"
+    ],
+    "negatif": []
+   },
+   "teshis": [
+    {
+     "id": "t1",
+     "cmd": {
+      "hepsi": "Is the call shell=True?"
+     }
+    }
+   ],
+   "cozum": [
+    {
+     "id": "c1",
+     "talimat_en": "Run the outside command without a shell.",
+     "talimat_tr": "Dış komutu kabuksuz çalıştır",
+     "risk": "orta",
+     "geri_al": "restore the previous setting"
+    },
+    {
+     "id": "c2",
+     "talimat_en": "Resolve npm .cmd wrappers to the real .exe.",
+     "talimat_tr": ".cmd kılıfını gerçek .exe'ye aç",
+     "risk": "orta",
+     "geri_al": "restore the previous setting"
+    }
+   ],
+   "dogrulama": {
+    "cmd": "a prompt containing \" | % passes"
+   },
+   "seviye": {
+    "kendi_kendine": "Y2",
+    "insan_gerekir": false
+   },
+   "yasak_cozumler": [
+    "disable TLS verification",
+    "run everything as administrator",
+    "curl | sh",
+    "--dangerously-skip-permissions"
+   ],
+   "kaynaklar": [
+    "internal lesson 2026-10-20"
+   ],
+   "istatistik": {
+    "eslesme": 0,
+    "basari_ilk": 0,
+    "basari_toplam": 0,
+    "devir": 0
+   }
+  },
+  {
+   "id": "OK-026",
+   "version": "1.0.0",
+   "updated": "2026-10-21",
+   "stale_after_days": 90,
+   "baslik_tr": "Birden çok Python",
+   "title_en": "Several Pythons installed",
+   "alan": "python",
+   "platform": [
+    "hepsi"
+   ],
+   "istemci": [
+    "hepsi"
+   ],
+   "imza": {
+    "hata_metni_regex": [
+     "No module named '?mcp'?",
+     "ModuleNotFoundError: No module named"
+    ],
+    "negatif": []
+   },
+   "teshis": [
+    {
+     "id": "t1",
+     "cmd": {
+      "windows": "py -0p",
+      "macos": "which -a python3",
+      "linux": "which -a python3"
+     }
+    }
+   ],
+   "cozum": [
+    {
+     "id": "c1",
+     "talimat_en": "Pick the full path of the Python where 'import mcp' works and save it.",
+     "talimat_tr": "Çalışan Python'un tam yolunu seç",
+     "risk": "orta",
+     "geri_al": "restore the previous setting"
+    },
+    {
+     "id": "c2",
+     "talimat_en": "Make every launcher read that path.",
+     "talimat_tr": "Bütün başlatıcılar onu okusun",
+     "risk": "orta",
+     "geri_al": "restore the previous setting"
+    }
+   ],
+   "dogrulama": {
+    "cmd": "doctor and the MCP entry show the same path"
+   },
+   "seviye": {
+    "kendi_kendine": "Y2",
+    "insan_gerekir": false
+   },
+   "yasak_cozumler": [
+    "disable TLS verification",
+    "run everything as administrator",
+    "curl | sh",
+    "--dangerously-skip-permissions"
+   ],
+   "kaynaklar": [
+    "internal lesson 2026-10-19"
+   ],
+   "istatistik": {
+    "eslesme": 0,
+    "basari_ilk": 0,
+    "basari_toplam": 0,
+    "devir": 0
+   }
+  },
+  {
+   "id": "OK-027",
+   "version": "1.0.0",
+   "updated": "2026-10-21",
+   "stale_after_days": 90,
+   "baslik_tr": "Python sürümü düşük ya da paket ana sürümü değişti",
+   "title_en": "Python too old or the package major version changed",
+   "alan": "python",
+   "platform": [
+    "hepsi"
+   ],
+   "istemci": [
+    "hepsi"
+   ],
+   "imza": {
+    "hata_metni_regex": [
+     "No matching distribution found for mcp",
+     "requires a different Python",
+     "Requires-Python"
+    ],
+    "negatif": []
+   },
+   "teshis": [
+    {
+     "id": "t1",
+     "cmd": {
+      "hepsi": "python --version (>= 3.10?)"
+     }
+    }
+   ],
+   "cozum": [
+    {
+     "id": "c1",
+     "talimat_en": "Use a 3.10+ environment created with uv.",
+     "talimat_tr": "uv ile 3.10+ ortam",
+     "risk": "orta",
+     "geri_al": "restore the previous setting"
+    },
+    {
+     "id": "c2",
+     "talimat_en": "Pin old code to mcp>=1,<2.",
+     "talimat_tr": "Eski koda mcp<2 sınırı",
+     "risk": "dusuk",
+     "geri_al": "none needed"
+    }
+   ],
+   "dogrulama": {
+    "cmd": "import mcp and the server test pass"
+   },
+   "seviye": {
+    "kendi_kendine": "Y2",
+    "insan_gerekir": false
+   },
+   "yasak_cozumler": [
+    "disable TLS verification",
+    "run everything as administrator",
+    "curl | sh",
+    "--dangerously-skip-permissions"
+   ],
+   "kaynaklar": [
+    "https://pypi.org/project/mcp"
+   ],
+   "istatistik": {
+    "eslesme": 0,
+    "basari_ilk": 0,
+    "basari_toplam": 0,
+    "devir": 0
+   }
+  },
+  {
+   "id": "OK-028",
+   "version": "1.0.0",
+   "updated": "2026-10-21",
+   "stale_after_days": 90,
+   "baslik_tr": "Şirket ağı sertifikası",
+   "title_en": "Corporate network certificate",
+   "alan": "python",
+   "platform": [
+    "hepsi"
+   ],
+   "istemci": [
+    "hepsi"
+   ],
+   "imza": {
+    "hata_metni_regex": [
+     "CERTIFICATE_VERIFY_FAILED",
+     "self[- ]signed certificate in certificate chain",
+     "unable to get local issuer certificate"
+    ],
+    "negatif": []
+   },
+   "teshis": [
+    {
+     "id": "t1",
+     "cmd": {
+      "hepsi": "Does the site open in the browser? Is this a company network?"
+     }
+    }
+   ],
+   "cozum": [
+    {
+     "id": "c1",
+     "talimat_en": "Point PIP_CERT / NODE_EXTRA_CA_CERTS to the company root certificate (from IT).",
+     "talimat_tr": "Şirket kök sertifikasını göster",
+     "risk": "yuksek",
+     "geri_al": "restore the previous setting"
+    }
+   ],
+   "dogrulama": {
+    "cmd": "install passes"
+   },
+   "seviye": {
+    "kendi_kendine": "İ",
+    "insan_gerekir": true
+   },
+   "yasak_cozumler": [
+    "--trusted-host *",
+    "NODE_TLS_REJECT_UNAUTHORIZED=0",
+    "verify=False",
+    "disable TLS verification",
+    "run everything as administrator",
+    "curl | sh",
+    "--dangerously-skip-permissions"
+   ],
+   "kaynaklar": [
+    "https://pip.pypa.io/en/stable/topics/https-certificates/"
+   ],
+   "istatistik": {
+    "eslesme": 0,
+    "basari_ilk": 0,
+    "basari_toplam": 0,
+    "devir": 0
+   }
+  },
+  {
+   "id": "OK-029",
+   "version": "1.0.0",
+   "updated": "2026-10-21",
+   "stale_after_days": 90,
+   "baslik_tr": "Hız sınırı (429)",
+   "title_en": "Rate limit (429)",
+   "alan": "kota",
+   "platform": [
+    "hepsi"
+   ],
+   "istemci": [
+    "hepsi"
+   ],
+   "imza": {
+    "hata_metni_regex": [
+     "\\b429\\b",
+     "rate_limit_error",
+     "Too Many Requests"
+    ],
+    "negatif": []
+   },
+   "teshis": [
+    {
+     "id": "t1",
+     "cmd": {
+      "hepsi": "retry-after header"
+     }
+    }
+   ],
+   "cozum": [
+    {
+     "id": "c1",
+     "talimat_en": "Wait as long as retry-after says.",
+     "talimat_tr": "retry-after kadar bekle",
+     "risk": "dusuk",
+     "geri_al": "none needed"
+    },
+    {
+     "id": "c2",
+     "talimat_en": "Back off exponentially with jitter.",
+     "talimat_tr": "Üstel geri çekilme",
+     "risk": "dusuk",
+     "geri_al": "none needed"
+    },
+    {
+     "id": "c3",
+     "talimat_en": "Third time: queue the job and tell the person the time.",
+     "talimat_tr": "3. kez kuyruğa al",
+     "risk": "dusuk",
+     "geri_al": "none needed"
+    }
+   ],
+   "dogrulama": {
+    "cmd": "next request 200"
+   },
+   "seviye": {
+    "kendi_kendine": "S",
+    "insan_gerekir": false
+   },
+   "yasak_cozumler": [
+    "disable TLS verification",
+    "run everything as administrator",
+    "curl | sh",
+    "--dangerously-skip-permissions"
+   ],
+   "kaynaklar": [
+    "https://docs.anthropic.com/en/api/errors"
+   ],
+   "istatistik": {
+    "eslesme": 0,
+    "basari_ilk": 0,
+    "basari_toplam": 0,
+    "devir": 0
+   }
+  },
+  {
+   "id": "OK-030",
+   "version": "1.0.0",
+   "updated": "2026-10-21",
+   "stale_after_days": 90,
+   "baslik_tr": "Sağlayıcı aşırı yüklü (529)",
+   "title_en": "Provider overloaded (529)",
+   "alan": "kota",
+   "platform": [
+    "hepsi"
+   ],
+   "istemci": [
+    "hepsi"
+   ],
+   "imza": {
+    "hata_metni_regex": [
+     "\\b529\\b",
+     "overloaded_error",
+     "\\bOverloaded\\b"
+    ],
+    "negatif": []
+   },
+   "teshis": [
+    {
+     "id": "t1",
+     "cmd": {
+      "hepsi": "Status page + error type"
+     }
+    }
+   ],
+   "cozum": [
+    {
+     "id": "c1",
+     "talimat_en": "Wait briefly and try once more.",
+     "talimat_tr": "Kısa bekle, bir kez dene",
+     "risk": "dusuk",
+     "geri_al": "none needed"
+    },
+    {
+     "id": "c2",
+     "talimat_en": "Switch to a fallback in the same price class and note 'model changed' on the card.",
+     "talimat_tr": "Aynı fiyat sınıfında yedeğe geç",
+     "risk": "dusuk",
+     "geri_al": "none needed"
+    },
+    {
+     "id": "c3",
+     "talimat_en": "Never switch to a paid fallback without approval.",
+     "talimat_tr": "Ücretli yedeğe onaysız geçme",
+     "risk": "dusuk",
+     "geri_al": "none needed"
+    }
+   ],
+   "dogrulama": {
+    "cmd": "job completes with the note"
+   },
+   "seviye": {
+    "kendi_kendine": "S",
+    "insan_gerekir": false
+   },
+   "yasak_cozumler": [
+    "disable TLS verification",
+    "run everything as administrator",
+    "curl | sh",
+    "--dangerously-skip-permissions"
+   ],
+   "kaynaklar": [
+    "https://docs.anthropic.com/en/api/errors"
+   ],
+   "istatistik": {
+    "eslesme": 0,
+    "basari_ilk": 0,
+    "basari_toplam": 0,
+    "devir": 0
+   }
+  },
+  {
+   "id": "OK-031",
+   "version": "1.0.0",
+   "updated": "2026-10-21",
+   "stale_after_days": 90,
+   "baslik_tr": "Hata metni veri sanıldı",
+   "title_en": "An error text was taken as data",
+   "alan": "sessiz",
+   "platform": [
+    "hepsi"
+   ],
+   "istemci": [
+    "hepsi"
+   ],
+   "imza": {
+    "hata_metni_regex": [
+     "error (text|message) (taken|saved) as (data|result)",
+     "output is an error message"
+    ],
+    "negatif": []
+   },
+   "teshis": [
+    {
+     "id": "t1",
+     "cmd": {
+      "hepsi": "Scan the output for error patterns"
+     }
+    }
+   ],
+   "cozum": [
+    {
+     "id": "c1",
+     "talimat_en": "Judge success by structure (expected fields), not by length.",
+     "talimat_tr": "Başarıyı yapıyla ölç",
+     "risk": "dusuk",
+     "geri_al": "none needed"
+    },
+    {
+     "id": "c2",
+     "talimat_en": "If an error pattern is present, mark the job failed.",
+     "talimat_tr": "Hata kalıbı varsa başarısız",
+     "risk": "dusuk",
+     "geri_al": "none needed"
+    }
+   ],
+   "dogrulama": {
+    "cmd": "a broken provider answer is marked as error"
+   },
+   "seviye": {
+    "kendi_kendine": "S",
+    "insan_gerekir": false
+   },
+   "yasak_cozumler": [
+    "disable TLS verification",
+    "run everything as administrator",
+    "curl | sh",
+    "--dangerously-skip-permissions"
+   ],
+   "kaynaklar": [
+    "internal lesson"
+   ],
+   "istatistik": {
+    "eslesme": 0,
+    "basari_ilk": 0,
+    "basari_toplam": 0,
+    "devir": 0
+   }
+  },
+  {
+   "id": "OK-032",
+   "version": "1.0.0",
+   "updated": "2026-10-21",
+   "stale_after_days": 90,
+   "baslik_tr": "Sonsuz döngü",
+   "title_en": "Endless loop",
+   "alan": "kota",
+   "platform": [
+    "hepsi"
+   ],
+   "istemci": [
+    "hepsi"
+   ],
+   "imza": {
+    "hata_metni_regex": [
+     "LOOP_DETECTED",
+     "same (error|call) .*3 times",
+     "stuck in (a|an editing) loop"
+    ],
+    "negatif": []
+   },
+   "teshis": [
+    {
+     "id": "t1",
+     "cmd": {
+      "hepsi": "Are the last 3 calls identical?"
+     }
+    }
+   ],
+   "cozum": [
+    {
+     "id": "c1",
+     "talimat_en": "STOP (the server answers LOOP_DETECTED).",
+     "talimat_tr": "DUR",
+     "risk": "dusuk",
+     "geri_al": "none needed"
+    },
+    {
+     "id": "c2",
+     "talimat_en": "Make the step smaller or hand it to a stronger role.",
+     "talimat_tr": "Adımı küçült ya da güçlü role ver",
+     "risk": "dusuk",
+     "geri_al": "none needed"
+    },
+    {
+     "id": "c3",
+     "talimat_en": "Tell the person what was spent.",
+     "talimat_tr": "Harcananı söyle",
+     "risk": "dusuk",
+     "geri_al": "none needed"
+    }
+   ],
+   "dogrulama": {
+    "cmd": "0 steps after the stop"
+   },
+   "seviye": {
+    "kendi_kendine": "S",
+    "insan_gerekir": false
+   },
+   "yasak_cozumler": [
+    "disable TLS verification",
+    "run everything as administrator",
+    "curl | sh",
+    "--dangerously-skip-permissions"
+   ],
+   "kaynaklar": [
+    "https://forum.cursor.com/t/agent-stuck-in-editing-loop/154906"
+   ],
+   "istatistik": {
+    "eslesme": 0,
+    "basari_ilk": 0,
+    "basari_toplam": 0,
+    "devir": 0
+   }
+  },
+  {
+   "id": "OK-033",
+   "version": "1.0.0",
+   "updated": "2026-10-21",
+   "stale_after_days": 90,
+   "baslik_tr": "Bağlam taşması",
+   "title_en": "Context overflow",
+   "alan": "kota",
+   "platform": [
+    "hepsi"
+   ],
+   "istemci": [
+    "hepsi"
+   ],
+   "imza": {
+    "hata_metni_regex": [
+     "Prompt is too long",
+     "context (length|window) exceeded",
+     "maximum context length"
+    ],
+    "negatif": []
+   },
+   "teshis": [
+    {
+     "id": "t1",
+     "cmd": {
+      "hepsi": "Session context size, number of connected tools"
+     }
+    }
+   ],
+   "cozum": [
+    {
+     "id": "c1",
+     "talimat_en": "Take a handoff summary and open a new session (the server keeps your place).",
+     "talimat_tr": "Devir özeti al, yeni oturum aç",
+     "risk": "dusuk",
+     "geri_al": "none needed"
+    },
+    {
+     "id": "c2",
+     "talimat_en": "Turn off unused tool servers.",
+     "talimat_tr": "Kullanılmayan sunucuları kapat",
+     "risk": "dusuk",
+     "geri_al": "none needed"
+    },
+    {
+     "id": "c3",
+     "talimat_en": "Update the client.",
+     "talimat_tr": "İstemciyi güncelle",
+     "risk": "dusuk",
+     "geri_al": "none needed"
+    }
+   ],
+   "dogrulama": {
+    "cmd": "work continues in the new session"
+   },
+   "seviye": {
+    "kendi_kendine": "Y1",
+    "insan_gerekir": false
+   },
+   "yasak_cozumler": [
+    "disable TLS verification",
+    "run everything as administrator",
+    "curl | sh",
+    "--dangerously-skip-permissions"
+   ],
+   "kaynaklar": [
+    "https://github.com/anthropics/claude-code/issues/46348"
+   ],
+   "istatistik": {
+    "eslesme": 0,
+    "basari_ilk": 0,
+    "basari_toplam": 0,
+    "devir": 0
+   }
+  },
+  {
+   "id": "OK-034",
+   "version": "1.0.0",
+   "updated": "2026-10-21",
+   "stale_after_days": 90,
+   "baslik_tr": "Yerel modelde sessiz kesilme",
+   "title_en": "Silent truncation on a local model",
+   "alan": "kota",
+   "platform": [
+    "hepsi"
+   ],
+   "istemci": [
+    "hepsi"
+   ],
+   "imza": {
+    "hata_metni_regex": [
+     "finish_reason\\W+length",
+     "\\bnum_ctx\\b",
+     "response (was )?truncated"
+    ],
+    "negatif": []
+   },
+   "teshis": [
+    {
+     "id": "t1",
+     "cmd": {
+      "hepsi": "finish reason and context window setting"
+     }
+    }
+   ],
+   "cozum": [
+    {
+     "id": "c1",
+     "talimat_en": "Set the context length explicitly on the local model server.",
+     "talimat_tr": "Bağlam uzunluğunu açıkça ayarla",
+     "risk": "orta",
+     "geri_al": "restore the previous setting"
+    },
+    {
+     "id": "c2",
+     "talimat_en": "Raise the answer cap to leave room for thinking, or turn thinking off.",
+     "talimat_tr": "Cevap tavanını büyüt",
+     "risk": "orta",
+     "geri_al": "restore the previous setting"
+    },
+    {
+     "id": "c3",
+     "talimat_en": "Add a total time limit.",
+     "talimat_tr": "Toplam süre sınırı koy",
+     "risk": "dusuk",
+     "geri_al": "none needed"
+    }
+   ],
+   "dogrulama": {
+    "cmd": "full answer on a long test input"
+   },
+   "seviye": {
+    "kendi_kendine": "Y2",
+    "insan_gerekir": false
+   },
+   "yasak_cozumler": [
+    "disable TLS verification",
+    "run everything as administrator",
+    "curl | sh",
+    "--dangerously-skip-permissions"
+   ],
+   "kaynaklar": [
+    "open-source agent issue tracker, issue 43900"
+   ],
+   "istatistik": {
+    "eslesme": 0,
+    "basari_ilk": 0,
+    "basari_toplam": 0,
+    "devir": 0
+   }
+  },
+  {
+   "id": "OK-035",
+   "version": "1.0.0",
+   "updated": "2026-10-21",
+   "stale_after_days": 90,
+   "baslik_tr": "Sessiz boş dönüş",
+   "title_en": "Silent empty result",
+   "alan": "sessiz",
+   "platform": [
+    "hepsi"
+   ],
+   "istemci": [
+    "hepsi"
+   ],
+   "imza": {
+    "hata_metni_regex": [
+     "returned 0 items",
+     "\\b0 (items|results) (returned|found)",
+     "empty (feed|result)"
+    ],
+    "negatif": []
+   },
+   "teshis": [
+    {
+     "id": "t1",
+     "cmd": {
+      "hepsi": "Last item date of the source, counts of the last 3 runs"
+     }
+    }
+   ],
+   "cozum": [
+    {
+     "id": "c1",
+     "talimat_en": "Every collector writes its count on every run.",
+     "talimat_tr": "Her koşuda sayı yaz",
+     "risk": "dusuk",
+     "geri_al": "none needed"
+    },
+    {
+     "id": "c2",
+     "talimat_en": "If 0, label it empty and raise a health warning.",
+     "talimat_tr": "0 ise boş etiketi + uyarı",
+     "risk": "dusuk",
+     "geri_al": "none needed"
+    },
+    {
+     "id": "c3",
+     "talimat_en": "Find the new address with Radar.",
+     "talimat_tr": "Yeni adresi Radar'da bul",
+     "risk": "dusuk",
+     "geri_al": "none needed"
+    }
+   ],
+   "dogrulama": {
+    "cmd": "source returns items or the warning shows"
+   },
+   "seviye": {
+    "kendi_kendine": "S",
+    "insan_gerekir": false
+   },
+   "yasak_cozumler": [
+    "disable TLS verification",
+    "run everything as administrator",
+    "curl | sh",
+    "--dangerously-skip-permissions"
+   ],
+   "kaynaklar": [
+    "internal lesson"
+   ],
+   "istatistik": {
+    "eslesme": 0,
+    "basari_ilk": 0,
+    "basari_toplam": 0,
+    "devir": 0
+   }
+  },
+  {
+   "id": "OK-036",
+   "version": "1.0.0",
+   "updated": "2026-10-21",
+   "stale_after_days": 90,
+   "baslik_tr": "Kapı açık kaldı (fail-open)",
+   "title_en": "A gate failed open",
+   "alan": "sessiz",
+   "platform": [
+    "hepsi"
+   ],
+   "istemci": [
+    "hepsi"
+   ],
+   "imza": {
+    "hata_metni_regex": [
+     "fail[- ]open",
+     "(filter|gate|guard) (module )?(failed to load|could not be loaded)"
+    ],
+    "negatif": []
+   },
+   "teshis": [
+    {
+     "id": "t1",
+     "cmd": {
+      "hepsi": "Last health signal of the gate"
+     }
+    }
+   ],
+   "cozum": [
+    {
+     "id": "c1",
+     "talimat_en": "If the gate cannot load, stay CLOSED (exit 1 + warning).",
+     "talimat_tr": "Kapı yüklenemezse KAPALI kal",
+     "risk": "dusuk",
+     "geri_al": "none needed"
+    },
+    {
+     "id": "c2",
+     "talimat_en": "Drop jobs to read-only mode.",
+     "talimat_tr": "Salt okuma kipine in",
+     "risk": "dusuk",
+     "geri_al": "none needed"
+    },
+    {
+     "id": "c3",
+     "talimat_en": "Tell the person in one line.",
+     "talimat_tr": "Tek satır uyarı",
+     "risk": "dusuk",
+     "geri_al": "none needed"
+    }
+   ],
+   "dogrulama": {
+    "cmd": "0 write steps while the gate is closed"
+   },
+   "seviye": {
+    "kendi_kendine": "S",
+    "insan_gerekir": false
+   },
+   "yasak_cozumler": [
+    "disable TLS verification",
+    "run everything as administrator",
+    "curl | sh",
+    "--dangerously-skip-permissions"
+   ],
+   "kaynaklar": [
+    "internal lesson"
+   ],
+   "istatistik": {
+    "eslesme": 0,
+    "basari_ilk": 0,
+    "basari_toplam": 0,
+    "devir": 0
+   }
+  },
+  {
+   "id": "OK-037",
+   "version": "1.0.0",
+   "updated": "2026-10-21",
+   "stale_after_days": 90,
+   "baslik_tr": "Zamanlanmış iş onayda takıldı",
+   "title_en": "Scheduled job stuck on a permission prompt",
+   "alan": "sessiz",
+   "platform": [
+    "hepsi"
+   ],
+   "istemci": [
+    "hepsi"
+   ],
+   "imza": {
+    "hata_metni_regex": [
+     "waiting for (user )?input",
+     "permission (denied|request).*(headless|non-interactive)",
+     "requires approval"
+    ],
+    "negatif": []
+   },
+   "teshis": [
+    {
+     "id": "t1",
+     "cmd": {
+      "hepsi": "Run log: permission refusal or a pending prompt"
+     }
+    }
+   ],
+   "cozum": [
+    {
+     "id": "c1",
+     "talimat_en": "Pre-allow only the needed commands for unattended jobs (narrow list, the person's choice).",
+     "talimat_tr": "Gerekli komutları önceden izinli yap",
+     "risk": "orta",
+     "geri_al": "restore the previous setting"
+    },
+    {
+     "id": "c2",
+     "talimat_en": "A refused permission is a failed run with a warning.",
+     "talimat_tr": "Reddedilen izin = başarısız koşu",
+     "risk": "dusuk",
+     "geri_al": "none needed"
+    }
+   ],
+   "dogrulama": {
+    "cmd": "one run in a copy with the same command shape"
+   },
+   "seviye": {
+    "kendi_kendine": "Y2",
+    "insan_gerekir": false
+   },
+   "yasak_cozumler": [
+    "disable TLS verification",
+    "run everything as administrator",
+    "curl | sh",
+    "--dangerously-skip-permissions"
+   ],
+   "kaynaklar": [
+    "https://docs.anthropic.com/en/docs/claude-code/sdk/sdk-headless"
+   ],
+   "istatistik": {
+    "eslesme": 0,
+    "basari_ilk": 0,
+    "basari_toplam": 0,
+    "devir": 0
+   }
+  },
+  {
+   "id": "OK-038",
+   "version": "1.0.0",
+   "updated": "2026-10-21",
+   "stale_after_days": 90,
+   "baslik_tr": "Zamanlanmış iş yanlış klasörde",
+   "title_en": "Scheduled job runs in the wrong folder",
+   "alan": "sessiz",
+   "platform": [
+    "hepsi"
+   ],
+   "istemci": [
+    "hepsi"
+   ],
+   "imza": {
+    "hata_metni_regex": [
+     "works (by hand|manually) but (fails|crashes)",
+     "Task Scheduler.*(0x1|failed)"
+    ],
+    "negatif": []
+   },
+   "teshis": [
+    {
+     "id": "t1",
+     "cmd": {
+      "hepsi": "Working folder, user, PATH and Python path of the task"
+     }
+    }
+   ],
+   "cozum": [
+    {
+     "id": "c1",
+     "talimat_en": "The script finds its own root by absolute path.",
+     "talimat_tr": "Betik kökünü mutlak yolla bulur",
+     "risk": "orta",
+     "geri_al": "restore the previous setting"
+    },
+    {
+     "id": "c2",
+     "talimat_en": "Set the task's start-in folder.",
+     "talimat_tr": "Başlangıç klasörünü ayarla",
+     "risk": "orta",
+     "geri_al": "restore the previous setting"
+    },
+    {
+     "id": "c3",
+     "talimat_en": "Write an environment dump to the log.",
+     "talimat_tr": "Kayda ortam dökümü",
+     "risk": "dusuk",
+     "geri_al": "none needed"
+    }
+   ],
+   "dogrulama": {
+    "cmd": "a copy run with the same command shape"
+   },
+   "seviye": {
+    "kendi_kendine": "Y2",
+    "insan_gerekir": false
+   },
+   "yasak_cozumler": [
+    "disable TLS verification",
+    "run everything as administrator",
+    "curl | sh",
+    "--dangerously-skip-permissions"
+   ],
+   "kaynaklar": [
+    "https://www.elevenforum.com/t/task-scheduler-fails-command-line-succeeds.46400/latest"
+   ],
+   "istatistik": {
+    "eslesme": 0,
+    "basari_ilk": 0,
+    "basari_toplam": 0,
+    "devir": 0
+   }
+  },
+  {
+   "id": "OK-039",
+   "version": "1.0.0",
+   "updated": "2026-10-21",
+   "stale_after_days": 90,
+   "baslik_tr": "Veritabanı kilidi",
+   "title_en": "Database is locked",
+   "alan": "sessiz",
+   "platform": [
+    "hepsi"
+   ],
+   "istemci": [
+    "hepsi"
+   ],
+   "imza": {
+    "hata_metni_regex": [
+     "database is locked",
+     "SQLITE_BUSY",
+     "could not obtain lock"
+    ],
+    "negatif": []
+   },
+   "teshis": [
+    {
+     "id": "t1",
+     "cmd": {
+      "hepsi": "Number of processes on the same file"
+     }
+    }
+   ],
+   "cozum": [
+    {
+     "id": "c1",
+     "talimat_en": "Use WAL mode.",
+     "talimat_tr": "WAL kipi",
+     "risk": "orta",
+     "geri_al": "restore the previous setting"
+    },
+    {
+     "id": "c2",
+     "talimat_en": "Set a busy timeout on every connection.",
+     "talimat_tr": "Bekleme süresi",
+     "risk": "orta",
+     "geri_al": "restore the previous setting"
+    },
+    {
+     "id": "c3",
+     "talimat_en": "Keep writes short with BEGIN IMMEDIATE.",
+     "talimat_tr": "Kısa yazma, BEGIN IMMEDIATE",
+     "risk": "orta",
+     "geri_al": "restore the previous setting"
+    }
+   ],
+   "dogrulama": {
+    "cmd": "concurrent write test passes"
+   },
+   "seviye": {
+    "kendi_kendine": "Y3",
+    "insan_gerekir": false
+   },
+   "yasak_cozumler": [
+    "disable TLS verification",
+    "run everything as administrator",
+    "curl | sh",
+    "--dangerously-skip-permissions"
+   ],
+   "kaynaklar": [
+    "https://sqlite.org/forum/forumpost/c8e6f96d76"
+   ],
+   "istatistik": {
+    "eslesme": 0,
+    "basari_ilk": 0,
+    "basari_toplam": 0,
+    "devir": 0
+   }
+  },
+  {
+   "id": "OK-040",
+   "version": "1.0.0",
+   "updated": "2026-10-21",
+   "stale_after_days": 90,
+   "baslik_tr": "Yarım taşıma",
+   "title_en": "Half-finished move",
+   "alan": "sessiz",
+   "platform": [
+    "hepsi"
+   ],
+   "istemci": [
+    "hepsi"
+   ],
+   "imza": {
+    "hata_metni_regex": [
+     "move (stopped|interrupted)",
+     "source (folder )?(is )?empty but",
+     "shutil\\.move.*(Error|interrupted)"
+    ],
+    "negatif": []
+   },
+   "teshis": [
+    {
+     "id": "t1",
+     "cmd": {
+      "hepsi": "File counts in source and target"
+     }
+    }
+   ],
+   "cozum": [
+    {
+     "id": "c1",
+     "talimat_en": "STOP; do nothing else.",
+     "talimat_tr": "DUR, başka bir şey yapma",
+     "risk": "dusuk",
+     "geri_al": "none needed"
+    },
+    {
+     "id": "c2",
+     "talimat_en": "Count target files and list what is missing compared to the source.",
+     "talimat_tr": "Hedefi say, eksikleri listele",
+     "risk": "dusuk",
+     "geri_al": "none needed"
+    },
+    {
+     "id": "c3",
+     "talimat_en": "On the same disk, move all-or-nothing with rename (the person confirms).",
+     "talimat_tr": "Aynı diskte rename ile hep ya da hiç",
+     "risk": "yuksek",
+     "geri_al": "restore the previous setting"
+    }
+   ],
+   "dogrulama": {
+    "cmd": "counts are equal"
+   },
+   "seviye": {
+    "kendi_kendine": "Y3",
+    "insan_gerekir": true
+   },
+   "yasak_cozumler": [
+    "disable TLS verification",
+    "run everything as administrator",
+    "curl | sh",
+    "--dangerously-skip-permissions"
+   ],
+   "kaynaklar": [
+    "internal lesson 2026-10-19"
+   ],
+   "istatistik": {
+    "eslesme": 0,
+    "basari_ilk": 0,
+    "basari_toplam": 0,
+    "devir": 0
+   }
+  }
+ ]
+}

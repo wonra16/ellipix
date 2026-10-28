@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ellipix</title>
+<!-- fonts.css and karakter.js are the desk's own files, copied in by hazirla.py (one look, one mascot) -->
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="app.css">
+<script src="karakter.js"></script>
+</head>
+<body>
+<main id="acilis" class="acilis" aria-live="polite">
+  <div class="parilti" aria-hidden="true"></div>
+  <div class="maskot" id="maskot"></div>
+  <h1 class="marka"><svg class="marka-yazi" viewBox="-16 24 584 244" role="img" aria-label="Ellipix"><g fill="currentColor"><path d="M102.6 160A52 52 0 1 0 88.77 184.77L71.8 167.8A28 28 0 1 1 77.3 160Z"/><rect x="12" y="136" width="90.6" height="24"/><circle cx="80.28" cy="176.28" r="12"/><rect x="134" y="40" width="24" height="160" rx="12"/><rect x="180" y="40" width="24" height="160" rx="12"/><rect x="226" y="96" width="24" height="104" rx="12"/><rect x="398" y="96" width="24" height="104" rx="12"/><rect x="272" y="96" width="24" height="154" rx="12"/><path fill-rule="evenodd" d="M272 148a52 52 0 1 0 104 0a52 52 0 1 0-104 0ZM296 148a28 28 0 1 0 56 0a28 28 0 1 0-56 0Z"/><rect x="417.43" y="136" width="137.14" height="24" rx="12" transform="rotate(45 486 148)"/><rect x="417.43" y="136" width="137.14" height="24" rx="12" transform="rotate(-45 486 148)"/><circle cx="238" cy="60" r="16"/></g><rect x="396" y="46" width="28" height="28" fill="#F2A33C"/></svg></h1>  <!-- the wordmark (brand kit) -->
+  <p class="durum" id="durum">Masan hazırlanıyor</p>
+  <div class="cizgi" aria-hidden="true"><i></i></div>
+  <p class="hata" id="hata" hidden></p>
+</main>
+
+<main id="secici" class="secici" hidden>
+  <header class="ust">
+    <div class="ust-maskot" id="ust-maskot"></div>
+    <div>
+      <h1 id="baslik">Neleri kuralım?</h1>
+      <p class="soluk" id="altbaslik">Her parçanın ne işe yaradığını gör, sen seç. Sonra Ayarlar'dan istediğin zaman değiştirebilirsin.</p>
+    </div>
+  </header>
+  <ul class="liste" id="liste"></ul>
+  <p class="not">"Doğrulandı" bizim kendi kontrolümüzdür: lisans okundu, kaynak depoyla karşılaştırıldı, sürüm ve sha256 sabitlendi, güvenlik taraması ve son testimiz geçti. Başka bir kurumun onayı değildir. Örnek çalışma alanını ve Chrome eklentisini masanın içinde, gerektiğinde seçersin. Bulut yalnız hesabın, telefonun ve ekibin içindir.</p>
+  <footer class="alt">
+    <span class="toplam" id="toplam"></span>
+    <span class="bosluk"></span>
+    <button class="dug ikinci" id="vazgec" hidden>Vazgeç</button>
+    <button class="dug" id="kur">Kur ve aç</button>
+  </footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+[
+ {
+  "ad": "YZ video araçları",
+  "aciklama": "Video modelleri, kurgu ve altyazı araçları",
+  "kaynaklar": [
+   {
+    "tur": "github",
+    "deger": "ai video"
+   },
+   {
+    "tur": "github",
+    "deger": "text-to-video"
+   },
+   {
+    "tur": "haber",
+    "deger": "AI video model release"
+   },
+   {
+    "tur": "rss",
+    "deger": "https://blog.comfy.org/feed",
+    "ad": "ComfyUI blog"
+   },
+   {
+    "tur": "rss",
+    "deger": "https://huggingface.co/blog/feed.xml",
+    "ad": "Hugging Face blog"
+   }
+  ]
+ },
+ {
+  "ad": "Oyun geliştirme",
+  "aciklama": "Motorlar, varlık üretimi, oyun içi YZ",
+  "kaynaklar": [
+   {
+    "tur": "github",
+    "deger": "game engine"
+   },
+   {
+    "tur": "github",
+    "deger": "procedural generation"
+   },
+   {
+    "tur": "haber",
+    "deger": "indie game tool launch"
+   },
+   {
+    "tur": "rss",
+    "deger": "https://www.gamedeveloper.com/rss.xml",
+    "ad": "Game Developer"
+   }
+  ]
+ },
+ {
+  "ad": "E-ticaret araçları",
+  "aciklama": "Mağaza, ürün görseli, reklam ve satış araçları",
+  "kaynaklar": [
+   {
+    "tur": "github",
+    "deger": "ecommerce ai"
+   },
+   {
+    "tur": "haber",
+    "deger": "e-ticaret yapay zeka",
+    "bolge": "TR"
+   },
+   {
+    "tur": "haber",
+    "deger": "shopify ai app"
+   },
+   {
+    "tur": "rss",
+    "deger": "https://webrazzi.com/feed/",
+    "ad": "Webrazzi",
+    "bolge": "TR"
+   }
+  ]
+ },
+ {
+  "ad": "Hibe ve fon",
+  "aciklama": "Girişim destekleri, çağrılar, son başvuru tarihleri",
+  "kaynaklar": [
+   {
+    "tur": "haber",
+    "deger": "TÜBİTAK BiGG çağrı",
+    "bolge": "TR"
+   },
+   {
+    "tur": "haber",
+    "deger": "KOSGEB destek programı",
+    "bolge": "TR"
+   },
+   {
+    "tur": "haber",
+    "deger": "Horizon Europe call AI"
+   }
+  ]
+ }
+]

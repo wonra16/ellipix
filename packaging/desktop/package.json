@@ -1,0 +1,12 @@
+{
+  "name": "ellipix-desktop",
+  "private": true,
+  "version": "0.3.2",
+  "description": "Ellipix desktop app (Tauri 2). Build steps: packaging/desktop/README.md",
+  "scripts": {
+    "tauri": "tauri"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "2.12.1"
+  }
+}

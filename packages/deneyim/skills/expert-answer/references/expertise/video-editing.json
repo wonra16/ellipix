@@ -1,0 +1,42 @@
+{
+ "id": "video-editing",
+ "tr": "Video kurgusu (kısa video, reklam, montaj)",
+ "en": "Video editing (short video, ad, montage)",
+ "triggers": "kurgu|montaj|edit(le|i|ing)?\\b|video|reels|shorts|tiktok|klip|clip|timeline|premiere|resolve|davinci|capcut|after effects",
+ "first_source": false,
+ "sources": [
+  {"class": "editors' own breakdowns of their cuts and project files", "why": "why a cut lands, from the person who made it"},
+  {"class": "the editing app's official manual (DaVinci Resolve, Premiere, After Effects)", "why": "the right tool and setting, not a workaround"},
+  {"class": "platform specs (aspect ratio, safe zones, loudness targets)", "why": "the platform decides what is cropped and how loud it plays"},
+  {"class": "colorist and sound mixer communities (for example Lift Gamma Gain)", "why": "grading and mixing habits that hold up"},
+  {"class": "editing craft books (Walter Murch, In the Blink of an Eye)", "why": "emotion, story and rhythm come before the cut point"}
+ ],
+ "default_answer": "Lines the clips up in time order, adds trendy transitions and effects on every cut, drops music on top, exports.",
+ "expert_answer": "Picks the selects and the story first, opens with a hook in the first 2 seconds, cuts on action and on the beat, uses J and L cuts for sound, corrects color before grading, mixes to the platform's loudness (about -14 LUFS integrated, true peak -1 dBTP) and keeps captions inside the safe zone.",
+ "traps": [
+  {"id": "effects-over-story", "tr": "Hikâye yerine efekt", "en": "Effects instead of story",
+   "when": "her kesime gecis|transition on every cut|cok efekt|lots of effects|trend gecis|trendy transitions|glitch.{0,20}her",
+   "unless": "hikaye|story|selects|secme|duygu|emotion|neden bu plan",
+   "why": "A transition on every cut shouts; viewers remember the feeling the story gives, not the wipe."},
+  {"id": "no-hook", "tr": "İlk 2 saniyede kanca yok", "en": "No hook in the first 2 seconds",
+   "unless": "kanca|hook|ilk 2 sn|ilk iki saniye|first 2 sec|first two seconds|acilis|cold open",
+   "why": "Short-video viewers decide in about 2 seconds; the opening frame carries the whole video."},
+  {"id": "loudness-unset", "tr": "Ses seviyesi ölçülmeden çıkış", "en": "Exporting with loudness unmeasured",
+   "unless": "lufs|loudness|ses seviyesi olc|true peak|dbtp|normaliz",
+   "why": "Platforms turn loud mixes down and quiet ones stay quiet; -14 LUFS keeps the music and voice where you set them."},
+  {"id": "cut-on-time", "tr": "Zamana göre kesmek (harekete ya da vuruşa göre değil)", "en": "Cutting on time, not on action or beat",
+   "when": "her \\d+ saniyede|every \\d+ seconds|esit parcalara|equal (parts|lengths)|sirayla diz|in time order",
+   "unless": "harekete gore|cut on action|vurus|beat|ritim|rhythm|j.?cut|l.?cut",
+   "why": "A cut on movement or the beat hides itself; a cut on the clock feels like a slideshow."},
+  {"id": "grade-before-correct", "tr": "Düzeltmeden renk vermek", "en": "Grading before correcting",
+   "when": "lut (at|koy|uygula)|apply a lut|filtre (koy|ekle)|add a filter",
+   "unless": "renk duzelt|color correct|beyaz dengesi|white balance|pozlama|exposure|normaliz|cst|color space",
+   "why": "A LUT on uncorrected shots multiplies their errors; correct exposure and balance first."},
+  {"id": "captions-off-safe-zone", "tr": "Altyazı güvenli alan dışında", "en": "Captions outside the safe zone",
+   "when": "altyazi|caption|subtitle|yazi ekle",
+   "unless": "guvenli alan|safe zone|safe area|arayuzun altinda kalmasin|ui overlay",
+   "why": "On vertical platforms the buttons and the description cover the bottom and the right side."}
+ ],
+ "expert_moves": "kanca|hook|selects|hikaye|story|cut on action|harekete gore|j.?cut|l.?cut|lufs|true peak|renk duzelt|color correct|guvenli alan|safe zone|beat|vurus",
+ "blind_test": {"judge": "a working short-form or commercial editor", "question": "Edit these 12 clips into a 30-second vertical ad for a coffee shop."}
+}

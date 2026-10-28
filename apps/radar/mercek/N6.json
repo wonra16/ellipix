@@ -1,0 +1,28 @@
+{
+ "$schema": "../mercek.schema.json",
+ "id": "N6",
+ "surum": 1,
+ "ad": "arac",
+ "weights": {
+  "alaka": 0.35,
+  "kanit": 0.3,
+  "tazelik": 0.15,
+  "uygulanabilirlik": 0.15,
+  "firsat": 0.05
+ },
+ "tazelik": "surum",
+ "eylemli": true,
+ "iskelet": [
+  "tablo",
+  "karar",
+  "kaynaklar"
+ ],
+ "bicim": "tablo",
+ "kaynaklar": [
+  "hn",
+  "github",
+  "haber",
+  "hf"
+ ],
+ "surum_esle": true
+}

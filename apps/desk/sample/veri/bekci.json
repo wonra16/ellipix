@@ -1,0 +1,23 @@
+{
+ "tarih": "2026-10-21T09:00",
+ "hatirlatmalar": [
+  {
+   "kim": "sen",
+   "proje": "p-tek-tava",
+   "metin": "\"Tek tava\" tarif listesi 7 gündür senin onayını bekliyor."
+  }
+ ],
+ "sorunlar": [
+  "\"Mavi Kare web sitesi\": başarı ölçütü yazılmamış."
+ ],
+ "oneriler": [],
+ "sayilar": {
+  "aktif": 4,
+  "yapiliyor": 4,
+  "oneri": 1,
+  "soru": 1,
+  "gorev": 1,
+  "sira_sende": 4,
+  "deneniyor": 2
+ }
+}

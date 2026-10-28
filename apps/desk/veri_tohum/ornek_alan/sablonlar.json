@@ -1,0 +1,1725 @@
+{
+ "_not": "Built-in project templates. Each canvas template (tur) carries columns (sutunlar), starter cards (kartlar: m text, s column, t is|karar|kanit, o optional done-when example), one tip note (not), assistant hints (ipuclari: example requests for the assistant box) and the add-menu kinds it puts first (menu); kaynak names the research (#301). ustalik: a mastery template, listed only when that mastery is opened (opened_masteries, #373). gerekir: connections it wants; the picker asks before opening. Without kartlar, adimlar are the steps.",
+ "sablonlar": [
+  {
+   "id": "tuval-yazilim",
+   "tur": "yazilim",
+   "renk": 6,
+   "tr": {
+    "ad": "Yazılım geliştirme",
+    "amac": "Küçük ama çalışan ilk sürüm: tek akış baştan sona, 3 kişiyle denenmiş.",
+    "sutunlar": [
+     "Fikir",
+     "Tasarım",
+     "Yapım",
+     "Test",
+     "Yayın"
+    ],
+    "kartlar": [
+     {
+      "m": "Kim, hangi sorunu yaşıyor? Tek cümle ve 3 kabul ölçütü",
+      "s": 0,
+      "t": "is",
+      "o": "Bitti sayılır, eğer: 3 kişi sorunu kendi sözüyle aynı anlatıyor."
+     },
+     {
+      "m": "3 ana ekranın kaba çizimi (Çizim sekmesinde)",
+      "s": 1,
+      "t": "is"
+     },
+     {
+      "m": "Karar: ilk sürüme hangi özellik girer, hangisi bekler?",
+      "s": 1,
+      "t": "karar"
+     },
+     {
+      "m": "İlk çalışan sürüm: tek akış baştan sona",
+      "s": 2,
+      "t": "is"
+     },
+     {
+      "m": "3 kişi denesin, takıldıkları yeri not et",
+      "s": 3,
+      "t": "kanit"
+     },
+     {
+      "m": "Sürüm notu ve geri dönüş planı",
+      "s": 4,
+      "t": "is"
+     }
+    ],
+    "not": "İpucu: Her işe “bitti sayılır, eğer…” yaz. Ölçütü olmayan iş bitmez, uzar.",
+    "neden": "Her kartta kabul ölçütü ve sonuç yan yana durur: işin ne zaman bittiği baştan bellidir.",
+    "kaynak": "IS-AKISI-TUVALI §12 (Trello: kart arkası, kabul ölçütü + kaynak yan yana) · tuval-n8n-kullanim §4",
+    "ipuclari": [
+     "İlk sürüme girmeyecekleri ayır",
+     "Her işe bir kabul ölçütü ekle",
+     "Test için 3 kişilik deneme kartı ekle"
+    ]
+   },
+   "en": {
+    "ad": "Software build",
+    "amac": "A small first version that works: one flow end to end, tried by 3 people.",
+    "sutunlar": [
+     "Idea",
+     "Design",
+     "Build",
+     "Test",
+     "Release"
+    ],
+    "kartlar": [
+     {
+      "m": "Who has which problem? One sentence and 3 acceptance criteria",
+      "s": 0,
+      "t": "is",
+      "o": "Done when: 3 people tell the problem the same way in their own words."
+     },
+     {
+      "m": "Rough sketch of the 3 main screens (in the Drawing tab)",
+      "s": 1,
+      "t": "is"
+     },
+     {
+      "m": "Decision: what goes into the first version, what waits?",
+      "s": 1,
+      "t": "karar"
+     },
+     {
+      "m": "First working version: one flow end to end",
+      "s": 2,
+      "t": "is"
+     },
+     {
+      "m": "Let 3 people try it, note where they get stuck",
+      "s": 3,
+      "t": "kanit"
+     },
+     {
+      "m": "Release note and a way back",
+      "s": 4,
+      "t": "is"
+     }
+    ],
+    "not": "Tip: Give every job a “done when…”. A job without a criterion never ends, it drags.",
+    "neden": "Every card keeps its acceptance criterion next to its result: when a job is done is clear from the start.",
+    "kaynak": "IS-AKISI-TUVALI §12 · tuval-n8n-kullanim §4",
+    "ipuclari": [
+     "Split out what waits for version two",
+     "Write a done-when line for every job",
+     "Add a 3-person trial card"
+    ]
+   }
+  },
+  {
+   "id": "arastirma-raporu",
+   "tur": "arastirma",
+   "renk": 3,
+   "tr": {
+    "ad": "Araştırma",
+    "amac": "Kararı veren, her sayısı kaynaklı tek sayfalık rapor.",
+    "sutunlar": [
+     "Soru",
+     "Kaynak toplama",
+     "Analiz",
+     "Rapor",
+     "Karar"
+    ],
+    "kartlar": [
+     {
+      "m": "Soruyu daralt: kimin hangi kararı için?",
+      "s": 0,
+      "t": "is"
+     },
+     {
+      "m": "Farklı dillerde en az 8 kaynak topla, her birine tarih yaz",
+      "s": 1,
+      "t": "is"
+     },
+     {
+      "m": "Her iddiaya kaynak, tarih ve sayı ekle",
+      "s": 2,
+      "t": "is",
+      "o": "Bitti sayılır, eğer: her iddianın yanında kaynak, tarih ve sayı var."
+     },
+     {
+      "m": "Bağımsız ikinci arama: “bu neden yanlış olabilir?”",
+      "s": 2,
+      "t": "kanit"
+     },
+     {
+      "m": "Tek cümlelik hükümle açılan tek sayfa rapor",
+      "s": 3,
+      "t": "is"
+     },
+     {
+      "m": "Karar: en ucuz hangi denemeyle doğrularız?",
+      "s": 4,
+      "t": "karar"
+     }
+    ],
+    "not": "İpucu: Bir şeye bakamadıysan “bakılamadı” yaz, boş bırakma. Okuyan neyin eksik kaldığını da bilsin.",
+    "neden": "Her iddia kaynak, tarih ve sayıyla gelir; bakılamayan yer açıkça yazılır.",
+    "kaynak": "vizyon-15 §2 (vaat ve gerçek tablosu) · eski Araştırma raporu şablonu",
+    "ipuclari": [
+     "Soruyu tek karara indir",
+     "Karşı görüş arayan bir adım ekle",
+     "Raporu tek cümlelik hükümle aç"
+    ]
+   },
+   "en": {
+    "ad": "Research",
+    "amac": "A one-page report that makes the call, every number sourced.",
+    "sutunlar": [
+     "Question",
+     "Sources",
+     "Analysis",
+     "Report",
+     "Decision"
+    ],
+    "kartlar": [
+     {
+      "m": "Narrow the question: whose decision, about what?",
+      "s": 0,
+      "t": "is"
+     },
+     {
+      "m": "Collect at least 8 sources in different languages, date each one",
+      "s": 1,
+      "t": "is"
+     },
+     {
+      "m": "Give every claim a source, a date and a number",
+      "s": 2,
+      "t": "is",
+      "o": "Done when: every claim has a source, a date and a number next to it."
+     },
+     {
+      "m": "Independent second search: “why could this be wrong?”",
+      "s": 2,
+      "t": "kanit"
+     },
+     {
+      "m": "One-page report that opens with a one-sentence verdict",
+      "s": 3,
+      "t": "is"
+     },
+     {
+      "m": "Decision: which cheapest test proves it?",
+      "s": 4,
+      "t": "karar"
+     }
+    ],
+    "not": "Tip: If you could not check something, write “not checked” instead of leaving it blank.",
+    "neden": "Every claim comes with a source, a date and a number; what could not be checked is written down.",
+    "kaynak": "vizyon-15 §2 · old Research report template",
+    "ipuclari": [
+     "Narrow the question to one decision",
+     "Add a step that looks for the opposite view",
+     "Open the report with a one-line verdict"
+    ]
+   }
+  },
+  {
+   "id": "kisa-video-serisi",
+   "tur": "icerik",
+   "renk": 1,
+   "tr": {
+    "ad": "İçerik serisi",
+    "amac": "Aynı kancayla 3 bölüm: önce tek örnek, beğenilirse seri.",
+    "sutunlar": [
+     "Araştırma",
+     "Plan",
+     "Onay",
+     "Üretim",
+     "Yayın",
+     "Ölçüm"
+    ],
+    "kartlar": [
+     {
+      "m": "Benzer 5 başarılı içeriği bul, ilk 2 saniyelerini yaz",
+      "s": 0,
+      "t": "is"
+     },
+     {
+      "m": "3 kanca seçeneği ve her bölümün tek cümlelik özeti",
+      "s": 1,
+      "t": "is",
+      "o": "Bitti sayılır, eğer: 3 kancanın her biri ilk 2 saniyede söyleniyor."
+     },
+     {
+      "m": "Karar: hangi kanca? Seçince üretim başlar",
+      "s": 2,
+      "t": "karar"
+     },
+     {
+      "m": "İlk bölümün 10 saniyelik örneği",
+      "s": 3,
+      "t": "is"
+     },
+     {
+      "m": "Yayın takvimi: gün, saat, platform (paylaşımı sen yaparsın)",
+      "s": 4,
+      "t": "is"
+     },
+     {
+      "m": "48 saat sonra izlenme süresi ve kaydetme; tek ders yaz",
+      "s": 5,
+      "t": "kanit"
+     }
+    ],
+    "not": "İpucu: Önce tek örnek, sonra seri. 10 saniyelik örnek beğenilmeden 3 bölüme geçme.",
+    "neden": "Önce kısa bir örnek, onaydan sonra seri; 48 saat sonra ölçüp tek ders çıkarılır.",
+    "kaynak": "tuval-n8n-kullanim §5 akış 1 ve 2 · eski Kısa video serisi şablonu",
+    "ipuclari": [
+     "Her bölüme tek cümlelik özet yaz",
+     "Kanca kararından önce örnek bölüm ekle",
+     "Ölçüm kartına 48 saat hatırlatması koy"
+    ]
+   },
+   "en": {
+    "ad": "Content series",
+    "amac": "Three episodes with one hook: one sample first, the series if it lands.",
+    "sutunlar": [
+     "Research",
+     "Plan",
+     "Approval",
+     "Production",
+     "Publish",
+     "Measure"
+    ],
+    "kartlar": [
+     {
+      "m": "Find 5 similar successful pieces, write down their first 2 seconds",
+      "s": 0,
+      "t": "is"
+     },
+     {
+      "m": "3 hook options and a one-sentence summary per episode",
+      "s": 1,
+      "t": "is",
+      "o": "Done when: each of the 3 hooks is said in the first 2 seconds."
+     },
+     {
+      "m": "Decision: which hook? Production starts when you pick",
+      "s": 2,
+      "t": "karar"
+     },
+     {
+      "m": "A 10-second sample of the first episode",
+      "s": 3,
+      "t": "is"
+     },
+     {
+      "m": "Publishing calendar: day, time, platform (you post it yourself)",
+      "s": 4,
+      "t": "is"
+     },
+     {
+      "m": "After 48 hours: watch time and saves; write one lesson",
+      "s": 5,
+      "t": "kanit"
+     }
+    ],
+    "not": "Tip: One sample first, then the series. Do not start all 3 before the 10-second sample is liked.",
+    "neden": "A short sample first, the series after the yes; measured after 48 hours, one lesson kept.",
+    "kaynak": "tuval-n8n-kullanim §5 flows 1-2 · old Short video series template",
+    "ipuclari": [
+     "Give every episode a one-line summary",
+     "Add a sample episode before the hook decision",
+     "Put a 48-hour check on the measure card"
+    ]
+   }
+  },
+  {
+   "id": "tuval-etkinlik",
+   "tur": "etkinlik",
+   "renk": 4,
+   "tr": {
+    "ad": "Etkinlik",
+    "amac": "Tarihi, bütçesi ve kişi sayısı belli bir etkinlik; sürpriz harcama yok.",
+    "sutunlar": [
+     "Hazırlık",
+     "Mekân ve tedarik",
+     "Duyuru",
+     "Etkinlik günü",
+     "Sonrası"
+    ],
+    "kartlar": [
+     {
+      "m": "Tarih, bütçe tavanı ve kişi sayısı: tek satır",
+      "s": 0,
+      "t": "is"
+     },
+     {
+      "m": "3 mekândan fiyat al, iptal koşulunu yaz",
+      "s": 1,
+      "t": "is",
+      "o": "Bitti sayılır, eğer: 3 mekânın fiyatı ve iptal koşulu yan yana yazılı."
+     },
+     {
+      "m": "Karar: mekân seçimi",
+      "s": 1,
+      "t": "karar"
+     },
+     {
+      "m": "Davet metni ve kayıt formu; son kayıt tarihi",
+      "s": 2,
+      "t": "is"
+     },
+     {
+      "m": "Gün akışı: saat saat kim nerede",
+      "s": 3,
+      "t": "is"
+     },
+     {
+      "m": "Katılım sayısı, harcama ve 3 geri bildirim",
+      "s": 4,
+      "t": "kanit"
+     }
+    ],
+    "not": "İpucu: Büyük ya da geri alınamaz işin önüne bir onay kapısı koy; ajan oraya gelince sormadan başlamaz.",
+    "neden": "Onay kapısı baştan konur; büyük harcamalı iş sana sorulmadan başlamaz.",
+    "kaynak": "IS-AKISI-TUVALI §2 (onay kapısı)",
+    "ipuclari": [
+     "Bütçe tavanını her işe dağıt",
+     "Etkinlik gününe saat saat akış ekle",
+     "Sonrası için geri bildirim kartı ekle"
+    ]
+   },
+   "en": {
+    "ad": "Event",
+    "amac": "An event with a set date, budget and head count; no surprise spending.",
+    "sutunlar": [
+     "Prep",
+     "Venue and supplies",
+     "Announce",
+     "Event day",
+     "After"
+    ],
+    "kartlar": [
+     {
+      "m": "Date, budget cap and head count: one line",
+      "s": 0,
+      "t": "is"
+     },
+     {
+      "m": "Get prices from 3 venues, note the cancellation terms",
+      "s": 1,
+      "t": "is",
+      "o": "Done when: 3 venues' prices and cancellation terms sit side by side."
+     },
+     {
+      "m": "Decision: pick the venue",
+      "s": 1,
+      "t": "karar"
+     },
+     {
+      "m": "Invitation text and sign-up form; last sign-up date",
+      "s": 2,
+      "t": "is"
+     },
+     {
+      "m": "Run of the day: hour by hour, who is where",
+      "s": 3,
+      "t": "is"
+     },
+     {
+      "m": "Head count, spend and 3 pieces of feedback",
+      "s": 4,
+      "t": "kanit"
+     }
+    ],
+    "not": "Tip: Put an approval gate before big or irreversible work; the agent asks before it starts.",
+    "neden": "An approval gate from the start; costly work never starts without asking you.",
+    "kaynak": "IS-AKISI-TUVALI §2 (approval gate)",
+    "ipuclari": [
+     "Spread the budget cap over the jobs",
+     "Add an hour-by-hour run of the day",
+     "Add a feedback card for afterwards"
+    ]
+   }
+  },
+  {
+   "id": "musteri-teklif",
+   "tur": "musteri",
+   "renk": 2,
+   "tr": {
+    "ad": "Müşteri işi",
+    "amac": "Tek sayfalık teklif, küçük örnek, müşteri onayı ve kaynaklı teslim.",
+    "sutunlar": [
+     "Brif",
+     "Teklif",
+     "Yapım",
+     "Müşteri onayı",
+     "Teslim"
+    ],
+    "kartlar": [
+     {
+      "m": "Müşterinin isteğini tek cümleye ve 3 ölçüte indir",
+      "s": 0,
+      "t": "is"
+     },
+     {
+      "m": "Tek paket, tek fiyat, süre ve teslim listesiyle teklif",
+      "s": 1,
+      "t": "is",
+      "o": "Bitti sayılır, eğer: teklifte tek fiyat, süre ve teslim listesi var."
+     },
+     {
+      "m": "Küçük bir örnek iş hazırla",
+      "s": 2,
+      "t": "is"
+     },
+     {
+      "m": "Karar: müşteri örneği onayladı mı?",
+      "s": 3,
+      "t": "karar"
+     },
+     {
+      "m": "Teslimi kabul listesine göre göster",
+      "s": 4,
+      "t": "kanit"
+     },
+     {
+      "m": "Teslimden 3 gün sonra kısa yorum iste",
+      "s": 4,
+      "t": "is"
+     }
+    ],
+    "not": "İpucu: Revizyon sayısını teklife yaz (ör. 2 tur). Müşteri onayı bir karar kartıdır; onay gelmeden teslim başlamaz.",
+    "neden": "Müşteri onayı ayrı bir karar kartıdır; onay gelmeden teslim başlamaz.",
+    "kaynak": "tuval-n8n-kullanim §5 akış 4 (müşteri onayı) · eski Müşteriye teklif şablonu",
+    "ipuclari": [
+     "İsteği 3 ölçüte indir",
+     "Teklif öncesi küçük örnek iş ekle",
+     "Teslim için kabul listesi yaz"
+    ]
+   },
+   "en": {
+    "ad": "Client job",
+    "amac": "A one-page offer, a small sample, the client's approval and a delivery with sources.",
+    "sutunlar": [
+     "Brief",
+     "Offer",
+     "Build",
+     "Client approval",
+     "Delivery"
+    ],
+    "kartlar": [
+     {
+      "m": "Put the client's request in one sentence and 3 criteria",
+      "s": 0,
+      "t": "is"
+     },
+     {
+      "m": "One package, one price, time and deliverables",
+      "s": 1,
+      "t": "is",
+      "o": "Done when: the offer has one price, a timeline and a delivery list."
+     },
+     {
+      "m": "Make a small sample",
+      "s": 2,
+      "t": "is"
+     },
+     {
+      "m": "Decision: did the client approve the sample?",
+      "s": 3,
+      "t": "karar"
+     },
+     {
+      "m": "Show the delivery against the acceptance list",
+      "s": 4,
+      "t": "kanit"
+     },
+     {
+      "m": "Ask for a short review 3 days after delivery",
+      "s": 4,
+      "t": "is"
+     }
+    ],
+    "not": "Tip: Write the number of revisions into the offer (e.g. 2 rounds). Client approval is a decision card.",
+    "neden": "The client's approval is its own decision card; delivery waits for it.",
+    "kaynak": "tuval-n8n-kullanim §5 flow 4 · old Client offer template",
+    "ipuclari": [
+     "Bring the request down to 3 criteria",
+     "Add a small sample before the offer",
+     "Write an acceptance list for delivery"
+    ]
+   }
+  },
+  {
+   "id": "tuval-kisisel",
+   "tur": "kisisel",
+   "renk": 7,
+   "tr": {
+    "ad": "Kişisel plan",
+    "amac": "Ölçülebilir bir hedef, haftanın tek önemli işi ve haftalık kısa bakış.",
+    "sutunlar": [
+     "Hedef",
+     "Bu hafta",
+     "Yapılıyor",
+     "Bitti",
+     "Ders"
+    ],
+    "kartlar": [
+     {
+      "m": "Hedefi ölçülebilir yaz: ne, ne kadar, ne zamana",
+      "s": 0,
+      "t": "is",
+      "o": "Bitti sayılır, eğer: hedefte bir sayı ve bir tarih var."
+     },
+     {
+      "m": "Bu haftanın tek önemli işi",
+      "s": 1,
+      "t": "is"
+     },
+     {
+      "m": "20 dakikalık ilk adım: hemen başlanabilecek en küçük iş",
+      "s": 1,
+      "t": "is"
+     },
+     {
+      "m": "Pazar 10 dakika: ne oldu, ne olmadı",
+      "s": 3,
+      "t": "kanit"
+     },
+     {
+      "m": "Haftanın dersi: neyi bırak, neyi sürdür",
+      "s": 4,
+      "t": "is"
+     }
+    ],
+    "not": "İpucu: “Yapılıyor” sütununda aynı anda en çok 3 iş dursun. Fazlası dağıtır.",
+    "neden": "Haftada tek önemli iş ve kısa bir haftalık bakış; az iş, net ilerleme.",
+    "kaynak": "IS-AKISI-TUVALI §12 (Trello sadeliği) · tuval-n8n-kullanim §6 #9 (notla düzen)",
+    "ipuclari": [
+     "Hedefi sayı ve tarihle yaz",
+     "Bu haftaya tek önemli iş bırak",
+     "Pazar değerlendirmesi ekle"
+    ]
+   },
+   "en": {
+    "ad": "Personal plan",
+    "amac": "A measurable goal, one important job a week and a short weekly look back.",
+    "sutunlar": [
+     "Goal",
+     "This week",
+     "Doing",
+     "Done",
+     "Lesson"
+    ],
+    "kartlar": [
+     {
+      "m": "Write the goal so it can be measured: what, how much, by when",
+      "s": 0,
+      "t": "is",
+      "o": "Done when: the goal has a number and a date."
+     },
+     {
+      "m": "This week's one important job",
+      "s": 1,
+      "t": "is"
+     },
+     {
+      "m": "A 20-minute first step: the smallest job you can start now",
+      "s": 1,
+      "t": "is"
+     },
+     {
+      "m": "Sunday, 10 minutes: what happened, what did not",
+      "s": 3,
+      "t": "kanit"
+     },
+     {
+      "m": "Lesson of the week: what to drop, what to keep",
+      "s": 4,
+      "t": "is"
+     }
+    ],
+    "not": "Tip: Keep at most 3 jobs in “Doing” at a time. More than that scatters you.",
+    "neden": "One important job a week and a short weekly look back: fewer jobs, clear progress.",
+    "kaynak": "IS-AKISI-TUVALI §12 · tuval-n8n-kullanim §6 #9",
+    "ipuclari": [
+     "Give the goal a number and a date",
+     "Keep one important job for this week",
+     "Add a Sunday review"
+    ]
+   }
+  },
+  {
+   "id": "tanitim-sayfasi",
+   "tr": {
+    "ad": "Ürün tanıtım sayfası",
+    "amac": "Tek ürün için açılış sayfası ve bekleme listesi.",
+    "adimlar": [
+     "Ürünün tek cümlelik vaadini yaz",
+     "Gerçek sitelerden referans paftası seç",
+     "Metni ve görselleri hazırla (kanıtlı iddialar)",
+     "KVKK aydınlatma, boş rıza kutusu ve çıkış bağlantısı ekle",
+     "375 ve 1440 piksel ekran görüntüsüyle teslim et",
+     "İlk 7 günün kayıt sayısını oku"
+    ]
+   },
+   "en": {
+    "ad": "Product landing page",
+    "amac": "A landing page and waiting list for one product.",
+    "adimlar": [
+     "Write the product's one-sentence promise",
+     "Pick a reference board from real sites",
+     "Prepare text and images (claims with evidence)",
+     "Add the privacy notice, an unticked consent box and an unsubscribe link",
+     "Deliver with 375 and 1440 px screenshots",
+     "Read the sign-ups of the first 7 days"
+    ]
+   }
+  },
+  {
+   "id": "haftalik-takvim",
+   "tr": {
+    "ad": "Haftalık içerik takvimi",
+    "amac": "Haftada 3 sabit gün, her biri ölçülen bir içerikle.",
+    "adimlar": [
+     "3 sabit gün ve saat seç",
+     "Radar'dan haftanın 3 fikrini seç",
+     "Her fikre kanca, kapak yazısı ve platform notu ekle",
+     "Paylaşımları sıraya koy",
+     "Her paylaşımdan 48 saat sonra ölçümü gir",
+     "Hafta sonunda ne işe yaradığını tek satıra yaz"
+    ]
+   },
+   "en": {
+    "ad": "Weekly content calendar",
+    "amac": "Three fixed days a week, each with a measured piece.",
+    "adimlar": [
+     "Pick 3 fixed days and times",
+     "Pick the week's 3 ideas from Radar",
+     "Give each a hook, cover text and platform note",
+     "Queue the posts",
+     "Enter results 48 hours after each post",
+     "At the end of the week write what worked in one line"
+    ]
+   }
+  },
+  {
+   "id": "tuval-lansman",
+   "tur": "lansman",
+   "renk": 3,
+   "tr": {
+    "ad": "Ürün lansmanı",
+    "amac": "Yeni bir ürünü ilk 100 kişiye duyurmak: tek mesaj, tek gün, ölçülen sonuç.",
+    "sutunlar": [
+     "Mesaj",
+     "Hazırlık",
+     "Duyuru",
+     "Lansman günü",
+     "Sonuç"
+    ],
+    "kartlar": [
+     {
+      "m": "Ürün kimin hangi derdini çözüyor? Tek cümle",
+      "s": 0,
+      "t": "is",
+      "o": "Bitti sayılır, eğer: cümleyi 3 kişi okuyup aynı anlıyor."
+     },
+     {
+      "m": "Tanıtım sayfası ve 3 ekran görüntüsü",
+      "s": 1,
+      "t": "is"
+     },
+     {
+      "m": "Karar: lansman günü ve ilk duyurulacak kanal",
+      "s": 1,
+      "t": "karar"
+     },
+     {
+      "m": "Duyuru metni ve ilk 20 kişiye kişisel mesaj (gönderimi sen yaparsın)",
+      "s": 2,
+      "t": "is"
+     },
+     {
+      "m": "İlk hafta: kayıt, deneme ve geri dönüş sayısı",
+      "s": 4,
+      "t": "kanit"
+     }
+    ],
+    "not": "İpucu: Lansmandan önce sonucu nasıl ölçeceğini yaz. Sonradan yazılan ölçü hep iyimser çıkar.",
+    "neden": "Mesaj tek cümleye inmeden duyuru başlamaz; sonuç sütunu ilk günden ölçüyü bekler.",
+    "ipuclari": [
+     "Mesajı tek cümleye indir",
+     "Lansman gününe saat saat akış ekle",
+     "İlk hafta ölçümü için kart ekle"
+    ],
+    "menu": [
+     "is",
+     "karar",
+     "kanit",
+     "Takvim"
+    ],
+    "kaynak": "#301 proje türü kalıbı · Sıra 4.3 (24 Eki) · COMFY-DERS-24EKI A4"
+   },
+   "en": {
+    "ad": "Product launch",
+    "amac": "Tell the first 100 people about a new product: one message, one day, a measured result.",
+    "sutunlar": [
+     "Message",
+     "Prep",
+     "Announce",
+     "Launch day",
+     "Result"
+    ],
+    "kartlar": [
+     {
+      "m": "Whose problem does the product solve? One sentence",
+      "s": 0,
+      "t": "is",
+      "o": "Done when: 3 people read the sentence and understand the same thing."
+     },
+     {
+      "m": "Landing page and 3 screenshots",
+      "s": 1,
+      "t": "is"
+     },
+     {
+      "m": "Decision: launch day and the first channel",
+      "s": 1,
+      "t": "karar"
+     },
+     {
+      "m": "Announcement text and a personal note to the first 20 people (you send them)",
+      "s": 2,
+      "t": "is"
+     },
+     {
+      "m": "First week: sign-ups, trials and replies",
+      "s": 4,
+      "t": "kanit"
+     }
+    ],
+    "not": "Tip: Write how you will measure the result before the launch. A measure written afterwards always comes out kind.",
+    "neden": "No announcement before the message is one sentence; the result column waits for the measure from day one.",
+    "ipuclari": [
+     "Bring the message down to one sentence",
+     "Add an hour-by-hour plan for launch day",
+     "Add a card for the first-week numbers"
+    ],
+    "menu": [
+     "is",
+     "karar",
+     "kanit",
+     "Takvim"
+    ],
+    "kaynak": "#301 project-type pattern · Queue 4.3 (24 Oct) · COMFY-DERS-24EKI A4"
+   }
+  },
+  {
+   "id": "tuval-egitim",
+   "tur": "egitim",
+   "renk": 5,
+   "tr": {
+    "ad": "Eğitim ya da kurs",
+    "amac": "Bir konuyu başkasına öğretmek: kısa dersler, her dersin sonunda yapılan bir iş.",
+    "sutunlar": [
+     "Hedef",
+     "Ders planı",
+     "Hazırlık",
+     "Deneme dersi",
+     "Yayın"
+    ],
+    "kartlar": [
+     {
+      "m": "Kurs bitince öğrenen ne yapabilecek? 3 madde",
+      "s": 0,
+      "t": "is",
+      "o": "Bitti sayılır, eğer: her madde bir eylemle başlıyor (yazar, kurar, seçer)."
+     },
+     {
+      "m": "Ders listesi: her ders 10 dakikayı geçmez",
+      "s": 1,
+      "t": "is"
+     },
+     {
+      "m": "İlk dersin anlatımı ve bir alıştırma",
+      "s": 2,
+      "t": "is"
+     },
+     {
+      "m": "2 kişiyle deneme dersi, takıldıkları yeri not et",
+      "s": 3,
+      "t": "kanit"
+     },
+     {
+      "m": "Karar: nerede ve hangi fiyatla açılır?",
+      "s": 4,
+      "t": "karar"
+     }
+    ],
+    "not": "İpucu: Her dersin sonunda öğrenenin eliyle yaptığı bir şey olsun. İzlemek öğretmez.",
+    "neden": "Hedef sütunu öğrenenin yapabileceği işlerle başlar; deneme dersi yayından önce gelir.",
+    "ipuclari": [
+     "Her derse bir alıştırma ekle",
+     "Hedefleri eylemle başlat",
+     "Deneme dersi için geri bildirim kartı ekle"
+    ],
+    "menu": [
+     "is",
+     "kanit",
+     "karar",
+     "not"
+    ],
+    "kaynak": "#301 proje türü kalıbı · Sıra 4.3 (24 Eki) · COMFY-DERS-24EKI A4"
+   },
+   "en": {
+    "ad": "Course or training",
+    "amac": "Teach a topic to others: short lessons, each ending with something the learner does.",
+    "sutunlar": [
+     "Goal",
+     "Lesson plan",
+     "Prep",
+     "Trial lesson",
+     "Publish"
+    ],
+    "kartlar": [
+     {
+      "m": "What can a learner do after the course? 3 points",
+      "s": 0,
+      "t": "is",
+      "o": "Done when: every point starts with an action (writes, sets up, picks)."
+     },
+     {
+      "m": "Lesson list: no lesson longer than 10 minutes",
+      "s": 1,
+      "t": "is"
+     },
+     {
+      "m": "First lesson's talk and one exercise",
+      "s": 2,
+      "t": "is"
+     },
+     {
+      "m": "Trial lesson with 2 people, note where they get stuck",
+      "s": 3,
+      "t": "kanit"
+     },
+     {
+      "m": "Decision: where does it open, at what price?",
+      "s": 4,
+      "t": "karar"
+     }
+    ],
+    "not": "Tip: End every lesson with something the learner does by hand. Watching does not teach.",
+    "neden": "The goal column starts with what the learner can do; the trial lesson comes before publishing.",
+    "ipuclari": [
+     "Add an exercise to every lesson",
+     "Start each goal with an action",
+     "Add a feedback card for the trial lesson"
+    ],
+    "menu": [
+     "is",
+     "kanit",
+     "karar",
+     "not"
+    ],
+    "kaynak": "#301 project-type pattern · Queue 4.3 (24 Oct) · COMFY-DERS-24EKI A4"
+   }
+  },
+  {
+   "id": "tuval-yazi",
+   "tur": "yazi",
+   "renk": 6,
+   "tr": {
+    "ad": "Kitap ya da uzun yazı",
+    "amac": "Uzun bir metni bitirmek: iskelet, bölüm bölüm taslak, okuyucu, son düzelti.",
+    "sutunlar": [
+     "Fikir",
+     "İskelet",
+     "Taslak",
+     "Okuyucu",
+     "Son hali"
+    ],
+    "kartlar": [
+     {
+      "m": "Okuyucu kim, okuyunca ne değişecek? Tek paragraf",
+      "s": 0,
+      "t": "is"
+     },
+     {
+      "m": "Bölüm iskeleti: her bölüme tek cümle",
+      "s": 1,
+      "t": "is",
+      "o": "Bitti sayılır, eğer: iskelet tek başına okununca hikâye anlaşılıyor."
+     },
+     {
+      "m": "Haftada 2 bölüm taslak",
+      "s": 2,
+      "t": "is"
+     },
+     {
+      "m": "3 okuyucudan not: nerede sıkıldılar?",
+      "s": 3,
+      "t": "kanit"
+     },
+     {
+      "m": "Son düzelti ve kapak yazısı",
+      "s": 4,
+      "t": "is"
+     }
+    ],
+    "not": "İpucu: Taslakta düzeltme yapma, ilerle. Düzelti son sütunun işi.",
+    "neden": "İskelet bitmeden taslağa geçilmez; okuyucu notu son halden önce gelir.",
+    "ipuclari": [
+     "Her bölüme tek cümlelik özet yaz",
+     "Okuyucu notu için kart ekle",
+     "Taslağı haftalık parçalara böl"
+    ],
+    "menu": [
+     "is",
+     "kanit",
+     "not"
+    ],
+    "kaynak": "#301 proje türü kalıbı · Sıra 4.3 (24 Eki) · COMFY-DERS-24EKI A4"
+   },
+   "en": {
+    "ad": "Book or long piece",
+    "amac": "Finish a long text: outline, chapter drafts, readers, final edit.",
+    "sutunlar": [
+     "Idea",
+     "Outline",
+     "Draft",
+     "Readers",
+     "Final"
+    ],
+    "kartlar": [
+     {
+      "m": "Who reads it, what changes for them? One paragraph",
+      "s": 0,
+      "t": "is"
+     },
+     {
+      "m": "Chapter outline: one sentence per chapter",
+      "s": 1,
+      "t": "is",
+      "o": "Done when: the outline alone tells the story."
+     },
+     {
+      "m": "Two chapter drafts a week",
+      "s": 2,
+      "t": "is"
+     },
+     {
+      "m": "Notes from 3 readers: where did they get bored?",
+      "s": 3,
+      "t": "kanit"
+     },
+     {
+      "m": "Final edit and back-cover text",
+      "s": 4,
+      "t": "is"
+     }
+    ],
+    "not": "Tip: Do not edit while drafting, keep going. Editing belongs to the last column.",
+    "neden": "No drafting before the outline is done; reader notes come before the final version.",
+    "ipuclari": [
+     "Give every chapter a one-line summary",
+     "Add a card for reader notes",
+     "Split the draft into weekly parts"
+    ],
+    "menu": [
+     "is",
+     "kanit",
+     "not"
+    ],
+    "kaynak": "#301 project-type pattern · Queue 4.3 (24 Oct) · COMFY-DERS-24EKI A4"
+   }
+  },
+  {
+   "id": "tuval-isletme",
+   "tur": "isletme",
+   "renk": 2,
+   "tr": {
+    "ad": "Küçük işletme açılışı",
+    "amac": "Bir dükkân, atölye ya da hizmet açmak: izinler, tedarik, ilk müşteri.",
+    "sutunlar": [
+     "Fikir",
+     "Hesap",
+     "İzin ve yer",
+     "Hazırlık",
+     "Açılış"
+    ],
+    "kartlar": [
+     {
+      "m": "Ne satıyorsun, kime, hangi fiyata? Tek satır",
+      "s": 0,
+      "t": "is"
+     },
+     {
+      "m": "Aylık gider ve başa baş noktası",
+      "s": 1,
+      "t": "is",
+      "o": "Bitti sayılır, eğer: kaç satışta giderin karşılandığı bir sayıyla yazılı."
+     },
+     {
+      "m": "Karar: yer ve kira",
+      "s": 2,
+      "t": "karar"
+     },
+     {
+      "m": "Gerekli izinlerin listesi ve tarihleri",
+      "s": 2,
+      "t": "is"
+     },
+     {
+      "m": "İlk 10 müşteriden geri dönüş",
+      "s": 4,
+      "t": "kanit"
+     }
+    ],
+    "not": "İpucu: Başa baş sayısını açılıştan önce bil. Bilmeden açılan dükkân tahminle yaşar.",
+    "neden": "Hesap sütunu yer kararından önce gelir; açılış ilk müşterinin sözüyle ölçülür.",
+    "ipuclari": [
+     "Giderleri aylık tabloya dök",
+     "İzinler için tarih kartları ekle",
+     "İlk müşteri görüşmesi için kart ekle"
+    ],
+    "menu": [
+     "is",
+     "karar",
+     "kanit",
+     "butce"
+    ],
+    "kaynak": "#301 proje türü kalıbı · Sıra 4.3 (24 Eki) · COMFY-DERS-24EKI A4"
+   },
+   "en": {
+    "ad": "Opening a small business",
+    "amac": "Open a shop, workshop or service: permits, supplies, first customer.",
+    "sutunlar": [
+     "Idea",
+     "Numbers",
+     "Permits and place",
+     "Prep",
+     "Opening"
+    ],
+    "kartlar": [
+     {
+      "m": "What do you sell, to whom, at what price? One line",
+      "s": 0,
+      "t": "is"
+     },
+     {
+      "m": "Monthly costs and break-even point",
+      "s": 1,
+      "t": "is",
+      "o": "Done when: the number of sales that covers the costs is written as a number."
+     },
+     {
+      "m": "Decision: place and rent",
+      "s": 2,
+      "t": "karar"
+     },
+     {
+      "m": "List of permits with dates",
+      "s": 2,
+      "t": "is"
+     },
+     {
+      "m": "Feedback from the first 10 customers",
+      "s": 4,
+      "t": "kanit"
+     }
+    ],
+    "not": "Tip: Know your break-even number before you open. A shop opened without it lives on guesses.",
+    "neden": "The numbers column comes before the place decision; the opening is measured by the first customers' words.",
+    "ipuclari": [
+     "Put the costs in a monthly table",
+     "Add dated cards for the permits",
+     "Add a card for the first customer talk"
+    ],
+    "menu": [
+     "is",
+     "karar",
+     "kanit",
+     "butce"
+    ],
+    "kaynak": "#301 project-type pattern · Queue 4.3 (24 Oct) · COMFY-DERS-24EKI A4"
+   }
+  },
+  {
+   "id": "tuval-kariyer",
+   "tur": "kariyer",
+   "renk": 7,
+   "tr": {
+    "ad": "İş başvurusu",
+    "amac": "Doğru işe başvurmak: hedef liste, uyarlanmış özgeçmiş, görüşme hazırlığı.",
+    "sutunlar": [
+     "Hedef",
+     "Hazırlık",
+     "Başvuru",
+     "Görüşme",
+     "Karar"
+    ],
+    "kartlar": [
+     {
+      "m": "İstediğin 10 iş ilanı ve ortak 5 beceri",
+      "s": 0,
+      "t": "is"
+     },
+     {
+      "m": "Özgeçmişi her ilana göre uyarla",
+      "s": 1,
+      "t": "is",
+      "o": "Bitti sayılır, eğer: ilandaki 5 becerinin her biri özgeçmişte bir örnekle geçiyor."
+     },
+     {
+      "m": "Haftada 5 başvuru, tarih ve bağlantı yaz",
+      "s": 2,
+      "t": "is"
+     },
+     {
+      "m": "Görüşme için 5 soru ve kendi örnek hikâyen",
+      "s": 3,
+      "t": "is"
+     },
+     {
+      "m": "Karar: gelen tekliflerden hangisi?",
+      "s": 4,
+      "t": "karar"
+     }
+    ],
+    "not": "İpucu: Her başvuruya tarih yaz. Bir hafta ses çıkmazsa kısa bir hatırlatma gönder.",
+    "neden": "Hedef liste özgeçmişten önce gelir; özgeçmiş ilanın diliyle konuşur.",
+    "ipuclari": [
+     "Özgeçmişi ilana göre uyarla",
+     "Başvurular için hatırlatma kartı ekle",
+     "Görüşme soruları için kart ekle"
+    ],
+    "menu": [
+     "is",
+     "karar",
+     "Takvim"
+    ],
+    "kaynak": "#301 proje türü kalıbı · Sıra 4.3 (24 Eki) · COMFY-DERS-24EKI A4"
+   },
+   "en": {
+    "ad": "Job search",
+    "amac": "Apply for the right job: a target list, a tailored CV, interview prep.",
+    "sutunlar": [
+     "Target",
+     "Prep",
+     "Apply",
+     "Interview",
+     "Decision"
+    ],
+    "kartlar": [
+     {
+      "m": "10 job posts you want and the 5 skills they share",
+      "s": 0,
+      "t": "is"
+     },
+     {
+      "m": "Tailor the CV to each post",
+      "s": 1,
+      "t": "is",
+      "o": "Done when: each of the post's 5 skills shows up in the CV with an example."
+     },
+     {
+      "m": "5 applications a week, note date and link",
+      "s": 2,
+      "t": "is"
+     },
+     {
+      "m": "5 interview questions and your own example story",
+      "s": 3,
+      "t": "is"
+     },
+     {
+      "m": "Decision: which offer?",
+      "s": 4,
+      "t": "karar"
+     }
+    ],
+    "not": "Tip: Date every application. If you hear nothing in a week, send a short reminder.",
+    "neden": "The target list comes before the CV; the CV speaks the post's language.",
+    "ipuclari": [
+     "Tailor the CV to the post",
+     "Add a reminder card for applications",
+     "Add a card for interview questions"
+    ],
+    "menu": [
+     "is",
+     "karar",
+     "Takvim"
+    ],
+    "kaynak": "#301 project-type pattern · Queue 4.3 (24 Oct) · COMFY-DERS-24EKI A4"
+   }
+  },
+  {
+   "id": "tuval-ev",
+   "tur": "ev",
+   "renk": 4,
+   "tr": {
+    "ad": "Tadilat ya da taşınma",
+    "amac": "Evdeki büyük işi bütçeyi aşmadan bitirmek: ölçü, teklif, sıra, teslim.",
+    "sutunlar": [
+     "İhtiyaç",
+     "Teklif",
+     "Plan",
+     "İş",
+     "Teslim"
+    ],
+    "kartlar": [
+     {
+      "m": "Oda oda ne değişecek? Ölçülerle yaz",
+      "s": 0,
+      "t": "is"
+     },
+     {
+      "m": "3 ekipten teklif al, süre ve iş şartlarını yaz",
+      "s": 1,
+      "t": "is"
+     },
+     {
+      "m": "Karar: ekip ve bütçe tavanı",
+      "s": 2,
+      "t": "karar"
+     },
+     {
+      "m": "İş sırası: önce tesisat, sonra boya",
+      "s": 2,
+      "t": "is"
+     },
+     {
+      "m": "Teslimde kontrol listesi ve fotoğraf",
+      "s": 4,
+      "t": "kanit",
+      "o": "Bitti sayılır, eğer: listedeki her madde fotoğrafla işaretli."
+     }
+    ],
+    "not": "İpucu: Bütçe tavanını en başta yaz ve her teklifi ona göre oku.",
+    "neden": "Teklif sütunu karardan önce gelir; teslim fotoğraflı listeyle kapanır.",
+    "ipuclari": [
+     "İşleri doğru sıraya koy",
+     "Bütçe tavanı için onay kapısı ekle",
+     "Teslim kontrol listesi ekle"
+    ],
+    "menu": [
+     "is",
+     "karar",
+     "butce",
+     "kanit"
+    ],
+    "kaynak": "#301 proje türü kalıbı · Sıra 4.3 (24 Eki) · COMFY-DERS-24EKI A4"
+   },
+   "en": {
+    "ad": "Renovation or moving",
+    "amac": "Finish the big job at home within budget: measures, quotes, order, handover.",
+    "sutunlar": [
+     "Needs",
+     "Quotes",
+     "Plan",
+     "Work",
+     "Handover"
+    ],
+    "kartlar": [
+     {
+      "m": "Room by room, what changes? Write it with measures",
+      "s": 0,
+      "t": "is"
+     },
+     {
+      "m": "Get 3 quotes, note time and warranty",
+      "s": 1,
+      "t": "is"
+     },
+     {
+      "m": "Decision: who does it and the budget cap",
+      "s": 2,
+      "t": "karar"
+     },
+     {
+      "m": "Order of work: pipes first, paint last",
+      "s": 2,
+      "t": "is"
+     },
+     {
+      "m": "Handover checklist with photos",
+      "s": 4,
+      "t": "kanit",
+      "o": "Done when: every item on the list is ticked with a photo."
+     }
+    ],
+    "not": "Tip: Write the budget cap first and read every quote against it.",
+    "neden": "Quotes come before the decision; the handover closes with a photo checklist.",
+    "ipuclari": [
+     "Put the jobs in the right order",
+     "Add an approval gate for the budget cap",
+     "Add a handover checklist"
+    ],
+    "menu": [
+     "is",
+     "karar",
+     "butce",
+     "kanit"
+    ],
+    "kaynak": "#301 project-type pattern · Queue 4.3 (24 Oct) · COMFY-DERS-24EKI A4"
+   }
+  },
+  {
+   "id": "uzman-senaryodan-cekime",
+   "tur": "film",
+   "renk": 1,
+   "ustalik": "senaryodan-cekime",
+   "gerekir": [
+    {
+     "id": "drive",
+     "tr": "Google Drive (çekimlerin yedeği)",
+     "en": "Google Drive (footage backup)"
+    }
+   ],
+   "tr": {
+    "ad": "Senaryodan çekime",
+    "amac": "Bir senaryoyu çekim gününe hazırlamak: sahne dökümü, çekim listesi, ekip ve gün akışı.",
+    "sutunlar": [
+     "Senaryo",
+     "Döküm",
+     "Çekim listesi",
+     "Hazırlık",
+     "Çekim günü",
+     "Kurguya teslim"
+    ],
+    "kartlar": [
+     {
+      "m": "Senaryoyu sahnelere böl: yer, saat, kişi",
+      "s": 1,
+      "t": "is",
+      "o": "Bitti sayılır, eğer: her sahnenin yeri, günün saati ve oyuncuları yazılı."
+     },
+     {
+      "m": "Her sahne için çekim listesi: plan, açı, süre",
+      "s": 2,
+      "t": "is"
+     },
+     {
+      "m": "Karar: hangi sahneler aynı gün çekilir?",
+      "s": 3,
+      "t": "karar"
+     },
+     {
+      "m": "Gün akışı: saat saat sahne, ekip, ekipman",
+      "s": 4,
+      "t": "is"
+     },
+     {
+      "m": "Çekilenleri isimlendir ve yedekle",
+      "s": 5,
+      "t": "kanit"
+     }
+    ],
+    "not": "İpucu: Aynı yerdeki sahneleri aynı güne topla. Taşınmak çekimin en pahalı işi.",
+    "neden": "Döküm çekim listesinden önce gelir; çekim günü yedekle kapanır.",
+    "ipuclari": [
+     "Senaryoyu sahnelere böl",
+     "Aynı yerdeki sahneleri aynı güne topla",
+     "Her sahneye çekim listesi kartı ekle"
+    ],
+    "menu": [
+     "is",
+     "karar",
+     "kanit",
+     "Drive"
+    ],
+    "kaynak": "#301 proje türü kalıbı · Sıra 4.3 (24 Eki) · COMFY-DERS-24EKI A4"
+   },
+   "en": {
+    "ad": "Script to shoot",
+    "amac": "Get a script ready for the shoot: breakdown, shot list, crew and the day's run.",
+    "sutunlar": [
+     "Script",
+     "Breakdown",
+     "Shot list",
+     "Prep",
+     "Shoot day",
+     "To the edit"
+    ],
+    "kartlar": [
+     {
+      "m": "Break the script into scenes: place, time, people",
+      "s": 1,
+      "t": "is",
+      "o": "Done when: every scene has its place, time of day and cast written down."
+     },
+     {
+      "m": "Shot list per scene: framing, angle, length",
+      "s": 2,
+      "t": "is"
+     },
+     {
+      "m": "Decision: which scenes are shot the same day?",
+      "s": 3,
+      "t": "karar"
+     },
+     {
+      "m": "Run of the day: hour by hour scene, crew, kit",
+      "s": 4,
+      "t": "is"
+     },
+     {
+      "m": "Name and back up the footage",
+      "s": 5,
+      "t": "kanit"
+     }
+    ],
+    "not": "Tip: Put the scenes in the same place on the same day. Moving is the most expensive part of a shoot.",
+    "neden": "The breakdown comes before the shot list; the shoot day closes with a backup.",
+    "ipuclari": [
+     "Break the script into scenes",
+     "Group scenes in the same place on one day",
+     "Add a shot-list card to every scene"
+    ],
+    "menu": [
+     "is",
+     "karar",
+     "kanit",
+     "Drive"
+    ],
+    "kaynak": "#301 project-type pattern · Queue 4.3 (24 Oct) · COMFY-DERS-24EKI A4"
+   }
+  },
+  {
+   "id": "uzman-icerik-uretimi",
+   "tur": "icerik",
+   "renk": 3,
+   "ustalik": "icerik-uretimi",
+   "tr": {
+    "ad": "İçerik üretimi",
+    "amac": "Her hafta düzenli içerik: kendi karakterin, kanca, kısa örnek, ölçüm.",
+    "sutunlar": [
+     "Fikir havuzu",
+     "Karakter ve dil",
+     "Kanca",
+     "Üretim",
+     "Yayın",
+     "Ölçüm"
+    ],
+    "kartlar": [
+     {
+      "m": "Karakter kartı: kim, nasıl konuşur, neyi asla yapmaz",
+      "s": 1,
+      "t": "is",
+      "o": "Bitti sayılır, eğer: kart 3 örnek cümleyle karakterin sesini gösteriyor."
+     },
+     {
+      "m": "Bu haftanın 3 fikri ve her birine 2 kanca",
+      "s": 2,
+      "t": "is"
+     },
+     {
+      "m": "Karar: hangi kanca?",
+      "s": 2,
+      "t": "karar"
+     },
+     {
+      "m": "10 saniyelik örnek, sonra tam hali",
+      "s": 3,
+      "t": "is"
+     },
+     {
+      "m": "48 saat sonra izlenme süresi ve tek ders",
+      "s": 5,
+      "t": "kanit"
+     }
+    ],
+    "not": "İpucu: Önce 10 saniyelik örneği çek. Beğenmediğin örnek tam hale geçmez.",
+    "neden": "Karakter kartı her içeriği aynı seste tutar; ölçüm bir sonraki haftanın fikrini besler.",
+    "ipuclari": [
+     "Her fikre 2 kanca yaz",
+     "Karakter kartını 3 örnek cümleyle doldur",
+     "Ölçüm için 48 saat kartı ekle"
+    ],
+    "menu": [
+     "is",
+     "karar",
+     "kanit",
+     "Instagram",
+     "Takvim"
+    ],
+    "kaynak": "#301 proje türü kalıbı · Sıra 4.3 (24 Eki) · COMFY-DERS-24EKI A4"
+   },
+   "en": {
+    "ad": "Content production",
+    "amac": "Regular content every week: your own character, a hook, a short sample, a measure.",
+    "sutunlar": [
+     "Idea pool",
+     "Character and voice",
+     "Hook",
+     "Production",
+     "Publish",
+     "Measure"
+    ],
+    "kartlar": [
+     {
+      "m": "Character card: who, how they talk, what they never do",
+      "s": 1,
+      "t": "is",
+      "o": "Done when: the card shows the character's voice in 3 sample lines."
+     },
+     {
+      "m": "This week's 3 ideas, 2 hooks for each",
+      "s": 2,
+      "t": "is"
+     },
+     {
+      "m": "Decision: which hook?",
+      "s": 2,
+      "t": "karar"
+     },
+     {
+      "m": "A 10-second sample, then the full piece",
+      "s": 3,
+      "t": "is"
+     },
+     {
+      "m": "Watch time after 48 hours and one lesson",
+      "s": 5,
+      "t": "kanit"
+     }
+    ],
+    "not": "Tip: Shoot the 10-second sample first. A sample you do not like never becomes the full piece.",
+    "neden": "The character card keeps every piece in one voice; the measure feeds next week's ideas.",
+    "ipuclari": [
+     "Write 2 hooks for every idea",
+     "Fill the character card with 3 sample lines",
+     "Add a 48-hour measure card"
+    ],
+    "menu": [
+     "is",
+     "karar",
+     "kanit",
+     "Instagram",
+     "Takvim"
+    ],
+    "kaynak": "#301 project-type pattern · Queue 4.3 (24 Oct) · COMFY-DERS-24EKI A4"
+   }
+  },
+  {
+   "id": "uzman-video-kurgu",
+   "tur": "kurgu",
+   "renk": 5,
+   "ustalik": "video-kurgu",
+   "gerekir": [
+    {
+     "id": "comfyui",
+     "tr": "ComfyUI (bu bilgisayarda görsel üretim)",
+     "en": "ComfyUI (image making on this computer)"
+    }
+   ],
+   "tr": {
+    "ad": "Video kurgu",
+    "amac": "Ham görüntüden bitmiş videoya: seçme, kaba kurgu, ses, renk, teslim.",
+    "sutunlar": [
+     "Ham görüntü",
+     "Seçme",
+     "Kaba kurgu",
+     "Ses ve müzik",
+     "Renk ve yazı",
+     "Teslim"
+    ],
+    "kartlar": [
+     {
+      "m": "Ham görüntüyü izle, iyi anları zaman koduyla not al",
+      "s": 1,
+      "t": "is"
+     },
+     {
+      "m": "Kaba kurgu: hikâye sırası, süre sınırı",
+      "s": 2,
+      "t": "is",
+      "o": "Bitti sayılır, eğer: kaba kurgu sessiz izlenince de hikâye anlaşılıyor."
+     },
+     {
+      "m": "Müzik seçimi ve ses dengesi",
+      "s": 3,
+      "t": "is"
+     },
+     {
+      "m": "Karar: son hali onaylıyor musun?",
+      "s": 5,
+      "t": "karar"
+     },
+     {
+      "m": "Teslim dosyası ve telefonda son bakış",
+      "s": 5,
+      "t": "kanit"
+     }
+    ],
+    "not": "İpucu: Kaba kurguyu sesi kapalı izle. Hikâye sessiz anlaşılmıyorsa efekt kurtarmaz.",
+    "neden": "Seçme kurgudan önce gelir; teslim telefonda son bakışla kapanır.",
+    "ipuclari": [
+     "İyi anları zaman koduyla listele",
+     "Kaba kurgu için süre sınırı koy",
+     "Teslim öncesi telefonda bakış kartı ekle"
+    ],
+    "menu": [
+     "is",
+     "karar",
+     "kanit",
+     "Drive"
+    ],
+    "kaynak": "#301 proje türü kalıbı · Sıra 4.3 (24 Eki) · COMFY-DERS-24EKI A4"
+   },
+   "en": {
+    "ad": "Video edit",
+    "amac": "From raw footage to a finished video: select, rough cut, sound, colour, delivery.",
+    "sutunlar": [
+     "Raw footage",
+     "Select",
+     "Rough cut",
+     "Sound and music",
+     "Colour and titles",
+     "Delivery"
+    ],
+    "kartlar": [
+     {
+      "m": "Watch the footage, note the good moments with timecodes",
+      "s": 1,
+      "t": "is"
+     },
+     {
+      "m": "Rough cut: story order, length limit",
+      "s": 2,
+      "t": "is",
+      "o": "Done when: the rough cut tells the story even with the sound off."
+     },
+     {
+      "m": "Music choice and sound balance",
+      "s": 3,
+      "t": "is"
+     },
+     {
+      "m": "Decision: do you approve the final cut?",
+      "s": 5,
+      "t": "karar"
+     },
+     {
+      "m": "Delivery file and a last look on a phone",
+      "s": 5,
+      "t": "kanit"
+     }
+    ],
+    "not": "Tip: Watch the rough cut with the sound off. If the story does not read silent, effects will not save it.",
+    "neden": "Selecting comes before cutting; delivery closes with a last look on a phone.",
+    "ipuclari": [
+     "List the good moments with timecodes",
+     "Set a length limit for the rough cut",
+     "Add a phone check before delivery"
+    ],
+    "menu": [
+     "is",
+     "karar",
+     "kanit",
+     "Drive"
+    ],
+    "kaynak": "#301 project-type pattern · Queue 4.3 (24 Oct) · COMFY-DERS-24EKI A4"
+   }
+  }
+ ]
+}

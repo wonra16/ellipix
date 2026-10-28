@@ -1,0 +1,45 @@
+{
+ "_aciklama": "Başlangıç kaynak paketi (YZ araçları ve içerik). Hepsi açık RSS ya da açık API; hesap, anahtar, para yok. bolge = öncü bölge akışı (ilk çıkanları yakalamak için). Reddit sinyaldir (ilk kaynaktan doğrulanır); engel çıkarsa kendi oturumunla okuma kuyruğuna düşer. X hesapları burada taranmaz; tarayıcı eklentisiyle kendi oturumunda kaydedilir.",
+ "trends_ulkeler": ["TR", "US"],
+ "haber_aramalari": [
+  {"q": "new AI tool launched", "geo": "US", "dil": "en"},
+  {"q": "open source AI model release", "geo": "US", "dil": "en"},
+  {"q": "yapay zeka yeni araç", "geo": "TR", "dil": "tr"},
+  {"q": "AI 新サービス", "geo": "JP", "dil": "ja"},
+  {"q": "AI 신규 서비스", "geo": "KR", "dil": "ko"},
+  {"q": "AI 新工具 发布", "geo": "CN", "dil": "zh-Hans"}
+ ],
+ "reddit": ["LocalLLaMA", "StableDiffusion", "comfyui"],
+ "github_aramalari": ["mcp server", "ai agent", "ai video", "comfyui"],
+ "youtube_kanallari": [],
+ "sabit": {"hn": true, "producthunt": true},
+ "kesif": {"haber_aramalari": [], "reddit": [], "github_aramalari": []},
+ "yz_oncelik": {
+  "hf_trend": true,
+  "github_yukselen": true,
+  "rss": [
+   {"ad": "OpenAI", "url": "https://openai.com/news/rss.xml"},
+   {"ad": "Google DeepMind", "url": "https://blog.google/technology/google-deepmind/rss/"},
+   {"ad": "Hugging Face blog", "url": "https://huggingface.co/blog/feed.xml"},
+   {"ad": "Simon Willison", "url": "https://simonwillison.net/atom/everything/"},
+   {"ad": "Ollama blog", "url": "https://ollama.com/blog/rss.xml"},
+   {"ad": "ComfyUI blog", "url": "https://blog.comfy.org/feed"},
+   {"ad": "The Decoder", "url": "https://the-decoder.com/feed/"},
+   {"ad": "IT之家 ITHome", "url": "https://www.ithome.com/rss/", "bolge": "CN"},
+   {"ad": "少数派 sspai", "url": "https://sspai.com/feed", "bolge": "CN"},
+   {"ad": "InfoQ 中文", "url": "https://www.infoq.cn/feed", "bolge": "CN"},
+   {"ad": "OSChina", "url": "https://www.oschina.net/news/rss", "bolge": "CN"},
+   {"ad": "ITmedia AI+", "url": "https://rss.itmedia.co.jp/rss/2.0/aiplus.xml", "bolge": "JP"},
+   {"ad": "Hatena IT", "url": "https://b.hatena.ne.jp/hotentry/it.rss", "bolge": "JP"},
+   {"ad": "Zenn", "url": "https://zenn.dev/feed", "bolge": "JP"},
+   {"ad": "Qiita popular", "url": "https://qiita.com/popular-items/feed", "bolge": "JP"},
+   {"ad": "AI Times KR", "url": "https://www.aitimes.kr/rss/allArticle.xml", "bolge": "KR"},
+   {"ad": "GeekNews", "url": "https://news.hada.io/rss/news", "bolge": "KR"},
+   {"ad": "Webrazzi", "url": "https://webrazzi.com/feed/", "bolge": "TR"},
+   {"ad": "Webtekno", "url": "https://www.webtekno.com/rss.xml", "bolge": "TR"},
+   {"ad": "DonanımHaber", "url": "https://www.donanimhaber.com/rss/tum/", "bolge": "TR"}
+  ],
+  "x_hesaplar": []
+ },
+ "yasak_konular": []
+}

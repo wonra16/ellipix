@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ellipix Radar eklentisi</title>
+<style>
+body{font:15px system-ui,sans-serif;max-width:520px;margin:32px auto;padding:0 16px;color:#1c1c1c;background:#fafaf8}
+label{display:block;margin:14px 0 4px;font-weight:600}
+input{width:100%;box-sizing:border-box;padding:8px;font:inherit}
+button{margin-top:16px;padding:8px 16px;font:inherit;cursor:pointer}
+small{color:#666}
+</style>
+</head>
+<body>
+<h1>Ellipix Radar eklentisi</h1>
+<p>Gezdiğin sayfada <b>Radar'a kaydet</b> düğmesine bastığında öğe kendi bilgisayarındaki Ellipix masasına gider. Eklenti kendi başına gezmez, kaydırmaz, sekme açmaz. Kişi adları kaydedilmez; X gönderisinin metni saklanmaz, yalnız linki, sayımları ve içindeki dış linkler.</p>
+<label for="adres">Masa adresi</label>
+<input id="adres" placeholder="http://127.0.0.1:7798">
+<label for="anahtar">Eklenti anahtarı</label>
+<input id="anahtar" placeholder="Radar › Takip edilen konular › Tarayıcı eklentisi">
+<label style="font-weight:400"><input type="checkbox" id="pasif" style="width:auto"> Açtığım gönderi, video ya da depo sayfasını kendiliğinden not et (pasif özet; kapalı başlar). Yalnız senin açtığın sayfa, kaydırmadan, sayfa başına bir kez.</label>
+<small>Anahtar Ellipix masasında, Radar › Takip edilen konular sayfasındaki "Tarayıcı eklentisi" kutusunda.</small><br>
+<button id="kaydet">Kaydet</button> <span id="durum"></span>
+<script src="options.js"></script>
+</body>
+</html>

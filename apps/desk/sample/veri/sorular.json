@@ -1,0 +1,25 @@
+[
+ {
+  "id": "q-marka-renk",
+  "soru": "Mavi Kare'nin yeni sitesinde ana renk ne olsun?",
+  "neden": "Site yenileme projesine başlamadan önce marka rengi belli olmalı.",
+  "secenekler": [
+   "Lacivert + mercan",
+   "Siyah + sarı",
+   "Şimdilik karar vermeyelim"
+  ],
+  "durum": "bekliyor"
+ },
+ {
+  "id": "q-yayin-gunu",
+  "soru": "Tek tava serisi hangi gün yayınlansın?",
+  "neden": "Kitlenin en aktif günü pazartesi akşamı.",
+  "secenekler": [
+   "Pazartesi 19:00",
+   "Pazar 12:00"
+  ],
+  "cevap": "Pazartesi 19:00",
+  "durum": "cevaplandi",
+  "cevap_tarih": "2026-10-13"
+ }
+]

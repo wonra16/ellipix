@@ -1,0 +1,35 @@
+{
+ "$schema": "../mercek.schema.json",
+ "id": "N3",
+ "surum": 1,
+ "ad": "referans",
+ "weights": {
+  "alaka": 0.45,
+  "kanit": 0.25,
+  "tazelik": 0,
+  "uygulanabilirlik": 0.15,
+  "firsat": 0.15
+ },
+ "primary_plus": [
+  "behance.net",
+  "artstation.com",
+  "dribbble.com"
+ ],
+ "uzman_plus": [
+  "youtube.com",
+  "youtu.be",
+  "vimeo.com"
+ ],
+ "tazelik": "zamansiz",
+ "iskelet": [
+  "maddeler",
+  "karar"
+ ],
+ "bicim": "liste",
+ "kaynaklar": [
+  "haber",
+  "hn",
+  "github",
+  "reddit"
+ ]
+}

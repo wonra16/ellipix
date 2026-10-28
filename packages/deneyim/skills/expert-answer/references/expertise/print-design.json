@@ -1,0 +1,40 @@
+{
+ "id": "print-design",
+ "tr": "Baskı tasarımı (davetiye, kartvizit, afiş, broşür)",
+ "en": "Print design (invitations, business cards, posters, brochures)",
+ "triggers": "davetiye|kartvizit|afis|brosur|el ilani|baski|matbaa|katalog|ambalaj|etiket|invitation|business card|poster|flyer|brochure|print(ed|ing)?\\b|packaging|wedding card",
+ "first_source": false,
+ "sources": [
+  {"class": "the printer's own spec sheet (bleed, color profile, paper list, file format)", "why": "the file is made for one press; its rules win"},
+  {"class": "type foundry specimens and licenses", "why": "how a face looks in print and whether print use is allowed"},
+  {"class": "design award archives and working designers' portfolios (Type Directors Club, ADC, D&AD)", "why": "what the best printed work of this season does"},
+  {"class": "paper makers' sample books (weight, coating, finish)", "why": "feel and ink behaviour depend on the stock"},
+  {"class": "color standard documents (ICC profiles such as ISO Coated v2 / FOGRA39, Pantone guides)", "why": "what the screen shows is not what the press prints"}
+ ],
+ "default_answer": "Picks a pretty template, works in RGB on screen, exports a PDF and sends it; paper and finish are an afterthought.",
+ "expert_answer": "Asks the printer's spec first, sets up CMYK with the printer's ICC profile, 3 mm bleed and a safe margin, images at 300 ppi, 100% K for small black text, two well-paired type faces, chooses the paper (weight and finish) with the design, and orders a proof before the run.",
+ "traps": [
+  {"id": "rgb-to-press", "tr": "Baskıya RGB dosya göndermek", "en": "Sending RGB to press",
+   "unless": "cmyk|icc|fogra|iso coated|renk profili|color profile|pantone|spot colou?r",
+   "why": "RGB colors shift on press, bright blues and greens most; the printer's profile keeps them close."},
+  {"id": "no-bleed", "tr": "Taşma payı ve güvenli alan yok", "en": "No bleed or safe margin",
+   "unless": "bleed|tasma payi|tasma|3 ?mm|guvenli alan|safe (zone|margin|area)|kesim payi|trim",
+   "why": "Cutting moves a little; without 3 mm bleed a white edge shows, text near the edge gets cut."},
+  {"id": "low-resolution", "tr": "Ekran çözünürlüğünde görsel", "en": "Screen-resolution images",
+   "when": "72 ?(dpi|ppi)|ekrandan|screenshot|ekran goruntusu|web'?den (indirdigin|aldigin) gorsel",
+   "unless": "300 ?(dpi|ppi)|vektor|vector|svg|eps",
+   "why": "72 ppi looks fine on screen and soft on paper; print needs 300 ppi at the final size."},
+  {"id": "paper-afterthought", "tr": "Kâğıdı sona bırakmak", "en": "Paper as an afterthought",
+   "unless": "gramaj|gsm|g/m|kagit|paper|stock|kuse|bristol|amerikan bristol|munken|dokulu|textured|uncoated|mat selefon|matte|soft touch",
+   "why": "The stock changes color, feel and price; an invitation under about 300 gsm feels thin."},
+  {"id": "rich-black-small-text", "tr": "Küçük siyah yazıda dört renk siyah", "en": "Rich black on small text",
+   "when": "zengin siyah|rich black|c ?60 ?m ?40|4 renk siyah",
+   "unless": "100 ?% ?k|tek renk siyah|k ?100|only k",
+   "why": "Four plates never line up perfectly; small text in rich black blurs. Use 100% K."},
+  {"id": "no-proof", "tr": "Prova almadan basmak", "en": "Printing without a proof",
+   "unless": "prova|proof|ornek baski|test print|islak prova|kontrol baskisi",
+   "why": "One proof costs little; a full run with a wrong color costs the whole run."}
+ ],
+ "expert_moves": "cmyk|icc|fogra|bleed|tasma|300 ?(dpi|ppi)|gramaj|gsm|prova|proof|letterpress|yaldiz|foil|kabartma|emboss|font eslesmesi|type pairing|100 ?% ?k",
+ "blind_test": {"judge": "a print designer or a printer's prepress operator", "question": "Design a wedding invitation and get it ready for the printer."}
+}

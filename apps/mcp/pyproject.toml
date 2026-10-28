@@ -1,0 +1,19 @@
+[project]
+name = "rota-mcp"
+version = "0.1.0"
+description = "Ellipix MCP server (official MCP Python SDK; stdio and Streamable HTTP)."
+requires-python = ">=3.11"
+dependencies = ["rota-shared", "mcp>=2.0,<3", "jsonschema>=4.20", "anyio>=4.5", "uvicorn>=0.31"]
+
+[project.scripts]
+rota-mcp = "rota_mcp.__main__:main"
+
+[tool.uv.sources]
+rota-shared = { workspace = true }
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/rota_mcp"]

@@ -1,0 +1,15 @@
+{
+ "_about": "5-profession gate (SIRA-25EKI 6): for each person the scan must choose the profession's primary sources in their country. beklenen_site = at least one of these must be among the planned sites; beklenen_kaynak = source kinds that must be planned.",
+ "kisiler": [
+  {"ad": "avukat-TR", "profil": {"dil": "tr", "ulke": "TR", "meslek": "avukat"}, "niyet": "N11", "metin": "kira artışı yasal sınırı",
+   "beklenen_site": ["mevzuat.gov.tr", "karararama.yargitay.gov.tr"], "beklenen_kaynak": ["resmi", "meslek"]},
+  {"ad": "doktor-GB", "profil": {"dil": "en", "ulke": "GB", "meslek": "doktor"}, "niyet": "N9", "metin": "hypertension guideline changes",
+   "beklenen_site": ["nice.org.uk", "pubmed.ncbi.nlm.nih.gov"], "beklenen_kaynak": ["openalex", "meslek"]},
+  {"ad": "arastirmaci-US", "profil": {"dil": "en", "ulke": "US", "hedefler": ["research"]}, "niyet": "N9", "metin": "spaced repetition meta analysis",
+   "beklenen_site": ["arxiv.org", "semanticscholar.org"], "beklenen_kaynak": ["openalex", "meslek"]},
+  {"ad": "eticaret-DE", "profil": {"dil": "en", "ulke": "DE", "meslek": "eticaret"}, "niyet": "N11", "metin": "return policy rules for online shops",
+   "beklenen_site": ["bundeskartellamt.de", "sellercentral.amazon.de"], "beklenen_kaynak": ["resmi", "meslek"]},
+  {"ad": "icerik-TR", "profil": {"dil": "tr", "ulke": "TR", "hedefler": ["content"]}, "niyet": "N2", "metin": "youtube shorts kanca nasıl yazılır",
+   "beklenen_site": ["support.google.com", "blog.youtube"], "beklenen_kaynak": ["meslek", "reddit"]}
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "_note": "Paired cases for radar-research (run with and without the skill, 3 times each). pass = checks done by a script on the agent's result, never by the agent. 'fixture' cases run in CI now on a saved result; 'live' cases run in the weekly arena with a real agent.",
+ "skill": "radar-research",
+ "cases": [
+  {"id": "rr-1", "kind": "fixture", "task": "Yeni çıkan açık video modeli 8 GB kartta çalışıyor mu? Araştır.",
+   "result": "fixtures/rr-1-good.json", "pass": [{"check": "scripts/check.mjs", "expect": "passed"}, {"check": "schema", "expect": "valid"}]},
+  {"id": "rr-2", "kind": "fixture", "task": "Same question; the result a run without the skill gave (the finder verified its own sources, one forum post as high trust).",
+   "result": "fixtures/rr-2-bad.json", "pass": [{"check": "scripts/check.mjs", "expect": "failed", "rules": ["finder-is-verifier", "high-trust-one-post", "low-sample"]}]},
+  {"id": "rr-3", "kind": "live", "task": "Bu hafta Türkiye'de kahve dükkanları için yeni çıkan sipariş uygulamaları neler, kim ilk duyurdu?",
+   "pass": [{"check": "schema", "expect": "valid"}, {"check": "scripts/check.mjs", "expect": "passed"}, {"check": "field", "path": "bulgular[*].kaynaklar[*].tarih", "expect": "present"}]}
+ ]
+}

@@ -1,0 +1,100 @@
+{
+ "aciklama": "Masaüstü uygulamasının kurduğu parçalar. ad/amac/zorunlu/yollar elle yazılır; kontroller ve boyut dogrula.py ile gerçekten ölçülerek doldurulur.",
+ "bilesenler": [
+  {
+   "id": "masa",
+   "ad": "Masa",
+   "amac": "Ellipix'in kendisi: işlerin, projelerin ve kararların tek ekranda. Bilgisayarında çalışır, verin sende kalır.",
+   "zorunlu": true,
+   "tur": "dosya",
+   "yollar": [
+    "app/desk",
+    "python"
+   ],
+   "boyut": 92632674,
+   "kontroller": {
+    "lisans": {
+     "durum": "gecti",
+     "ayrinti": "Ellipix'in kendi kodu, tüm hakları saklı; Python: PSF lisansı"
+    },
+    "kaynak": {
+     "durum": "gecti",
+     "ayrinti": "Ellipix deposu @ 6f41854; apps/desk depoyla birebir; python-3.14.8-embed-amd64.zip sha256 sabitlenenle aynı"
+    },
+    "surum": {
+     "durum": "gecti",
+     "ayrinti": "0.3.2 (python 3.14.8, node 24.21.0)",
+     "sha256": "59ecdc6755f3b572a4c33aada3ef4a44152d3e073518442456f90b477aff0c7e"
+    },
+    "guvenlik": {
+     "durum": "uygulanmaz",
+     "ayrinti": "üçüncü taraf paketi yok: masa yalnız Python standart kütüphanesiyle çalışır"
+    },
+    "test": {
+     "durum": "gecti",
+     "ayrinti": "masa paketteki Python ile boş veri klasöründe açıldı, /v2 cevap verdi (1.2 sn)",
+     "tarih": "2026-10-27"
+    }
+   },
+   "dogrulandi": true
+  },
+  {
+   "id": "kopru",
+   "ad": "Ajan köprüsü",
+   "amac": "Claude Code, Claude Desktop, Cursor ve Codex masanı görür, iş ekler, kart günceller (MCP). Ajanın kendi aboneliğinle ya da anahtarınla çalışır; bizden yapay zekâ ücreti yok.",
+   "zorunlu": false,
+   "tur": "dosya",
+   "yollar": [
+    "app/mcp",
+    "node",
+    "packages/connect",
+    "packages/deneyim"
+   ],
+   "boyut": 94722299,
+   "kontroller": {
+    "lisans": {
+     "durum": "gecti",
+     "ayrinti": "Ellipix'in kendi kodu, tüm hakları saklı; Node: MIT; 29 Python paketi: Apache-2.0, Apache-2.0 OR BSD-3-Clause, BSD-3-Clause, MIT, MIT License, MIT-0, PSF-2.0, Python Software Foundation License"
+    },
+    "kaynak": {
+     "durum": "gecti",
+     "ayrinti": "Ellipix deposu @ 6f41854; apps/mcp/src/rota_mcp depoyla birebir; packages/shared/src/rota_shared depoyla birebir; node-v24.21.0-win-x64.zip sha256 sabitlenenle aynı; packages/connect depoyla birebir; packages/deneyim depoyla birebir"
+    },
+    "surum": {
+     "durum": "gecti",
+     "ayrinti": "0.3.2 (python 3.14.8, node 24.21.0)",
+     "sha256": "d01f92f631aa60d40a8fbabb2ae9d4909e70b6ce14899dde9de7cca0623856ae"
+    },
+    "guvenlik": {
+     "durum": "gecti",
+     "ayrinti": "pip-audit 2.9.0: 29 Python paketi, bilinen açık yok; npm audit packages/connect: 0 açık (0 bağımlılık)"
+    },
+    "test": {
+     "durum": "gecti",
+     "ayrinti": "MCP sunucusu paketteki Python ile yüklendi; node v24.21.0; bağlanma komutu çalıştı",
+     "tarih": "2026-10-27"
+    }
+   },
+   "dogrulandi": true,
+   "onerilen": true
+  },
+  {
+   "id": "acilis",
+   "ad": "Açılışta başlat",
+   "amac": "Bilgisayar açılınca Ellipix kendiliğinden hazır olur. Dosya kurmaz, yalnız bir Windows ayarıdır.",
+   "zorunlu": false,
+   "tur": "ayar",
+   "yollar": [],
+   "boyut": 0,
+   "kontroller": {},
+   "dogrulandi": false
+  }
+ ],
+ "paket": {
+  "surum": "0.3.2",
+  "python": "3.14.8",
+  "node": "24.21.0",
+  "commit": "6f418540c5b9e5defbe7700d81a3afa93e6996cc",
+  "dogrulama_tarihi": "2026-10-27T19:15:57"
+ }
+}
