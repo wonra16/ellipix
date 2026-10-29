@@ -408,7 +408,7 @@ BOLUM.projeler = {
     if(p && window.gecmis && gecmis.yeniSay(p.id)) acik.gecmis.add(p.id);  // #129: a change that matters opens the history once
     return p ? sayfa(p) : bolumBas('projeler') + liste();  // Tur 3 §3.3: a project page has one header (its name); the way back is the path bar
   },
-  sonra(){ if(window.pj2) pj2.sonra();
+  sonra(){ if(window.pj2) pj2.sonra(); if(window.yolCiz) yolCiz();  // the path bar follows the open project (in and out)
     const p = window.projeOdak && (V.projeler||[]).find(x=>x.id===window.projeOdak); if(!p) return;
     const g = document.getElementById('gc-'+p.id); if(g && !g.hidden && window.gecmis) gecmis.ac(g, p.id);
     const dg = document.getElementById('dg-'+p.id); if(dg && !dg.hidden && window.dosyaGecmisi) dosyaGecmisi.ac(dg, p.id);

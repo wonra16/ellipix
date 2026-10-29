@@ -358,6 +358,7 @@ def configure(data: str, port: int = 7798, origins: tuple[str, ...] = (), masa: 
     if kind in ("yerel", "local") and not live and masa:
         STORE = keep_here_store(data, roots["veri"]) or STORE
     CFG.update(data=data, port=port, kind=kind, roots=roots, live=bool(live), api=str((live or {}).get("api", "")))
+    STORE.proje_evi = new_project_home  # a project a plan opens gets the same Documents/Ellipix/<name> folder
     CFG["yerel_ornek"] = kind == "sample" and _local_sample(data)
     CFG["origins"] = {f"http://localhost:{port}", f"http://127.0.0.1:{port}", *[o.rstrip("/") for o in origins if o]}
     if not masa:

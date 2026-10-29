@@ -351,7 +351,8 @@ function menuCiz(){
   $('#sef-dug').textContent = T('yaz', AD());
   if(typeof temaYaz==='function') temaYaz();
 }
-$('#menu').addEventListener('click', e => { const b=e.target.closest('[data-b]'); if(!b) return; git(b.dataset.b); $('#ray').classList.remove('acik'); });
+$('#menu').addEventListener('click', e => { const b=e.target.closest('[data-b]'); if(!b) return; window.projeOdak = null; git(b.dataset.b);  // owner 29 Oct: a menu press opens the section itself, never the project page left open there
+ $('#ray').classList.remove('acik'); });
 // K28: Sounds and Files are tabs of Knowledge now; their own old addresses open those tabs
 const MOVED = {ses:['bilgi','ses'], belgeler:['bilgi','belgeler']};
 function git(b, a){ if(MOVED[b]) [b, a] = MOVED[b]; if(a) alt[b] = a; sekme=b; yerel.koy('pano2-sekme', b); history.replaceState(null,'','#'+b+(alt[b]?'/'+alt[b]:'')); menuCiz(); ciz(); scrollTo({top:0}); }

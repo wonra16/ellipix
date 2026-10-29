@@ -11,7 +11,7 @@
     "app/desk",
     "python"
    ],
-   "boyut": 93583013,
+   "boyut": 93583909,
    "kontroller": {
     "lisans": {
      "durum": "gecti",
@@ -19,12 +19,12 @@
     },
     "kaynak": {
      "durum": "gecti",
-     "ayrinti": "Ellipix deposu @ 4b7af296; apps/desk depoyla birebir; python-3.14.8-embed-amd64.zip sha256 sabitlenenle aynı"
+     "ayrinti": "Ellipix deposu @ edc16767; apps/desk depoyla birebir; python-3.14.8-embed-amd64.zip sha256 sabitlenenle aynı"
     },
     "surum": {
      "durum": "gecti",
-     "ayrinti": "0.3.6 (python 3.14.8, node 24.21.0)",
-     "sha256": "46910a39620b2cc66f9f9e97fdd8511877deac90d11d0f13373ac8de95ab2196"
+     "ayrinti": "0.3.7 (python 3.14.8, node 24.21.0)",
+     "sha256": "cfb0c9168572612165a1b8229501ed8ea063bab04de081c27ed81b05c04bd979"
     },
     "guvenlik": {
      "durum": "uygulanmaz",
@@ -58,11 +58,11 @@
     },
     "kaynak": {
      "durum": "gecti",
-     "ayrinti": "Ellipix deposu @ 4b7af296; apps/mcp/src/rota_mcp depoyla birebir; packages/shared/src/rota_shared depoyla birebir; node-v24.21.0-win-x64.zip sha256 sabitlenenle aynı; packages/connect depoyla birebir; packages/deneyim depoyla birebir"
+     "ayrinti": "Ellipix deposu @ edc16767; apps/mcp/src/rota_mcp depoyla birebir; packages/shared/src/rota_shared depoyla birebir; node-v24.21.0-win-x64.zip sha256 sabitlenenle aynı; packages/connect depoyla birebir; packages/deneyim depoyla birebir"
     },
     "surum": {
      "durum": "gecti",
-     "ayrinti": "0.3.6 (python 3.14.8, node 24.21.0)",
+     "ayrinti": "0.3.7 (python 3.14.8, node 24.21.0)",
      "sha256": "54f5cdba30ce5139c4b7ea7d9a8b1b6a5c0974f9d2315740764e92bcea36e874"
     },
     "guvenlik": {
@@ -91,10 +91,10 @@
   }
  ],
  "paket": {
-  "surum": "0.3.6",
+  "surum": "0.3.7",
   "python": "3.14.8",
   "node": "24.21.0",
-  "commit": "4b7af2967ad06cc00d2a77f041087cc549cef017",
-  "dogrulama_tarihi": "2026-10-29T10:34:44"
+  "commit": "edc1676728f89693ccd1ffa452d4d2482d84789f",
+  "dogrulama_tarihi": "2026-10-29T12:53:11"
  }
 }

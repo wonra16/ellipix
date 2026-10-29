@@ -392,7 +392,7 @@ function soruMetni(m){ const s = String(m || ''), k = s.replace(/^\s*(KARAR|SORU
     d.addEventListener('keydown', e => { if(e.key === 'Escape'){ d.remove(); yer.querySelector('.agac-dah') && yer.querySelector('.agac-dah').focus(); } });
     setTimeout(() => document.addEventListener('click', function k(ev){ if(!d.contains(ev.target)){ d.remove(); document.removeEventListener('click', k); } }), 0);
   }
-  window.projeSabitle = sabitle;
+  window.projeSabitle = sabitle; window.yolCiz = ustCubuk;
   document.getElementById('menu').addEventListener('click', e => { const b = e.target.closest('[data-sabitmenu]'); if(!b) return; e.preventDefault(); e.stopPropagation(); sabitMenu(b.dataset.sabitmenu, b.closest('.agac-sat')); }, true);
   document.getElementById('menu').addEventListener('contextmenu', e => { const b = e.target.closest('.agac-sat'); if(!b) return; e.preventDefault(); sabitMenu(b.querySelector('[data-sabitmenu]').dataset.sabitmenu, b); });
   document.getElementById('menu').addEventListener('click', e => {
@@ -408,7 +408,8 @@ function soruMetni(m){ const s = String(m || ''), k = s.replace(/^\s*(KARAR|SORU
     const ust = document.querySelector('.ust'); if(!ust) return;
     const yol = document.getElementById('sayfa-yolu');
     if(yol){ const g = grupBul(sekme), p = (V && V.projeler || []).find(x => x.id === alt.tuval);
-      const pj = sekme === 'proje' ? (V && V.projeler || []).find(x => x.id === alt.proje) : sekme === 'tuval' ? p : null;  // Tur 3 §3.3: My projects / <name>
+      const pj = sekme === 'proje' ? (V && V.projeler || []).find(x => x.id === alt.proje) : sekme === 'tuval' ? p
+        : sekme === 'projeler' && window.projeOdak ? (V && V.projeler || []).find(x => x.id === window.projeOdak) : null;  // owner 29 Oct: a project page under Projects has its way back too  // Tur 3 §3.3: My projects / <name>
       yol.innerHTML = yok ? '' : pj ? `<button class="metin-dug yol-dug" data-yol="projeler">${esc(T('d_projelerim'))}</button> / <b>${esc(pj.ad)}</b>`
         : g === sekme || g === 'bugun' ? `<b>${esc(T('b_' + sekme))}</b>` : `<span>${esc(T('b_' + g))}</span> / <b>${esc(T('b_' + sekme))}</b>`;
       yol.onclick = e => { if(e.target.closest('[data-yol]')){ window.projeOdak = null; git('projeler', 'projeler'); } }; }
@@ -558,7 +559,7 @@ function soruMetni(m){ const s = String(m || ''), k = s.replace(/^\s*(KARAR|SORU
   altNav.addEventListener('click', e => { const b = e.target.closest('[data-b],[data-daha]'); if(!b) return;
     if(b.dataset.daha){ const r = document.getElementById('ray'); r.classList.toggle('acik'); b.setAttribute('aria-expanded', r.classList.contains('acik')); return; }
     document.getElementById('ray').classList.remove('acik');
-    if(b.dataset.b === 'calisma'){ const p = sonProje(); return p ? window.tuvalAc(p.id) : git('calisma'); } git(b.dataset.b); });
+    if(b.dataset.b === 'calisma'){ const p = sonProje(); return p ? window.tuvalAc(p.id) : git('calisma'); } window.projeOdak = null; git(b.dataset.b); });
   document.body.appendChild(altNav);
   // phone (simple desk): Today · Workspace · "+" · Radar · More (More opens the whole menu)
   function altCiz(){

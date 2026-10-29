@@ -1196,10 +1196,13 @@ def onayla(store: Any, actor: dict[str, Any], req: dict[str, Any]) -> dict[str, 
         return {"plan_id": pid, "status": "acildi", "version": v["no"], "project_id": proje}
 
     out = degistir(store, "planlar", [], fn)
+    # owner 29 Oct: a project the plan opens gets its own folder in Documents/Ellipix/<name>, so the row comes first
+    evi = getattr(store, "proje_evi", None)
+    ctx["klasor"] = evi(str(ctx.get("ad") or ctx["baslik"])[:90]) if callable(evi) else ""
+    degistir(store, "projeler", [], lambda P: _proje_raporu(P, ctx))
     # owner 28 Oct: the first thing after the yes is the project folder with the plan inside it, then the cards
     klasor = _plan_folder(store, pid, ctx["proje"], "en" if req.get("dil") == "en" else "tr")
     degistir(store, "kartlar", [], lambda K: K.extend([*yeni, *olcum]))
-    degistir(store, "projeler", [], lambda P: _proje_raporu(P, ctx))
     bible = ((paket_kaynagi().get(str(ctx.get("paket"))) or {}).get("yonetmen") or {}).get("bible")
     if isinstance(bible, dict):  # Tur 15 U4: the pack's bible becomes the project's root record, once
         from pano_core import kok_harita  # noqa: PLC0415 - kok_harita imports the card core
@@ -1321,6 +1324,8 @@ def _proje_raporu(P: Any, ctx: dict[str, Any]) -> None:
             "sonuc_notu": "",
             "sonuc_tarih": "",
         }
+        if ctx.get("klasor"):
+            hedef["klasor"] = ctx["klasor"]
         rows.append(hedef)
     hedef.setdefault("plan_raporlari", []).append(ctx["rapor"])
     if not hedef.get("olcut"):
