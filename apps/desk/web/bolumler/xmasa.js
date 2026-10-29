@@ -1,6 +1,6 @@
-/* Ellipix · X MASASI (#457, Tur 14 Kol 5): Radar › X masası sekmesi, 6 adımlı kurulum sihirbazı (Bağlantılar › Uygulamalar
-   ve sekmenin kendisi), Bugün satırı. Veri: V.radar_xmasa (apps/radar/xmasa.py view). Toplama ve sayım kod; model yalnız
-   taslak yazar. Hiçbir şey paylaşılmaz: "X'te aç" yalnız X'in yazma sayfasını doldurur, paylaşma düğmesine kişi basar. */
+/* Ellipix · X DESK (#457, Tur 14 arm 5): the Radar › X desk tab, a 6-step setup wizard (Connections › Apps
+   and the tab itself), a Today row. Data: V.radar_xmasa (apps/radar/xmasa.py view). Collecting and counting are code; a model only
+   writes drafts. Nothing is shared: "Open in X" only fills X's compose page, the person presses the share button. */
 sozlukEkle({
 en:{ rd_xmasa:'X desk',
   xm_bugun:g=>`Today · ${g}`, xm_skor:'X Score', xm_hedef:(a,b)=>`${a}/${b} hits`, xm_bitti:'DONE', xm_bitmedi:'NOT DONE', xm_saat:t=>`collected ${t}`,
@@ -309,7 +309,7 @@ function adimVerisi(k){
 }
 
 async function ayarla(govde){
-  const r = await post('/api/v2/radar/xmasa/ayar', govde);
+  const r = await post('/api/v2/radar/x-desk/settings', govde);
   if(r.xmasa) V.radar_xmasa = r.xmasa;
   return r;
 }
@@ -321,7 +321,7 @@ function raporAc(j){
 
 window.xMasaCiz = masa;
 window.xMasaSihirbaz = sihirbaz;
-/* Bugün: one line in the morning (design 1), or the one step when the X session dropped (design 8) */
+/* Today: one line in the morning (design 1), or the one step when the X session dropped (design 8) */
 window.xMasaBugun = () => {
   const v = X(); if(!v.kurulu) return '';
   const h = v.hedef || {}, bugun = v.gun === v.bugun;
@@ -350,7 +350,7 @@ window.xMasaTikla = async (e, t) => {
   if(d.xmpaylaskaydet){
     const url = ((document.getElementById('xm-u-' + d.xmpaylaskaydet) || {}).value || '').trim();
     t.disabled = true;
-    try{ await post('/api/v2/radar/xmasa/paylastim', {url, taslak:d.xmpaylaskaydet, gun:X().gun, dil:A.dil}); paylas[d.xmpaylaskaydet] = false; tost(T('xm_paylasildi')); await tazele(true); }
+    try{ await post('/api/v2/radar/x-desk/shared', {url, taslak:d.xmpaylaskaydet, gun:X().gun, dil:A.dil}); paylas[d.xmpaylaskaydet] = false; tost(T('xm_paylasildi')); await tazele(true); }
     catch(err){ tost(err.message || T('hata')); t.disabled = false; }
     return true;
   }
@@ -369,14 +369,14 @@ window.xMasaTikla = async (e, t) => {
   if(d.xmrutin !== undefined){ try{ await ayarla({rutin: d.xmrutin === '1'}); await ciz(); }catch(err){ tost(err.message || T('hata')); } return true; }
   if(d.xmhazirla){
     hazirlaniyor = true; await ciz();
-    try{ const r = await post('/api/v2/radar/xmasa/hazirla', {}); tost(r.ok ? T('xm_hazirlaGitti') : (r.hata || T('hata'))); await tazele(true); }
+    try{ const r = await post('/api/v2/radar/x-desk/prepare', {}); tost(r.ok ? T('xm_hazirlaGitti') : (r.hata || T('hata'))); await tazele(true); }
     catch(err){ tost(err.message || T('hata')); }
     hazirlaniyor = false; await ciz(); return true;
   }
   if(d.xmrapor){
     const pdf = d.xmrapor === 'pdf', w = pdf ? null : window.open('', '_blank');  // opened inside the click: no pop-up blocker
     t.disabled = true;
-    try{ const j = await post('/api/v2/radar/xmasa/rapor', {gun:X().gun, pdf, dil:A.dil});
+    try{ const j = await post('/api/v2/radar/x-desk/report', {gun:X().gun, pdf, dil:A.dil});
       if(pdf) tost(j.pdf ? T('xm_pdfTamam', j.pdf) : T('xm_pdfYok'));
       else if(w){ w.document.open(); w.document.write(j.sayfa || ''); w.document.close(); } else raporAc(j); }
     catch(err){ if(w) w.close(); tost(err.message || T('hata')); }

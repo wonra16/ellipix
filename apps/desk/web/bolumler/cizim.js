@@ -1,21 +1,21 @@
-/* Ellipix · Tuval › Çizim: Excalidraw 0.17.6 from our own server (lazy), drawing -> ghost work, canvas -> drawing, shape fix (WS-3). */
+/* Ellipix · Canvas › Drawing: Excalidraw 0.17.6 from our own server (lazy), drawing -> ghost work, canvas -> drawing, shape fix (WS-3). */
 window.TUVAL_MODUL = window.TUVAL_MODUL || [];
 TUVAL_MODUL.push(ns => {
 "use strict";
 const {S,V,NW,NH,LW,UST,KOK,MASA,$,trk,toast,gorunumSec,tipVeri,ORNEK,parcaKaydet} = ns;
-/* ---------- Çizim alanı: Excalidraw 0.17.6 (MIT) kendi sunucumuzdan (vendor/excalidraw), yalnız sekme açılınca yüklenir; internetsiz çalışır ---------- */
+/* ---------- Drawing area: Excalidraw 0.17.6 (MIT) from our own server (vendor/excalidraw), loaded only when the tab opens; works offline ---------- */
 const EXC="/v2/vendor/excalidraw/";
 let EX=null;
 // the three files download in parallel and still run in order (async=false); before, each waited for the previous one
 const yukleSira=L=>Promise.all(L.map(src=>new Promise((ok,no)=>{const e=document.createElement("script");e.src=src;e.async=false;e.onload=ok;e.onerror=no;document.head.appendChild(e);})));
-// when the room opens, the browser fetches them at idle priority, so the first click on Çizim does not wait for 1.3 MB
+// when the room opens, the browser fetches them at idle priority, so the first click on Drawing does not wait for 1.3 MB
 (window.requestIdleCallback||setTimeout)(()=>["react.production.min.js","react-dom.production.min.js","excalidraw.production.min.js"].forEach(f=>{const l=document.createElement("link");l.rel="prefetch";l.as="script";l.href=EXC+f;document.head.appendChild(l);}),{timeout:4000});
 const NOTRENK="#ffec99";
 function ornekCizim(){const K=(id,x,y,t,tip,bg)=>({type:tip||"rectangle",id,x,y,width:tip==="diamond"?190:170,height:tip==="diamond"?100:70,backgroundColor:bg||"#d0ebff",fillStyle:"solid",label:{text:t}}),
   ks=[K("k1",40,120,"Kanca seç","diamond","#ffd8a8"),K("k2",320,40,"Kapak çek"),K("k3",320,200,"Metin yaz"),K("k4",590,120,"Kurgu 15 sn"),K("k5",850,120,"Yayın paketi")],kb=id=>ks.find(k=>k.id===id);
   return[...ks,okSk(kb("k1"),kb("k2")),okSk(kb("k1"),kb("k3")),okSk(kb("k2"),kb("k4")),okSk(kb("k3"),kb("k4")),okSk(kb("k4"),kb("k5")),
     {type:"rectangle",id:"y1",x:590,y:300,width:190,height:80,backgroundColor:NOTRENK,fillStyle:"solid",label:{text:"Not: müzik lisansı\nunutulmasın"}}];}
-// ok iskeleti: bir kutunun sağ ortasından ötekinin sol ortasına; uçlar kutulara bağlı (taşınınca ok da gelir)
+// arrow skeleton: from one box's right middle to the other's left middle; the ends are bound to the boxes (move one and the arrow follows)
 function okSk(A,B){const x=A.x+A.width,y=A.y+A.height/2,ex=B.x,ey=B.y+B.height/2;return{type:"arrow",x,y,width:ex-x,height:ey-y,start:{id:A.id},end:{id:B.id}};}
 function czTema(){return MASA.tema()==="gece"?"dark":"light";}
 let CZ=null,czImza=0,czT=0,czBekleyen=null; // saved drawing of the open project (null = not loaded yet)
@@ -34,12 +34,12 @@ async function dosyaYukle(){if(!EX||!EX.api)return;const var_=EX.api.getFiles()|
     const b=await r.blob(),dataURL=await new Promise(ok=>{const fr=new FileReader();fr.onload=()=>ok(fr.result);fr.readAsDataURL(b);});return{id,mimeType:f.mimeType,dataURL,created:Date.now()};}catch(_){return null;}}));
   const iyi=L.filter(Boolean);if(iyi.length&&EX.api)EX.api.addFiles(iyi);}
 ns.bekleyenEkle(()=>{clearTimeout(czT);if(czBekleyen)czBekleyen();});
-// şekil düzeltme: kalemle çizilen kapalı çizgi dikdörtgen / elips / karoya benziyorsa düzgün şekle döner (tldraw/Miro "smart drawing" hissi; yerel, model yok)
+// shape cleanup: a closed pen line that looks like a rectangle / ellipse / diamond becomes a clean shape (the tldraw/Miro "smart drawing" feel; local, no model)
 function sekilTani(ham){if(!ham||ham.length<8)return null;
   const L=[0];for(let i=1;i<ham.length;i++)L.push(L[i-1]+Math.hypot(ham[i][0]-ham[i-1][0],ham[i][1]-ham[i-1][1]));
-  const T=L[L.length-1],pts=[];let j=0;for(let k=0;k<64;k++){const u=T*k/63;while(j<L.length-2&&L[j+1]<u)j++;const f=(u-L[j])/((L[j+1]-L[j])||1);pts.push([ham[j][0]+(ham[j+1][0]-ham[j][0])*f,ham[j][1]+(ham[j+1][1]-ham[j][1])*f]);} // yay boyunca eşit aralık: yavaş çizilen köşe ağır basmasın
+  const T=L[L.length-1],pts=[];let j=0;for(let k=0;k<64;k++){const u=T*k/63;while(j<L.length-2&&L[j+1]<u)j++;const f=(u-L[j])/((L[j+1]-L[j])||1);pts.push([ham[j][0]+(ham[j+1][0]-ham[j][0])*f,ham[j][1]+(ham[j+1][1]-ham[j][1])*f]);} // equal spacing along the arc: a slowly drawn corner must not outweigh the rest
   const xs=pts.map(q=>q[0]),ys=pts.map(q=>q[1]),x0=Math.min(...xs),y0=Math.min(...ys),w=Math.max(...xs)-x0,h=Math.max(...ys)-y0;if(w<24||h<24)return null;
-  const a=ham[0],b=ham[ham.length-1];if(Math.hypot(a[0]-b[0],a[1]-b[1])>.25*Math.hypot(w,h))return null; // kapalı değilse dokunma
+  const a=ham[0],b=ham[ham.length-1];if(Math.hypot(a[0]-b[0],a[1]-b[1])>.25*Math.hypot(w,h))return null; // leave it alone if it is not closed
   const cx=x0+w/2,cy=y0+h/2,p={rectangle:0,ellipse:0,diamond:0,triangle:0};
   // triangle (apex up): distance to its three sides in the box's own units
   const T3=[[.5,0],[1,1],[0,1]],kenar=(px,py,a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],t=Math.max(0,Math.min(1,((px-a[0])*dx+(py-a[1])*dy)/(dx*dx+dy*dy)));return Math.hypot(px-a[0]-t*dx,py-a[1]-t*dy);};
@@ -62,7 +62,7 @@ async function cizimAc(){if(EX)return;EX={};$("#czAlan").innerHTML=`<p class="et
   catch(_){$("#czAlan").innerHTML=`<p class="cz-yuk">${ns.TS("cizimAraciAcilamadiVendor")}</p>`;EX=null;return;}
   $("#czAlan").innerHTML="";EX.sekil=$("#czSekil").getAttribute("aria-pressed")==="true";EX.kok=ReactDOM.createRoot($("#czAlan"));czCiz();}
 const czHazir=()=>{if(EX&&EX.api)return true;toast(ns.TS("cizimAraciDahaYukleniyor"));return false;};
-// kural tabanlı okuma: kutu = iş (eşkenar dörtgen = karar), ok = bağımlılık (bağlı uç ya da kutunun içine düşen uç), sarı = not
+// rule-based reading: box = work (diamond = decision), arrow = dependency (a bound end or an end that falls inside a box), yellow = note
 function cizimOku(els){els=els.filter(e=>!e.isDeleted);const yazi=id=>{const t=els.find(e=>e.type==="text"&&e.containerId===id);return t?t.text.replace(/\s+/g," ").trim():"";};
   const kutu=els.filter(e=>["rectangle","diamond","ellipse"].includes(e.type)),notlar=kutu.filter(e=>e.backgroundColor===NOTRENK),isler=kutu.filter(e=>e.backgroundColor!==NOTRENK);
   const icinde=p=>isler.find(k=>p[0]>=k.x-12&&p[0]<=k.x+k.width+12&&p[1]>=k.y-12&&p[1]<=k.y+k.height+12);
@@ -73,7 +73,7 @@ function cizimOku(els){els=els.filter(e=>!e.isDeleted);const yazi=id=>{const t=e
   const serbest=els.filter(e=>e.type==="text"&&!e.containerId),alt=k=>serbest.filter(t=>t.y>=k.y+k.height-6&&t.y<=k.y+k.height+80&&t.x<k.x+k.width&&t.x+t.width>k.x).sort((a,b)=>a.y-b.y).map(t=>t.text.replace(/\s+/g," ").trim()).join(" ").slice(0,600);
   return{isler:isler.map(k=>({id:k.id,ad:yazi(k.id)||ns.TS("adsizKutu"),karar:k.type==="diamond",tip:(k.customData||{}).tip,not:alt(k)})),oklar,notlar:notlar.map(k=>yazi(k.id))};}
 // els: shapes copied or dragged from the drawing onto the canvas; none = the whole drawing. yer: the drop point {as,ox,oy}
-// hazir: a plan already read and approved on the "Anlamını çıkar" screen ({r, uygula}); the same ghost path, applied at once
+// hazir: a plan already read and approved on the "Find its meaning" screen ({r, uygula}); the same ghost path, applied at once
 function cizimdenIs(els,yer,hazir){if(!els&&!hazir){if(!czHazir())return;els=EX.api.getSceneElements();}const r=hazir?hazir.r:cizimOku(els);if(!r.isler.length){toast(ns.TS("cizimdeKutuYokOnce"));return;}
   const der=r.isler.map(()=>0);for(let t=0;t<r.isler.length;t++)r.oklar.forEach(([a,b])=>{der[b]=Math.max(der[b],der[a]+1);});
   const say={},tah=ad=>{const m=trk(ad);return/kurgu|kapak|gorsel|video/.test(m)?"kurgucu":/metin|yaz|altyazi/.test(m)?"yazar":/arastir|rakip/.test(m)?"arastirmaci":null;};
@@ -87,7 +87,7 @@ function cizimdenIs(els,yer,hazir){if(!els&&!hazir){if(!czHazir())return;els=EX.
 function tuvaldenCizim(){if(!czHazir())return;const sk=[];S.dugumler.forEach(d=>sk.push({type:d.tur==="karar"?"diamond":"rectangle",id:"t-"+d.id,x:d.x,y:d.y,width:NW,height:NH,backgroundColor:d.tur==="not"?NOTRENK:d.durum==="bitti"?"#d3f9d8":"#d0ebff",fillStyle:"solid",label:{text:d.baslik.slice(0,40)}}));
   S.kenarlar.forEach(([a,b])=>sk.push(okSk(sk.find(k=>k.id==="t-"+a),sk.find(k=>k.id==="t-"+b))));
   EX.api.updateScene({elements:ExcalidrawLib.convertToExcalidrawElements(sk)});EX.api.scrollToContent();toast(`Tuval çizime döküldü: ${S.dugumler.length} kutu, ${S.kenarlar.length} ok`);}
-$("#czIs").onclick=()=>ns.anlamAc?ns.anlamAc():cizimdenIs(); // "Anlamını çıkar" (cizim-anla.js); the rule reading stays its fallback
+$("#czIs").onclick=()=>ns.anlamAc?ns.anlamAc():cizimdenIs(); // "Find its meaning" (cizim-anla.js); the rule reading stays its fallback
 /* drag from the drawing onto the canvas (side by side): the shapes you drag across become ghost work where you drop
    them, and stay where they were in the drawing. Only a real move of selected shapes counts (not a selection box). */
 let czSur=null;
@@ -156,11 +156,11 @@ async function yaziOku(){if(!czHazir())return;const sec=EX.api.getAppState().sel
   if(!els.length){toast(ns.TS("onceKalemleYazilmisBir"));return;}
   const a=ns.asistanSecili?ns.asistanSecili():null;if(!a||!a.yerel||!a.uc){toast(ns.TS("elYazisiniYalnizBu"));return;}
   const blob=await ExcalidrawLib.exportToBlob({elements:els,mimeType:"image/png",appState:{exportBackground:true,viewBackgroundColor:"#ffffff"},files:null}),img=await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(blob);});
-  const j=await ns.istek("/api/v2/tuval/el-yazisi",{proje:ns.PID(),asistan:{tip:"yerel",uc:a.uc,model:a.model||""},gorsel:img});
+  const j=await ns.istek("/api/v2/canvas/handwriting",{proje:ns.PID(),asistan:{tip:"yerel",uc:a.uc,model:a.model||""},gorsel:img});
   if(!j||!j.ok){toast((j&&j.mesaj)||ns.TS("okunamadi"));return;}const x=Math.min(...els.map(e=>e.x)),y=Math.max(...els.map(e=>e.y+e.height))+16;
   EX.api.updateScene({elements:EX.api.getSceneElements().concat(ExcalidrawLib.convertToExcalidrawElements([{type:"text",x,y,text:j.metin,fontSize:18,strokeColor:"#7048e8",opacity:60,customData:{hayalet:true}}]))});
   toast(ns.TS("asistaninOkuduguMetinMor"));}
-// library: work-type items (Excalidraw library); dragged onto the drawing, "Çizimden iş çıkar" makes them that kind of work
+// library: work-type items (Excalidraw library); dragged onto the drawing, "Make work from the drawing" makes them that kind of work
 const KUTUPHANE=()=>[["is",ns.TS("is"),"#d0ebff","rectangle"],["karar","Karar","#ffd8a8","diamond"],["kanit","Kaynak","#d3f9d8","rectangle"],["butce",ns.TS("onayKapisi"),"#fff3bf","rectangle"]].map(([tip,ad,bg,type],i)=>({id:"rota-"+tip,status:"published",created:1,
   elements:ExcalidrawLib.convertToExcalidrawElements([{type,id:"lib-"+tip,x:0,y:0,width:type==="diamond"?190:170,height:type==="diamond"?100:70,backgroundColor:bg,fillStyle:"solid",label:{text:ad},customData:{tip}}])}));
 $("#czNot").onclick=()=>{if(!czHazir())return;const st=EX.api.getAppState(),x=-st.scrollX+120,y=-st.scrollY+80;
@@ -173,7 +173,7 @@ function cizimYukle(veri,yeni,dosya){CZ=Array.isArray(veri)?veri:null;const D=do
 // two-way links: a box that became a work card remembers it (customData.is), the card counts its shapes
 const czEls=()=>EX&&EX.api?EX.api.getSceneElements():(CZ||[]);
 const YESIL="#b2f2bb";
-// "Çizimde göster": scroll the drawing to the work's shapes, select them and blink them three times
+// "Show in drawing": scroll the drawing to the work's shapes, select them and blink them three times
 function cizimGoster(id,n=0){if(!EX||!EX.api){if(n<30)setTimeout(()=>cizimGoster(id,n+1),150);return;}
   const els=EX.api.getSceneElements().filter(e=>!e.isDeleted&&e.customData&&e.customData.is===id);if(!els.length)return toast(ns.TS("buIsinCizimdekiKutusu"));
   EX.api.scrollToContent(els,{animate:true});EX.api.updateScene({appState:{selectedElementIds:Object.fromEntries(els.map(e=>[e.id,true]))}});

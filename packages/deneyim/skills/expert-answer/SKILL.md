@@ -1,9 +1,9 @@
 ---
 name: expert-answer
 description: Answer the way a practitioner of the field would, not the popular default. Use for field work such as speeding up code or a rewrite in Rust, print design (invitations, posters), video editing. Names the novice trap and the trusted sources, keeps what worked as a note.
-license: Proprietary (Ellipix)
+license: PolyForm-Noncommercial-1.0.0
 metadata:
-  rota-version: "1.0.2"
+  rota-version: "1.0.3"
   rota-tier: "core"
   rota-trust: "scripts"
 ---

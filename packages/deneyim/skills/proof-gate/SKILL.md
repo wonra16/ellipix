@@ -1,9 +1,9 @@
 ---
 name: proof-gate
 description: No "done" without proof, plus systematic debugging. Use right before saying "done", "ready", "fixed", "works" about a deliverable, and when something breaks (error, crash, a fix that did not hold). Not for casual chat. Evidence first, then the claim; root cause first, then the fix.
-license: Proprietary (Ellipix)
+license: PolyForm-Noncommercial-1.0.0
 metadata:
-  rota-version: "1.0.1"
+  rota-version: "1.0.2"
   rota-tier: "core"
   rota-trust: "markdown_only"
 ---

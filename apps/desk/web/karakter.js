@@ -1,6 +1,6 @@
-/* Ellipix · EKİP KARAKTERLERİ (defter #283, "Grok + parıltı"): the four agent characters come from the colour team's
-   mock-up (paylasim/2026-10-22-tasarim/renk/maket.html, kr()): our own shape language, never Grok's eyed blob —
-   Asistan = rounded square + star, Araştırmacı = circle + lens, Yazar = capsule + pen tip, Kurgucu = box + clapper.
+/* Ellipix · TEAM CHARACTERS (ledger #283, "Grok + glow"): the four agent characters come from the colour team's
+   mock-up (paylasim/2026-10-22-tasarim/renk/maket.html, kr()): our own shape language, never Grok's eyed blob -
+   Assistant = rounded square + star, Researcher = circle + lens, Writer = capsule + pen tip, Editor = box + clapper.
    Every colour is a token (sade.css: --k-<role>, --p-1..6, --yuz, --pembe), so a colour direction is one file.
    API: karakter(rol, boy, durum) -> inline SVG ('' | 'calisiyor' | 'uyuyor' | 'sevinc'); rolBul(text) -> role;
    projeKarakter(id, boy) -> the project's character in its own colour; avatar(kisi, boy) -> the one person-avatar place.
@@ -50,13 +50,13 @@ const SEKIL = Object.keys(ROL);
 function projeKarakter(id, boy = 16){ const h = iz(id), n = (h >>> 3) % 6 + 1; return karakter(SEKIL[h % 4], boy, '', `var(--p-${n})`).replace('class="karakter', 'class="karakter proje-k'); }
 // people: ONE place for the person avatar (the colour team's avatar maker plugs in here); today a letter on a soft
 // disc with a ring in the person's colour
-// (renk/maket.html kisiSvg, defter #283): a person is a mascot too: shape, hair/accessory, expression, colour, skin;
+// (renk/maket.html kisiSvg, ledger #283): a person is a mascot too: shape, hair/accessory, expression, colour, skin;
 // a role-coloured ring, an online dot and a role badge. A photo, if the person adds one, sits in the same ring.
 const TEN = ['#F7D7BE', '#EDBB95', '#D19A70', '#A06A45', '#6E4630'];
 const SAC_R = { koyu:'#2B1D16', kestane:'#6B3A1F', bal:'#B9772F', siyah:'#141414' };
 const PARCA = { sekil:['yuvarlak','yumusak','oval','genis'], sac:['kisa','dalgali','topuz','kulaklik','bere','gozluk'], ifade:['gulumse','kahkaha','kirp','sakin'],
   renk:['p-6','p-4','p-7','p-8','p-5','p-2'], ten:[0,1,2,3,4], sacR:['koyu','kestane','bal','siyah'] };
-// a person's role never reads like an agent's name (owner 22 Oct: "Kurgucu" is the agent, the person is "Editör")
+// a person's role never reads like an agent's name (owner 22 Oct: the Editor character is the agent, the person is the human editor role)
 const KISI_ROL = { kurgucu:{tr:'Editör', en:'Editor'}, yazar:{tr:'Metin yazarı', en:'Copywriter'}, 'araştırmacı':{tr:'Araştırma', en:'Research'}, arastirmaci:{tr:'Araştırma', en:'Research'}, asistan:{tr:'Yardımcı', en:'Helper'} };
 // #302: the ready work-role list (the admin adds more in Settings › Profile)
 const ROL_AD = {

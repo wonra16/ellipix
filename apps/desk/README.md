@@ -8,7 +8,7 @@ as a copy that runs on its own data folder. Standard library Python, no build st
 - `web/` was copied on 21 Oct 2026 from the owner's Pano 2.0 front end (`pano/v2/index.html`, `cekirdek.js`,
   `okuma.js`, `anlik.js`, `obje3d.js`, `ortak.css`, `bolumler/*.js`). Pano had no git history; this copy is
   the first commit. Changes in the copy: brand "Ellipix", internal names replaced with neutral words
-  ("Asistan", "ana ajan", "yardımcı ajan", "Kapı bekçisi", skill levels "Başlangıç → Uzman"),
+  (Assistant, main agent, helper agent, gate keeper, skill levels Beginner -> Expert),
   `?tema=` / `?dil=` deep link, honest "disabled in this copy" notice (`kopya.js`), new `Tuval` section.
 - `web/tuval.html` is the 21 Oct work-flow canvas mock-up (canvas, drawing with Excalidraw 0.17.6 from unpkg,
   detective board, Kanban, list, calendar, notes, assistant picker, agents settings) with one hook:
@@ -73,5 +73,5 @@ folders with path checks and Range support; thumbnails come from the Pano's own 
   The human is the browser that loaded `/v2` (HttpOnly SameSite=Strict cookie, Sec-Fetch headers).
 - No subprocess, no outgoing network. Actions that would wake an agent, run a routine or a tool,
   call a model, open a folder or send Telegram answer `{"ok": false, "kapali": true}` and the screen
-  says "Bu kopyada kapalı" with the reason.
+  says "Off in this copy" with the reason.
 - POSTs from a foreign Origin get 403. Media files are not copied; a placeholder image is served.

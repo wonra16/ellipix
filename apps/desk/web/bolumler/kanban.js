@@ -1,14 +1,14 @@
-/* Ellipix · Tuval › Kanban: same cards, columns Sırada · Ajanlarda · Sende · Takılan · Bitti; no evidence = no Bitti (WS-3). */
+/* Ellipix · Canvas › Kanban: same cards, columns Queued · With agents · Yours · Stuck · Done; no evidence = no Done (WS-3). */
 window.TUVAL_MODUL = window.TUVAL_MODUL || [];
 TUVAL_MODUL.push(ns => {
 "use strict";
 const {S,V,KOK,$,esc,uye,dug,uyarilar,UYARI_AD,kilitli,enIyiAjan,ciz,toast} = ns;
-/* ---------- Kanban: aynı veri, durum sütunları; kartı sürükle = durumu değiştir ---------- */
+/* ---------- Kanban: the same data, status columns; dragging a card = changing its status ---------- */
 const KOL=[["sirada","Sırada"],["ajanda","Ajanlarda"],["sende","Sende"],["takilan","Takılan"],["bitti","Bitti"]];
-// hata avı O6: "Sende" = what Bugün and the card call yours: your own open work, a decision, a card you took over
+// bug hunt O6: "Yours" = what Today and the card call yours: your own open work, a decision, a card you took over
 const benim=d=>d.yapan===ns.benUye().id&&d.durum!=="atlandi";
 function kolOf(d){if(d.durum==="bitti")return"bitti";if(uyarilar(d).some(u=>u.t==="hata"))return"takilan";if(d.durum==="calisiyor")return"ajanda";if(d.durum==="bekliyor"||d.durum==="devralindi"||d.tur==="karar"&&d.durum!=="atlandi"||benim(d))return"sende";return"sirada";}
-// your own card stays yours in the queue: hand it over with Ata (or drag it to Ajanlarda), not to Sırada
+// your own card stays yours in the queue: hand it over with Assign (or drag it to With agents), not to Queued
 function kbBirakSen(d,kol){if(kol==="sirada"&&benim(d)){toast(TS("buIsSendeAta"));return;}kbBirak(d,kol);}
 function kanbanCiz(){const ks=S.dugumler.filter(d=>d.tur!=="not"),sor=dug(V.kanitSor);
   $("#kanban").innerHTML=(sor?`<div class="kb-sor" id="kbSor"><b>'${esc(sor.baslik)}' kaynaksız.</b> ${ns.TS("bittiYeGecmekIcin")}<input id="kbKanitMetin" placeholder="${ns.TS("kaynakLinkYaDa")}" aria-label="Kaynak" style="flex:1;min-width:180px;padding:7px 9px;border:1px solid var(--zemin4);background:var(--kart)"><button class="dug2" id="kbKanit">Kaynak eklendi, bitir</button><button class="dug2" id="kbVaz">${ns.TS("vazgec")}</button></div>`:"")+

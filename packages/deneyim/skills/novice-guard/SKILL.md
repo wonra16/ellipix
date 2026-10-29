@@ -1,9 +1,9 @@
 ---
 name: novice-guard
 description: Light warnings for people new to agents, before a costly, risky or irreversible step (video without a frame, a real person's voice, a key in chat, curl into shell, delete all, a broad research ask). 27 cases, one warning at a time, never a wall.
-license: Proprietary (Ellipix)
+license: PolyForm-Noncommercial-1.0.0
 metadata:
-  rota-version: "1.0.2"
+  rota-version: "1.0.3"
   rota-tier: "core"
   rota-trust: "scripts"
 ---

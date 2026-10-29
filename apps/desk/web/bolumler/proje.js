@@ -1,14 +1,14 @@
-/* Ellipix · #proje/<id> köprüsü (dilim 2, 19 Eki)
-   Tek proje ayrıntı sayfası = projeler.js'teki sayfa(p) (eski Ellipix kontrolleri) + dilim 2 parçaları (window.pj2: onay kartı, iş akışı, varlıklar).
-   Bu dosya yalnız adres köprüsü: Bugün > onay satırı git('proje', id) ve doğrudan bağlantı (#proje/p-his-film) aynı birleşik sayfayı açar.
-   (Ayrı sayfa denemesi yedekte duruyor; 19 Eki dilim 2 devri.) */
+/* Ellipix · #proje/<id> bridge (slice 2, 19 Oct)
+   The one project detail page = sayfa(p) in projeler.js (the old desk's controls) + the slice 2 parts (window.pj2: approval card, work flow, assets).
+   This file is only an address bridge: Today > approval row git('proje', id) and a direct link (#proje/p-his-film) open the same unified page.
+   (The separate page attempt is kept as a backup; 19 Oct slice 2 handover.) */
 (() => {
   const P = () => BOLUM.projeler;
   BOLUM.proje = {
-    sozluk: 'projeler',  // ana oturum ekledi (19 Eki): kelimeler projeler.js'in alanından gelsin
+    sozluk: 'projeler',  // added by the main session (19 Oct): the words come from projeler.js's space
     async ciz(){
       const id = alt.proje;
-      if(!(V.projeler||[]).some(p=>p.id===id)){  // proje sayfasında "Projeler / İş önerileri" sekmesine basılınca çekirdek alt.proje'ye sekme adını yazar
+      if(!(V.projeler||[]).some(p=>p.id===id)){  // on the project page a press on the "Projects / Work proposals" tab makes the core write the tab name to alt.proje
         window.projeOdak = null; setTimeout(() => git('projeler', id==='oneriler' ? 'oneriler' : 'projeler'));
         return '';
       }
@@ -20,7 +20,7 @@
       return P().sonra && P().sonra(kok, a);
     },
     async tikla(e, t){
-      if(t.dataset.pgeri){ window.projeOdak = null; return git('projeler', 'projeler'); }  // "← Projeler" listeye döner
+      if(t.dataset.pgeri){ window.projeOdak = null; return git('projeler', 'projeler'); }  // "<- Projects" goes back to the list
       if(t.dataset.pfiltre || t.dataset.altsekme){ window.projeOdak = null; return git('projeler', 'projeler'); }
       return P().tikla(e, t);
     },

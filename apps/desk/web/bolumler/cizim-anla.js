@@ -1,4 +1,4 @@
-/* Ellipix · Tuval › Çizim › "Anlamını çıkar" (Tur 16): the person writes what they meant, a model reads the drawing
+/* Ellipix · Canvas › Drawing › "Find its meaning" (Tur 16): the person writes what they meant, a model reads the drawing
    (picture + plain element list, pano_core/cizim_anla.py) at the care level they pick, and the plan comes back here:
    one sentence of what was understood, up to 3 questions, the drawing on the left, the suggested cards on the right
    (name, decision, highlight, order, pictures as material), dropped items on their own row. The person fixes and
@@ -35,7 +35,7 @@ async function anlamAc() {
   A = {els, files, png: await okuData(blob), kutu: [x1 - PAD, y1 - PAD, x2 - x1 + 2 * PAD, y2 - y1 + 2 * PAD], durum: "hazir", ozen: ozenAl(),
     niyet: (A && A.niyet) || "", secili: new Set(), cizgi: [], okuyucular: null};
   ciz();
-  const j = await istek("/api/v2/tuval/okuyucular?proje=" + encodeURIComponent(ns.PID()));
+  const j = await istek("/api/v2/canvas/readers?proje=" + encodeURIComponent(ns.PID()));
   if (A && j) { A.okuyucular = j; if (A.durum === "hazir") ciz(); }
 }
 
@@ -177,7 +177,7 @@ async function oku({onceki, duzelt, gorsel, cevap}) {
   Object.assign(A, {durum: "okuyor", sn: 0, mesaj: "", okuyanAd: oz === "ajan" ? (aj && aj.ad) : oku_ && oku_.ad});
   if (duzelt !== undefined) { A.cizgi = []; A.kalem = false; A.duzNot = ""; }
   ciz(); const t0 = Date.now(); A.saat = setInterval(() => { if (!A) return; A.sn = Math.round((Date.now() - t0) / 1000); const e = $("#caSure"); if (e) e.textContent = TS("caSn", A.sn); }, 1000);
-  const j = await istek("/api/v2/tuval/cizim-anla", {proje: pid, ozen: oz, els: A.els, gorsel: gorsel || A.png, niyet: A.niyet, duzelt: duzelt || "", onceki: onceki || null, cevap: cevap || "", asistan: aj ? {id: aj.id} : null});
+  const j = await istek("/api/v2/canvas/drawing-read", {proje: pid, ozen: oz, els: A.els, gorsel: gorsel || A.png, niyet: A.niyet, duzelt: duzelt || "", onceki: onceki || null, cevap: cevap || "", asistan: aj ? {id: aj.id} : null});
   if (!A) return; clearInterval(A.saat); A.secili = new Set();
   if (j && j.bekliyor) { A.durum = "ajan"; ciz(); return; }
   if (j && j.ok && j.sonuc) { Object.assign(A, {sonuc: j.sonuc, kural: false, durum: "sonuc", okuyan: j.okuyan || null, cevaplar: [],
@@ -197,7 +197,7 @@ async function onayla() {
   const atla = s.isler.length - tut.length;
   if (!tut.length) { toast(TS("caZatenVar", atla)); kapat(); return; }
   const iste = s.resimler.filter(r => tut.includes(r.is)).map(r => ({oge: r.oge, veri: resimOf(r.oge)})).filter(r => r.veri);
-  const mal = iste.length ? ((await istek("/api/v2/tuval/malzeme", {proje: pid, resimler: iste})) || {}).malzeme || {} : {};
+  const mal = iste.length ? ((await istek("/api/v2/canvas/material", {proje: pid, resimler: iste})) || {}).malzeme || {} : {};
   const yer = new Map(tut.map((i, k) => [i, k]));
   const r = {isler: tut.map(i => { const w = s.isler[i];
       return {id: sekil(w), ad: w.ad.trim() || etiketOf(w.kaynak[0] || ""), karar: !!w.karar, tip: w.tip || (w.karar ? "" : w.yapan === "ajan" ? "ajan" : w.yapan === "insan" ? "insan" : ""),
@@ -275,7 +275,7 @@ async function gdGonder() { if (!G) return;
   if (!G.not.trim() && !G.kart.size) { toast(TS("gdBos")); return; }
   const aj = ajanim(), b = $("#gdGonder"); b.disabled = true;
   let gorsel = ""; try { gorsel = await gdResim(); } catch (_) {}
-  const j = await istek("/api/v2/tuval/goster-duzelt", {proje: ns.PID(), not: G.not.trim(), kartlar: [...G.kart], gorsel, asistan: aj ? {id: aj.id} : null});
+  const j = await istek("/api/v2/canvas/show-fix", {proje: ns.PID(), not: G.not.trim(), kartlar: [...G.kart], gorsel, asistan: aj ? {id: aj.id} : null});
   if (j && j.ok) { toast(TS("gdGitti")); gdKapat(); } else b.disabled = false; }
 const gb = $("#gosterDug"); if (gb) gb.onclick = gdAc;
 

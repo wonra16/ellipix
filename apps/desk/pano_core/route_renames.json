@@ -1,0 +1,9 @@
+{
+ "/api/v2/baglanti-oner": "/api/v2/connection-propose",
+ "/api/v2/kaynak-katalog": "/api/v2/source-catalog",
+ "/api/v2/kaynak-katalog/ekle": "/api/v2/source-catalog/add",
+ "/api/v2/kaynak-katalog/getir": "/api/v2/source-catalog/import",
+ "/api/v2/radar/hizli": "/api/v2/radar/quick",
+ "/api/v2/radar/url-oku": "/api/v2/radar/url-read",
+ "/api/v2/yetenek-ara": "/api/v2/capability-search"
+}

@@ -10,6 +10,8 @@ from __future__ import annotations
 
 import re
 
+from pano_core.route_aliases import internal
+
 
 # ADR 0003 (audit Tur 10, third pass): deny by default. A caller without the person's cookie (an agent with a key, or
 # nothing) reaches only these routes; every other one answers 403 AJAN_YOLU_DEGIL before any route code runs, and
@@ -57,6 +59,8 @@ def rotalar() -> dict[tuple[str, str], str]:
         ("GET", "/api/v2/kok"): "root_read (T16: the project's root record; a card of the project held)",
         ("POST", "/api/v2/kok/kaydet"): "root_save (T16: a new root version; outdated cards are marked)",
         ("POST", "/api/v2/yapim/olustur"): "delivery_build (T16, #451: the production file; a card held)",
+        ("GET", internal("/api/v2/project/view")): "project_view (Nosferatu run: the project as the person sees it)",
+        ("POST", internal("/api/v2/card/delivery-note")): "delivery_note_add (a dated note; on a done item a fix)",
         ("POST", "/api/v2/kart/alma"): "work_claim",
         ("POST", "/api/v2/kart/adim"): "step_submit",
         ("POST", "/api/v2/kart/teslim"): "work_submit",
@@ -80,6 +84,10 @@ def rotalar() -> dict[tuple[str, str], str]:
         ("POST", "/api/v2/radar/xmasa/hazirla"): "x_desk_prepare (#457): drafts through the gates; never posts",
         ("POST", "/api/v2/uretim/baslat"): "production_start",
         ("GET", "/api/v2/getir/araclar"): "own_tools_list: the brought tools the person turned on (#444)",
+        ("GET", "/api/v2/capability-search"): "capability_search: the shipped catalog and the person's sources (read)",
+        ("POST", "/api/v2/connection-propose"): "connection_propose: one Connect / Not needed question; never connects",
+        ("GET", "/api/v2/radar/url-read"): "url_read (K3): one page through the Radar access router; never own session",
+        ("POST", "/api/v2/radar/quick"): "quick_scan (K3): a Radar quick scan of a topic or link, and its results",
         (
             "POST",
             "/api/v2/getir/cagir",

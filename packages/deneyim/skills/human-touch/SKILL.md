@@ -1,9 +1,9 @@
 ---
 name: human-touch
 description: Last step before handing anything to a person (report, post, client message, site copy, script, image or video brief). Questions the work, then makes it read like a careful person made it. Use for "make it human", "less AI", "insan gibi yaz", "doğal yaz", "YZ kokuyor". TR and EN; keeps every fact.
-license: Proprietary (Ellipix); adapted MIT parts listed in references/SOURCE.md
+license: PolyForm-Noncommercial-1.0.0; adapted MIT parts listed in references/SOURCE.md
 metadata:
-  rota-version: "2.0.2"
+  rota-version: "2.0.3"
   rota-tier: "core"
   rota-trust: "scripts"
 ---

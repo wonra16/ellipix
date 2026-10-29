@@ -1,9 +1,9 @@
 ---
 name: tool-guides
 description: The right way to use an outside tool the person connected to you (Higgsfield, Figma, Blender, GitHub, Playwright, Google Workspace). Use before the first call to such a tool in a session, when a call fails, or when it costs credits or sends something. Not for Ellipix's own tools.
-license: Proprietary (Ellipix)
+license: PolyForm-Noncommercial-1.0.0
 metadata:
-  rota-version: "1.0.1"
+  rota-version: "1.0.2"
   rota-tier: "core"
   rota-trust: "markdown_only"
 ---

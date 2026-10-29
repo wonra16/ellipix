@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Toplantı Odası</title>
-<link href="/v2/fonts.css" rel="stylesheet"><!-- hata avı #26: no outside font request; system serif + bundled Inter Tight -->
+<link href="/v2/fonts.css" rel="stylesheet"><!-- bug hunt #26: no outside font request; system serif + bundled Inter Tight -->
 <style>
 :root{
   --zemin:#f1ece2; --kart:#f8f4ec; --kart2:#ebe5d8; --murekkep:#141414; --gri:#6b665d; --cizgi:rgba(20,20,20,.14); --cizgi2:rgba(20,20,20,.07);
@@ -28,7 +28,7 @@ h1 i{color:var(--gri)}
 .alt{color:var(--gri);margin:0}
 .kural{font-size:13px;color:var(--gri);border-left:3px solid var(--turuncu);padding:2px 0 2px 12px;max-width:420px}
 
-/* sahne */
+/* stage */
 .duzen{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
 .oda{position:relative;background:var(--kart);border:1px solid var(--cizgi);border-radius:22px;box-shadow:var(--golge);overflow:hidden}
 .oda::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--cizgi2) 1px,transparent 1px),linear-gradient(90deg,var(--cizgi2) 1px,transparent 1px);background-size:32px 32px;pointer-events:none}
@@ -51,7 +51,7 @@ h1 i{color:var(--gri)}
 .konusuyor .halka{animation:nabiz 1.4s ease-out infinite;transform-origin:50% 50%;transform-box:fill-box}
 @keyframes nabiz{0%{transform:scale(.9);opacity:.9}100%{transform:scale(1.25);opacity:0}}
 
-/* balon */
+/* balloon */
 .balon{position:relative;margin:0 18px 18px;background:var(--zemin);border:1px solid var(--cizgi);border-radius:16px;padding:16px 18px 14px;min-height:118px}
 .balon .kim{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--gri);margin-bottom:6px}
 .balon .kim b{color:var(--murekkep);font-size:13px}
@@ -72,7 +72,7 @@ h1 i{color:var(--gri)}
 .ilerleme i{display:block;height:100%;width:0;background:var(--turuncu);transition:width .4s}
 .sayac{font-size:12px;color:var(--gri);font-variant-numeric:tabular-nums}
 
-/* tutanak */
+/* minutes */
 .tutanak{background:var(--kart);border:1px solid var(--cizgi);border-radius:22px;box-shadow:var(--golge);padding:18px;position:sticky;top:16px;max-height:calc(100vh - 32px);display:flex;flex-direction:column}
 .tutanak h2{font:400 24px/1 var(--serif);margin:0 0 4px}
 .tutanak small{color:var(--gri);font-size:12px}
@@ -192,7 +192,7 @@ const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;
 const safe = f => { try { return f(); } catch(e) { return null; } };
 safe(() => { const t = localStorage.getItem('pano-tema'); if (t) document.documentElement.dataset.tema = t; });
 
-// koltuk yerleri (yuzde): masanin cevresi
+// seat positions (percent): around the table
 const YER = [[50,12],[84,30],[84,74],[50,90],[16,74],[16,30]];
 
 const AKSESUAR = {

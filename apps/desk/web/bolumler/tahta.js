@@ -1,11 +1,11 @@
-/* Ellipix · Tuval › Tahta: infinite board (paste, drop, evidence strings, groups, time line, rule-based detective, board -> work) (WS-3). */
+/* Ellipix · Canvas › Board: infinite board (paste, drop, evidence strings, groups, time line, rule-based detective, board -> work) (WS-3). */
 window.TUVAL_MODUL = window.TUVAL_MODUL || [];
 TUVAL_MODUL.push(ns => {
 "use strict";
 const {S,V,NH,LW,UST,KOK,ODA,$,esc,trk,toast,tekerlek,atalet,izEkle,tipVeri,gorunumSec,parcaKaydet} = ns;
-/* ---------- Sonsuz tahta: yapıştır (Ctrl+V), bırak (dosya), kaynak ipi, küme, zaman şeridi, asistan dedektif, tahtadan iş ---------- */
-/* Tahta projeye kaydedilir (kartlar, ipler, kümeler); yapıştırılan görsel veri klasörüne dosya olarak yazılır, buluta gitmez.
-   Asistana yalnız göz (izinli) kartlar okunur; 🔒 kart yalnız bu cihazda kalır. */
+/* ---------- Endless board: paste (Ctrl+V), drop (file), source thread, cluster, time strip, assistant detective, work from the board ---------- */
+/* The board is saved to the project (cards, threads, clusters); a pasted image is written to the data folder as a file and never goes to the cloud.
+   The assistant reads only the cards with an eye (allowed); a locked card stays on this device only. */
 const PNK={not:"Not",metin:"Alıntı",gorsel:"Görsel",link:"Bağlantı",video:"Video",x:"X gönderisi",pdf:"PDF",kisi:"Kişi"};
 const PNETK=["şüpheli","kaynak","çelişiyor","destekliyor","aynı kişi","zaman"];
 const PNRENK=["#C8102E","#0B7366","#533AFD","#B7791F","#50617A"];
@@ -18,7 +18,7 @@ const pnDak=t=>{const m=/(\d{1,2})[:.](\d{2})/.exec(t||"");return m?+m[1]*60+ +m
 const pnHash=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return Math.abs(h);};
 const svgUri=s=>"data:image/svg+xml;charset=utf-8,"+encodeURIComponent(s);
 
-// --- örnek tahtalar (kurgu; gerçek kişi ya da dava yok) ---
+// --- sample boards (fiction; no real person or case) ---
 const KAVANOZ=svgUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 160"><rect width="220" height="160" fill="#F6E7C8"/><rect x="0" y="118" width="220" height="42" fill="#C9A26B"/><rect x="72" y="28" width="76" height="98" rx="14" fill="#DDEFF5" stroke="#7FA8B8" stroke-width="3"/><rect x="66" y="18" width="88" height="16" rx="4" fill="#A0522D"/><circle cx="96" cy="112" r="4" fill="#8B5A2B"/><circle cx="118" cy="116" r="3" fill="#8B5A2B"/><text x="110" y="78" font-family="sans-serif" font-size="13" font-weight="700" fill="#7FA8B8" text-anchor="middle">BOŞ</text></svg>`);
 const KIRINTI=svgUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 150"><rect width="220" height="150" fill="#E9E1D2"/><rect x="0" y="0" width="110" height="150" fill="#D8CBB5"/><rect x="110" y="0" width="110" height="150" fill="#9CC28A"/><text x="12" y="18" font-family="sans-serif" font-size="11" font-weight="700" fill="#6b5a40">MUTFAK</text><text x="150" y="18" font-family="sans-serif" font-size="11" font-weight="700" fill="#3f6b2e">BAHÇE</text>${[20,42,66,88,108,128,150,172,196].map((x,i)=>`<circle cx="${x}" cy="${110-i*7+(i%2)*6}" r="${3+(i%3)}" fill="#8B5A2B"/>`).join("")}<path d="M150 50 l8 6 l8 -6 l-2 10 l-6 4 l-6 -4z" fill="#6b4a2a" opacity=".7"/></svg>`);
 const ILHAM=(c1,c2,y)=>svgUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 140"><defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><rect width="220" height="140" fill="url(#g)"/><text x="16" y="124" font-family="sans-serif" font-size="15" font-weight="800" fill="#fff">${y}</text></svg>`);
@@ -53,10 +53,10 @@ function pnYukle(ad){const o=PNORNEK[ad];if(PB.kartlar.length)PB.arsiv.push(...P
   o.ipler.forEach(([a,b,e])=>PB.ipler.push({id:"i"+(PB.say++),a,b,etk:e}));
   PB.cer=o.cer.map(c=>Object.assign({id:"c"+(PB.say++)},c));pnCiz();pnSigdir();}
 function pnEkle(k,sessiz){k.id=k.id||pnYeniId();k.w=k.w||(k.tur==="not"?200:k.tur==="kisi"?180:220);
-  if(k.izin===undefined)k.izin=!(k.tur==="gorsel"||k.tur==="pdf"); // görsel ve dosya varsayılan olarak asistana gitmez
+  if(k.izin===undefined)k.izin=!(k.tur==="gorsel"||k.tur==="pdf"); // images and files do not go to the assistant by default
   k.r=((pnHash(k.id)%5)-2)*.6;k.dx=k.x;k.dy=k.y;PB.kartlar.push(k);if(!sessiz){pnCiz();pnSes("tik");}return k;}
 
-// --- çizim ---
+// --- drawing ---
 const pnPin=k=>[k.dx+k.w/2,k.dy+1];
 function pnYol(A,B,o){const L=Math.hypot(B[0]-A[0],B[1]-A[1]),sag=Math.min(90,L*.16)+o,cx=(A[0]+B[0])/2,cy=(A[1]+B[1])/2+sag;return{d:`M${A[0]},${A[1]} Q${cx},${cy} ${B[0]},${B[1]}`,m:[(A[0]+2*cx+B[0])/4,(A[1]+2*cy+B[1])/4]};}
 function pnKartHtml(k){const tar=k.tarih?`<span class="tar">${esc(k.tarih)}</span>`:"",goz=`<button class="pn-goz" data-goz="${k.id}" title="${k.izin?ns.TS("asistanBuKartiOkur"):ns.TS("yalnizBuCihazdaAsistan")}" aria-label="Asistan izni">${k.izin?"👁":"🔒"}</button>`;
@@ -87,7 +87,7 @@ function pnIpCiz(){const svg=$("#pnIp");if(!svg)return;let p="";const d=$("#pnDu
     if(i.etk||hay)et+=`<button class="pn-etk${hay?" hay":""}${i.etk==="çelişiyor"&&!hay?" cel":""}" data-etk="${i.id}" style="left:${r.m[0]}px;top:${r.m[1]}px">${esc(i.etk||"?")}</button>`;});
   if(PB.gec)p+=`<path class="gec" d="${pnYol(PB.gec.a,PB.gec.b,0).d}"/>`;
   svg.innerHTML=p;d.insertAdjacentHTML("beforeend",et);}
-// sürüklerken yalnız ilgili kartlar ve ipler güncellenir (200 kartta akıcı)
+// while dragging only the related cards and threads update (smooth with 200 cards)
 function pnHizli(ids){const d=$("#pnDunya");ids.forEach(id=>{const k=pk(id),el=d.querySelector(`[data-k="${id}"]`);if(el)el.style.transform=`translate(${k.dx}px,${k.dy}px) rotate(${k.r}deg)`;});
   const set=new Set(ids);PB.ipler.forEach(i=>{if(!set.has(i.a)&&!set.has(i.b))return;const el=d.querySelector(`#pnIp path[data-i="${i.id}"]`),y=PB.yay.get(i.id),r=pnYol(pnPin(pk(i.a)),pnPin(pk(i.b)),y?y.o:0);
     if(el)el.setAttribute("d",r.d);const e=d.querySelector(`[data-etk="${i.id}"]`);if(e){e.style.left=r.m[0]+"px";e.style.top=r.m[1]+"px";}});}
@@ -98,7 +98,7 @@ function pnSigdir(){const a=$("#pnAlan");if(!a||!PB.kartlar.length)return;const 
   PB.v.s=Math.max(.2,Math.min(1.1,(r.width-sagBos-60)/w,(r.height-90)/h));PB.v.tx=30-x0*PB.v.s;PB.v.ty=40-y0*PB.v.s;pnDunyaUygula();}
 const pnDunyaNokta=(cx,cy)=>{const r=$("#pnAlan").getBoundingClientRect();return[(cx-r.left-PB.v.tx)/PB.v.s,(cy-r.top-PB.v.ty)/PB.v.s];};
 
-// --- ip yayı: sönümlü yay, yalnız hareket varken çalışır ---
+// --- thread spring: a damped spring, runs only while something moves ---
 let pnYayRaf=0;
 function pnDurt(id,g){if(pnAz)return;const y=PB.yay.get(id)||{o:0,v:0};y.v+=g;PB.yay.set(id,y);if(!pnYayRaf)pnYayRaf=requestAnimationFrame(pnYayAdim);}
 let pnYaySon=0;
@@ -108,13 +108,13 @@ function pnYayAdim(t){const dt=Math.min(.033,pnYaySon?(t-pnYaySon)/1000:.016);pn
     const e=d&&d.querySelector(`[data-etk="${id}"]`);if(e){e.style.left=r.m[0]+"px";e.style.top=r.m[1]+"px";}});
   pnYayRaf=canli?requestAnimationFrame(pnYayAdim):0;if(!canli)pnYaySon=0;}
 
-// --- ses: isteğe bağlı, varsayılan kapalı, çok kısık ---
+// --- sound: optional, off by default, very quiet ---
 let pnAC=null;
 function pnSes(tip){if(!PB.ses)return;try{pnAC=pnAC||new AudioContext();const t=pnAC.currentTime,o=pnAC.createOscillator(),g=pnAC.createGain();o.connect(g);g.connect(pnAC.destination);
   const f={tik:[520,560,.05],ip:[330,180,.18],kabul:[660,880,.12],cozuldu:[523,1046,.5],hata:[220,180,.2]}[tip]||[440,440,.05];o.type=tip==="ip"?"triangle":"sine";
   o.frequency.setValueAtTime(f[0],t);o.frequency.exponentialRampToValueAtTime(f[1],t+f[2]);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.06,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+f[2]+.05);o.start(t);o.stop(t+f[2]+.08);}catch(_){}}
 
-// --- yapıştır ve bırak ---
+// --- paste and drop ---
 function pnKonum(){const a=$("#pnAlan").getBoundingClientRect(),p=PB.fare||pnDunyaNokta(a.left+a.width/2-110,a.top+a.height/2-80);const n=PB.kartlar.length%6;return[p[0]+n*18,p[1]+n*18];}
 function pnMetin(t,xy){t=t.trim();if(!t)return null;const [x,y]=xy||pnKonum();
   if(/^https?:\/\/\S+$/i.test(t)){let u;try{u=new URL(t);}catch(_){return pnEkle({tur:"metin",baslik:"Alıntı",metin:t,x,y});}
@@ -129,13 +129,13 @@ function pnDosya(f,xy){const [x,y]=xy||pnKonum();
   if(f.type==="application/pdf"||/\.pdf$/i.test(f.name))return pnEkle({tur:"pdf",baslik:f.name,metin:ns.TS("yereldeYuklenmedi"),boyut:Math.max(1,Math.round(f.size/1024))+" KB",x,y});
   if(f.type.startsWith("text/")){f.text().then(t=>pnMetin(t,[x,y]));return;}
   pnEkle({tur:"metin",baslik:f.name,metin:"Dosya · "+Math.round(f.size/1024)+" KB · bu cihazda",x,y});}
-// büyük görseli küçült: 200 kartta bellek ve kaydırma akıcı kalsın
+// shrink a large image: memory and scrolling stay smooth with 200 cards
 function pnGorselKucult(src,cb){const im=new Image();im.onload=()=>{const m=Math.max(im.width,im.height);if(m<=900)return cb(src);const s=900/m,c=document.createElement("canvas");c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext("2d").drawImage(im,0,0,c.width,c.height);cb(c.toDataURL("image/jpeg",.86));};im.onerror=()=>cb(src);im.src=src;}
 document.addEventListener("paste",e=>{if(!ODA.acik||V.g!=="pano"||(e.target.closest&&e.target.closest("input,textarea,[contenteditable=true]")))return;const cd=e.clipboardData;if(!cd)return;e.preventDefault();
   const fs=[...cd.files];if(fs.length){fs.forEach(f=>pnDosya(f));toast(fs.length+" dosya tahtaya yapıştırıldı · yerelde kalır");return;}
   const k=pnMetin(cd.getData("text/plain")||cd.getData("text/uri-list"));if(k)toast(PNK[k.tur]+" kartı oluşturuldu");});
 
-// --- olaylar ---
+// --- events ---
 let PS=null;
 function pnOlaylar(){const a=$("#pnAlan");
   a.addEventListener("dragover",e=>{e.preventDefault();e.dataTransfer.dropEffect="copy";});
@@ -204,7 +204,7 @@ function pnBirak(s,e){const a=$("#pnAlan");
     PB.kartlar.forEach(k=>{if(k.dx+k.w>x0&&k.dx<x1&&k.dy+60>y0&&k.dy<y1)PB.sec.add(k.id);});pnCiz();}}
 function pnIpEkle(a,b,etk){let i=PB.ipler.find(x=>(x.a===a&&x.b===b)||(x.a===b&&x.b===a));if(i){if(etk)i.etk=etk;pnIpCiz();return i;}
   i={id:"i"+(PB.say++),a,b,etk:etk||"?"};PB.ipler.push(i);pnIpCiz();pnSes("ip");
-  if(!pnAz){PB.yay.set(i.id,{o:-Math.min(90,Math.hypot(pk(b).dx-pk(a).dx,pk(b).dy-pk(a).dy)*.16)*.95,v:0});if(!pnYayRaf)pnYayRaf=requestAnimationFrame(pnYayAdim);} // gergin başlar, yaylanıp sarkar
+  if(!pnAz){PB.yay.set(i.id,{o:-Math.min(90,Math.hypot(pk(b).dx-pk(a).dx,pk(b).dy-pk(a).dy)*.16)*.95,v:0});if(!pnYayRaf)pnYayRaf=requestAnimationFrame(pnYayAdim);} // starts taut, springs and sags
   return i;}
 function pnEtkMenu(id,x,y){pnMenuKapat();const a=$("#pnAlan"),R=a.getBoundingClientRect(),m=document.createElement("div");m.className="pn-mnu";m.id="pnMnu";
   m.innerHTML=`<span class="etiket">${ns.TS("ipinAnlami")}</span>`+PNETK.map(t=>`<button data-et="${t}">${t}</button>`).join("")+`<button data-et="">etiketsiz</button><button data-et="-" style="color:var(--hata)">${ns.TS("ipiKaldir")}</button>`;
@@ -213,7 +213,7 @@ function pnEtkMenu(id,x,y){pnMenuKapat();const a=$("#pnAlan"),R=a.getBoundingCli
 function pnMenuKapat(){const m=$("#pnMnu");if(m)m.remove();}
 function pnArsiv(){const n=PB.sec.size;PB.arsiv.push(...PB.kartlar.filter(k=>PB.sec.has(k.id)));PB.kartlar=PB.kartlar.filter(k=>!PB.sec.has(k.id));PB.ipler=PB.ipler.filter(i=>pk(i.a)&&pk(i.b));PB.sec.clear();pnCiz();toast(n+" kart arşive kaldırıldı (silinmedi)");}
 
-// --- seçim çubuğu: küme, iş aç, izin, fail ---
+// --- selection bar: cluster, open work, permission, fail ---
 function pnSecBar(){const a=$("#pnAlan");let b=a.querySelector(".pn-secbar");if(!PB.sec.size){if(b)b.remove();return;}if(!b){b=document.createElement("div");b.className="pn-secbar";a.appendChild(b);}
   const ks=[...PB.sec].map(pk).filter(Boolean),kisi=ks.length===1&&ks[0].tur==="kisi"&&PB.cevap;
   b.innerHTML=`<span class="etiket">${ks.length} kart</span><button class="dug2" id="pnCer">${ns.TS("cerceveyeAl")}</button><button class="dug2 ana" id="pnIs">${ns.TS("tuvaleIsAc")}</button><button class="dug2" id="pnArastir">${ns.TS("arastirmaGorevi")}</button><button class="dug2" id="pnIzin">${ks.every(k=>k.izin)?"🔒 Asistandan gizle":ns.TS("asistanaGoster")}</button>${kisi?`<button class="dug2" id="pnFail" style="border-color:var(--pn-ip);color:var(--pn-ip)">Faili bu!</button>`:""}<button class="dug2" id="pnArs">${ns.TS("arsiveKaldir")}</button>`;
@@ -235,7 +235,7 @@ function pnFail(k){const a=$("#pnAlan");if(k.id!==PB.cevap){a.classList.remove("
   if(!pnAz)for(let i=0;i<34;i++){const c=document.createElement("span");c.className="pn-kirinti";c.textContent=i%3?"•":"🍪";c.style.left=Math.random()*100+"%";c.style.setProperty("--dy",a.clientHeight*(.6+Math.random()*.5)+"px");c.style.setProperty("--r",(Math.random()*720-360)+"deg");c.style.animationDelay=Math.random()*.4+"s";if(i%3)c.style.color="#8B5A2B";a.appendChild(c);setTimeout(()=>c.remove(),2400);}
   setTimeout(()=>{const x=$("#pnMuhur");if(x)x.remove();},5200);}
 
-// --- zaman şeridi: tarihli kartlar sıraya dizilir, yumuşak geçiş ---
+// --- time strip: dated cards line up, smooth transition ---
 function pnZamanSira(){const ks=PB.kartlar.filter(k=>pnDak(k.tarih)!==null).sort((a,b)=>pnDak(a.tarih)-pnDak(b.tarih));if(!ks.length)return[];
   const x0=Math.min(...PB.kartlar.map(k=>k.x)),y0=Math.max(...PB.kartlar.map(k=>k.y))+320;return ks.map((k,i)=>({k,tx:x0+i*250,ty:y0}));}
 function pnZaman(){PB.zaman=!PB.zaman;$("#pnZamanDug").classList.toggle("on",PB.zaman);const zs=PB.zaman?pnZamanSira():[],hedef=new Map(zs.map(z=>[z.k.id,[z.tx,z.ty]]));
@@ -244,30 +244,30 @@ function pnZaman(){PB.zaman=!PB.zaman;$("#pnZamanDug").classList.toggle("on",PB.
   const adim=t=>{const u=sure?Math.min(1,(t-t0)/sure):1,e=1-Math.pow(1-u,3);PB.kartlar.forEach((k,i)=>{k.dx=bas[i][0]+(son[i][0]-bas[i][0])*e;k.dy=bas[i][1]+(son[i][1]-bas[i][1])*e;});pnHizli(ids);if(u<1)requestAnimationFrame(adim);else{pnCiz();pnSigdir();}};
   requestAnimationFrame(adim);if(PB.zaman)toast(zs.length?`Zaman şeridi: ${zs.length} tarihli kart sıraya dizildi; tarihsizler soluk`:ns.TS("tarihliKartYokKarta"));}
 
-// --- asistan dedektif: kural tabanlı, yalnız izinli kartları okur; önce hayalet, sonra onay ---
+// --- assistant detective: rule-based, reads only allowed cards; ghost first, then approval ---
 function pnDedektif(){const ok=PB.kartlar.filter(k=>k.izin),atla=PB.kartlar.length-ok.length;
   const metin=k=>trk((k.baslik||"")+" "+(k.metin||"")),kisiler=PB.kartlar.filter(k=>k.tur==="kisi");
   const bilgi=ok.map(k=>{const m=metin(k),saat=[...((k.baslik||"")+" "+(k.metin||"")).matchAll(/\b([01]?\d|2[0-3])[:.]([0-5]\d)\b/g)].map(x=>+x[1]*60+ +x[2]);if(!saat.length&&pnDak(k.tarih)!==null)saat.push(pnDak(k.tarih));
     return{k,saat,kisi:kisiler.filter(p=>p!==k&&m.includes(trk(p.baslik))).map(p=>p.baslik),yer:[...new Set(PNYER.map(trk).filter(y=>m.includes(y)))]};});
   const H={ipler:[],kartlar:[],rozet:[],liste:[]},var_=(x,y,e)=>PB.ipler.some(i=>((i.a===x&&i.b===y)||(i.a===y&&i.b===x))&&(!e||i.etk===e));
-  // 1) çelişki: aynı kişi, 20 dk içinde, farklı yerde
+  // 1) contradiction: the same person, within 20 min, in a different place
   for(let i=0;i<bilgi.length;i++)for(let j=i+1;j<bilgi.length;j++){const A=bilgi[i],B=bilgi[j];const ad=A.kisi.find(n=>B.kisi.includes(n));if(!ad||!A.saat.length||!B.saat.length||!A.yer.length||!B.yer.length)continue;
     if(Math.abs(A.saat[0]-B.saat[0])>20||A.yer.some(y=>B.yer.includes(y))||var_(A.k.id,B.k.id,"çelişiyor"))continue;
     const id="h"+(PB.say++),buyuk=s=>({bahce:"Bahçe"}[s]||s[0].toLocaleUpperCase("tr")+s.slice(1));H.ipler.push({id,a:A.k.id,b:B.k.id,etk:"çelişiyor"});
     H.liste.push({id,tur:"Çelişki",metin:`${ad} aynı anda iki yerde: '${A.k.baslik}' ${buyuk(A.yer[0])} diyor, '${B.k.baslik}' ${buyuk(B.yer[0])} diyor (${Math.abs(A.saat[0]-B.saat[0])} dk arayla).`,ipler:[id]});}
-  // 2) ilk kaynak: aynı etiketi (#…) taşıyan bağlantı kartlarının en erkeni (Radar'ın ilk kaynak kuralı)
+  // 2) first source: the earliest of the link cards carrying the same tag (#...) (Radar's first-source rule)
   const etk={};ok.filter(k=>k.url&&pnDak(k.tarih)!==null).forEach(k=>((k.baslik+" "+(k.metin||"")).match(/#[\wçğıöşü]+/gi)||[]).forEach(t=>{t=trk(t);(etk[t]=etk[t]||[]).push(k);}));
   Object.entries(etk).forEach(([t,ks])=>{ks=[...new Set(ks)];if(ks.length<2)return;ks.sort((x,y)=>pnDak(x.tarih)-pnDak(y.tarih));const ilk=ks[0];if(ilk.ilk)return;const ids=[];
     ks.slice(1).forEach(k=>{if(var_(ilk.id,k.id,"kaynak"))return;const id="h"+(PB.say++);H.ipler.push({id,a:ilk.id,b:k.id,etk:"kaynak"});ids.push(id);});H.rozet.push(ilk.id);
     let host="";try{host=new URL(ilk.url).hostname;}catch(_){}
     H.liste.push({id:"r"+ilk.id,tur:"İlk kaynak",metin:`${t} ilk kez ${host} üzerinde ${ilk.tarih}'te çıktı; ${ks.slice(1).map(k=>PNK[k.tur]+" "+k.tarih).join(", ")} ondan sonra geldi.`,ipler:ids,rozet:ilk.id});});
-  // 3) eksik halka: tarihli kaynaklar arasında 40 dk'dan uzun boşluk
+  // 3) missing link: a gap longer than 40 min between dated sources
   const zs=ok.filter(k=>pnDak(k.tarih)!==null).sort((x,y)=>pnDak(x.tarih)-pnDak(y.tarih));let enb=null;
   for(let i=1;i<zs.length;i++){const g=pnDak(zs[i].tarih)-pnDak(zs[i-1].tarih);if(g>=40&&(!enb||g>enb.g)&&!PB.kartlar.some(k=>k.halka===zs[i-1].tarih))enb={g,a:zs[i-1],b:zs[i]};}
   if(enb&&H.liste.length<8){const id="hk"+(PB.say++),x=(enb.a.dx+enb.b.dx)/2,y=Math.max(...PB.kartlar.map(k=>k.dy))+300;
     H.kartlar.push({id,x,y,baslik:`Eksik halka · ${enb.a.tarih} → ${enb.b.tarih}`,metin:`${enb.g} dakika boş. Bu arada ne oldu? Kim gördü, hangi kayıt var?`,halka:enb.a.tarih});
     const i1="h"+(PB.say++);H.ipler.push({id:i1,a:enb.a.id,b:id,etk:"zaman"});H.liste.push({id,tur:"Eksik halka",metin:`${enb.a.tarih} ile ${enb.b.tarih} arası ${enb.g} dk kaynak yok. Bu boşluğa bir soru kartı koyalım mı?`,ipler:[i1],kart:id});}
-  // 4) bağsız kişi
+  // 4) unlinked person
   const bag=kisiler.filter(p=>p.izin&&!PB.ipler.some(i=>i.a===p.id||i.b===p.id));if(bag.length)H.liste.push({id:"bag",tur:"Bağsız",metin:`${bag.map(p=>p.baslik).join(", ")} hiçbir kaynağa bağlı değil. Ya ele, ya iğneden bir kaynağa ip çek.`,ipler:[],bilgi:bag.map(p=>p.id).join(",")});
   H.liste=H.liste.slice(0,8);H.oz=`Kurallı yardımcı okudu: ${ok.length} kart · ${atla} kart izinsiz, okunmadı · bu bilgisayardan çıkmadı`;
   PB.hay=H;PB.dedAcik=true;pnCiz();pnSes("tik");return H;}
@@ -286,7 +286,7 @@ function pnKabul(oid,toplu){const H=PB.hay;const o=H&&H.liste.find(x=>x.id===oid
   H.liste=H.liste.filter(x=>x!==o);H.ipler=H.ipler.filter(i=>!o.ipler.includes(i.id));if(o.kart)H.kartlar=H.kartlar.filter(k=>k.id!==o.kart);if(o.rozet)H.rozet=H.rozet.filter(r=>r!==o.rozet);
   pnSes("kabul");if(!toplu){pnCiz();toast(o.tur+" kabul edildi · tahtaya işlendi");}}
 
-// --- kurulum ---
+// --- setup ---
 function panoAc(){const s=$("#pano");if(!s.dataset.hazir){s.dataset.hazir="1";
   s.innerHTML=`<div class="pn-bar"><span class="etiket">Tahta · sonsuz</span>
     <select id="pnOrnek" aria-label="${ns.TS("ornekTahta")}"><option value="kurabiye">${ns.TS("kayipKurabiyeVakasiDedektif")}</option><option value="ilham">${ns.TS("ilhamTahtasiIcerikUreticisi")}</option><option value="kaynak">${ns.TS("kaynakHaritasiArastirmaci")}</option><option value="firtina">${ns.TS("beyinFirtinasiEkip")}</option><option value="bos">${ns.TS("bosTahta")}</option></select>

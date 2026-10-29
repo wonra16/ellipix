@@ -1,9 +1,9 @@
 ---
 name: interrogate
 description: Question the plan before building. Use before a non-trivial plan or build (new project or feature, big change, money or many hours) or when the user says "grill me", "what am I missing", "sorgula", "planı sına". Numbered questions with options and your pick; facts you find, decisions are the user's.
-license: Proprietary (Ellipix)
+license: PolyForm-Noncommercial-1.0.0
 metadata:
-  rota-version: "1.0.1"
+  rota-version: "1.0.2"
   rota-tier: "core"
   rota-trust: "markdown_only"
 ---

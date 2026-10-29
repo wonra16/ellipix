@@ -1,4 +1,4 @@
-/* Ellipix · KABUK: the Tur 23 shell and the screens built on it (yön (a) "Sakin tam genişlik", yonler/a-*.png).
+/* Ellipix · SHELL: the Tur 23 shell and the screens built on it (direction (a) "Calm full width", yonler/a-*.png).
    Sizes, radii and colours come only from olcu.css (loaded after this file); this file only places things.
    Rail 248 · work area full width · Assistant 336 (390 from 1800 px). */
 
@@ -95,6 +95,16 @@ html .alt-sekmeler .rz{margin-left:6px;font:500 var(--t-2)/1 var(--mono-font);co
 .yn-ornek b{font-size:var(--t-3)}
 .yn-ornek span{font-size:var(--t-2);color:var(--soluk)}
 .yn-sol .panel[id^="pl-"]{margin-bottom:18px}
+.yn-not{margin:0 0 14px;padding:8px 12px;border-left:3px solid var(--amber);background:var(--yuzey);font-size:var(--t-3)}
+.yn-questions>h2,.yn-folder h2{margin:0 0 8px}
+.yn-sheet-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 8px}
+.yn-sheet-head h2{margin:0 6px 0 0}
+.yn-sheet{display:block;width:100%;min-height:480px;border:1px solid var(--cizgi-b);border-radius:var(--r-3);background:#FBF8F2}
+.yn-fix{display:grid;gap:6px;margin-top:12px}
+.yn-approval{margin-top:12px;padding:12px 14px;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.yn-approval p{margin:0;flex:1 1 260px}
+.yn-folder{padding:14px 16px}
+.yn-folder ul{margin:6px 0;padding-left:18px;font:400 var(--t-3)/1.5 var(--mono-font)}
 @media (max-width:1100px){.yn-ekran{grid-template-columns:1fr}.yn-sag{position:static}}
 
 /* ---- the canvas room = the one project screen (yonler/a-tuval.png) ---- */
@@ -187,14 +197,14 @@ html .alt-sekmeler .rz{margin-left:6px;font:500 var(--t-2)/1 var(--mono-font);co
 #tvk#tvk .tv-iskelet{padding-bottom:12px}
 :is(#tvk#tvk) .iskelet-serit li{min-height:36px;padding:4px 10px}
 /* the item card (yonler/a-detay.png, finding 14): one centred window, two columns, whole texts */
-#tvk#tvk .ayrinti{left:50%;top:50%;bottom:auto;transform:translate(-50%,-50%);width:min(1000px,calc(100% - 64px));max-height:calc(100% - 48px);display:flex;flex-direction:column;overflow:hidden;border-radius:var(--r-4);background:var(--yuzey);border:1px solid var(--cizgi-a);box-shadow:var(--golge-b);color:var(--yazi);font:400 var(--t-4)/1.5 var(--govde-font)}
-#tvk#tvk .ayrinti header{align-items:flex-start;padding:18px 24px 16px;border-bottom:1px solid var(--cizgi-a)}
+#tvk#tvk .ayrinti{left:50%;top:50%;bottom:auto;transform:translate(-50%,-50%);width:min(1000px,calc(100% - 64px));max-height:calc(100% - 48px);display:flex;flex-direction:column;overflow-y:auto;border-radius:var(--r-4);background:var(--yuzey);border:1px solid var(--cizgi-a);box-shadow:var(--golge-b);color:var(--yazi);font:400 var(--t-4)/1.5 var(--govde-font)}
+#tvk#tvk .ayrinti header{align-items:flex-start;padding:18px 24px 16px;border-bottom:1px solid var(--cizgi-a);position:sticky;top:0;z-index:2;background:var(--yuzey)}
 #tvk#tvk .ayrinti .ay-ust{display:flex;align-items:center;gap:8px;font:500 var(--t-3)/1.2 var(--govde-font);color:var(--soluk)}
 #tvk#tvk .ayrinti .ay-durum{font-weight:700;color:var(--yazi)}
 #tvk#tvk .ayrinti .ay-durum[data-d="calisiyor"]{color:var(--amber-yazi)}
 #tvk#tvk .ayrinti #ayBas{font:700 var(--t-6)/1.3 var(--baslik-font);color:var(--yazi);padding:2px 0;border:0;background:none;width:100%}
 #tvk#tvk .ayrinti .x{width:32px;height:32px}
-#tvk#tvk .ay-iki{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 280px;overflow:auto}
+#tvk#tvk .ay-iki{flex:none;display:grid;grid-template-columns:minmax(0,1fr) 280px}  /* 28 Oct: the panel scrolls as one; an inner scroll was squeezed under an engine card's delivery blocks */
 #tvk#tvk .ay-ana{padding:20px 24px;display:flex;flex-direction:column;gap:16px;min-width:0}
 #tvk#tvk .ay-yan{padding:20px 20px;background:var(--zemin-k);border-left:1px solid var(--cizgi-a);display:flex;flex-direction:column;gap:16px}
 #tvk#tvk .ay-ad{display:block;font:600 var(--t-3)/1.3 var(--govde-font);color:var(--soluk);margin:0 0 6px}  /* the card's sections are h4 (a screen reader can jump between them) */
@@ -214,7 +224,7 @@ html .alt-sekmeler .rz{margin-left:6px;font:500 var(--t-2)/1 var(--mono-font);co
 #tvk#tvk .ayrinti .ay-satir>span{min-width:0}
 #tvk#tvk .ayrinti .ay-satir select{flex:1}
 #tvk#tvk .ay-gecmis{border-top:1px solid var(--cizgi-a);padding-top:14px;flex-direction:row;flex-wrap:wrap;gap:4px}
-#tvk#tvk .ay-alt{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 24px;border-top:1px solid var(--cizgi-a);background:var(--yuzey)}
+#tvk#tvk .ay-alt{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 24px;border-top:1px solid var(--cizgi-a);background:var(--yuzey);position:sticky;bottom:0;z-index:2}
 #tvk#tvk .ay-alt .ay-dug{margin:0;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 #tvk#tvk .ayrinti [data-teslim],#tvk#tvk .ayrinti [data-sozlesme],#tvk#tvk .ayrinti [data-iz]{padding:12px 24px;border-bottom:1px solid var(--cizgi-a)}
 /* the three button shapes inside the room (the room's reset outranks olcu.css) */
@@ -328,7 +338,7 @@ mark.bd-isaret:hover,mark.bd-isaret:focus-visible{background:var(--amber-hale)}
 }
 /* the canvas is not offered on a phone (the list opens): its view button stays hidden in the new switch too */
 @media (max-width:600px){#tvk#tvk .ust .gorunum .seg button[data-g=tuval]{display:none}}
-/* a narrow canvas (side panel open on a laptop, side by side with Çizim): the palette rests as a strip of icons and
+/* a narrow canvas (side panel open on a laptop, side by side with Drawing): the palette rests as a strip of icons and
    opens with its names under the pointer (the icon stays where it was), so it never sits on the cards for long.
    Names are always in the tip and for a screen reader. A wide canvas keeps the palette open and named. */
 #tvk#tvk #tuvalKap{container-type:inline-size}
@@ -338,6 +348,9 @@ mark.bd-isaret:hover,mark.bd-isaret:focus-visible{background:var(--amber-hale)}
   #tvk#tvk .pal-bas{display:none!important}
   #tvk#tvk .palet,#tvk#tvk .palet:hover{padding:6px}  /* same padding open and shut: the icon never moves under the pointer */
   #tvk#tvk .pal-oge,#tvk#tvk .palet-alt button{flex-direction:row-reverse}
+  /* names stay on one line while the strip widens: a wrapped name made the rows below jump for one frame, and a click
+     on Shortcuts landed on Undo */
+  #tvk#tvk .pal-oge{white-space:nowrap}
 }
 /* Kanban: the five columns fit beside the side panel on a 1440 laptop (the room keeps the full rail since Tur 23) */
 #tvk#tvk .kb{grid-template-columns:repeat(5,minmax(150px,1fr))}#tvk#tvk .gorunum-kanban #kanban{padding:16px 16px 60px}

@@ -1,10 +1,10 @@
-/* Ellipix · YÖNETİM (yönetici paneli, WS-7, 21 Eki 2026).
-   Bulutta (hesaplar orada): üyeler (plan, durum, son giriş, kullanım), hediye üyelik ver / geri al, davet bağlantısı, yedek giriş kodu,
-   bağlı ajanlar ve cihazlar (iptal), geri bildirimler, sistem sağlığı, denetim kaydı.
-   Bu bilgisayarda: sistem sağlığı ve değişiklik kaydı; üye işleri bulut panelinde.
-   Hesap, davet, hediye ve cihaz kodu uçları WS-5'in (cloud.py); /api/v2/yonetici/* talebi: docs/contracts/requests/2026-10-21-ws7-owner.md.
-   Her yazma insan oturumu + yönetici rolü ister ve denetim kaydına düşer; ajan jetonu 403 alır.
-   (Eski "Radar lisans kodu" sayfası davet + hediye üyelikle yer değiştirdi.) */
+/* Ellipix · ADMIN (admin panel, WS-7, 21 Oct 2026).
+   In the cloud (the accounts live there): members (plan, status, last sign-in, usage), grant / revoke a gift membership, invite link, backup sign-in code,
+   connected agents and devices (revoke), feedback, system health, audit log.
+   On this computer: system health and the change log; member work in the cloud panel.
+   The account, invite, gift and device-code endpoints are WS-5's (cloud.py); the /api/v2/admin/* request: docs/contracts/requests/2026-10-21-ws7-owner.md.
+   Every write needs a human session + the admin role and lands in the audit log; an agent token gets 403.
+   (The old "Radar licence code" page was replaced by invites + gift memberships.) */
 sozlukEkle({
 en:{ b_yonetim:'Admin', n_yonetim:'<b>Only for the admin.</b> Members and their plans, gift memberships, invite links, connected agents, feedback, system health and the audit log. Every change is recorded with who, what and why.',
   y_uye:'Members', y_davet:'Invites', y_cihaz:'Agents & devices', y_gb:'Feedback', y_saglik:'System health', y_denetim:'Audit log',
@@ -40,9 +40,9 @@ tr:{ b_yonetim:'Yönetim', n_yonetim:'<b>Yalnız yönetici için.</b> Üyeler ve
 }});
 (() => {
 let KIP = null, V2 = {}, link = '';
-const KAYNAK = {uyeler:'/api/v2/yonetici/uyeler', cihazlar:'/api/v2/yonetici/cihazlar', gb:'/api/v2/yonetici/geri-bildirim', saglik:'/api/v2/yonetici/saglik', denetim:'/api/v2/yonetici/denetim'};
+const KAYNAK = {uyeler:'/api/v2/admin/members', cihazlar:'/api/v2/admin/devices', gb:'/api/v2/admin/feedback', saglik:'/api/v2/admin/health', denetim:'/api/v2/admin/audit'};
 async function al(u){ const r = await fetch(u, {credentials:'same-origin'}); const j = await r.json().catch(()=>({})); if(!r.ok) throw Object.assign(new Error(j.hata || (j.error||{}).message || T('hata')), {durum: r.status}); return j.data ?? j; }
-async function kip(){ if(KIP) return KIP; try{ KIP = (await al('/api/v2/yetenek')).kip || 'yerel'; }catch(_){ KIP = 'yerel'; } return KIP; }
+async function kip(){ if(KIP) return KIP; try{ KIP = (await al('/api/v2/capability')).kip || 'yerel'; }catch(_){ KIP = 'yerel'; } return KIP; }
 const veri = d => (d && (d.liste || d.items)) || [];
 const GB = 1024**3, gb = n => (n/GB).toFixed(1) + ' GB', mb = n => (n/1024/1024).toFixed(1) + ' MB';
 const planAd = p => p && p.plan ? (T('plan_'+p.plan) !== 'plan_'+p.plan ? T('plan_'+p.plan) : p.plan) + (p.ends_at ? ' · ' + guzelTarih(p.ends_at) : '') : '·';
@@ -102,7 +102,7 @@ async function yukleY(a){ if(!KAYNAK[a]) return; try{ V2[a] = await al(KAYNAK[a]
 const yaz = (u, g) => post(u, g);
 
 // Tur 11 audit H1: switch between the account's workspaces (the reopened old one and the clean one), and open an
-// archived one again; the sample space has its own way in (Önce örnekle bak), so it is not listed here
+// archived one again; the sample space has its own way in (Look at the sample first), so it is not listed here
 function alanListe(al_){
   const canli = (al_.alanlar || []).filter(x => !x.ornek), arsiv = (al_.arsiv || []).filter(x => !x.ornek), su = V2.ws || '';
   const satir = (x, dug) => `<li style="display:flex;gap:12px;align-items:center;justify-content:space-between;padding:6px 0"><span>${esc(x.ad || '')}</span>${dug}</li>`;
@@ -118,7 +118,7 @@ BOLUM.yonetim = {
       const b = (window.HESAP && HESAP() && HESAP().bulut) || {};
       return bolumBas('yonetim') + `<div><div class="panel" data-test="yonetim-yerel"><p style="margin:0 0 12px">${T('y_yerel')}</p>${b.url ? `<a class="dug kucuk" href="${esc(b.url)}/v2#yonetim" target="_blank" rel="noopener">${T('y_yerelAc')}</a>` : ''}</div></div>`;
     }
-    if(!V2.alan){ try{ V2.alan = await al('/api/v2/hesap/alan'); }catch(_){ V2.alan = {}; } try{ V2.ws = (await al('/api/v2/hesap')).workspace_id; }catch(_){ V2.ws = ''; } }
+    if(!V2.alan){ try{ V2.alan = await al('/api/v2/account/space'); }catch(_){ V2.alan = {}; } try{ V2.ws = (await al('/api/v2/account')).workspace_id; }catch(_){ V2.ws = ''; } }
     const al_ = V2.alan, alanP = (al_.ornek_kopya ? `<div class="panel" data-test="eski-kopya" style="margin-bottom:16px"><p style="margin:0 0 12px">${T('y_eskiKopya')}</p><button class="dug kucuk" type="button" data-ytemiz="1">${T('y_temiz')}</button></div>` : '')
       + (al_.eski_ornek_kopya ? `<p class="soluk" data-test="eski-kopya-sayi" style="margin:0 0 16px">${T('y_eskiSayi', al_.eski_ornek_kopya)}</p>` : '')
       + alanListe(al_);
@@ -129,24 +129,24 @@ BOLUM.yonetim = {
   async tikla(e, t){
     const d = t.dataset, taze = async (...k) => { for(const x of [...k, 'denetim']) delete V2[x]; await ciz(); };
     try{
-      if(d.ygec || d.ygeriac){ const j = await yaz(d.ygec ? '/api/v2/hesap/alan/gec' : '/api/v2/hesap/alan/geri-ac', {workspace_id: d.ygec || d.ygeriac}); location.href = (j && j.url) || '/v2'; return; }
-      if(d.ytemiz){ if(!confirm(T('y_temizSor'))) return; const j = await yaz('/api/v2/hesap/temiz-alan', {}); location.href = (j && j.url) || '/v2'; return; }
-      if(d.yhediye){ const reason = prompt(T('y_neden')); if(!reason) return; await yaz('/api/v2/uyelik/hediye', {workspace_id: d.yhediye, reason}); return taze('uyeler'); }
-      if(d.yhediyegeri){ const reason = prompt(T('y_neden')); if(!reason) return; await yaz('/api/v2/yonetici/hediye-geri', {workspace_id: d.yhediyegeri, membership_id: d.uyelik, reason}); return taze('uyeler'); }
-      if(d.yrol){ const reason = prompt(T('y_neden')) || ''; await yaz('/api/v2/yonetici/hesap', {account_id: d.yrol, role: d.deger, reason}); return taze('uyeler'); }
-      if(d.ydurum){ const reason = prompt(T('y_neden')); if(reason===null) return; await yaz('/api/v2/yonetici/hesap', {account_id: d.ydurum, disabled: d.deger==='1', reason}); return taze('uyeler'); }
-      if(d.ykod){ const j = await yaz('/api/v2/hesap/kod', {account_id: d.ykod}); alert(T('y_kodVer', (j.data||j).code)); return taze(); }
-      if(d.ycihaz){ if(!confirm(T('y_cIptalSor'))) return; await yaz('/api/v2/yonetici/cihaz-iptal', {token_id: d.ycihaz}); return taze('cihazlar', 'uyeler'); }
+      if(d.ygec || d.ygeriac){ const j = await yaz(d.ygec ? '/api/v2/account/space/skip' : '/api/v2/account/space/reopen', {workspace_id: d.ygec || d.ygeriac}); location.href = (j && j.url) || '/v2'; return; }
+      if(d.ytemiz){ if(!confirm(T('y_temizSor'))) return; const j = await yaz('/api/v2/account/clean-space', {}); location.href = (j && j.url) || '/v2'; return; }
+      if(d.yhediye){ const reason = prompt(T('y_neden')); if(!reason) return; await yaz('/api/v2/membership/gift', {workspace_id: d.yhediye, reason}); return taze('uyeler'); }
+      if(d.yhediyegeri){ const reason = prompt(T('y_neden')); if(!reason) return; await yaz('/api/v2/admin/gift-return', {workspace_id: d.yhediyegeri, membership_id: d.uyelik, reason}); return taze('uyeler'); }
+      if(d.yrol){ const reason = prompt(T('y_neden')) || ''; await yaz('/api/v2/admin/account', {account_id: d.yrol, role: d.deger, reason}); return taze('uyeler'); }
+      if(d.ydurum){ const reason = prompt(T('y_neden')); if(reason===null) return; await yaz('/api/v2/admin/account', {account_id: d.ydurum, disabled: d.deger==='1', reason}); return taze('uyeler'); }
+      if(d.ykod){ const j = await yaz('/api/v2/account/code', {account_id: d.ykod}); alert(T('y_kodVer', (j.data||j).code)); return taze(); }
+      if(d.ycihaz){ if(!confirm(T('y_cIptalSor'))) return; await yaz('/api/v2/admin/device-revoke', {token_id: d.ycihaz}); return taze('cihazlar', 'uyeler'); }
     }catch(err){ tost(err.message || T('hata')); }
   },
   async degisti(e){
     const s = e.target; if(!s.dataset.ygb) return;
-    try{ await yaz('/api/v2/yonetici/geri-bildirim-durum', {id: s.dataset.ygb, state: s.value}); delete V2.denetim; tost(T('kaydedildi')); }catch(err){ tost(err.message || T('hata')); }
+    try{ await yaz('/api/v2/admin/feedback-status', {id: s.dataset.ygb, state: s.value}); delete V2.denetim; tost(T('kaydedildi')); }catch(err){ tost(err.message || T('hata')); }
   },
   async gonder(e){
     if(e.target.dataset.yform !== 'davet') return;
     const v = id => ($('#'+id)||{}).value || '';
-    try{ const j = await yaz('/api/v2/hesap/davet', {name: v('yd-ad'), plan: v('yd-plan'), reason: v('yd-neden')}); link = (j.data||j).link; delete V2.denetim; await ciz(); }
+    try{ const j = await yaz('/api/v2/account/invite', {name: v('yd-ad'), plan: v('yd-plan'), reason: v('yd-neden')}); link = (j.data||j).link; delete V2.denetim; await ciz(); }
     catch(err){ tost(err.message || T('hata')); }
   }
 };

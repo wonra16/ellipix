@@ -1,4 +1,4 @@
-/* Ellipix · ÖLÇÜ: the one tokens file (Tur 23, marka/tasarim-denetim REFERANS.md + yön (a) "Sakin tam genişlik").
+/* Ellipix · MEASURE: the one tokens file (Tur 23, marka/tasarim-denetim REFERANS.md + direction (a) "Calm full width").
    Every screen reads its sizes, radii and colours from here; a component never invents its own number.
    Loaded last (after ortak.css, sade.css, and in the canvas room after tuval.css), so these values win.
    - 8 type sizes app-wide: 11 (keys only) · 12 · 13 · 14 · 16 · 20 · 26 · 40
@@ -13,7 +13,7 @@
   --t-1:11px; --t-2:12px; --t-3:13px; --t-4:14px; --t-5:16px; --t-6:20px; --t-7:26px; --t-8:40px;
   /* radii */
   --r-1:4px; --r-2:7px; --r-3:10px; --r-4:14px;
-  /* colours (yön a) */
+  /* colours (direction a) */
   --zemin:#FBFAF7; --zemin-k:#F6F4EF; --yan:#F3F1EC; --yuzey:#FFFFFF; --secili:#E9E6DF;
   --yazi:#0E1418; --yazi2:#33404A; --soluk:#56626C; --cizgi-a:#E4E0D8; --cizgi-b:#D3CEC4;
   --amber:#F2A33C; --amber-hale:rgba(242,163,60,.18); --amber-yazi:#8F5304;
@@ -23,12 +23,12 @@
   --perde-renk:rgba(14,20,24,.28);
   /* families */
   --baslik-font:"Quicksand",system-ui,sans-serif; --govde-font:"Nunito",system-ui,sans-serif; --mono-font:"DM Mono",ui-monospace,monospace;
-  /* widths (BILGI-MIMARISI.md › Genişlik kuralı) */
+  /* widths (BILGI-MIMARISI.md › Width rule) */
   --ray-g:248px; --asistan-g:336px; --okuma-g:720px; --kenar-g:32px;
 }
 @media (min-width:1800px){:root{--asistan-g:390px}}
 :root[data-tema="gece"]{
-  /* yön (c) colours, kept for the later "Koyu" theme and the delivery strip */
+  /* direction (c) colours, kept for the later "Dark" theme and the delivery strip */
   --zemin:#0E1418; --zemin-k:#111A20; --yan:#0B1014; --yuzey:#141D24; --secili:#1C2730;
   --yazi:#EAF1F4; --yazi2:#C3D0D7; --soluk:#93A6B2; --cizgi-a:#26343E; --cizgi-b:#3A4B57;
   --amber:#F2A33C; --amber-hale:rgba(242,163,60,.22); --amber-yazi:#F2A33C;

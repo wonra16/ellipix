@@ -146,6 +146,77 @@ def teslim_kapisi(text: str) -> dict[str, Any] | None:
     }
 
 
+WRITING_THRESHOLD = 50  # K9: a writing score below this holds the delivery like a red check item (a reason passes it)
+LOOK_SUFFIX = re.compile(r"\.(png|jpe?g|webp|gif|mp4|webm|mov|mkv)$", re.I)
+VIDEO_SUFFIX = re.compile(r"\.(mp4|webm|mov|mkv|gif)$", re.I)
+# K9: the AI look a person spots in a second (r/aivideo and r/StableDiffusion "tell" threads, the video pack's jury):
+# code cannot see these, so the separate reviewer marks each one; a red one holds the delivery
+LOOK_ITEMS = (
+    (
+        "eller",
+        "Eller ve parmaklar: fazla/eksik parmak, eriyen eller",
+        "Hands and fingers: extra or missing, melting",
+        "",
+    ),
+    (
+        "yazi",
+        "G\u00f6r\u00fcnt\u00fcdeki yaz\u0131: bozuk harf, anlams\u0131z kelime, yanl\u0131\u015f marka ad\u0131",
+        "Text in the picture: broken letters, nonsense words, a wrong brand name",
+        "",
+    ),
+    (
+        "yuz",
+        "Y\u00fcz ve g\u00f6z: kayan g\u00f6z, plastik cilt, her karede ba\u015fka y\u00fcz",
+        "Face and eyes: drifting eyes, plastic skin, a different face each shot",
+        "",
+    ),
+    (
+        "fizik",
+        "Fizik: eriyen nesne, yere basmayan ayak, kendi kendine de\u011fi\u015fen arka plan",
+        "Physics: melting objects, feet that do not touch the floor, a background that changes by itself",
+        "",
+    ),
+    (
+        "tutarlilik",
+        "Tutarl\u0131l\u0131k: karakter, k\u0131yafet, \u00fcr\u00fcn ve renk her planda ayn\u0131 m\u0131",
+        "Consistency: the same character, clothes, product and colour in every shot",
+        "",
+    ),
+    (
+        "titreme",
+        "Titreme ve kayma: kare kare k\u0131p\u0131rdayan doku, flicker",
+        "Flicker and boiling texture between frames",
+        "video",
+    ),
+    (
+        "isik",
+        "I\u015f\u0131k ve renk tek dilde mi, a\u015f\u0131r\u0131 parlak 'YZ cilas\u0131' var m\u0131",
+        "Light and colour in one language, no over-glossy 'AI sheen'",
+        "",
+    ),
+    (
+        "filigran",
+        "Filigran, ara\u00e7 logosu ya da k\u0131rp\u0131lm\u0131\u015f kenar yok",
+        "No watermark, tool logo or cropped edge",
+        "",
+    ),
+)
+
+
+def look_checklist(evidence: list[Any]) -> list[dict[str, Any]]:
+    """K9: the visual checklist for a delivery with pictures or video (each item bakilmadi until a reviewer marks
+    it temiz or kirmizi); [] when the delivery has none."""
+    dosya = [str(e.get("value", "")) for e in evidence if isinstance(e, dict) and e.get("type") in ("file", "frame",
+             "screenshot")]  # fmt: skip
+    gorsel = [d for d in dosya if LOOK_SUFFIX.search(d)]
+    video = any(VIDEO_SUFFIX.search(d) for d in gorsel)
+    return [
+        {"kod": kod, "tr": tr, "en": en, "durum": "bakilmadi"}
+        for kod, tr, en, yalniz in LOOK_ITEMS
+        if gorsel and (yalniz != "video" or video)
+    ]
+
+
 def liste(store: Any, actor: dict[str, Any], req: dict[str, Any]) -> dict[str, Any]:
     """GET /api/v2/beceri/dene: the skills that can be tried, each with its sample text."""
     s = _ornekler()

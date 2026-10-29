@@ -1,9 +1,9 @@
 ---
 name: finding-to-post
 description: Example skill (adapt it). Use when a Radar finding, a tool you really tried or a finished project should become a post or a short video. Starts from a human question, needs real trial evidence, writes 3 hooks, passes a publish gate, plans 48-hour and 7-day checks. The person publishes.
-license: Proprietary (Ellipix)
+license: PolyForm-Noncommercial-1.0.0
 metadata:
-  rota-version: "1.0.2"
+  rota-version: "1.0.3"
   rota-tier: "example"
   rota-trust: "markdown_only"
 ---

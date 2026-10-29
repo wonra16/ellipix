@@ -1,8 +1,19 @@
-/* Ellipix · BİLGİ bölümü (ikinci beyin) · eski Ellipix "Bilgi Merkezi" aynen: Kaynaklar (ara, kategori/durum süzgeci, not, deneme 3 gün,
-   projeye bağla, yeni kaynak ekle, hızlı yakala, ortak projeye ekle) · Raporlar (okuyucu + tür süzgeci + "yeni" işareti) ·
-   Kararlar·Dersler (ADR + ders okuyucu) · Temizlik (doktor + onay/ret; silme yok, arşiv). */
+/* Ellipix · KNOWLEDGE section (second brain) · the old desk's "Knowledge Centre" as it was: Sources (search, category/status filter, note, 3-day trial,
+   link to a project, add a new source, quick capture, add to a shared project) · Reports (reader + kind filter + "new" mark) ·
+   Decisions·Lessons (ADR + lesson reader) · Cleanup (doctor + approve/reject; no deletion, archive). */
 sozlukEkle({
-en:{ b_bilgi:'Knowledge', n_bilgi:'<b>Your second brain.</b> Every tool, model and method found, tried or decided on — with why it matters. Look here first before any job.',
+en:{
+  kt_mineTab:'My sources', kt_catalogTab:'Ellipix catalog', kt_catalogWhat:'Tools, MCP servers, skills and sites Ellipix ships with. A ✓ shows only a check that was really done (the code host was read); evidence A/B/C is how strong the proof is.',
+  'kt_tur_mcp':'MCP', 'kt_tur_beceri':'Skill', 'kt_tur_api':'API', 'kt_tur_acik_kaynak':'Open source', 'kt_tur_site':'Site / tool', 'kt_tur_model':'Model', 'kt_tur_ajan':'Agent', 'kt_tur_liste':'List', 'kt_tur_diger':'Other',
+  kt_mine:'Mine', kt_free:'Free', kt_paid:'Paid', kt_priceUnknown:'Free? not checked', kt_noLicense:'licence unknown', kt_evidence:g=>`Evidence ${g}`, kt_verified:'Code host checked',
+  kt_connect:'Connect', kt_install:'Install in my agent', kt_how:'How to use', kt_add:'Add to my sources', kt_added:'Added to your sources.', kt_copy:'Copy',
+  kt_installWhat:'Paste this line into your agent app\'s terminal (Claude Code, Codex, Cursor…). It installs the skill there; Ellipix runs nothing.', kt_installLine:l=>`Install the skill at ${l} (its SKILL.md) in my agent.`, kt_installLineWhat:'This skill has no one-line install. Give this sentence to your agent:',
+  kt_t_where:'Where', kt_t_input:'What you give', kt_t_output:'What you get', kt_t_how:'How to connect', kt_t_delivery:'When done', kt_t_deliveryText:'Put the file into the project folder\'s teslim/gelen; the agent picks it up from there.',
+  kt_connectNote:h=>`Not verified by Ellipix: it goes through the security check first, writing tools start off and every use asks you. How to start it: ${h}. When it runs, paste its address here.`,
+  kt_emptyTitle:'You have no sources yet', kt_emptyWhat:n=>`Bring your old sources, or look at the Ellipix catalog (${n} tools, MCPs, skills).`, kt_found:n=>`Found ${n} sources on your computer:`, kt_bring:'Bring', kt_seeCatalog:'Look at the catalog',
+  kt_oldOpen:'Bring my old sources', kt_oldPath:'Old work folder or depo.json file', kt_oldPh:'e.g. C:\\Projects', kt_oldWhat:'Only read, never changed. Sources whose link is in the catalog become your note on that card; the rest are added with their tags, notes and status. Running it again adds nothing.', kt_oldImport:'Bring them',
+  kt_oldSummary:(n,m,k)=>`${n} matched the catalog · ${m} added · ${k} skipped`, kt_oldError:'No depo.json found there. Pick the old work folder or the file itself.', kt_more:n=>`${n} more: narrow the search.`,
+  b_bilgi:'Knowledge', n_bilgi:'<b>Your second brain.</b> Every tool, model and method found, tried or decided on — with why it matters. Look here first before any job.',
   bl_kaynaklar:'Sources', bl_raporlar:'Reports', bl_kd:'Decisions and lessons', bl_temizlik:'Cleanup',
   kaynakAra:'Search sources: sound, video, free, 3D…', tumKat:'All categories', tumDurum:'All statuses', kaynakN:n=>`${n} sources`,
   dd_deneniyor:'Trying', dd_denenecek:'To try', dd_incelenmedi:'Not reviewed', dd_aday:'Candidate', dd_inceleniyor:'Reviewing', dd_incelendi:'Reviewed', dd_kurulu:'Installed', dd_denendi:'Tried', dd_beklemede:'On hold', dd_kaynak:'Source (account/site)', dd_uyuyor:'Sleeping', dd_elendi:'Dropped', dd_arsiv:'Archive',
@@ -20,7 +31,12 @@ en:{ b_bilgi:'Knowledge', n_bilgi:'<b>Your second brain.</b> Every tool, model a
   bl_bolumler:'Sections', bo_alt:'Every source sits in exactly one section, with tags. Each section starts with what we learned, with evidence.', bo_kart:n=>`${n} cards`, bo_ders:'What we learned', bo_yanlis:'What we are doing wrong', bo_kaynak:'Evidence (reports)', bo_geri:'← All sections', bo_kartlar:'Cards in this section', bo_tahmin:'auto-sorted', tumBolum:'All sections',
   dk_alan:'Area', dk_ne:'What we do', dk_kalite:'Where quality rises', dk_yanlis:'What we do wrong now', dk_deneme:'1 short trial', dk_karar:'Waiting for your decision (also in "Your turn")'
 },
-tr:{ b_bilgi:'Bilgi', n_bilgi:'Projelerin dayandığı her şey burada.',
+tr:{
+  kt_mine:'Benim', kt_noLicense:'lisans bilinmiyor', kt_verified:'Kod deposu kontrol edildi',
+  kt_copy:'Kopyala',
+  kt_t_where:'Nerede', kt_t_input:'Ne verirsin', kt_t_delivery:'Bitince', 
+  kt_oldImport:'Getir',
+  b_bilgi:'Bilgi', n_bilgi:'Projelerin dayandığı her şey burada.',
   bl_kaynaklar:'Kaynaklar', bl_raporlar:'Raporlar', bl_kd:'Kararlar ve dersler', bl_temizlik:'Temizlik',
   kaynakAra:'Kaynaklarda ara: ses, video, ücretsiz, 3D…', tumKat:'Tüm kategoriler', tumDurum:'Tüm durumlar', kaynakN:n=>`${n} kaynak`,
   dd_deneniyor:'Deneniyor', dd_denenecek:'Denenecek', dd_incelenmedi:'İncelenmedi', dd_aday:'Aday', dd_inceleniyor:'İnceleniyor', dd_incelendi:'İncelendi', dd_kurulu:'Kurulu', dd_denendi:'Denendi', dd_beklemede:'Beklemede', dd_kaynak:'Kaynak (hesap/site)', dd_uyuyor:'Uyuyor', dd_elendi:'Elendi', dd_arsiv:'Arşiv',
@@ -58,7 +74,7 @@ let raporTur = 'hepsi';
 const dd = d => T('dd_'+d) !== 'dd_'+d ? T('dd_'+d) : d;
 
 function suz(){
-  const q = kucult(ara.trim());  // accent-free: "ucretsiz" finds "ücretsiz" (D3-13)
+  const q = kucult(ara.trim());  // accent-free: the plain-letter spelling finds the accented word (D3-13)
   return (V.depo||[]).filter(d => d.durum!=='arsiv' || durum==='arsiv').filter(d => (kat==='hepsi'||d.bolum===kat) && (durum==='hepsi'||d.durum===durum)
     && (!q || kucult([d.ad,d.ne_icin,d.kategori,d.link,d.yer,d.proje,(d.etiketler||[]).join(' ')].join(' ')).includes(q)))
     .sort((a,b)=>(b.durum==='deneniyor')-(a.durum==='deneniyor') || String(b.tarih||'').localeCompare(String(a.tarih||'')));
@@ -85,17 +101,68 @@ function izgara(){
       ${P.length?`<select data-baglasec="${esc(d.id)}" aria-label="project" style="font-size:var(--t-2);padding:5px 8px"><option value="">${T('projeyeEkle')}</option>${P.map(p=>`<option value="${esc(p.id)}">${esc(kisalt(p.ad,50))}</option>`).join('')}</select>`:''}</div>
   </article>`).join('') || `<div class="bos">—</div>`}</div>`;
 }
+/* Sources in two layers: the Ellipix catalog (shipped cards, read only) and the person's own (their list, the tools they
+   brought, catalog cards they took). One search covers both; each catalog card gets the action its kind needs. */
+let catView = null, katman = 'benim', oldOpen = false, oldSummary = null;
+const cardOpen = new Set();
+async function catLoad(){ try{ const r = await fetch('/api/v2/source-catalog'), j = await r.json(); catView = (j && j.data) || {katalog:[], benim:[]}; }catch(_){ catView = {katalog:[], benim:[]}; } }
+const catFilter = L => { const q = kucult(ara.trim()); return !q ? L : L.filter(k => kucult([k.name,k.what_for,k.kind,T('kt_tur_'+k.kind),k.link,k.how_to_connect,(k.tags||[]).join(' '),(k.notes||[]).join(' ')].join(' ')).includes(q)); };
+const catMine = () => { const ids = new Set((V.depo||[]).map(d=>d.id)); return [...((catView||{}).katalog||[]).filter(k=>k.mine), ...((catView||{}).benim||[]).filter(k=>!ids.has(k.id))]; };
+function installBox(k){
+  const satir = k.install || T('kt_installLine', k.link);
+  return `<div class="panel" style="margin:8px 0;padding:10px" data-kurkutu><p class="soluk" style="font-size:var(--t-3);margin:0 0 6px">${T(k.install?'kt_installWhat':'kt_installLineWhat')}</p>
+    <div class="mini-form" style="margin:0"><code style="flex:1;overflow-wrap:anywhere">${esc(satir)}</code><button class="cip kucuk" data-kopyala="${esc(satir)}">${T('kt_copy')}</button></div></div>`;
+}
+function tarif(k){
+  const sat = (b, v) => v ? `<div style="font-size:var(--t-3);margin-top:4px"><b>${T(b)}:</b> ${esc(v)}</div>` : '';
+  return `<div class="panel" style="margin:8px 0;padding:10px" data-tarif>${sat('kt_t_where', k.link)}${sat('kt_t_input', k.input)}${sat('kt_t_output', k.what_for)}${sat('kt_t_how', k.how_to_connect)}${sat('kt_t_delivery', T('kt_t_deliveryText'))}</div>`;
+}
+function catCard(k){
+  const id = esc(k.id), P = (V.projeler||[]).filter(p=>p.durum!=='arsiv'), katalogda = k.layer==='catalog';
+  const ucr = `<span class="cip kucuk durgun ${k.free===true?'an-c':''}">${T(k.free===true?'kt_free':k.free===false?'kt_paid':'kt_priceUnknown')}</span>`;
+  const eylem = k.kind==='mcp' ? `<button class="cip kucuk" data-kbagla="${id}">${T('kt_connect')}</button>` : `<button class="cip kucuk" data-kac="${id}" aria-expanded="${cardOpen.has(k.id)}">${T(k.kind==='beceri'?'kt_install':'kt_how')}</button>`;
+  return `<article class="kart" data-katkart="${id}" data-tur="${esc(k.kind)}">
+    <div class="ust-sira"><span class="etiket">${esc(T('kt_tur_'+k.kind))}</span>${k.mine?`<span class="cip kucuk durgun an-c">${T('kt_mine')}${k.status?' · '+esc(dd(k.status)):''}</span>`:''}</div>
+    <h3 style="font-size:var(--t-6)">${esc(kisalt(k.name,80))}</h3>
+    <div>${k.evidence?`<span class="cip kucuk durgun" title="${esc(k.evidence_note)}">${T('kt_evidence', k.evidence)}</span> `:''}${ucr} <span class="cip kucuk durgun">${esc(k.licence||T('kt_noLicense'))}</span>${k.verified?` <span class="cip kucuk durgun an-c" title="${esc(k.verified_what)}" data-dogrulandi>✓ ${T('kt_verified')}</span>`:''}</div>
+    <p>${esc(kisalt(k.what_for,240))}</p>${(k.notes||[]).map(n=>`<div class="sol-cizgi" style="font-size:var(--t-3)">${esc(kisalt(n,200))}</div>`).join('')}
+    ${cardOpen.has(k.id) ? (k.kind==='beceri' ? installBox(k) : tarif(k)) : ''}
+    <div class="alt-sira">${k.link?`<a class="cip kucuk" href="${esc(k.link)}" target="_blank" rel="noopener noreferrer">${T('ac')} ↗</a>`:''}${eylem}
+      ${katalogda&&!k.mine?`<button class="cip kucuk" data-kekle="${id}">${T('kt_add')}</button>`:''}
+      ${katalogda&&P.length?`<select data-kproje="${id}" aria-label="project" style="font-size:var(--t-2);padding:5px 8px"><option value="">${T('projeyeEkle')}</option>${P.map(p=>`<option value="${esc(p.id)}">${esc(kisalt(p.ad,50))}</option>`).join('')}</select>`:''}</div></article>`;
+}
+function govde(){
+  const kL = catView ? catFilter(catView.katalog||[]) : null, bL = catFilter(catMine());
+  const sek = (k, ad, n) => `<button class="cip kucuk ${katman===k?'on':''}" role="tab" aria-selected="${katman===k}" data-katman="${k}">${T(ad)} · ${n}</button>`;
+  const ust = `<div class="filtre" role="tablist">${sek('benim','kt_mineTab', suz().length + bL.length)}${sek('katalog','kt_catalogTab', kL ? kL.length : '…')}</div>`;
+  if(katman==='katalog') return ust + (kL ? `<p class="soluk" style="font-size:var(--t-3);margin:0 0 10px">${T('kt_catalogWhat')}</p><div class="izgara">${kL.slice(0,150).map(catCard).join('') || '<div class="bos">—</div>'}</div>${kL.length>150?`<div class="etiket" style="margin-top:10px">${T('kt_more', kL.length-150)}</div>`:''}` : `<div class="bos">${T('yukleniyor')}</div>`);
+  if(!suz().length && !bL.length && !ara.trim()) return ust + mineEmpty();
+  return ust + izgara() + (bL.length ? `<div class="izgara" style="margin-top:12px">${bL.map(catCard).join('')}</div>` : '');
+}
+// owner 29 Oct (0.3.5): an empty "My sources" says what to do, and names an old list found near the work folder
+let srcFound;  // undefined: not asked yet; null: nothing found (or not the person's own install)
+async function srcFoundLoad(){ try{ const r = await fetch('/api/v2/sources/found'); srcFound = r.ok ? ((((await r.json()) || {}).data || {}).found || null) : null; }catch(_){ srcFound = null; } }
+function mineEmpty(){
+  const n = ((catView||{}).katalog||[]).length;
+  return `<div class="panel" data-kaynakbos><div class="b-orta">${T('kt_emptyTitle')}</div><p class="soluk" style="margin:6px 0 10px">${esc(T('kt_emptyWhat', n))}</p>
+    ${srcFound ? `<div class="sol-cizgi an-c" style="margin-bottom:10px" data-kaynakbulundu><span>${esc(T('kt_found', srcFound.count))} <code style="overflow-wrap:anywhere">${esc(srcFound.path)}</code></span> <button class="dug kucuk" data-eskigetir="${esc(srcFound.path)}">${T('kt_bring')}</button></div>` : ''}
+    <div class="dugmeler"><button class="dug ikinci kucuk" data-eskiac="1">${T('kt_oldOpen')}</button><button class="dug ikinci kucuk" data-katman="katalog">${T('kt_seeCatalog')}</button></div></div>`;
+}
+const oldImport = async yol => { try{ const r = await post('/api/v2/source-catalog/import', {yol}); oldSummary = r.data; oldOpen = false; catView = null; await tazele(true); await catLoad(); await ciz(); }catch(_){ tost(T('kt_oldError')); } };
+const bodyRefresh = () => { const g = $('#depo-izgara'); if(g) g.innerHTML = alt.bilgi==='kaynaklar' ? govde() : izgara(); };
 function kaynaklar(){
   if(window.depoAra){ ara = window.depoAra; kat = 'hepsi'; durum = 'hepsi'; window.depoAra = null; }
   const D = V.depo||[], katlar = BOLUMLER().map(b=>b.id).filter(id=>D.some(d=>d.bolum===id));
   const durumlar = DURUMLAR.filter(k=>D.some(d=>d.durum===k));
-  return `<div class="mini-form" style="margin:0 0 14px"><input id="depo-ara" placeholder="${esc(T('kaynakAra'))}" value="${esc(ara)}" autocomplete="off" aria-label="search"><button class="dug ikinci kucuk" data-ekleac="1">${T('yeniKaynak')}</button></div>
+  return `<div class="mini-form" style="margin:0 0 14px"><input id="depo-ara" placeholder="${esc(T('kaynakAra'))}" value="${esc(ara)}" autocomplete="off" aria-label="search"><button class="dug ikinci kucuk" data-ekleac="1">${T('yeniKaynak')}</button><button class="dug ikinci kucuk" data-eskiac="1">${T('kt_oldOpen')}</button></div>
     ${ekleAcik?`<form class="panel ekle-form" data-ekleform="depo" style="margin-bottom:14px"><input name="ad" placeholder="${esc(T('kAd'))}" required><input name="link" placeholder="${esc(T('kLink'))}"><input name="ne_icin" placeholder="${esc(T('kNe'))}"><input name="kategori" placeholder="${esc(T('kKat'))}"><button class="dug kucuk">${T('ekle')}</button></form>`:''}
-    <div class="filtre"><button class="cip kucuk ${kat==='hepsi'?'on':''}" data-bkat="hepsi">${T('tumBolum')}</button>${katlar.map(k=>`<button class="cip kucuk ${kat===k?'on':''}" data-bkat="${esc(k)}">${esc(bolumAd(k))} · ${D.filter(d=>d.bolum===k).length}</button>`).join('')}</div>
-    <div class="filtre"><button class="cip kucuk ${durum==='hepsi'?'on':''}" data-bdurum="hepsi">${T('tumDurum')}</button>${durumlar.map(k=>`<button class="cip kucuk ${durum===k?'on':''}" data-bdurum="${k}">${esc(dd(k))} · ${D.filter(d=>d.durum===k).length}</button>`).join('')}</div>
-    <div id="depo-izgara">${izgara()}</div>`;
+    ${oldOpen?`<form class="panel ekle-form" data-eskiform="1" style="margin-bottom:14px"><label class="etiket" for="eski-yol">${T('kt_oldPath')}</label><input id="eski-yol" name="yol" placeholder="${esc(T('kt_oldPh'))}" required spellcheck="false" autocomplete="off"><p class="soluk" style="font-size:var(--t-3);margin:4px 0">${T('kt_oldWhat')}</p><button class="dug kucuk">${T('kt_oldImport')}</button></form>`:''}
+    ${oldSummary?`<div class="sol-cizgi an-c" role="status" data-eskiozet style="margin-bottom:12px">${esc(T('kt_oldSummary', oldSummary.matched, oldSummary.eklenen, oldSummary.atlanan))}</div>`:''}
+    ${katman==='benim'?`<div class="filtre"><button class="cip kucuk ${kat==='hepsi'?'on':''}" data-bkat="hepsi">${T('tumBolum')}</button>${katlar.map(k=>`<button class="cip kucuk ${kat===k?'on':''}" data-bkat="${esc(k)}">${esc(bolumAd(k))} · ${D.filter(d=>d.bolum===k).length}</button>`).join('')}</div>
+    <div class="filtre"><button class="cip kucuk ${durum==='hepsi'?'on':''}" data-bdurum="hepsi">${T('tumDurum')}</button>${durumlar.map(k=>`<button class="cip kucuk ${durum===k?'on':''}" data-bdurum="${k}">${esc(dd(k))} · ${D.filter(d=>d.durum===k).length}</button>`).join('')}</div>`:''}
+    <div id="depo-izgara">${govde()}</div>`;
 }
-/* 20 Eki · BÖLÜMLER (sahibi 14 bölümü onayladı): veri V.bilgi_bolumleri (pano/veri/bilgi_bolumleri.json) + depo.json "bolum" */
+/* 20 Oct · SECTIONS (the owner approved 14 sections): data V.bilgi_bolumleri (pano/veri/bilgi_bolumleri.json) + depo.json "bolum" */
 let bolumSec = null;
 const BOLUMLER = () => ((V.bilgi_bolumleri||{}).bolumler||[]).slice().sort((a,b)=>a.sira-b.sira);
 const bolumAd = id => (BOLUMLER().find(b=>b.id===id)||{}).ad || '';
@@ -154,7 +221,7 @@ function temizlik(){
         : `<div class="bos" style="margin-top:10px">${T('temizYok')}</div>`}
       ${diger.length?`<details style="margin-top:14px"><summary class="etiket">${T('gecmis', diger.length)}</summary>${diger.slice(0,80).map(t=>`<div class="sol-cizgi" style="font-size:var(--t-3)"><span class="cip kucuk durgun">${esc(td(t.durum))}</span> ${esc(t.hedef)} · ${esc(t.aciklama)}</div>`).join('')}</details>`:''}</div>`;
 }
-/* Okuyucuda seçim: sayfayı yeniden çizmeden yalnız sağdaki metni değiştir (19 Eki: tıklayınca en üste atıyordu, YENİ sönmüyordu) */
+/* Selection in the reader: change only the text on the right without redrawing the page (19 Oct: a click jumped to the top, NEW did not fade) */
 async function okuyucuAc(btn, url, okunduAd){
   btn.closest('.ok-liste').querySelectorAll('button.on').forEach(b=>b.classList.remove('on')); btn.classList.add('on');
   const y = btn.querySelector('.yeni'); if(y) y.remove();
@@ -162,31 +229,46 @@ async function okuyucuAc(btn, url, okunduAd){
   const md = $('#bilgi-md'); await okuyucuYukle(md, $('#bilgi-toc'), url, okunduAd);
   if(innerWidth <= 900) md.scrollIntoView({behavior:'smooth', block:'start'});
 }
+const MOVED_TAB = ['ses', 'belgeler'];
 BOLUM.bilgi = {
-  alt: [['bolumler','bl_bolumler'],['kaynaklar','bl_kaynaklar'],['raporlar','bl_raporlar'],['kd','bl_kd'],['temizlik','bl_temizlik']],
+  // K28: Sounds and Files were reachable only through Ctrl K; now they are tabs here
+  alt: [['bolumler','bl_bolumler'],['kaynaklar','bl_kaynaklar'],['raporlar','bl_raporlar'],['kd','bl_kd'],['temizlik','bl_temizlik'],['ses','b_ses'],['belgeler','b_belgeler']],
   rozet: () => (V.temizlik||[]).filter(t=>t.durum==='oneri').length,
   sayac: k => k==='kaynaklar' ? (V.depo||[]).length : k==='temizlik' ?  /* METIN.md: the count sits on its tab */ (V.temizlik||[]).filter(t=>t.durum==='oneri').length : k==='raporlar' ? (V.raporlar||[]).filter(r=>!okunan.has(r.ad) && (Date.now()/1000-r.degisti)<86400*2).length : 0,
-  ciz(a){ return bolumBas('bilgi') + ({bolumler, kaynaklar, raporlar, kd, temizlik}[a] || bolumler)(); },
+  ciz(a){ return bolumBas('bilgi') + (MOVED_TAB.includes(a) ? BOLUM[a].govde() : ({bolumler, kaynaklar, raporlar, kd, temizlik}[a] || bolumler)()); },
   async sonra(kok, a){
+    if(MOVED_TAB.includes(a)) return BOLUM[a].sonra && BOLUM[a].sonra(kok, a);
+    if(a==='kaynaklar' && (!catView || srcFound === undefined)){ await Promise.all([catView ? 0 : catLoad(), srcFound === undefined ? srcFoundLoad() : 0]); bodyRefresh(); }
     if(a==='raporlar' && window.raporSecili){ await okuyucuYukle($('#bilgi-md'), $('#bilgi-toc'), '/api/rapor?ad='+encodeURIComponent(window.raporSecili), window.raporSecili); if(!okunan.has(window.raporSecili)){ okunan.add(window.raporSecili); yerel.koy('pano2-okunan', JSON.stringify([...okunan])); } }
     if(a==='kd' && window.kdSecili){ const [tur, ad] = window.kdSecili.split('|'); await okuyucuYukle($('#bilgi-md'), $('#bilgi-toc'), (tur==='karar'?'/api/karar':'/api/ders')+'?ad='+encodeURIComponent(ad)); }
   },
   async tikla(e, t){
+    if(MOVED_TAB.includes(altSecili('bilgi')) && BOLUM[altSecili('bilgi')].tikla) return BOLUM[altSecili('bilgi')].tikla(e, t);
     const d = t.dataset;
     try{
       if(d.bolumac !== undefined && t.closest('[data-bolumac]')){ bolumSec = t.closest('[data-bolumac]').dataset.bolumac || null; if(!bolumSec) kat = 'hepsi'; await ciz(); window.scrollTo({top:0}); return; }
       if(d.raporgit){ window.raporSecili = d.raporgit; raporTur = 'hepsi'; alt.bilgi = 'raporlar'; return ciz(); }
       if(d.bkat){ kat = d.bkat; return ciz(); }
+      if(d.katman){ katman = d.katman; return ciz(); }
+      if(d.eskigetir) return oldImport(d.eskigetir);
+      if(d.eskiac){ oldOpen = !oldOpen; await ciz(); const i = $('#eski-yol'); if(i) i.focus(); return; }
+      if(d.kac){ cardOpen.has(d.kac) ? cardOpen.delete(d.kac) : cardOpen.add(d.kac); return bodyRefresh(); }
+      if(d.kekle){ await post('/api/v2/source-catalog/add', {id:d.kekle}); await catLoad(); tost(T('kt_added')); return bodyRefresh(); }
+      if(d.kbagla){
+        const k = ((catView||{}).katalog||[]).find(x=>x.id===d.kbagla) || {}, repo = /^https?:\/\/(www\.)?(github|gitlab|codeberg)\./i.test(k.link||'');
+        if(window.importPrepare) window.importPrepare({tur:'mcp', uc: repo ? '' : (k.link||''), mesaj: T('kt_connectNote', k.how_to_connect || k.link || '')});
+        return window.git('baglantilar', 'ajanlar');
+      }
       if(d.bdurum){ durum = d.bdurum; return ciz(); }
       if(d.ekleac){ ekleAcik = !ekleAcik; await ciz(); const i = document.querySelector('[data-ekleform] input'); if(i) i.focus(); return; }
       if(d.kartduz){ kartDuz.has(d.kartduz) ? kartDuz.delete(d.kartduz) : kartDuz.add(d.kartduz); $('#depo-izgara').innerHTML = izgara(); return; }
-      if(d.kartarsiv){ const n = prompt(T('kd_arsivSor') + '\n' + (A.dil==='tr'?'Neden? (kısa yaz; ajan bundan öğrenir)':'Why? (short; the agent learns from it)')); if(!n || n.trim().length<3) return; await post('/api/v2/duzen/kart', {id:d.kartarsiv, islem:'arsiv', neden:n}); kartDuz.delete(d.kartarsiv); tost(T('kd_tamam')); return tazele(true); }
-      if(d.kartbirles){ const h = ((document.getElementById('kb-'+d.kartbirles)||{}).value||'').trim(); if(!h) return; await post('/api/v2/duzen/kart', {id:d.kartbirles, islem:'birlestir', hedef:h}); kartDuz.delete(d.kartbirles); tost(T('kd_tamam')); return tazele(true); }
+      if(d.kartarsiv){ const n = prompt(T('kd_arsivSor') + '\n' + (A.dil==='tr'?'Neden? (kısa yaz; ajan bundan öğrenir)':'Why? (short; the agent learns from it)')); if(!n || n.trim().length<3) return; await post('/api/v2/layout/card', {id:d.kartarsiv, islem:'arsiv', neden:n}); kartDuz.delete(d.kartarsiv); tost(T('kd_tamam')); return tazele(true); }
+      if(d.kartbirles){ const h = ((document.getElementById('kb-'+d.kartbirles)||{}).value||'').trim(); if(!h) return; await post('/api/v2/layout/card', {id:d.kartbirles, islem:'birlestir', hedef:h}); kartDuz.delete(d.kartbirles); tost(T('kd_tamam')); return tazele(true); }
       if(d.kartnot){ kartNot.has(d.kartnot) ? kartNot.delete(d.kartnot) : kartNot.add(d.kartnot); $('#depo-izgara').innerHTML = izgara(); const i = document.getElementById('kn-'+d.kartnot); if(i) i.focus(); return; }
       if(d.kartnotyaz){ const m = ((document.getElementById('kn-'+d.kartnotyaz)||{}).value||'').trim(); if(!m) return; await post('/api/kartnot', {id:d.kartnotyaz, metin:m}); tost(T('kaydedildi')); return tazele(true); }
       if(d.depodurum){
         const id = d.depodurum, v = d.deger, x = (V.depo||[]).find(z=>z.id===id)||{};
-        const alan = v==='uzat' ? {deneme_baslangic: bugunStr()} : v==='incelendi' ? {durum:'incelendi', not:(x.not||'') + ` | ${bugunStr()} sahibi: denemeyi bitirdi`} : {durum:v};  // sunucu deneme_baslangic + deneme_kim:'sahibi' yazar
+        const alan = v==='uzat' ? {deneme_baslangic: bugunStr()} : v==='incelendi' ? {durum:'incelendi', not:(x.not||'') + ` | ${bugunStr()} sahibi: denemeyi bitirdi`} : {durum:v};  // the server writes deneme_baslangic + deneme_kim:"sahibi"
         if(await kaydet('depo', id, alan)){ tost(T(v==='deneniyor'?'denemeBasladi':v==='uzat'?'sureUzadi':'denemeBitti')); return tazele(true); } return;
       }
       if(d.rtur){ raporTur = d.rtur; window.raporSecili = null; return ciz(); }
@@ -201,13 +283,18 @@ BOLUM.bilgi = {
   },
   async degisti(e){
     const k = e.target.closest('[data-tsec]'); if(k){ k.checked ? temizSec.add(k.dataset.tsec) : temizSec.delete(k.dataset.tsec); return; }
+    const kp = e.target.closest('[data-kproje]');
+    if(kp && kp.value){ try{ await post('/api/v2/source-catalog/add', {id:kp.dataset.kproje, proje:kp.value}); await catLoad(); tost(T('projeyeEklendi')); bodyRefresh(); }catch(_){ tost(T('hata')); } return; }
     const s = e.target.closest('[data-baglasec]'); if(!s || !s.value) return;
     try{ await post('/api/bagla', {proje:s.value, depo:s.dataset.baglasec}); tost(T('projeyeEklendi')); await tazele(true); }catch(_){ tost(T('hata')); }
   },
-  girdi(e){ if(e.target.id==='depo-ara'){ ara = e.target.value; $('#depo-izgara').innerHTML = izgara(); } },
+  girdi(e){ if(e.target.id==='depo-ara'){ ara = e.target.value; bodyRefresh(); } },
   async gonder(e){
+    if(MOVED_TAB.includes(altSecili('bilgi')) && BOLUM[altSecili('bilgi')].gonder) return BOLUM[altSecili('bilgi')].gonder(e);
     const kf = e.target.closest('[data-kartform]');
-    if(kf){ try{ await post('/api/v2/duzen/kart', {id:kf.dataset.kartform, islem:'duzenle', alanlar:Object.fromEntries(new FormData(kf).entries())}); kartDuz.delete(kf.dataset.kartform); tost(T('kd_tamam')); await tazele(true); }catch(err){ tost(err.message||T('hata')); } return; }
+    if(kf){ try{ await post('/api/v2/layout/card', {id:kf.dataset.kartform, islem:'duzenle', alanlar:Object.fromEntries(new FormData(kf).entries())}); kartDuz.delete(kf.dataset.kartform); tost(T('kd_tamam')); await tazele(true); }catch(err){ tost(err.message||T('hata')); } return; }
+    const ef = e.target.closest('[data-eskiform]');
+    if(ef) return oldImport(new FormData(ef).get('yol'));
     const f = e.target.closest('[data-ekleform]'); if(!f) return;
     try{ await post('/api/ekle', {liste:'depo', alanlar:Object.fromEntries(new FormData(f).entries())}); ekleAcik = false; tost(T('eklendi')); await tazele(true); }catch(_){ tost(T('hata')); }
   }

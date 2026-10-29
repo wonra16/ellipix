@@ -1,4 +1,4 @@
-/* Tur 22 fix 8: clean start and bringing earlier work back, item by item (hesap/temiz.py, /api/v2/hesap/baslangic).
+/* Tur 22 fix 8: clean start and bringing earlier work back, item by item (hesap/temiz.py, /api/v2/account/start).
    1. Asked once, when this install's work was copied from an earlier one: start clean / bring all / let me pick.
    2. Settings › Your data: start clean any time; every dated backup lists its projects to bring back one by one.
    Nothing moves before the person's yes, nothing is deleted (a dated backup in the data folder keeps it all). */
@@ -21,7 +21,7 @@ en:{ bs_bas:'Your earlier work is here', bs_p:n => `${n} projects came from an e
   bs_yedekler:'Backups', bs_yedekYok:'No clean-start backup yet.', bs_getirAc:'Bring back…', bs_hepsiGeri:'Bring all back', bs_projeYok:'No projects in this backup.', bs_burada:'already here' }
 });
 (() => {
-const YOL = '/api/v2/hesap/baslangic';
+const YOL = '/api/v2/account/start';
 const boyut = b => b >= 1048576 ? (b / 1048576).toFixed(1) + ' MB' : b >= 1024 ? Math.round(b / 1024) + ' KB' : b ? b + ' B' : '';
 // the checklist: title, last date, size; nothing is ticked until the person ticks
 const liste = (L, ad, burada = new Set()) => `<div class="liste" data-rota="${ad}">${L.map(p => `<label class="satir tek" style="display:flex;gap:10px;align-items:center">
@@ -58,6 +58,7 @@ async function soruTik(e){
 }
 async function bak(){
   try{ const r = await fetch(YOL); if(!r.ok) return; D = await r.json(); }catch(_){ return; }
+  for(let i = 0; V === null && i < 100; i++) await new Promise(r => setTimeout(r, 100));  // the desk's language is known once the first load is in
   if(D && D.sor && !document.getElementById('ilk')) soruCiz('');
 }
 setTimeout(bak, 0);

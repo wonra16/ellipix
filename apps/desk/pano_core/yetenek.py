@@ -42,6 +42,7 @@ def capabilities(site: str, live: bool, media: bool, sounds: bool) -> dict[str, 
     ):  # own install: agent requests go to the inbox, folders open (server TO_AGENT)
         off.pop("ajan_uyandirma", None)
         off.pop("klasor_ac", None)
+        off.pop("rutin", None)  # Radar > Routines run on the person's own desk (server w_routine, yerel/routines.py)
     if live:
         off["yazma"] = "salt_okunur"
     if not media:

@@ -120,7 +120,7 @@ export async function session(event = {}) {
   return ctx("SessionStart", lines.join("\n"));
 }
 
-// Tur 2a §e.4: "Ata › Claude Code" leaves <platform home>/kuyruk/bag_<agent>_*.json; the titles are the person's words
+// Tur 2a §e.4: "Assign › Claude Code" leaves <platform home>/kuyruk/bag_<agent>_*.json; the titles are the person's words
 export function assigned(agent) {
   const dir = join(platformHome(), "kuyruk");
   try {

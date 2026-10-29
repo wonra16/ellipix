@@ -1,5 +1,5 @@
-/* Ellipix Radar eklentisi · tek iş: içerik betiğinin gönderdiği TEK öğeyi kendi bilgisayarındaki Ellipix masasına iletir.
-   Kendi başına sayfa açmaz, sekme açmaz, zamanlı okuma yapmaz. Adres ve anahtar Seçenekler sayfasından gelir. */
+/* Ellipix Radar extension · one job: forwards the ONE item the content script sent to the Ellipix desk on your own computer.
+   It opens no page or tab by itself and does no timed reading. The address and key come from the Options page. */
 chrome.runtime.onMessage.addListener((msg, _sender, reply) => {
   if (!msg || msg.tur !== 'kaydet') return false;
   chrome.storage.local.get(['adres', 'anahtar'], async ({ adres, anahtar }) => {

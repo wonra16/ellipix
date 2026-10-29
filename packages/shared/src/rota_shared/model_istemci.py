@@ -27,6 +27,7 @@ ADRESLER = {
     "openai": "https://api.openai.com/v1",
     "anthropic": "https://api.anthropic.com/v1",  # its OpenAI-compatible door (Claude models, pictures too)
     "deepseek": "https://api.deepseek.com/v1",
+    "opencode_zen": "https://opencode.ai/inference/openai/v1",  # OpenCode's gateway: one key, many models
     "google": "https://generativelanguage.googleapis.com/v1beta/openai",
     "ollama": "http://127.0.0.1:11434/v1",
     "lmstudio": "http://127.0.0.1:1234/v1",

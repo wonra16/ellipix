@@ -1,9 +1,9 @@
-/* PANO 2.0 · PLAN MASASI (20 Eki, sahibi: "hayalimi prompta çeviren bir şey; önce plan, hayal, kurgu; sonra iş akışı").
-   İçerik › Plan masası sekmesi. Akış: hayal yaz (+link, görsel) → Planla → en çok 3 seçenekli soru → plan kartı
-   (hayal · master prompt · stil kartı · kurgu kartı · malzeme listesi: SEN ÜRET / AJAN) → Düzelt (not, sürüm tutulur) → İşi aç.
-   Sunucu (WS-2): /api/v2/plan/{hayal,cevap,duzelt,onayla} + /api/v2/kart (kartlar) + /api/v2/kart/gunluk (canlı günlük).
-   Hayal yazılınca 2 sn içinde modelsiz iskelet plan gelir (6 aşama, ₺ ve fiyat tarihi, en çok 3 soru); ajan bağlıysa planı o doldurur.
-   Alt ajan YALNIZ Planla / Cevapları gönder / Düzelt / Tekrar dene düğmeleriyle çalışır; not yazmak kimseyi uyandırmaz. Opus · Claude · wonra */
+/* DESK 2.0 · PLAN DESK (20 Oct, owner: "something that turns my dream into a prompt; first plan, dream, edit; then the workflow").
+   The Content › Plan desk tab. Flow: write the dream (+link, image) -> Plan -> at most 3 multiple-choice questions -> plan card
+   (dream · master prompt · style card · edit card · materials list: YOU MAKE / AGENT) -> Fix (note, versions kept) -> Open the work.
+   Server (WS-2): /api/v2/plan/{hayal,cevap,duzelt,onayla} + /api/v2/card (cards) + /api/v2/card/log (live log).
+   Within 2 s of writing the dream a model-free skeleton plan arrives (6 stages, money and price date, at most 3 questions); with an agent connected it fills the plan.
+   The sub-agent runs ONLY on the Plan / Send answers / Fix / Try again buttons; writing a note wakes nobody. Opus · Claude · wonra */
 (() => {
 const PL = {
  tr:{ sekme:'Plan masası',
@@ -16,7 +16,7 @@ const PL = {
    eskiSatir:(t,g)=>`Teslim: ${t} · geri alındı: ${g}`, eskiAc:'Aç', eskiIndir:'İndir', eskiKlasorde:y=>`Proje klasöründe: ${y}`, eskiDosyaYok:'Dosyası saklanamadı (değişmişti).',
    kd:{hazir:'Hazır', calisiyor:'Çalışıyor', takildi:'Takıldı', review_pending:'İncelemede', kabul_bekliyor:'Seni bekliyor', bitti:'Bitti', taslak:'Taslak', arsiv:'Arşivde', devredildi:'Devredildi'},
    eskidi:'Eskidi: kök kayıt bu karttan sonra değişti', eskidiSurum:n=>`kök sürüm ${n}`, guncelSay:'Hâlâ geçerli',
-   yapim:'Yapım dosyasını oluştur', yapimOldu:d=>`Yapım dosyası hazır (${d}). Yeni sekmede açıldı; proje klasöründe teslim/ altında.`, yapimDurum:{taslak:'taslak', eksik:'eksik var', tamam:'tamam'},
+   yapim:'Yapım dosyasını oluştur', yapimDurum:{taslak:'taslak', eksik:'eksik var', tamam:'tamam'},
    citaTopla:'Örnekleri Radar\'la topla', citaToplandi:n=>`${n} örnek eklendi.`, citaToplanamadi:'Radar ölçülü örnek bulamadı; elle ekleyebilirsin.',
    kok:'Kök kayıt', kokIpucu:'Sonraki bütün kartlar bunun üstüne kurulur. Değiştirirsen bağlı kartlar “eskidi” diye işaretlenir.', kokKaydet:'Kökü kaydet', kokOneri:'Kökten gelen öneriler', kokKabul:'Uygula', kokRed:'Reddet',
    kokKaydedildi:n=>n?`Kaydedildi: ${n} kart eskidi olarak işaretlendi.`:'Kaydedildi.', kokBirim:'Bölümler / sahneler', kokEskiyen:n=>`${n} kart eskidi`, kokBirimIpucu:'Ekle, çıkar, sırasını değiştir; kaydedince değişen bölüme bağlı kartlar eskidi olur. Eski sürümler saklanır.', kokBirimAd:n=>`${n}. bölümün adı`, kokYukari:'Yukarı taşı', kokAsagi:'Aşağı taşı', kokCikar:'Çıkar', kokYeniPh:'Yeni bölüm ya da sahne adı', kokEkle:'Ekle', kokDegisti:'Kaydedilmemiş değişiklik var.',
@@ -38,12 +38,13 @@ const PL = {
    yaptim:'✓ Ürettim', atla:'Atla', geriAl:'Geri al', klasor:'📂 Üretim klasörü', yapildi:'üretildi', atlandi:'atlandı',
    duzeltPh:'Ne değişsin? ör. "daha komik olsun, 30 sn, Tesla yerine kendi uçan arabamız"', duzelt:'Düzelt (yeni sürüm)', isac:'Onayla, işi aç', isacSor:'Plan onaylansın ve iş açılsın mı? Senin üretim adımların Projeler › Sende\'ye düşer; ana ajan kendi malzemelerini (önce 10 sn örnek) ve kurguyu yürütür.',
    arsivle:'Arşivle', tekrar:'Tekrar dene', surum:n=>`sürüm ${n}`, surumler:'Eski sürümler', ajan_bekliyor:'Ajan denetimi bekliyor', ajan_onay:'Ajan onayladı', ajan_duzeltildi:'Ajan düzeltti', ajan_yapilamadi:'Ajan denetimi kurulamadı',
-   notlar:'Notların', isAcildi:'İş açıldı: ana ajan yürütüyor. Senin üretim adımların Projeler › Sende\'de.', kaynak:'Kaynak', ilerleme:(a,b)=>`${a}/${b} malzeme üretildi`,
+   notlar:'Notların',
+   agentReject:'Reddet', agentStop:'Durdur', agentStopped:'Durduruldu.', kaynak:'Kaynak', ilerleme:(a,b)=>`${a}/${b} malzeme üretildi`,
    planlaBuIle:'📝 Bununla plan yap', planlaGitti:'Plan masasına gönderildi: İçerik › Plan masası.',
    iskelet:'İskelet plan', asama:'Aşama', kalem:'Kalem', kim:'Kim yapar', neKadar:'Ne kadar', bitti:'Şu olunca bitti', sen2:'sen', ajan2:'ajan', toplam:'Toplam tahmin',
    dusukGuven:'Bazı fiyatlar düşük güvenli (±%30)', onOlum:'Nerede bozulur, önlemi', kontrol:'Son kontrol', kontrolTamam:'tamam', kontrolEksik:n=>`${n} eksik`,
    kartlar:'İş kartları', kilitli:'kilitli: önce ilk kare onayı', gunluk:'Canlı çalışma günlüğü', gunlukYok:'Henüz hareket yok.', ajanPlanliyor:'Bağlı ajanın planı dolduruyor; sen soruları cevaplayabilirsin.',
-   hak:'Önce bak', bizUret:'biz üretelim (kendi anahtarınla)', stilKilit:'Stili ve karakteri kilitle', stilKilitli:'stil kilitli', 
+   hak:'Önce bak', bizUret:'biz üretelim (kendi anahtarınla)', stilKilit:'Stili ve karakteri kilitle', stilKilitli:'stil kilitli',
    onerilen:'Önerilen', iskeletGeldi:ms=>`İskelet plan ${ms} ms içinde hazır.`, onaylandi:n=>`Plan onaylandı: ${n} iş kartı açıldı.`,
    paket:'Uzmanlık paketi', yolHaritasi:'Yol haritası', planRaporu:'Plan raporu', secimin:'Seçimin',
    olcu:'İşe yaradı mı? Neye bakacaksın', olcuIpucu:'Bu yazılmadan plan onaylanmaz. Örnek: “48 saatte 1.000 izlenme, 7 günde 20 kayıt”.',
@@ -58,7 +59,19 @@ const PL = {
    hazirSoru:'Önce hazır varlıkla çözülebilir mi?', hazirBulundu:(a,l)=>`Hazır bulundu, 0 ₺: ${a} · lisans ${l}`, atif:'Atıf', taslak:'Taslak', bitis:'Bitiş', fiyatYok:'tahmin, güven düşük',
    taslakOnce:'Önce taslak: ücretli bitiş yolu, taslağı beğenene kadar kapalı.', taslakBegendim:'Taslağı beğendim, bitişe geç', denemeSayisi:'Doğrudan bitişle kaç deneme yapardın?',
    para:t=>`${t} ₺`, korundu:t=>`${t} ₺ korundu`, korunanYok:'Korunan tutar hesaplanamadı: yollardan birinin fiyatı tabloda yok (tahmin, güven düşük).',
-   varsayim:(n,b,d,t,y)=>`Varsayım: ${n} deneme. Doğrudan bitişle: ${n} × ${b} ₺ = ${d} ₺. Taslak yoluyla: ${n} × ${t} ₺ taslak + 1 bitiş ${b} ₺ = ${y} ₺.` },
+   varsayim:(n,b,d,t,y)=>`Varsayım: ${n} deneme. Doğrudan bitişle: ${n} × ${b} ₺ = ${d} ₺. Taslak yoluyla: ${n} × ${t} ₺ taslak + 1 bitiş ${b} ₺ = ${y} ₺.`,
+   yapimOldu:(d,e)=>`Yapım dosyası hazır (${d}); proje klasöründe teslim/ altında.${e?` Önceki sürüm silinmedi: ${e} altında saklandı.`:''}`,
+   productionOpen:'Dosyayı aç',
+   productionFolder:'Klasörde göster',
+   isAcildi:'İş açıldı. Ajanın kartlarını "Ajana başlat" ile sırayla çalıştır; senin adımların Projeler › Sende\'de.',
+   agentHead:n=>`Ajana başlat (${n} kart)`,
+   agentQueue:(i,n,b)=>`Ajan çalışıyor: ${i}/${n} · ${b}`,
+   agentDone:n=>`Ajan ${n} kartı bitirdi; sonuçlar kartlarda, kabulünü bekliyor.`,
+   agentApprove:'Senin onayını bekliyor',
+   agentPermit:'İzin ver',
+   agentDesk:'Ajan masasını aç',
+   barNeeded:(g,n)=>`Önce çıta paftasına gerçek örnek ekle: ${g}/${n}. Plan bu sayı dolmadan onaylanmaz.`,
+ },
  en:{ sekme:'Plan desk',
    kodAdim:'Code step: the desk runs this itself, no agent needed.', kodCalistir:'Run', kodTekrar:'Run again', kodHepsi:'Run the code steps', kodKabul:'Accept',
    kodBitti:(g,n)=>`${n} code steps ran, ${g} passed.`, k_gecti:'passed', k_kaldi:'problems found', k_girdi:'waiting for input', k_olmadi:'failed', kodDosyalar:'Files',
@@ -69,7 +82,7 @@ const PL = {
    eskiSatir:(t,g)=>`Delivered ${t} · taken back ${g}`, eskiAc:'Open', eskiIndir:'Download', eskiKlasorde:y=>`In the project folder: ${y}`, eskiDosyaYok:'Its file could not be kept (it had changed).',
    kd:{hazir:'Ready', calisiyor:'Working', takildi:'Stuck', review_pending:'In review', kabul_bekliyor:'Waiting for you', bitti:'Done', taslak:'Draft', arsiv:'Archived', devredildi:'Handed over'},
    eskidi:'Out of date: the root record changed after this card', eskidiSurum:n=>`root version ${n}`, guncelSay:'Still holds',
-   yapim:'Build the production file', yapimOldu:d=>`Production file ready (${d}). Opened in a new tab; in the project folder under teslim/.`, yapimDurum:{taslak:'draft', eksik:'missing parts', tamam:'complete'},
+   yapim:'Build the production file', yapimOldu:(d,e)=>`Production file ready (${d}); in the project folder under teslim/.${e?` The previous version was not deleted: it is kept under ${e}.`:''}`, productionOpen:'Open the file', productionFolder:'Show in folder', yapimDurum:{taslak:'draft', eksik:'missing parts', tamam:'complete'},
    citaTopla:'Collect examples with Radar', citaToplandi:n=>`${n} examples added.`, citaToplanamadi:'Radar found no measured examples; you can add them by hand.',
    kok:'Root record', kokIpucu:'Every later card is built on this. Change it and the cards built on it are marked “out of date”.', kokKaydet:'Save the root', kokOneri:'Suggestions from the root', kokKabul:'Apply', kokRed:'Decline',
    kokKaydedildi:n=>n?`Saved: ${n} cards marked out of date.`:'Saved.', kokBirim:'Sections / scenes', kokEskiyen:n=>`${n} cards out of date`, kokBirimIpucu:'Add, remove, reorder; on save the cards bound to a changed section are marked out of date. Earlier versions are kept.', kokBirimAd:n=>`Name of section ${n}`, kokYukari:'Move up', kokAsagi:'Move down', kokCikar:'Remove', kokYeniPh:'New section or scene name', kokEkle:'Add', kokDegisti:'There are unsaved changes.',
@@ -91,12 +104,14 @@ const PL = {
    yaptim:'✓ Made it', atla:'Skip', geriAl:'Undo', klasor:'📂 Output folder', yapildi:'made', atlandi:'skipped',
    duzeltPh:'What should change?', duzelt:'Revise (new version)', isac:'Approve, open job', isacSor:'Approve the plan and open the job?',
    arsivle:'Archive', tekrar:'Try again', surum:n=>`version ${n}`, surumler:'Older versions', ajan_bekliyor:'Awaiting agent check', ajan_onay:'Agent approved', ajan_duzeltildi:'Agent fixed it', ajan_yapilamadi:'Agent check not queued',
-   notlar:'Your notes', isAcildi:'Job opened.', kaynak:'Source', ilerleme:(a,b)=>`${a}/${b} materials made`,
+   notlar:'Your notes', isAcildi:'Job opened. Run the agent\'s cards in order with "Start the agent"; your own steps are in Projects › Yours.',
+   agentHead:n=>`Start the agent (${n} cards)`, agentQueue:(i,n,b)=>`Agent working: ${i}/${n} · ${b}`, agentDone:n=>`The agent finished ${n} cards; the results are on the cards, waiting for your acceptance.`,
+   agentApprove:'Waiting for your approval', agentPermit:'Allow', agentReject:'Deny', agentStop:'Stop', agentStopped:'Stopped.', agentDesk:'Open the agent desk', kaynak:'Source', ilerleme:(a,b)=>`${a}/${b} materials made`,
    planlaBuIle:'📝 Plan with this', planlaGitti:'Sent to the plan desk.',
    iskelet:'Skeleton plan', asama:'Stage', kalem:'Item', kim:'Who', neKadar:'How much', bitti:'Done when', sen2:'you', ajan2:'agent', toplam:'Total estimate',
    dusukGuven:'Some prices are low confidence (±30%)', onOlum:'Where it breaks, and the precaution', kontrol:'Final check', kontrolTamam:'ok', kontrolEksik:n=>`${n} missing`,
    kartlar:'Work cards', kilitli:'locked: approve the first frame first', gunluk:'Live work log', gunlukYok:'Nothing yet.', ajanPlanliyor:'Your connected agent is filling the plan; you can answer the questions.',
-   hak:'Check first', bizUret:'we make it (with your own key)', stilKilit:'Lock style and character', stilKilitli:'style locked', 
+   hak:'Check first', bizUret:'we make it (with your own key)', stilKilit:'Lock style and character', stilKilitli:'style locked',
    onerilen:'Recommended', iskeletGeldi:ms=>`Skeleton plan ready in ${ms} ms.`, onaylandi:n=>`Plan approved: ${n} work cards opened.`,
    paket:'Expertise pack', yolHaritasi:'Road map', planRaporu:'Plan report', secimin:'Your choice',
    hazirSoru:'Can a ready asset do it first?', hazirBulundu:(a,l)=>`Ready asset found, 0 ₺: ${a} · licence ${l}`, atif:'Credit', taslak:'Draft', bitis:'Finish', fiyatYok:'estimate, low confidence',
@@ -104,7 +119,7 @@ const PL = {
    para:t=>`${t} ₺`, korundu:t=>`${t} ₺ saved`, korunanYok:'Could not work out the saving: one route has no price in the table (estimate, low confidence).',
    varsayim:(n,b,d,t,y)=>`Assumption: ${n} tries. Straight on the finish route: ${n} × ${b} ₺ = ${d} ₺. With drafts: ${n} × ${t} ₺ draft + 1 finish ${b} ₺ = ${y} ₺.`,
    olcu:'Did it work? What will you look at', olcuIpucu:'The plan cannot be approved without this. Example: “1,000 views in 48 hours, 20 saves in 7 days”.',
-   olcuZaman:z=>`Measured after: ${z}`, olcuGerek:'Write the “did it work?” measure first; a plan without one cannot be approved.',
+   olcuZaman:z=>`Measured after: ${z}`, olcuGerek:'Write the “did it work?” measure first; a plan without one cannot be approved.', barNeeded:(g,n)=>`Add real examples to the quality bar board first: ${g}/${n}. The plan cannot be approved until the count is met.`,
    bittiDug:'Done', hedef:'Target', gercek:'Result', bittiMi:'Worked?', iseYaradi:'Did it work?', neZaman:'When', tuttu:'Worked', tutmadi:'Did not work', neOldu:'What happened?', neOlduPh:'One line, e.g. 1,240 views, 23 volunteers',
    adres:'Address to read', adresPh:'X post link (code reads the number)', hedefSayi:'Target number', bagla:'Connect', simdiBak:'Look now', sonOkuma:'last reading', okundu:n=>`Read: ${n}`, sonucKayit:'Result saved.', neOlduGerek:'First write what happened, in one line.',
    olcumKartlari:'Measure cards', projedeAc:'Open in project', sa:n=>`${n} h`, gun:n=>`${n} days`, secenekler:n=>`Options for question ${n}`, sonTarih:'due',
@@ -123,18 +138,21 @@ const yolu = (pid, ad) => `plan-masasi/${pid}/uretim/${ad||''}`;
 const oneri = s => (s.secenekler||[])[s.onerilen||0] || '';
 const zamanAd = z => /sa$/.test(z) ? P('sa', z.slice(0,-2)) : P('gun', String(z).replace(/g$/,''));
 const olcuTaslak = {}, sureTaslak = {};
+const productionReady = new Set();  // plans whose production file was built in this session: "open" and "show" buttons
 let plBas = 'net';  // d11: where the person starts (fikir_yok | belirsiz | net | mevcut)
 const BASLAR = ['fikir_yok','belirsiz','net','mevcut'];
 const SURE_RE = /^[1-9][0-9]*(sa|g)$/;
 const sureler = s => String(s||'').split(/[\s,;]+/).map(x=>x.trim().toLowerCase()).filter(Boolean);
 
 function form(){
+  // a redraw (the desk's data arriving after the page opened) keeps what the person already typed (CI 40768593862)
+  const yazilan = id => esc((document.getElementById(id) || {}).value || '');
   return `<div class="panel" style="margin-bottom:18px"><div class="soluk" style="font-size:var(--t-4);margin-bottom:8px">${P('alt')}</div>
     <div class="b-kucuk" id="pl-bas-soru">${P('basSoru')}</div>
     <div class="dugmeler pl-bas" role="group" aria-labelledby="pl-bas-soru" style="margin:6px 0">${BASLAR.map(b=>`<button class="cip kucuk ${plBas===b?'an-c':''}" aria-pressed="${plBas===b}" aria-describedby="pl-bas-ipucu" data-plbas="${b}">${P('bas_'+b)}</button>`).join('')}</div>
     <div class="soluk" id="pl-bas-ipucu" style="font-size:var(--t-3);margin-bottom:8px">${P('basIpucu_'+plBas)}</div>
-    <textarea id="pl-hayal" rows="3" placeholder="${esc(P('hayalPh'))}" style="width:100%"></textarea>
-    <div class="mini-form" style="margin-top:8px;flex-wrap:wrap"><input id="pl-link" placeholder="${esc(P('link'))}">
+    <textarea id="pl-hayal" rows="3" placeholder="${esc(P('hayalPh'))}" style="width:100%">${yazilan('pl-hayal')}</textarea>
+    <div class="mini-form" style="margin-top:8px;flex-wrap:wrap"><input id="pl-link" placeholder="${esc(P('link'))}" value="${yazilan('pl-link')}">
       <label class="cip kucuk" style="cursor:pointer">🖼 ${P('gorsel')}<input type="file" accept="image/*" multiple id="pl-dosya" style="display:none"></label><span class="etiket">${plEk.length?plEk.length+' 🖼':''}</span>
       <button class="dug kucuk" data-plyeni="1">${P('planla')}</button></div></div>`;
 }
@@ -178,13 +196,14 @@ function kartHtml(x, k, son){
 async function api(yol, govde){
   const r = await fetch(yol, govde ? {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(govde)} : {});
   const j = await r.json().catch(()=>({}));
-  if(!j.ok) throw new Error(((j.error||{}).message || T('hata')) + ((j.error||{}).fix_hint ? ' ' + j.error.fix_hint : ''));
+  const w = ((j.error||{}).data||{}).words;  // a message the desk gave in both languages is shown in the page's own
+  if(!j.ok) throw new Error(w && w[A.dil] ? w[A.dil] : ((j.error||{}).message || T('hata')) + ((j.error||{}).fix_hint ? ' ' + j.error.fix_hint : ''));
   return j.data;
 }
 const tl = t => t ? `${Math.round(t.tl).toLocaleString('tr-TR')} ₺${t.guven==='dusuk'&&t.tl?' <span class="soluk">±%30</span>':''}` : '';
 /* V3: under every item and card the three lines the plan engine wrote (who / how / how much) */
 const ucSatir = s => s ? `<div class="pl-uc" style="font-size:var(--t-3);margin-top:2px">${['kim','nasil','tl'].map(f=>`<div data-satir="${f}">${esc(s[f]||'')}</div>`).join('')}</div>` : '';
-/* U3: step zero (a ready asset, 0 ₺), draft and finish TL side by side, the draft gate and what it saved */
+/* U3: step zero (a ready asset, zero cost), draft and finish TL side by side, the draft gate and what it saved */
 const R = v => Math.round(Number(v)||0).toLocaleString(A.dil==='tr'?'tr-TR':'en-US');
 const yolTl = y => y && y.tl!=null ? P('para', R(y.tl)) : P('fiyatYok');
 const kiyasHtml = c => c && c.onizleme ? `<div class="dugmeler pl-kiyas" style="margin:4px 0 0;font-size:var(--t-3)"><span class="cip kucuk durgun an-c">${P('taslak')}: ${yolTl(c.onizleme)} · ${esc(c.onizleme.ad)}</span><span class="cip kucuk durgun">${P('bitis')}: ${yolTl(c.bitis)} · ${esc(c.bitis.ad)}</span></div>` : '';
@@ -287,9 +306,9 @@ const kartCache = {}, gunCache = {};
 const kokCache = {}, kokTaslak = {}, kokBirim = {};  // kokBirim: the unit list being edited, per plan
 async function kartYukle(pid){
   const x = (V.planlar||[]).find(y=>y.id===pid);
-  if(x && x.proje){ try{ kokCache[pid] = await api('/api/v2/kok?proje=' + encodeURIComponent(x.proje)); }catch(_){ kokCache[pid] = null; } }
-  try{ kartCache[pid] = (await api('/api/v2/kart?scope=project&limit=50&project_id=' + encodeURIComponent(pid))).items; }catch(_){ kartCache[pid] = []; }
-  try{ const g = await api('/api/v2/kart/gunluk'); const ids = new Set((kartCache[pid]||[]).map(k=>k.id)); gunCache[pid] = g.events.filter(e=>ids.has(String(e.ref).replace(/^crd_/,'wrk_')) || e.ref===pid).slice(-12).reverse(); }catch(_){ gunCache[pid] = []; }
+  if(x && x.proje){ try{ kokCache[pid] = await api('/api/v2/root?proje=' + encodeURIComponent(x.proje)); }catch(_){ kokCache[pid] = null; } }
+  try{ kartCache[pid] = (await api('/api/v2/card?scope=project&limit=50&project_id=' + encodeURIComponent(pid))).items; }catch(_){ kartCache[pid] = []; }
+  try{ const g = await api('/api/v2/card/log'); const ids = new Set((kartCache[pid]||[]).map(k=>k.id)); gunCache[pid] = g.events.filter(e=>ids.has(String(e.ref).replace(/^crd_/,'wrk_')) || e.ref===pid).slice(-12).reverse(); }catch(_){ gunCache[pid] = []; }
 }
 const olcTaslak = {};
 const sayiYaz = v => Number(v).toLocaleString(A.dil==='tr'?'tr-TR':'en-US');
@@ -317,7 +336,7 @@ function dosyaHtml(r){
   return `<div class="pl-dosyalar"><span class="etiket">${P('kodDosyalar')}</span>${L.map(d => {
     const ad = esc(String(d.yol).split('/').pop()), baslik = `${esc(d.yol)}${d.sha256 ? ' · sha256 ' + esc(String(d.sha256).slice(0, 12)) : ''}`;
     if(!r.klasor || !onizlenir(d.yol)) return `<span class="pl-dosya" title="${baslik}">📄 ${ad}</span>`;
-    const url = '/api/v2/dosya?k=projeler&p=' + encodeURIComponent(r.klasor + '/' + d.yol);
+    const url = '/api/v2/file?k=projeler&p=' + encodeURIComponent(r.klasor + '/' + d.yol);
     return `<details class="pl-dosya" data-kodonizle="${esc(url)}"><summary title="${baslik}">📄 ${ad}</summary><div class="pl-onizle">${onizCache[url] || ''}</div></details>`;
   }).join('')}</div>`;
 }
@@ -342,7 +361,7 @@ const KOD_UZUN = 4;  // more lines than this (missing inputs, files, a long reas
 /* audit T16-17 #5: a delivery taken back by a run again that did not pass, kept with its files as delivered */
 function eskiHtml(k){
   const L = k.old_deliveries || []; if(!L.length) return '';
-  const url = y => '/api/v2/dosya?k=projeler&p=' + encodeURIComponent(((k.code_run||{}).klasor||'') + '/' + y);
+  const url = y => '/api/v2/file?k=projeler&p=' + encodeURIComponent(((k.code_run||{}).klasor||'') + '/' + y);
   const neden = x => { const d = String(x||'').split(': ').pop(); return P('k_'+d) !== 'k_'+d ? P('k_'+d) : String(x||''); };
   const dosya = f => { const ad = esc(String(f.path).split('/').pop());
     if(!f.copy) return `<li><span class="pl-dosya">📄 ${ad}</span> <span class="soluk">${esc(P('eskiDosyaYok'))}</span></li>`;
@@ -407,17 +426,60 @@ function kokBirimleri(pid){
 function kartlarHtml(x){
   const L = kartCache[x.id];
   if(L === undefined){ kartYukle(x.id).then(()=>ciz()); return ''; }
+  // measure cards in the plan's own order (shortest window first); the card list's order ties on equal timestamps
   const G = gunCache[x.id]||[], olc = new Set(x.olcum_kartlari||[]);
   return `<div class="panel" style="margin-top:12px"><div class="etiket" style="margin-bottom:8px">${P('kartlar')} · ${L.length}</div>
     ${kodOzetHtml(x, L)}
     <div class="liste">${L.filter(k=>!olc.has(k.id)).map(k=>`<div class="satir tek" data-durum="${esc(k.status)}"${k.code_step?` data-kod="${esc(kodDurum(k))}"`:''}><div class="baslik">${esc(k.title)}</div>${k.lines?ucSatir(k.lines):`<div class="alt">${P('kim')}: ${P(k.owner==='sahip'?'sen2':'ajan2')}</div>`}<div class="alt pl-durum">${k.code_step?'':`<span class="pl-rozet" data-d="${esc(k.status)}">${esc((P('kd')||{})[k.status]||k.status)}</span>`}${k.due?`<span>${esc(k.due)}</span>`:''}</div>${k.who_line?`<div class="alt soluk">${esc(k.who_line)}</div>`:''}${kodHtml(k)}${hazirHtml(k.ready_assets)}${kiyasHtml(k.compare)}${taslakHtml(k)}${k.owner==='sahip'&&['hazir','calisiyor'].includes(k.status)?`<div class="dugmeler" style="margin:6px 0 0"><button class="dug yesil kucuk" data-plbitti="${esc(k.id)}">${P('bittiDug')}</button></div>`:''}</div>`).join('')}</div>
-    ${olc.size?`<section class="pl-olcum" aria-label="${esc(P('olcumKartlari'))}"><div class="etiket" style="margin:12px 0 6px">${P('olcumKartlari')}</div><div class="liste">${L.filter(k=>olc.has(k.id)).map(olcumKart).join('')}</div></section>${yayinHtml(x)}`:''}
-    <div class="dugmeler" style="margin:10px 0 0"><button class="cip kucuk" data-plyapim="${esc(x.id)}">${P('yapim')}</button>${x.proje?`<button class="cip kucuk" data-plproje="${esc(x.proje)}">${P('projedeAc')}</button>`:''}</div>
+    ${olc.size?`<section class="pl-olcum" aria-label="${esc(P('olcumKartlari'))}"><div class="etiket" style="margin:12px 0 6px">${P('olcumKartlari')}</div><div class="liste">${[...olc].map(id=>L.find(k=>k.id===id)).filter(Boolean).map(olcumKart).join('')}</div></section>${yayinHtml(x)}`:''}
+    ${agentHtml(x, L.filter(k=>!olc.has(k.id)))}
+    <div class="dugmeler" style="margin:10px 0 0"><button class="cip kucuk" data-plyapim="${esc(x.id)}">${P('yapim')}</button>${productionReady.has(x.id)?`<button class="cip kucuk" data-plyapimac="dosya" data-id="${esc(x.id)}">${P('productionOpen')}</button><button class="cip kucuk" data-plyapimac="klasor" data-id="${esc(x.id)}">${P('productionFolder')}</button>`:''}${x.proje?`<button class="cip kucuk" data-plproje="${esc(x.proje)}">${P('projedeAc')}</button>`:''}</div>
     ${kokHtml(x)}
     <div class="etiket" style="margin:12px 0 6px">${P('gunluk')}</div>
     ${G.length?G.map(e=>`<div style="font-size:var(--t-3);font-family:var(--mono)">${esc(String(e.tarih).slice(11,19))} · ${esc(e.kim&&e.kim.kind==='agent'?P('ajan2'):P('sen2'))} · ${esc(e.tur)} · ${esc(e.ozet)}</div>`).join(''):`<div class="soluk" style="font-size:var(--t-3)">${P('gunlukYok')}</div>`}</div>`;
 }
 let gunZ = null;
+/* 28 Oct: "Start the agent" runs the plan's agent cards one by one through the agent desk's engine
+   (/api/v2/executor/card, pano_core.dispatch): the person's own Claude Code / Codex / key, its permission gate and
+   approval cards. Progress and approvals show here under the plan; the desk keeps the full session. */
+const agentGo = {};  // plan id -> the agent run's queue, session, state and approvals
+const agentQueueOf = L => L.filter(k=>k.owner!=='sahip' && !k.code_step && k.status==='hazir');
+function agentHtml(x, L){
+  const s = agentGo[x.id], n = agentQueueOf(L).length;
+  if(!s) return n ? `<div class="dugmeler" style="margin:10px 0 0"><button class="dug yesil kucuk" data-plajan="${esc(x.id)}">${P('agentHead', n)}</button></div>` : '';
+  const k = s.sira[s.i], calisiyor = !s.bitti;
+  const onay = (s.onaylar||[]).map(c=>`<div class="satir tek"><div class="baslik">${P('agentApprove')}: ${esc(c.baslik||c.arac)}</div><div class="dugmeler" style="justify-content:flex-start;margin:6px 0 0"><button class="dug kucuk" data-plajanonay="onayla" data-id="${esc(c.id)}">${P('agentPermit')}</button><button class="dug kucuk ikinci" data-plajanonay="reddet" data-id="${esc(c.id)}">${P('agentReject')}</button></div></div>`).join('');
+  return `<div class="sol-cizgi an-c" data-plajankos="${esc(x.id)}" style="margin-top:10px;font-size:var(--t-4)" role="status">
+    ${calisiyor && k ? esc(P('agentQueue', s.i+1, s.sira.length, k.title)) : esc(s.mesaj||'')}
+    ${onay?`<div class="liste" style="margin-top:6px">${onay}</div>`:''}
+    <div class="dugmeler" style="margin:6px 0 0">${calisiyor?`<button class="dug kucuk ikinci" data-plajandur="${esc(x.id)}">${P('agentStop')}</button>`:''}<a class="cip kucuk" href="#baglantilar/masa">${P('agentDesk')}</a></div></div>`;
+}
+async function agentRun(pid){
+  const s = agentGo[pid] = {sira: agentQueueOf(kartCache[pid]||[]), i: 0, durum: '', onaylar: [], mesaj: '', bitti: false, dur: false};
+  ciz();
+  let yapilan = 0;
+  try{
+    for(; s.i < s.sira.length && !s.dur; s.i++){
+      const r = await api('/api/v2/executor/card', {work_id: s.sira[s.i].id});
+      s.oturum = r.oturum;
+      for(;;){  // a Claude Code turn ends "hazir" with its chat still open; the card is delivered at that point
+        await new Promise(z=>setTimeout(z, 1000));
+        const v = await api('/api/v2/executor/events?oturum=' + encodeURIComponent(s.oturum) + '&sonra=0');
+        const once = JSON.stringify(s.onaylar); s.onaylar = v.onaylar || []; s.durum = v.durum;
+        if(JSON.stringify(s.onaylar) !== once) ciz();
+        if(['bitti','durdu','hata','hazir'].includes(v.durum)){
+          if(v.durum === 'hazir') await api('/api/v2/executor/stop', {oturum: s.oturum}).catch(()=>{});
+          if((v.olaylar||[]).some(e=>e.tur==='teslim' && !['yarim','birakildi'].includes(e.durum))) yapilan++;
+          else if(v.durum === 'hata') throw new Error((v.sonuc||{}).metin || P('agentStopped'));
+          break;
+        }
+      }
+      s.onaylar = []; delete kartCache[pid]; await kartYukle(pid); ciz();
+    }
+    s.mesaj = s.dur ? P('agentStopped') : P('agentDone', yapilan);
+  }catch(err){ s.mesaj = err.message; }
+  s.bitti = true; delete kartCache[pid]; await kartYukle(pid); ciz();
+}
 /* the cards' live log: one round at a time (an interval let slow rounds pile up), and the panel is drawn again only
    when what it shows changed: a redraw for nothing replaced the buttons under the person's click (CI 40479104060) */
 function gunlukIzle(){ if(gunZ) return;
@@ -469,6 +531,7 @@ function planHtml(x){
 }
 // Tur 23: a plan is shown on the first screen (bolumler/yeni.js) and, for old links, under Content › Plan desk
 window.planEkrani = () => sekme === 'yeni' || (sekme === 'icerik' && altSecili('icerik') === 'plan');
+window.planQuestions = sorularHtml;  // the New job page asks the same questions on itself (owner 28 Oct)
 window.planKart = x => { if(/hazirlaniyor/.test(x.durum)) bekle(); if(x.durum === 'acildi') gunlukIzle(); return planHtml(x); };
 window.planMasasi = function(){
   const L = (V.planlar||[]).filter(x=>x.durum!=='arsiv').slice().reverse();
@@ -478,60 +541,68 @@ window.planMasasi = function(){
 };
 let bekZ = null;
 function bekle(){ if(bekZ) return; bekZ = setTimeout(async()=>{ bekZ = null; if(window.planEkrani()){ await tazele(true); } }, 8000); }
-/* Bir karttan (İçerik fikri, radar bulgusu, rapor) "Bununla plan yap": hayal kutusu kaynakla dolu açılır */
+/* From a card (Content idea, Radar find, report) "Plan with this": the dream box opens filled with the source */
 window.planDugme = (b) => `<button class="cip kucuk" data-plkaynak='${esc(JSON.stringify({baslik:String(b.baslik||'').slice(0,200), url:b.url||'', id:String(b.id||'').slice(0,60), ozet:String(b.ozet||'').slice(0,600)}))}'>${P('planlaBuIle')}</button>`;
 document.addEventListener('click', async e => {
-  const t = e.target.closest('[data-plozen],[data-plkapsam],[data-plbas],[data-plstil],[data-plyeni],[data-plsec],[data-plcevapgonder],[data-plis],[data-plmalz],[data-plkaynak],[data-medyaklasor2],[data-plproje],[data-olcbagla],[data-olcoku],[data-olccevap],[data-plbitti],[data-plcitaekle],[data-plyayin],[data-pltaslak],[data-plkod],[data-plkodhepsi],[data-plyapim],[data-plguncel],[data-plcitatopla],[data-plkokkaydet],[data-plkokkarar],[data-plkokbirim]'); if(!t) return;
+  const t = e.target.closest('[data-plozen],[data-plkapsam],[data-plbas],[data-plstil],[data-plyeni],[data-plsec],[data-plcevapgonder],[data-plis],[data-plmalz],[data-plkaynak],[data-medyaklasor2],[data-plproje],[data-olcbagla],[data-olcoku],[data-olccevap],[data-plbitti],[data-plcitaekle],[data-plyayin],[data-pltaslak],[data-plkod],[data-plkodhepsi],[data-plyapim],[data-plyapimac],[data-plguncel],[data-plcitatopla],[data-plkokkaydet],[data-plkokkarar],[data-plkokbirim],[data-plajan],[data-plajandur],[data-plajanonay]'); if(!t) return;
   e.stopPropagation(); e.preventDefault();
   try{
     const olcTazele = () => { Object.keys(kartCache).forEach(k=>delete kartCache[k]); return tazele(true); };
     if(t.dataset.plozen){ ozenSec[t.dataset.plid] = t.dataset.plozen; document.querySelectorAll(`[data-plozen][data-plid="${CSS.escape(t.dataset.plid)}"]`).forEach(b => b.setAttribute('aria-checked', String(b === t))); return; }
     if(t.dataset.pltaslak){ const id = t.dataset.pltaslak, n = Number((document.getElementById('pl-den-'+id)||{}).value||4);
-      const d = await api('/api/v2/plan/onizleme-onay', {work_id:id, deneme:n}); delete denemeTaslak[id]; tost(d.korunan.tl==null ? P('korunanYok') : P('korundu', R(d.korunan.tl))); return olcTazele(); }
-    if(t.dataset.plkod){ t.disabled = true; const r = await api('/api/v2/kod-adim/calistir', {work_id:t.dataset.plkod}); tost(P('k_'+r.durum) + ': ' + ((r.ozet||{})[A.dil]||(r.ozet||{}).tr||'')); return olcTazele(); }
-    if(t.dataset.plkodhepsi){ t.disabled = true; const r = await api('/api/v2/kod-adim/plan', {plan_id:t.dataset.plkodhepsi}); tost(P('kodBitti', r.sonuclar.filter(s=>s.durum==='gecti').length, r.sonuclar.length)); return olcTazele(); }
-    if(t.dataset.plguncel){ await api('/api/v2/kok/guncel', {work_id:t.dataset.plguncel}); tost(T('kaydedildi')); return olcTazele(); }
-    if(t.dataset.plyapim){ t.disabled = true; const r = await api('/api/v2/yapim/olustur', {plan_id:t.dataset.plyapim});
-      if(r.sayfa_html){ const u = URL.createObjectURL(new Blob([r.sayfa_html], {type:'text/html'})); window.open(u, '_blank', 'noopener'); setTimeout(()=>URL.revokeObjectURL(u), 60000); }
-      tost(P('yapimOldu', (P('yapimDurum')||{})[r.durum] || r.durum)); return olcTazele(); }
-    if(t.dataset.plcitatopla){ t.disabled = true; const r = await api('/api/v2/plan/cita-topla', {plan_id:t.dataset.plcitatopla}); tost(r.eklenen ? P('citaToplandi', r.eklenen) : P('citaToplanamadi')); return tazele(true); }
+      const d = await api('/api/v2/plan/preview-approval', {work_id:id, deneme:n}); delete denemeTaslak[id]; tost(d.korunan.tl==null ? P('korunanYok') : P('korundu', R(d.korunan.tl))); return olcTazele(); }
+    if(t.dataset.plkod){ t.disabled = true; const r = await api('/api/v2/code-step/run', {work_id:t.dataset.plkod}); tost(P('k_'+r.durum) + ': ' + ((r.ozet||{})[A.dil]||(r.ozet||{}).tr||'')); return olcTazele(); }
+    if(t.dataset.plkodhepsi){ t.disabled = true; const r = await api('/api/v2/code-step/plan', {plan_id:t.dataset.plkodhepsi}); tost(P('kodBitti', r.sonuclar.filter(s=>s.durum==='gecti').length, r.sonuclar.length)); return olcTazele(); }
+    if(t.dataset.plguncel){ await api('/api/v2/root/current', {work_id:t.dataset.plguncel}); tost(T('kaydedildi')); return olcTazele(); }
+    if(t.dataset.plajan){ t.disabled = true; agentRun(t.dataset.plajan); return; }
+    if(t.dataset.plajandur){ const s = agentGo[t.dataset.plajandur]; if(s){ s.dur = true; t.disabled = true; if(s.oturum) await api('/api/v2/executor/stop', {oturum: s.oturum}); } return; }
+    if(t.dataset.plajanonay){ t.disabled = true; await api('/api/v2/approval', t.dataset.plajanonay === 'onayla' ? {id: t.dataset.id, karar: 'onayla'} : {id: t.dataset.id, karar: 'reddet', not: P('agentReject')}); return; }
+    if(t.dataset.plyapim){ t.disabled = true; const id = t.dataset.plyapim, r = await api('/api/v2/production-desk/create', {plan_id:id});
+      productionReady.add(id);
+      // 28 Oct: the desktop window opens no new tab (a blob page never showed): the system opens the saved file there
+      if(window.ELLIPIX_MASAUSTU) api('/api/v2/production-desk/open', {plan_id:id, ne:'dosya'}).catch(()=>{});
+      else if(r.sayfa_html){ const u = URL.createObjectURL(new Blob([r.sayfa_html], {type:'text/html'})); window.open(u, '_blank', 'noopener'); setTimeout(()=>URL.revokeObjectURL(u), 60000); }
+      tost(P('yapimOldu', (P('yapimDurum')||{})[r.durum] || r.durum, r.eski)); return olcTazele(); }
+    if(t.dataset.plyapimac){ await api('/api/v2/production-desk/open', {plan_id:t.dataset.id, ne:t.dataset.plyapimac}); return; }
+    if(t.dataset.plcitatopla){ t.disabled = true; const r = await api('/api/v2/plan/bar-collect', {plan_id:t.dataset.plcitatopla}); tost(r.eklenen ? P('citaToplandi', r.eklenen) : P('citaToplanamadi')); return tazele(true); }
     if(t.dataset.plkokkaydet){ const id = t.dataset.plkokkaydet, x = (V.planlar||[]).find(y=>y.id===id) || {}, alanlar = {};
       document.querySelectorAll(`[data-plkokalan][data-id="${CSS.escape(id)}"]`).forEach(i=>{ alanlar[i.dataset.plkokalan] = i.value; });
-      const r = await api('/api/v2/kok/kaydet', {proje:x.proje, alanlar, ...(kokBirim[id]?{birimler:kokBirim[id]}:{})}); Object.keys(kokTaslak).forEach(k=>{ if(k.startsWith(id+'|')) delete kokTaslak[k]; }); delete kokBirim[id]; tost(P('kokKaydedildi', (r.eskiyen||[]).length)); return olcTazele(); }
+      const r = await api('/api/v2/root/save', {proje:x.proje, alanlar, ...(kokBirim[id]?{birimler:kokBirim[id]}:{})}); Object.keys(kokTaslak).forEach(k=>{ if(k.startsWith(id+'|')) delete kokTaslak[k]; }); delete kokBirim[id]; tost(P('kokKaydedildi', (r.eskiyen||[]).length)); return olcTazele(); }
     if(t.dataset.plkokbirim){ const id = t.dataset.id, L = (kokBirim[id] = kokBirimleri(id).map(b=>({...b}))), i = Number(t.dataset.i), ne = t.dataset.plkokbirim;
       if(ne==='ekle'){ const g = document.getElementById('pl-kokyeni-'+id), ad = ((g||{}).value||'').trim(); if(!ad){ if(g) g.focus(); return; } L.push({ad}); }
       else if(ne==='cikar') L.splice(i, 1);
       else { const j = ne==='yukari' ? i-1 : i+1; if(j<0 || j>=L.length) return; [L[i], L[j]] = [L[j], L[i]]; }
       await ciz(); const odak = ne==='ekle' ? document.getElementById('pl-kokyeni-'+id) : document.querySelector(`[data-plkokbirimad="${ne==='yukari'?i-1:ne==='asagi'?i+1:Math.min(i, L.length-1)}"][data-id="${CSS.escape(id)}"]`); if(odak) odak.focus(); return; }
     if(t.dataset.plkokkarar){ const x = (V.planlar||[]).find(y=>y.id===t.dataset.id) || {};
-      await api('/api/v2/kok/karar', {proje:x.proje, oneri_id:t.dataset.plkokkarar, kabul:t.dataset.kabul==='1'}); tost(T('kaydedildi')); return olcTazele(); }
-    if(t.dataset.plbitti){ await api('/api/v2/kart/kabul', {work_id:t.dataset.plbitti, karar:'kabul'}); tost(T('kaydedildi')); return olcTazele(); }
+      await api('/api/v2/root/decision', {proje:x.proje, oneri_id:t.dataset.plkokkarar, kabul:t.dataset.kabul==='1'}); tost(T('kaydedildi')); return olcTazele(); }
+    if(t.dataset.plbitti){ await api('/api/v2/card/accept', {work_id:t.dataset.plbitti, karar:'kabul'}); tost(T('kaydedildi')); return olcTazele(); }
     if(t.dataset.olcbagla){ const id = t.dataset.olcbagla, adres = ((document.querySelector(`[data-olcadres="${CSS.escape(id)}"]`)||{}).value||'').trim(), h = (document.querySelector(`[data-olchedef="${CSS.escape(id)}"]`)||{}).value;
-      await api('/api/v2/plan/olcum', {work_id:id, adres, ...(h!==''&&h!=null?{hedef_sayi:Number(h)}:{})}); delete olcTaslak['a'+id]; delete olcTaslak['h'+id]; tost(T('kaydedildi')); return olcTazele(); }
-    if(t.dataset.olcoku){ const d = await api('/api/v2/plan/olcum', {work_id:t.dataset.olcoku, oku:true}); tost(d.tuttu!==undefined ? P('sonucKayit') : P('okundu', sayiYaz(d.reading))); return olcTazele(); }
+      await api('/api/v2/plan/measure', {work_id:id, adres, ...(h!==''&&h!=null?{hedef_sayi:Number(h)}:{})}); delete olcTaslak['a'+id]; delete olcTaslak['h'+id]; tost(T('kaydedildi')); return olcTazele(); }
+    if(t.dataset.olcoku){ const d = await api('/api/v2/plan/measure', {work_id:t.dataset.olcoku, oku:true}); tost(d.tuttu!==undefined ? P('sonucKayit') : P('okundu', sayiYaz(d.reading))); return olcTazele(); }
     if(t.dataset.olccevap){ const id = t.dataset.olccevap, alan = document.getElementById('pl-olcg-'+id), gercek = ((alan||{}).value||'').trim();
       if(!gercek){ if(alan){ alan.setAttribute('aria-invalid','true'); alan.focus(); } return tost(P('neOlduGerek')); }
-      await api('/api/v2/plan/olcum', {work_id:id, gercek, tuttu:t.dataset.deger==='1'}); delete olcTaslak['g'+id]; tost(P('sonucKayit')); return olcTazele(); }
+      await api('/api/v2/plan/measure', {work_id:id, gercek, tuttu:t.dataset.deger==='1'}); delete olcTaslak['g'+id]; tost(P('sonucKayit')); return olcTazele(); }
     if(t.dataset.plproje){ window.projeOdak = t.dataset.plproje; return git('projeler', 'projeler'); }
     if(t.dataset.plcitaekle){ const id = t.dataset.plcitaekle, a = f => ((document.querySelector(`[data-plcita="${f}"][data-id="${CSS.escape(id)}"]`)||{}).value||'').trim();
       const sayi = a('sayi'); if(!a('link') || !a('kaynak') || !a('tarih') || sayi==='' || !a('olcu')) return tost(P('citaEksik'));
       const o = {link:a('link'), kaynak:a('kaynak'), tarih:a('tarih'), olculer:{[a('olcu')]: Number(sayi)}, araclar:a('araclar').split(',').map(s=>s.trim()).filter(Boolean)};
-      const d = await api('/api/v2/plan/cita', {plan_id:id, ornekler:[o]});
+      const d = await api('/api/v2/plan/bar', {plan_id:id, ornekler:[o]});
       const r = (d.reddedilen||[]).find(y=>y.link===o.link); if(!r) Object.keys(citaTaslak).forEach(k=>{ if(k.startsWith(id+'|')) delete citaTaslak[k]; }); if(r) tost(P('citaRed') + ': ' + (r.sorunlar||[]).join(' · ')); else tost(P('citaEklendi', d.gercek, d.en_az)); return tazele(true); }
     if(t.dataset.plyayin){ const id = t.dataset.plyayin, link = ((document.getElementById('pl-yayin-'+id)||{}).value||'').trim();
-      const d = await api('/api/v2/plan/yayin', {plan_id:id, link}); delete kartCache[id]; tost(P('yayinGitti', d.started.length)); return tazele(true); }
-    if(t.dataset.plstil){ await api('/api/v2/plan/stil-kilit', {plan_id:t.dataset.plstil}); tost(T('kaydedildi')); return tazele(true); }
+      const d = await api('/api/v2/plan/publish', {plan_id:id, link}); delete kartCache[id]; tost(P('yayinGitti', d.started.length)); return tazele(true); }
+    if(t.dataset.plstil){ await api('/api/v2/plan/style-lock', {plan_id:t.dataset.plstil}); tost(T('kaydedildi')); return tazele(true); }
     if(t.dataset.plkaynak){ const b = JSON.parse(t.dataset.plkaynak); window.plOn = b; git('icerik','plan'); setTimeout(()=>{ const h = document.getElementById('pl-hayal'), l = document.getElementById('pl-link'); if(h){ h.value = b.baslik + '\n'; h.focus(); } if(l && b.url) l.value = b.url; }, 60); return; }
-    if(t.dataset.medyaklasor2){ await post('/api/v2/klasor-ac', {k:'projeler', p:t.dataset.medyaklasor2}); return; }
+    if(t.dataset.medyaklasor2){ await post('/api/v2/folder-open', {k:'projeler', p:t.dataset.medyaklasor2}); return; }
     if(t.dataset.plkapsam){ const id = t.dataset.id, k = t.dataset.plkapsam, b = {plan_id:id};
       if(k==='liste'){ b.liste = ((document.getElementById('pl-teslim-'+id)||{}).value||'').split(/\r?\n/).map(s=>s.trim()).filter(Boolean); if(!b.liste.length) return tost(P('teslimBos')); } else b.karar = k;
-      await api('/api/v2/plan/kapsam', b); tost(T('kaydedildi')); return tazele(true); }
+      await api('/api/v2/plan/scope', b); tost(T('kaydedildi')); return tazele(true); }
     if(t.dataset.plbas){ plBas = t.dataset.plbas;  // no redraw: the dream box keeps what is typed
       document.querySelectorAll('[data-plbas]').forEach(b=>{ const on = b.dataset.plbas===plBas; b.setAttribute('aria-pressed', String(on)); b.classList.toggle('an-c', on); });
       const ip = document.getElementById('pl-bas-ipucu'); if(ip) ip.textContent = P('basIpucu_'+plBas); return; }
     if(t.dataset.plyeni){ const h = (document.getElementById('pl-hayal')||{}).value||''; if(h.trim().length < 8 && plBas!=='fikir_yok') return tost(P('hayalKisa'));
       const on = window.plOn || null;
-      const d = await api('/api/v2/plan/hayal', {hayal:h, baslangic:plBas, link:(document.getElementById('pl-link')||{}).value||'', kaynak:on?(on.id||'kart'):'yeni'});
+      const d = await api('/api/v2/plan/dream', {hayal:h, baslangic:plBas, link:(document.getElementById('pl-link')||{}).value||'', kaynak:on?(on.id||'kart'):'yeni'});
+      for(const id of ['pl-hayal', 'pl-link']){ const x = document.getElementById(id); if(x) x.value = ''; }  // planned: the form starts empty
       plEk.length = 0; window.plOn = null; tost(P('iskeletGeldi', d.ms)); return tazele(true); }
     if(t.dataset.plsec){ const [id, i] = t.dataset.plsec.split('|'); (cevap[id] ||= {})[i] = t.dataset.deger; return ciz(); }
     if(t.dataset.plcevapgonder){ const id = t.dataset.plcevapgonder; const c = {...(cevap[id]||{})};
@@ -539,17 +610,19 @@ document.addEventListener('click', async e => {
       const p = (V.planlar||[]).find(y=>y.id===id) || {sorular:[]}; const byId = {};
       p.sorular.forEach((q, n)=>{ if(!(n in c) && !q.cevap && oneri(q)) c[n] = oneri(q); });  // untouched = the recommended choice shown selected
       Object.entries(c).forEach(([n, v])=>{ const q = p.sorular[+n]; if(q) byId[q.id || n] = {secim:v}; });
-      await api('/api/v2/plan/cevap', {plan_id:id, cevaplar:byId}); delete cevap[id]; tost(T('kaydedildi')); return tazele(true); }
+      await api('/api/v2/plan/answer', {plan_id:id, cevaplar:byId}); delete cevap[id]; tost(T('kaydedildi')); return tazele(true); }
     if(t.dataset.plmalz){ const [id, mid] = t.dataset.plmalz.split('|'); await post('/api/v2/plan', {islem:'malzeme', id, mid, durum:t.dataset.deger}); tost(T('kaydedildi')); return tazele(true); }
     if(t.dataset.plis){ const id = t.dataset.id, isl = t.dataset.plis;
-      if(isl==='duzelt'){ const n = ((document.getElementById('pl-not-'+id)||{}).value||'').trim(); if(n.length < 3) return tost(P('duzeltPh')); await api('/api/v2/plan/duzelt', {plan_id:id, not:n}); tost(T('kaydedildi')); return tazele(true); }
+      if(isl==='duzelt'){ const n = ((document.getElementById('pl-not-'+id)||{}).value||'').trim(); if(n.length < 3) return tost(P('duzeltPh')); await api('/api/v2/plan/fix', {plan_id:id, not:n}); tost(T('kaydedildi')); return tazele(true); }
       if(isl==='isac'){ const alan = document.getElementById('pl-olcu-'+id), ne = ((alan||{}).value||'').trim();
         if(!ne){ if(alan){ alan.setAttribute('aria-invalid','true'); alan.focus(); } return tost(P('olcuGerek')); }
+        const p = (V.planlar||[]).find(y=>y.id===id) || {}, sk = ((p.surumler||[]).slice(-1)[0]||{}).kart||{}, o = sk.olcu||{};
+        // K6: the board's own words before the server's refusal (its message + API hint was too long, so the generic error showed)
+        const pf = (sk.cita||{}).pafta; if(pf && !pf.tamam){ const l = document.querySelector(`[data-plcita="link"][data-id="${CSS.escape(id)}"]`); if(l) l.focus(); return tost(P('barNeeded', pf.gercek||0, pf.en_az||0)); }
         if(!confirm(P('isacSor'))) return;
-        const p = (V.planlar||[]).find(y=>y.id===id) || {}, o = (((p.surumler||[]).slice(-1)[0]||{}).kart||{}).olcu||{};
         const sa = document.getElementById('pl-sure-'+id), z = sa ? sureler(sa.value) : (o.ne_zaman||['48sa','7g']);
         if(!z.length || !z.every(v=>SURE_RE.test(v))){ if(sa){ sa.setAttribute('aria-invalid','true'); sa.focus(); } return tost(P('olcuSureHata')); }
-        const d = await api('/api/v2/plan/onayla', {plan_id:id, biz_uretelim:[...(bizSec[id]||[])], olcu:{ne, ne_zaman:z, kaynak:o.kaynak||'beyan'}, ...(ozenSec[id] ? {ozen:ozenSec[id]} : {})}); delete olcuTaslak[id]; delete sureTaslak[id]; delete kartCache[id]; tost(P('onaylandi', d.cards.length)); return tazele(true); }
+        const d = await api('/api/v2/plan/approve', {plan_id:id, biz_uretelim:[...(bizSec[id]||[])], olcu:{ne, ne_zaman:z, kaynak:o.kaynak||'beyan'}, ...(ozenSec[id] ? {ozen:ozenSec[id]} : {})}); delete olcuTaslak[id]; delete sureTaslak[id]; delete kartCache[id]; tost(P('onaylandi', d.cards.length)); return tazele(true); }
       await post('/api/v2/plan', {islem:isl, id, not:((document.getElementById('pl-not-'+id)||{}).value||'').trim()}); tost(T('kaydedildi')); return tazele(true); }
   }catch(err){ tost(err.message && err.message.length < 200 ? err.message : T('hata')); }
 }, true);

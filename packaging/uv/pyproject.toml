@@ -6,7 +6,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "ellipix"
-version = "0.3.2"
+version = "0.3.6"
 description = "Ellipix desk on your own computer: projects, plans, agents and evidence, all local."
 readme = "README.md"
 requires-python = ">=3.11"

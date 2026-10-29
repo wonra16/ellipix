@@ -1,7 +1,7 @@
-/* Ellipix · TUVAL odasının sözlüğü (yazı turu, 24 Eki): odanın ekrandaki yazıları, TR ve EN.
-   Kod bir yazıyı TS("anahtar") ile okur (tuval.js; modüller ns.TS). Aynı çiftler, kodda hâlâ bir cümlenin içinde geçen
-   parçaları EN ekranda çevirmek için de kullanılır (tuval.js enCevir); kişinin ve projenin yazdığı hiç çevrilmez.
-   Yeni bir yazı önce buraya, iki dilde. index.html bunu tuval.js'ten önce yükler. */
+/* Ellipix · the CANVAS room's dictionary (wording round, 24 Oct): the room's on-screen words, TR and EN.
+   Code reads a word with TS("key") (tuval.js; modules ns.TS). The same pairs also translate, on the EN screen, parts that
+   still sit inside a sentence in the code (tuval.js enCevir); what the person and the project wrote is never translated.
+   A new word goes here first, in both languages. index.html loads this before tuval.js. */
 sozlukEkle({
 en:{
   neyiBekledigiBelliDegil:"What it waits for is unclear; link it to an earlier job.",
@@ -664,6 +664,9 @@ en:{
   anaAjan:"Main agent",
   yardimciAjan:"Helper agent",
   teslimSeninKararin:"Delivery · your decision",
+  deliveryWhatNext:"Read the agent's result; if it fits, Accept, if not, write in Fix what should change.",
+  openFolder:"Open folder", folderOpenFailed:"The folder could not be opened.",
+  outsideIncoming:x=>"Files left outside the incoming folder: "+x, copyArrived:x=>"copied in from "+x, extraNoteHead:"Notes added to the delivery",
   kontrolBas:"Check card (the desk watched and listened)",
   kontrolOlcu:(s,b,l)=>(s!=null?s+" s":"")+(b?" · "+b:"")+(l!=null?" · "+l+" LUFS":""),
   kontrolTemiz:"No problems found.",
@@ -703,6 +706,11 @@ en:{
   dzOtomatik:"The shot playing at this second",
   dzCekimAd:(id,no)=>"Shot "+(no!=null?no+" · ":"")+id,
   kontrolBekliyor:"Waiting for the check",
+  independentReview:"Independent review waiting: look yourself or connect a second agent",
+  selfChecked:"I looked myself: it passes",
+  selfCheckedNote:"the person reviewed it themselves",
+  reviewerSent:r=>`(sent to ${r} for review)`,
+  lookCheckTitle:"AI-look check",
   kontrolGerekce:"Why accept anyway? Your reason is recorded.",
   gerekceyleKabul:"Accept with this reason",
   gerekceKisa:"Write a one-sentence reason.",
@@ -1744,6 +1752,7 @@ tr:{
   anaAjan:"Ana ajan",
   yardimciAjan:"Yardımcı ajan",
   teslimSeninKararin:"Teslim · senin kararın",
+  extraNoteHead:"Teslime eklenen notlar",
   kontrolBas:"Kontrol kartı (masa izledi ve dinledi)",
   kontrolOlcu:(s,b,l)=>(s!=null?String(s).replace(".",",")+" sn":"")+(b?" · "+b:"")+(l!=null?" · "+String(l).replace(".",",")+" LUFS":""),
   kontrolTemiz:"Sorun bulunmadı.",

@@ -11,20 +11,20 @@
     "app/desk",
     "python"
    ],
-   "boyut": 92632674,
+   "boyut": 93583013,
    "kontroller": {
     "lisans": {
      "durum": "gecti",
-     "ayrinti": "Ellipix'in kendi kodu, tüm hakları saklı; Python: PSF lisansı"
+     "ayrinti": "Ellipix'in kendi kodu: PolyForm Noncommercial 1.0.0 (kaynak açık, ticari kullanım ayrı lisansla); Python: PSF lisansı"
     },
     "kaynak": {
      "durum": "gecti",
-     "ayrinti": "Ellipix deposu @ 6f41854; apps/desk depoyla birebir; python-3.14.8-embed-amd64.zip sha256 sabitlenenle aynı"
+     "ayrinti": "Ellipix deposu @ 4b7af296; apps/desk depoyla birebir; python-3.14.8-embed-amd64.zip sha256 sabitlenenle aynı"
     },
     "surum": {
      "durum": "gecti",
-     "ayrinti": "0.3.2 (python 3.14.8, node 24.21.0)",
-     "sha256": "59ecdc6755f3b572a4c33aada3ef4a44152d3e073518442456f90b477aff0c7e"
+     "ayrinti": "0.3.6 (python 3.14.8, node 24.21.0)",
+     "sha256": "46910a39620b2cc66f9f9e97fdd8511877deac90d11d0f13373ac8de95ab2196"
     },
     "guvenlik": {
      "durum": "uygulanmaz",
@@ -32,8 +32,8 @@
     },
     "test": {
      "durum": "gecti",
-     "ayrinti": "masa paketteki Python ile boş veri klasöründe açıldı, /v2 cevap verdi (1.2 sn)",
-     "tarih": "2026-10-27"
+     "ayrinti": "masa paketteki Python ile boş veri klasöründe açıldı, /v2 cevap verdi (0.6 sn)",
+     "tarih": "2026-10-29"
     }
    },
    "dogrulandi": true
@@ -50,20 +50,20 @@
     "packages/connect",
     "packages/deneyim"
    ],
-   "boyut": 94722299,
+   "boyut": 94760753,
    "kontroller": {
     "lisans": {
      "durum": "gecti",
-     "ayrinti": "Ellipix'in kendi kodu, tüm hakları saklı; Node: MIT; 29 Python paketi: Apache-2.0, Apache-2.0 OR BSD-3-Clause, BSD-3-Clause, MIT, MIT License, MIT-0, PSF-2.0, Python Software Foundation License"
+     "ayrinti": "Ellipix'in kendi kodu: PolyForm Noncommercial 1.0.0 (kaynak açık, ticari kullanım ayrı lisansla); Node: MIT; 29 Python paketi: Apache-2.0, Apache-2.0 OR BSD-3-Clause, BSD-3-Clause, MIT, MIT License, MIT-0, PSF-2.0, Python Software Foundation License"
     },
     "kaynak": {
      "durum": "gecti",
-     "ayrinti": "Ellipix deposu @ 6f41854; apps/mcp/src/rota_mcp depoyla birebir; packages/shared/src/rota_shared depoyla birebir; node-v24.21.0-win-x64.zip sha256 sabitlenenle aynı; packages/connect depoyla birebir; packages/deneyim depoyla birebir"
+     "ayrinti": "Ellipix deposu @ 4b7af296; apps/mcp/src/rota_mcp depoyla birebir; packages/shared/src/rota_shared depoyla birebir; node-v24.21.0-win-x64.zip sha256 sabitlenenle aynı; packages/connect depoyla birebir; packages/deneyim depoyla birebir"
     },
     "surum": {
      "durum": "gecti",
-     "ayrinti": "0.3.2 (python 3.14.8, node 24.21.0)",
-     "sha256": "d01f92f631aa60d40a8fbabb2ae9d4909e70b6ce14899dde9de7cca0623856ae"
+     "ayrinti": "0.3.6 (python 3.14.8, node 24.21.0)",
+     "sha256": "54f5cdba30ce5139c4b7ea7d9a8b1b6a5c0974f9d2315740764e92bcea36e874"
     },
     "guvenlik": {
      "durum": "gecti",
@@ -72,7 +72,7 @@
     "test": {
      "durum": "gecti",
      "ayrinti": "MCP sunucusu paketteki Python ile yüklendi; node v24.21.0; bağlanma komutu çalıştı",
-     "tarih": "2026-10-27"
+     "tarih": "2026-10-29"
     }
    },
    "dogrulandi": true,
@@ -91,10 +91,10 @@
   }
  ],
  "paket": {
-  "surum": "0.3.2",
+  "surum": "0.3.6",
   "python": "3.14.8",
   "node": "24.21.0",
-  "commit": "6f418540c5b9e5defbe7700d81a3afa93e6996cc",
-  "dogrulama_tarihi": "2026-10-27T19:15:57"
+  "commit": "4b7af2967ad06cc00d2a77f041087cc549cef017",
+  "dogrulama_tarihi": "2026-10-29T10:34:44"
  }
 }

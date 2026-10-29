@@ -44,15 +44,15 @@ tr:{ u_slogan:'Hayal et, gerisini birlikte yürütelim.', u_baslik:'Hayal et, ge
   b_calisma:'Çalışma alanı', n_calisma:'<b>İşin tuvalde.</b> Soldan bir proje seç; F tuşu tuvali tam ekran açar.', d_gelen:'Gelen kutusu', d_alan:'Çalışma alanı', d_gelenler:'Gelenler', d_bugunOzet:'Bugün özeti', d_daha:'Daha', d_yeni:'+ Yeni proje', d_tuval:'Tuval', d_ayrinti:'Ayrıntı', d_projeYok:'Henüz proje yok: hayalini yaz, ilk plan burada açılsın.', d_hayal:'Hayalini yaz', d_kutuphane:'Dosyalar', d_dahaProje:n=>`+${n} proje daha`, d_tumProjeler:'Bütün projeler', d_alanKisa:'Alan', e_ekle:'Ekle',
   isk_adlar:['Niyet','Sorular','Plan','Kartlar','Üretim','Kontrol','Teslim','Sonuç'], isk_bas:'Bu işin 8 adımı', isk_sen:'senin onayın',
   b_proje:'Proje', d_projelerim:'Projelerim', d_sonProjeler:'Son projeler', d_tumProjeler:n=>`Tüm projeler (${n})`, d_menu:'Menü', d_yeniIs:'Yeni iş',
-  ak_bagli:'bağlı', ak_hazir:a=>`${a} · hazır`, ak_yok:'Ajan bağlı değil', ak_bagla:'Bağla: planların ajansız da çalışır', ak_calisiyor:m=>`şu an: ${m}`, ak_sirada:n=>`${n} iş sırada`, ak_bakiliyor:'Ajanına bakılıyor…',  // Tur 3 path bar: Projelerim / <project>
+  ak_bagli:'bağlı', ak_hazir:a=>`${a} · hazır`, ak_yok:'Ajan bağlı değil', ak_bagla:'Bağla: planların ajansız da çalışır', ak_calisiyor:m=>`şu an: ${m}`, ak_sirada:n=>`${n} iş sırada`, ak_bakiliyor:'Ajanına bakılıyor…',  // Tur 3 path bar: My projects / <project>
   yan_ozet:'Özet',
   nasilCalisir:'Nasıl çalışır?', by_bugun:'Ajanların ya da projelerin senden bir karar veya onay beklediğinde burada sıraya girer; en acil olan en üstte durur.', by_projeler:'Her proje aşamalardan geçer: fikir, plan, iş, teslim. Bir proje aç, ilk adımı yaz; ajanın sıradakini önerir.', by_radar:'Radar seçtiğin kaynakları tarar, işine yarayabilecek yenilikleri önem sırasıyla buraya getirir.', by_bilgi:'Okuduğun, kaydettiğin ya da ajanının bulduğu kaynaklar burada toplanır ve projelerinde yeniden kullanılır.', by_icerik:'Radar’dan ya da projelerinden çıkan paylaşım fikirleri burada taslağa döner; sen onaylamadan hiçbir şey paylaşılmaz.', by_kurallar:'Yaptığın her düzeltme bir kurala dönüşebilir; ajanın sonraki işte bu kurallara uyar.', by_ses:'Bağladığın klasördeki ses dosyaları burada listelenir ve projelerde kullanılabilir.', by_belgeler:'Bağladığın klasördeki dosyalar burada okunur; dosyaların bilgisayarında kalır.', by_arsiv:'Biten ya da durdurulan işler silinmez, buraya taşınır; istediğin zaman yeniden açabilirsin.', by_kontrol:'Ajanından istediklerin ve düzenli çalışan rutinler burada görünür; her birini açıp kapatabilirsin.', by_kurulum:'Kurulum ajanını, klasörünü ve uygulamalarını bir kez bağlar; sonra her şey kendiliğinden çalışır.', by_yonetim:'Bulut hesabındaki üyeler, cihazlar ve sistem sağlığı burada görünür.',
   t_asistan:'✦ Asistan', t_paylas:'Paylaş', t_paylasildi:'Bağlantı kopyalandı.', t_bekliyor:n=>`${n} değişiklik seni bekliyor`, t_isle:'Şimdi işle', t_yaz:n=>`${ek(n,'e')} yaz`, t_bildir:'Bildir', t_butce:(a,b)=>`${a} / ${b}`, a_geri:'Geri bildirim', t_tuvaleEklendi:p=>`${p} tuvaline eklendi.`, t_tuvalYok:'Önce bir proje aç.', t_odak:'Tam ekran (F)', t_odakYazi:'Tam ekran', t_odakCik:'Tam ekrandan çık · Esc', t_odakIpucu:'<kbd>F</kbd> ile tam ekran, <kbd>Esc</kbd> ile çık', t_ipucuKapat:'İpucunu kapat',
   m_kanitli:'Sonucu ekli ✓', m_bekliyor:'Teslim edildi · sonucu bekleniyor', g_kaydedildi:'Kaydedildi.', g_geriAl:'Geri al', g_alindi:'Geri alındı; değişiklik defterinde ikisi de duruyor.', g_olmadi:'Geri alınamadı; başka hiçbir şey değişmedi.' }
 });
 /* One formatter for step and question text on every surface: the data keeps its "KARAR:" / "SEN:" marker (rules use it),
-   the screen never shows it (Usta, 22 Eki). */
-/* Tur 23: ONE step vocabulary (BILGI-MIMARISI.md): Niyet · Sorular · Plan · Kartlar · Üretim · Kontrol · Teslim · Sonuç.
+   the screen never shows it (22 Oct). */
+/* Tur 23: ONE step vocabulary (BILGI-MIMARISI.md): Intent · Questions · Plan · Cards · Production · Check · Delivery · Result.
    The project's stored stage (1..10, older data) and its cards place it on these eight; the canvas header and the
    project page draw the same strip. Steps 1, 3, 7 and 8 wait for the person (an ink dot), the rest are the agent's. */
 const ISK_ESKI = [0, 1, 2, 2, 3, 4, 5, 6, 7, 7];
@@ -61,7 +61,12 @@ function iskelet8(p, oz){
   p = p || {}; const ad = (oz && oz.toplam != null) ? null : (p.adimlar || []);
   const toplam = oz && oz.toplam != null ? oz.toplam : ad.length, bitti = oz && oz.bitti != null ? oz.bitti : ad.filter(a => a.yapildi).length;
   let i = ISK_ESKI[Math.min(10, Math.max(1, +p.asama || 1)) - 1];
-  if(toplam && i < 3) i = 3; if(bitti && i < 4) i = 4; if(toplam && bitti >= toplam && i < 5) i = 5;
+  const K = (oz && oz.kartlar || []).filter(k => !k.olcum && k.sutun !== 5);  // "did it work?" cards wait for time
+  if(K.length){  // a plan's cards are the truth (owner 28 Oct: "05 Production" while 4/6 done and delivered)
+    const acik = K.filter(k => k.durum !== 'bitti'), bekler = k => ['kabul_bekliyor', 'review_pending', 'bekliyor'].includes(k.durum);
+    i = !acik.length ? 6 : acik.every(k => k.sutun === 4) ? (acik.every(bekler) ? 6 : 5) : acik.length < K.length ? 4 : 3;
+  }
+  else{ if(toplam && i < 3) i = 3; if(bitti && i < 4) i = 4; if(toplam && bitti >= toplam && i < 5) i = 5; }
   if(p.durum === 'sonuc_bekleniyor') i = Math.max(i, 7);
   if(['tuttu', 'tutmadi'].includes(p.durum)) i = 8;
   return i;
@@ -71,19 +76,19 @@ window.iskeletSerit = (p, oz) => { const n = iskelet8(p, oz);
   return `<ol class="asama-cizgi iskelet-serit" aria-label="${esc(T('isk_bas'))}">${T('isk_adlar').map((a, i) => `<li data-d="${i < n ? 'bitti' : i === n ? 'simdi' : 'sirada'}"${i === n ? ' aria-current="step"' : ''}><i class="isk-no" aria-hidden="true">${i < n ? '✓' : String(i + 1).padStart(2, '0')}</i><span>${esc(a)}</span>${ISK_SEN.has(i) ? `<em class="nokta-i" title="${esc(T('isk_sen'))}" aria-label="${esc(T('isk_sen'))}"></em>` : ''}</li>`).join('')}</ol>`; };
 /* Proof seal on a finished step (TASARIM-GOZU 3.1): proven in green, delivered without proof in yellow. */
 function kanitMuhru(a){ return !a || !a.yapildi ? '' : `<span class="cip kucuk durgun muhur ${a.kanit ? 'an-c' : 'sari-c'}">${T(a.kanit ? 'm_kanitli' : 'm_bekliyor')}</span>`; }
-/* Z-25 money in the Turkish way: ₺1.234,56 (EN pages: ₺1,234.56); one formatter everywhere */
+/* Z-25 money in the Turkish way: 1.234,56 with the lira sign (EN pages: 1,234.56); one formatter everywhere */
 function paraTL(x, kurus){ const n = Number(x); if(!isFinite(n)) return '';
   return new Intl.NumberFormat(typeof A !== 'undefined' && A.dil === 'en' ? 'en-GB' : 'tr-TR', {style:'currency', currency:'TRY', currencyDisplay:'narrowSymbol', minimumFractionDigits: kurus === false || Number.isInteger(n) ? 0 : 2, maximumFractionDigits: kurus === false ? 0 : 2}).format(n); }
-/* hata avı O11: the label goes (the card says it is a decision), the sentence still starts with a capital */
+/* bug hunt O11: the label goes (the card says it is a decision), the sentence still starts with a capital */
 function soruMetni(m){ const s = String(m || ''), k = s.replace(/^\s*(KARAR|SORU|SEN|DECISION|QUESTION)\s*:\s*/i, ''); return k === s ? s : k.charAt(0).toLocaleUpperCase(typeof A !== 'undefined' && A.dil === 'en' ? 'en' : 'tr') + k.slice(1); }
 (() => {
-  // the product's own default name "Asistan" is a Turkish word: Turkish capitals (ASİSTAN'A), no foreign-name span
+  // the product's own default name "Asistan" is a Turkish word: Turkish capitals, no foreign-name span
   const koru0 = window.adiKoru;
   if(typeof koru0 === 'function') window.adiKoru = function(){ if(AD() === 'Asistan') return; return koru0.apply(this, arguments); };
   // the old section id "lonca" left the product face: the section is "kurallar"; old links, saved tabs and the core's
   // own lists still say "lonca" (WS-1 request), so it stays a hidden alias that always lands on "kurallar"
-  // old addresses that lost their own page (sade masa, defter #280 + the "lonca" rename) land on their new place;
-  // pages that only moved in the menu (#bilgi, #icerik, #kurallar, #kontrol…) keep their address and light their new group
+  // old addresses that lost their own page (simple desk, ledger #280 + the "lonca" rename) land on their new place;
+  // pages that only moved in the menu (#bilgi, #icerik, #kurallar, #kontrol...) keep their address and light their new group
   const ESKI = {lonca:'kurallar', gelen:'bugun', inbox:'bugun', ozet:'bugun', alan:'calisma', workspace:'calisma', ayar:'ayarlar', settings:'ayarlar', daha:'ayarlar'};
   window.ESKI_ADRES = ESKI;
   if(BOLUM.kurallar && !BOLUM.lonca) Object.defineProperty(BOLUM, 'lonca', {get: () => BOLUM.kurallar, enumerable: false, configurable: true});
@@ -92,7 +97,7 @@ function soruMetni(m){ const s = String(m || ''), k = s.replace(/^\s*(KARAR|SORU
   if(ESKI[yerel.al('pano2-sekme')]) yerel.koy('pano2-sekme', ESKI[yerel.al('pano2-sekme')]);
   // which copy is this (owner / sample / local)? asked once before the first draw; the theme and other choices depend on it
   const bas0 = window.baslat;
-  window.baslat = async function(){ try{ const k = await (await fetch('/api/v2/kopya')).json(); window.ROTA_KIP = k.kip; window.ROTA_KURUCU = !!k.kurucu; }catch(_){ window.ROTA_KIP = ''; }
+  window.baslat = async function(){ try{ const k = await (await fetch('/api/v2/copy')).json(); window.ROTA_KIP = k.kip; window.ROTA_KURUCU = !!k.kurucu; }catch(_){ window.ROTA_KIP = ''; }
     gorunumUygula(yerel.al('pano2-gorunum'));  // kurucu view only where the server says this is the founder's desk
     if(!location.hash){ yerel.koy('rota-acilis', '1'); history.replaceState(null, '', '#calisma'); }  // #298: the app opens on the live canvas (last tab, else the Taslak)
     const ilk = decodeURIComponent((location.hash || '').slice(1).split('/')[0]); yok = ilk && !BOLUM[ilk] ? ilk : '';
@@ -208,7 +213,7 @@ function soruMetni(m){ const s = String(m || ''), k = s.replace(/^\s*(KARAR|SORU
   async function kuyrukGonder1(){ if(gonderiyor || navigator.onLine === false || !kuyruk().length) return; gonderiyor = true; let ok = 0;
     try{  // the writes were made offline, against older data: they go with the versions the desk has now (no false 409),
       // and one refused last time is tried again on this run (it is still the person's change)
-      const s = await fetch('/api/v2/surum').then(r => r.ok ? r.json() : {}).catch(() => ({}));
+      const s = await fetch('/api/v2/version').then(r => r.ok ? r.json() : {}).catch(() => ({}));
       surumKoy(surumBirlestir(surumler(), s)); kuyrukYaz(kuyruk().map(({hata, ...x}) => x));
       for(let q; (q = kuyruk().find(x => !x.hata)); ){
       try{ await postCekirdek(q.yol, q.govde, false, q.k); ok++; kuyrukCikar(q); }
@@ -265,7 +270,7 @@ function soruMetni(m){ const s = String(m || ''), k = s.replace(/^\s*(KARAR|SORU
   window.post = async function(yol){ const j = await post0.apply(this, arguments);
     if(j && j._degisiklik && typeof window.geriAl === 'function' && !String(yol).includes('geri-al') && Date.now() - sonEl < 4000) geriAlBildir(j._degisiklik); return j; };
   Object.assign(window.post, postCekirdek);  // the core's post.suruyor() / post.iptal() (WS-12b) stay on the wrapped post
-  // hata avı #12: "Undo" only for what the person just did; page-open and background writes do not raise it
+  // bug hunt #12: "Undo" only for what the person just did; page-open and background writes do not raise it
   var sonEl = 0; addEventListener('pointerdown', () => { sonEl = Date.now(); }, true); addEventListener('keydown', () => { sonEl = Date.now(); }, true);
   function geriAlBildir(id){
     let n = document.getElementById('geri-al'); if(!n){ n = document.createElement('div'); n.id = 'geri-al'; n.className = 'kapali-not geri-al'; n.setAttribute('role', 'status'); n.dataset.rota = 'geri-al'; document.body.appendChild(n); }
@@ -273,9 +278,9 @@ function soruMetni(m){ const s = String(m || ''), k = s.replace(/^\s*(KARAR|SORU
     n.querySelector('button').onclick = async () => { n.classList.remove('on'); try{ await window.geriAl(id); tost(T('g_alindi')); }catch(_){ tost(T('g_olmadi')); } };
     if(window.tekBildirim) tekBildirim(n); n.classList.add('on'); clearTimeout(geriAlBildir.z); geriAlBildir.z = setTimeout(() => n.classList.remove('on'), 8000);
   }
-  addEventListener('hashchange', () => { const n = document.getElementById('geri-al'); if(n) n.classList.remove('on'); });  // hata avı #12: never follows you to another page
+  addEventListener('hashchange', () => { const n = document.getElementById('geri-al'); if(n) n.classList.remove('on'); });  // bug hunt #12: never follows you to another page
 
-  /* ===== Sade masa (defter #280, A + B's text box): five menu items (Today, Workspace with the project tree, Radar,
+  /* ===== Simple desk (ledger #280, A + B's text box): five menu items (Today, Workspace with the project tree, Radar,
      Archive, Settings); every other section lives in the Workspace tree, under Settings or in the profile menu (moving
      table: paylasim/2026-10-22-tasarim/sade/SECENEKLER.md §7). A project opens straight on its canvas (the canvas room,
      inside the desk); F = the one full-screen layer. Ink buttons; red only for errors and things that cannot be undone. ===== */
@@ -283,15 +288,15 @@ function soruMetni(m){ const s = String(m || ''), k = s.replace(/^\s*(KARAR|SORU
     const kayitli = yerel.al('rota-son-proje'); return L.find(p => p.id === kayitli) || L.find(p => p.durum === 'yapiliyor') || L[0]; };
   window.sonProje = sonProje;
   // which main item a section belongs to (the menu lights that one); sections not listed belong to Today
-  // Tur 23 (BILGI-MIMARISI.md): three places + Settings. Radar is a Knowledge source, the archive a filter of Projects,
-  // Connections a part of Settings; every old address still opens (the rail lights the place it now belongs to)
-  const GRUP = {yeni:['yeni'], bugun:['bugun'], projeler:['calisma','tuval','projeler','proje','icerik','arsiv'], bilgi:['bilgi','radar','ses','belgeler'],
-    ayarlar:['ayarlar','ajanlar','tanima','kurallar','lonca','kontrol','kurulum','yonetim','hesap','baglantilar']};
+  // Tur 23 (BILGI-MIMARISI.md) + 28 Oct owner: Radar, Archive and Connections keep their own places in the rail
+  // as before Tur 23 ("yan tarafta bir sıkıntı yoktu"); every old address still opens
+  const GRUP = {yeni:['yeni'], bugun:['bugun'], projeler:['calisma','tuval','projeler','proje','icerik'], radar:['radar','rutinler'], bilgi:['bilgi','ses','belgeler'],
+    arsiv:['arsiv'], baglantilar:['baglantilar'], ayarlar:['ayarlar','ajanlar','tanima','kurallar','lonca','kontrol','kurulum','yonetim','hesap']};
   const grupBul = b => Object.keys(GRUP).find(g => GRUP[g].includes(b)) || 'bugun';
   window.menuGrubu = grupBul;
   BOLUM.calisma = {
-    // "Çalışma alanı" is the last project's canvas (the room); with no project yet, one clear action: a blank project
-    // #298: no project yet (or the Taslak was the last tab) = the Taslak: drawing and canvas on one screen, no project needed
+    // "Workspace" is the last project's canvas (the room); with no project yet, one clear action: a blank project
+    // #298: no project yet (or the Draft was the last tab) = the Draft: drawing and canvas on one screen, no project needed
     ciz(){
       const p = sonProje(), taslak = !p || yerel.al('ellipix-tuval-son') === 'taslak';
       if(!BOLUM.tuval) return `<div class="calisma-bos panel"><p>${T('d_projeYok')}</p><button class="dug kucuk" data-ekle="proje">${T('d_yeni')}</button></div>`;
@@ -300,7 +305,7 @@ function soruMetni(m){ const s = String(m || ''), k = s.replace(/^\s*(KARAR|SORU
     },
     sonra(k, a){ return BOLUM.tuval ? BOLUM.tuval.sonra(k, a) : undefined; }
   };
-  // the last 3 projects opened, newest first (Radar's "Kullan" lists them): one small list beside 'rota-son-proje'
+  // the last 3 projects opened, newest first (Radar's "Use" lists them): one small list beside 'rota-son-proje'
   function sonaKoy(id){ let L = []; try{ L = JSON.parse(yerel.al('rota-son-projeler') || '[]'); }catch(_){}
     yerel.koy('rota-son-proje', id); yerel.koy('rota-son-projeler', JSON.stringify([id, ...L.filter(x => x !== id)].slice(0, 3))); }
   window.sonProjeler = () => { let L = []; try{ L = JSON.parse(yerel.al('rota-son-projeler') || '[]'); }catch(_){} const s = sonProje();
@@ -356,11 +361,12 @@ function soruMetni(m){ const s = String(m || ''), k = s.replace(/^\s*(KARAR|SORU
     const isaret = n => `<i class="${n === 'calisiyor' ? 'kare-i' : n === 'bekliyor' ? 'nokta-i' : 'bos-nokta-i'}" aria-hidden="true"></i>`;
     const proje = p => `<div class="agac-sat"><button class="agac-yaprak proje ${acikP===p.id?'on':''}" data-agactuval="${esc(p.id)}">${isaret(nokta(p))}<span class="ad">${esc(p.ad)}</span><i class="durum-nokta ${nokta(p)}" aria-hidden="true"></i></button><button class="agac-dah" data-sabitmenu="${esc(p.id)}" aria-haspopup="menu" aria-label="${esc(T('pl_sabitMenu', p.ad))}">⋯</button></div>`;
     const goster = sabit.length ? sabit.map(id => P.find(p => p.id === id)).filter(Boolean).slice(0, SABIT_SINIR) : (window.sonProjeler ? window.sonProjeler() : P).slice(0, 3);  // yonler/a-tuval.png: the last three, the rest under "All projects"
-    // Tur 23 rail (yonler/a-tuval.png): Today · Projects · Knowledge, the recent projects (amber square = the agent is on it,
+    // Tur 23 rail (yonler/a-tuval.png): Today · Projects · Radar · Knowledge, the recent projects (amber square = the agent is on it,
     // ink dot = it waits for your approval, ring = quiet), Settings. A name wraps to a second line rather than being cut.
-    m.innerHTML = ana('bugun', T('b_bugun')) + ana('projeler', T('b_projeler')) + ana('bilgi', T('b_bilgi'))
+    m.innerHTML = ana('bugun', T('b_bugun')) + ana('projeler', T('b_projeler')) + ana('radar', T('b_radar')) + ana('bilgi', T('b_bilgi'))
       + (goster.length ? `<div class="ray-grup" id="ray-son">${esc(T('d_sonProjeler'))}</div><div class="agac" role="group" aria-labelledby="ray-son">${goster.map(proje).join('')}`
         + (P.length > goster.length ? `<button class="agac-yaprak daha" data-b="projeler" data-agacalt="projeler"><span class="ad">${esc(T('d_tumProjeler', P.length))}</span></button>` : '') + `</div>` : '')
+      + ana('arsiv', T('b_arsiv')) + ana('baglantilar', T('b_baglantilar'))
       + `<span class="ray-bosluk" aria-hidden="true"></span>` + ana('ayarlar', T('b_ayarlar'));
   }
   // ⋯ on a project (or a right click): Pin / Unpin. Saved on the desk, so a reload or another browser keeps the order.
@@ -368,16 +374,21 @@ function soruMetni(m){ const s = String(m || ''), k = s.replace(/^\s*(KARAR|SORU
     // a pin whose project is gone (archived, removed) no longer takes one of the five places
     const P = (V && V.projeler || []).map(p => p.id), s = sabitler().filter(x => P.includes(x)), var_ = s.includes(id);
     if(!var_ && s.length >= SABIT_SINIR) return tost(T('pl_sabitSinir'));
-    try{ const r = await post('/api/v2/ayar', {sabit_projeler: var_ ? s.filter(x => x !== id) : [...s, id]}); A = {...A, ...(r.ayar || {}), dil:A.dil}; }
+    try{ const r = await post('/api/v2/settings', {sabit_projeler: var_ ? s.filter(x => x !== id) : [...s, id]}); A = {...A, ...(r.ayar || {}), dil:A.dil}; }
     catch(err){ return tost(err.message || T('hata')); }
     window.menuCiz(); tost(T(var_ ? 'pl_sabitKalkti' : 'pl_sabitlendi'));
   }
   function sabitMenu(id, yer){
     document.querySelectorAll('.sabit-menu').forEach(x => x.remove());
     const d = document.createElement('div'); d.className = 'sabit-menu profil-menu'; d.setAttribute('role', 'menu');
-    d.innerHTML = `<button role="menuitem" data-sabitle="${esc(id)}">${esc(T(sabitler().includes(id) ? 'pl_sabitKaldir' : 'pl_sabitle'))}</button>`;
+    d.innerHTML = `<button role="menuitem" data-sabitle="${esc(id)}">${esc(T(sabitler().includes(id) ? 'pl_sabitKaldir' : 'pl_sabitle'))}</button><button role="menuitem" data-sonmenu="${esc(id)}">${esc(T('pl_finish'))}</button>`;
     yer.after(d); d.querySelector('button').focus();
-    d.addEventListener('click', e => { const b = e.target.closest('[data-sabitle]'); if(b){ d.remove(); sabitle(b.dataset.sabitle); } });
+    d.addEventListener('click', e => { const b = e.target.closest('[data-sabitle]'); if(b){ d.remove(); sabitle(b.dataset.sabitle); }
+      // 28 Oct: close/archive from the menu goes through the project page's own "Finish the work" (reasons + note, nothing deleted)
+      const s = e.target.closest('[data-sonmenu]'); if(s){ d.remove(); window.projeOdak = s.dataset.sonmenu; git('projeler', 'projeler');
+        let n = 0; const bekle = () => { const k = document.querySelector(`[data-son-ac="${CSS.escape(s.dataset.sonmenu)}"]`);  // the page draws after its data
+          if(!k) return ++n < 30 && setTimeout(bekle, 100); k.click(); setTimeout(() => { const f = document.querySelector('[data-sonlandir]'); (f || k).scrollIntoView({block:'center'}); }, 50); };
+        bekle(); } });
     d.addEventListener('keydown', e => { if(e.key === 'Escape'){ d.remove(); yer.querySelector('.agac-dah') && yer.querySelector('.agac-dah').focus(); } });
     setTimeout(() => document.addEventListener('click', function k(ev){ if(!d.contains(ev.target)){ d.remove(); document.removeEventListener('click', k); } }), 0);
   }
@@ -392,12 +403,12 @@ function soruMetni(m){ const s = String(m || ''), k = s.replace(/^\s*(KARAR|SORU
     const p = sonProje(); return p ? window.tuvalAc(p.id) : git('calisma');
   }, true);
 
-  // top bar: where you are (one line), Share, ✦ Asistan (the Assistant panel: sade.js); the budget sits in the agent strip
+  // top bar: where you are (one line), Share, the Assistant (the Assistant panel: sade.js); the budget sits in the agent strip
   function ustCubuk(){
     const ust = document.querySelector('.ust'); if(!ust) return;
     const yol = document.getElementById('sayfa-yolu');
     if(yol){ const g = grupBul(sekme), p = (V && V.projeler || []).find(x => x.id === alt.tuval);
-      const pj = sekme === 'proje' ? (V && V.projeler || []).find(x => x.id === alt.proje) : sekme === 'tuval' ? p : null;  // Tur 3 §3.3: Projelerim / <name>
+      const pj = sekme === 'proje' ? (V && V.projeler || []).find(x => x.id === alt.proje) : sekme === 'tuval' ? p : null;  // Tur 3 §3.3: My projects / <name>
       yol.innerHTML = yok ? '' : pj ? `<button class="metin-dug yol-dug" data-yol="projeler">${esc(T('d_projelerim'))}</button> / <b>${esc(pj.ad)}</b>`
         : g === sekme || g === 'bugun' ? `<b>${esc(T('b_' + sekme))}</b>` : `<span>${esc(T('b_' + g))}</span> / <b>${esc(T('b_' + sekme))}</b>`;
       yol.onclick = e => { if(e.target.closest('[data-yol]')){ window.projeOdak = null; git('projeler', 'projeler'); } }; }
@@ -420,12 +431,12 @@ function soruMetni(m){ const s = String(m || ''), k = s.replace(/^\s*(KARAR|SORU
       const i = d.querySelector('#hs-onay'), b = d.querySelector('[data-hs="sil"]'); i.oninput = () => { b.disabled = i.value.trim().toLocaleUpperCase(A.dil==='tr'?'tr':'en') !== T('hs_kelime'); }; i.focus(); };
     d.addEventListener('click', async e => { const b = e.target.closest('[data-hs]'); if(!b) return; const k = b.dataset.hs;
       if(k === 'x') return d.remove(); if(k === '2') return adim2();
-      try{ await post('/api/v2/hesap/sil', {onay: T('hs_kelime')}); d.remove(); tost(T('hs_tamam')); }  // shared post(): version header, busy guard
+      try{ await post('/api/v2/account/delete', {onay: T('hs_kelime')}); d.remove(); tost(T('hs_tamam')); }  // shared post(): version header, busy guard
       catch(_){ d.remove(); serit2('ag-hata', ''); tost(T('hs_kapali')); } });
     adim1(); document.body.appendChild(d); d.querySelector('button').focus();
   }
   // A2: the old "share to common pool" button is gone (scan agreement B1: read data never goes to a shared pool);
-  // if any old card still renders it, it acts as "Bununla içerik yap" on that card
+  // if any old card still renders it, it acts as "Make content with this" on that card
   document.addEventListener('click', e => { const k = e.target.closest('[data-katki]'); if(!k) return; e.preventDefault(); e.stopImmediatePropagation();
     const ic = (k.closest('.satir, .panel, .kart') || document).querySelector('[data-icac]'); if(ic) ic.click(); }, true);
 
@@ -435,11 +446,11 @@ function soruMetni(m){ const s = String(m || ''), k = s.replace(/^\s*(KARAR|SORU
   // agent strip under the menu: who works now, honestly (TASARIM-GOZU 3.1, owner complaint 21 Oct)
   // "Ekibin" (owner 22 Oct, Grok Bot pattern D4): every role as a character, what it does now in one line; budget on top
   /* Tur 23: one agent card at the bottom of the rail (SORUNLAR #20: four "free / not connected" tiles said nothing).
-     It says who answers and what it does now, in one line: "Claude Code · ready", "working on: Kapak metni", or
+     It says who answers and what it does now, in one line: "Claude Code · ready", "working on: Cover text", or
      "No agent connected" with the way to connect. The same live source as the Assistant panel and Today. */
   let beyin = null, beyinZ = 0;
   async function beyinAl(){ if(Date.now() - beyinZ < 60000) return; beyinZ = Date.now();
-    try{ const r = await fetch('/api/v2/asistan/beyin?proje='); const j = await r.json(); if(r.ok && j.data){ beyin = j.data; serit(); } }catch(_){ } }
+    try{ const r = await fetch('/api/v2/assistant/brain?proje='); const j = await r.json(); if(r.ok && j.data){ beyin = j.data; serit(); } }catch(_){ } }
   function serit(){
     let e = document.getElementById('ajan-serit'); if(!e){ e = document.createElement('div'); e.id = 'ajan-serit'; e.className = 'ajan-serit'; e.setAttribute('aria-live', 'polite'); const alt = document.querySelector('.ray .alt'); alt.parentNode.insertBefore(e, alt); }
     beyinAl();
@@ -477,7 +488,7 @@ function soruMetni(m){ const s = String(m || ''), k = s.replace(/^\s*(KARAR|SORU
     kural: () => git('kurallar', 'kurallarim'), ajanlar: () => git('baglantilar', 'ajanlar'),
     kisayol: () => kisayolAc(), gorunum: () => { const b = document.querySelector(`#gorunum [data-gorunum="${kurucuMu()?'kullanici':'kurucu'}"]`); if(b) b.click(); },
     sihirbaz: () => sihirbazAc(),
-    yedek: () => git('hesap', 'yedek'),  // hata avı Y5: 'yedek' in Ctrl K finds the backup page
+    yedek: () => git('hesap', 'yedek'),  // bug hunt Y5: 'yedek' (backup) in Ctrl K finds the backup page
     radar_tara: () => { git('radar'); setTimeout(() => { const b = document.querySelector('[data-radartara]:not([disabled])'); if(b) b.click(); }, 300); },
     ky_simdi: () => kuyrugaSoyle('simdi'), ky_kuyruk: () => kuyrugaSoyle('kuyruk'), ky_plan: () => kuyrugaSoyle('plan'),
   };
@@ -493,7 +504,7 @@ function soruMetni(m){ const s = String(m || ''), k = s.replace(/^\s*(KARAR|SORU
   window.aramaHavuzu = function(){
     const e = Object.keys(EYLEM).filter(k => k !== 'gorunum' || window.ROTA_KURUCU).map(k => ({tur:T('u_eylem'), baslik:T('e_'+k, AD()), alt:'', git:'__eylem:'+k}));
     const q = (document.getElementById('ara').value || '').trim();
-    // hata avı Y5: a search never turns into work by itself: "tell the queue" comes after every real result
+    // bug hunt Y5: a search never turns into work by itself: "tell the queue" comes after every real result
     const ky = q.length >= 3 ? ['simdi','kuyruk','plan'].map(m => ({tur:T('ky_eylem'), baslik:T('ky_'+m, q), alt:'', git:'__eylem:ky_'+m})) : [];
     if(ky.length) kuyrukMetni = q;
     return [...e, ...havuz1.apply(this, arguments), ...ky];
@@ -521,7 +532,7 @@ function soruMetni(m){ const s = String(m || ''), k = s.replace(/^\s*(KARAR|SORU
     if(/^[1-7]$/.test(e.key) && !(sekme === 'tuval' || document.documentElement.dataset.oda === 'tuval')){ const b = anaMenu()[+e.key - 1]; if(b){ e.preventDefault(); git(b.dataset.b); } }
   });
 
-  // "Kurulum ve ayarlar" opens a small settings menu (uyum #8) instead of jumping straight into the old wizard
+  // "Setup and settings" opens a small settings menu (fit #8) instead of jumping straight into the old wizard
   const ayar = document.getElementById('ayar-ac');
   if(ayar) ayar.onclick = e => {
     e.stopPropagation(); let m = document.getElementById('ayar-menu'); if(m){ m.remove(); return; }
@@ -549,12 +560,12 @@ function soruMetni(m){ const s = String(m || ''), k = s.replace(/^\s*(KARAR|SORU
     document.getElementById('ray').classList.remove('acik');
     if(b.dataset.b === 'calisma'){ const p = sonProje(); return p ? window.tuvalAc(p.id) : git('calisma'); } git(b.dataset.b); });
   document.body.appendChild(altNav);
-  // phone (sade masa): Today · Workspace · "+" · Radar · More (More opens the whole menu)
+  // phone (simple desk): Today · Workspace · "+" · Radar · More (More opens the whole menu)
   function altCiz(){
     altNav.setAttribute('aria-label', T('u_altMenu'));
     const g = yok ? '' : grupBul(sekme), ik = b => `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${IKON[b]}"/></svg>`;
     const d = (b, ad) => `<button data-b="${b}" class="${g===b ? 'on' : ''}"${g===b ? ' aria-current="page"' : ''}>${ik(b)}<span>${esc(ad)}</span></button>`;
-    // Tur 23: the same three places as the rail (Bugün · Projeler · Bilgi), "+" = Yeni iş, Menü opens the rail
+    // Tur 23: the same three places as the rail (Today · Projects · Knowledge), "+" = New work, Menu opens the rail
     altNav.innerHTML = d('bugun', T('b_bugun')) + d('projeler', T('b_projeler')) + `<button class="arti" data-ekle="" aria-label="${esc(T('b_yeni'))}"><span aria-hidden="true">+</span></button>`
       + d('bilgi', T('b_bilgi')) + `<button data-daha="1" aria-expanded="false">${ik('ayarlar').replace(IKON.ayarlar, 'M4 7h16M4 12h16M4 17h16')}<span>${esc(T('d_menu'))}</span></button>`;
   }

@@ -1,9 +1,9 @@
 ---
 name: job-kickoff
 description: Kickoff for a NEW job or project. Use when the user brings a new job, order or idea ("make a video for X", "they want a logo", "campaign", "yeni iş", "şunu yapalım") or a new Ellipix project appears. Brief, skill check, pre-mortem, then a plan with acceptance criteria. Aim high.
-license: Proprietary (Ellipix)
+license: PolyForm-Noncommercial-1.0.0
 metadata:
-  rota-version: "1.0.1"
+  rota-version: "1.0.2"
   rota-tier: "core"
   rota-trust: "markdown_only"
 ---

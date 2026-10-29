@@ -152,6 +152,8 @@ ROUTES: dict[str, tuple[str, str, Callable[[dict[str, Any]], dict[str, Any]] | N
         "/api/v2/yapim/olustur",
         lambda a: {"proje": a.get("project_id"), "plan_id": a.get("plan_id", "")},
     ),
+    "project_view": ("GET", "/api/v2/project/view", None),  # read only: stage, cards, waiting, folder, delivery
+    "delivery_note_add": ("POST", "/api/v2/card/delivery-note", None),  # append only, the evidence stays as it was
     "fix_apply": ("POST", "/api/v2/kart/duzelt-uygula", None),  # U2: only the shot the person pointed at
     "review_note": (
         "POST",
@@ -166,6 +168,20 @@ ROUTES: dict[str, tuple[str, str, Callable[[dict[str, Any]], dict[str, Any]] | N
     "deliverable_check": ("POST", "/api/v2/kart/teslim-dene", None),  # d3: open the delivery, write the report
     "own_tools_list": ("GET", "/api/v2/getir/araclar", None),  # #444: tools the person brought
     "own_tool_call": ("POST", "/api/v2/getir/cagir", None),
+    "capability_search": (  # the catalog and the person's own sources, read only
+        "GET",
+        "/api/v2/capability-search",
+        lambda a: {
+            "q": a.get("query"),
+            "asama": a.get("stage"),
+            "tur": a.get("kind"),
+            "ucretsiz": a.get("free_only"),
+            "limit": a.get("limit"),
+        },
+    ),
+    "connection_propose": ("POST", "/api/v2/connection-propose", None),  # asks the person; connecting is their click
+    "url_read": ("GET", "/api/v2/radar/url-read", lambda a: {"url": a.get("url")}),  # K3: the Radar access router
+    "quick_scan": ("POST", "/api/v2/radar/quick", None),  # K3: start a Radar quick scan, or read one by id
     # x set (#457): the X desk for the person's own agent. Read tools and one "prepare"; no tool posts, likes,
     # follows or messages: posting is the person's own click on X
     "x_desk_today": ("GET", "/api/v2/radar/xmasa", lambda a: {"bolum": "bugun"}),

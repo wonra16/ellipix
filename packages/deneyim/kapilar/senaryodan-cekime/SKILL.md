@@ -1,9 +1,9 @@
 ---
 name: senaryodan-cekime
 description: Uzmanlık paketi. Öykü, roman bölümü ya da senaryo taslağını sahne sahne çekime hazırlar. Film ekibi gibi çalışır, ritim eğrilerini çıkarır, sahne başına teknik tablo, anlatı tablosu ve storyboard verir. "Senaryoya çevir", "çekim senaryosu", "sahne dökümü", "storyboard", "shot list", "dramaturji".
-license: Proprietary (Ellipix)
+license: PolyForm-Noncommercial-1.0.0
 metadata:
-  rota-version: "2.0.2"
+  rota-version: "2.0.3"
   rota-tier: "mastery"
   rota-trust: "markdown_only"
 ---

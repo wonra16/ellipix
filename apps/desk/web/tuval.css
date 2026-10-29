@@ -1,4 +1,4 @@
-/* Ellipix · Tuval odası (WS-3). The 21 Oct mock-up's look, scoped to #tvk so the desk and the room never style each other.
+/* Ellipix · Canvas room (WS-3). The 21 Oct mock-up's look, scoped to #tvk so the desk and the room never style each other.
    Colours = the desk's palette (ortak.css): night = the --lac/--kemik family, day = the light family; no new colours.
    #tvk#tvk doubles the id on purpose: the room's rules outrank any desk rule, and the reset below gives every element the
    browser defaults the mock-up was designed on (SVG and Excalidraw keep their own styling). */
@@ -41,7 +41,7 @@ body.tv-tam .iskelet{display:none}
 #tvk#tvk .etiket{font:600 var(--t-2)/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--gri)}
 #tvk#tvk .mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
 
-/* üst çubuk */
+/* top bar */
 #tvk#tvk .ust{height:60px;display:flex;align-items:center;gap:var(--b-2);padding:0 18px;border-bottom:1px solid var(--zemin3);background:var(--zemin)}
 #tvk#tvk .marka{font:650 var(--t-6)/1 var(--baslik);letter-spacing:.01em}
 #tvk#tvk .proje{display:flex;flex-direction:column;min-width:0}
@@ -62,7 +62,7 @@ body.tv-tam .iskelet{display:none}
 #tvk#tvk .dug2.on{border-color:var(--oneri);color:var(--oneri);background:rgba(83,58,253,.06)}
 #tvk#tvk .dug2 .say{font:600 var(--t-2)/1 var(--mono);background:var(--oneri);color:var(--ters);padding:3px 5px}
 
-/* gövde */
+/* body */
 #tvk#tvk .govde{display:grid;grid-template-columns:minmax(0,1fr) 330px;height:calc(100% - 60px)}
 #tvk#tvk #tuvalKap{position:relative;overflow:hidden;user-select:none;-webkit-user-select:none;background:var(--zemin2);background-image:radial-gradient(circle,var(--nokta) 1px,transparent 1.2px);background-size:22px 22px;cursor:grab;touch-action:none}
 #tvk#tvk #tuvalKap.suruk{cursor:grabbing}#tvk#tvk #tuvalKap.bosluk-tus{cursor:grab}#tvk#tvk #tuvalKap.bosluk-tus .dugum{cursor:grab}
@@ -72,12 +72,12 @@ body.tv-tam .iskelet{display:none}
 #tvk#tvk .serit h3{position:absolute;top:18px;left:var(--b-4);font:650 var(--b-4)/1 var(--baslik);text-transform:uppercase;letter-spacing:.02em;color:var(--gri2)}
 #tvk#tvk .serit h3 small{display:block;font:500 var(--t-2)/1.4 var(--mono);letter-spacing:.06em;color:var(--gri);margin-top:var(--b-1);text-transform:none}
 
-/* düğüm */
+/* node */
 #tvk#tvk .dugum{position:absolute;width:var(--W);min-height:var(--H);background:var(--kart);border:1px solid var(--zemin4);box-shadow:0 1px 2px rgba(26,31,54,.06);padding:9px 11px 10px;cursor:pointer;user-select:none;transition:box-shadow .15s,border-color .15s}
 #tvk#tvk .dugum:hover{box-shadow:0 var(--b-1) 14px rgba(26,31,54,.1)}
 #tvk#tvk .dugum.secili{border-color:var(--yazi);box-shadow:0 0 0 1px var(--yazi),0 6px 18px rgba(26,31,54,.12)}
 #tvk#tvk .dugum.ajan{border-style:solid;border-color:#9AA8BC}
-/* #268: a missing input (Kimsesiz / Girdisiz / Sırası gelmedi) is a warning, not an error: amber and dashed; red stays for errors and irreversible acts. The class names stay (tests, list, kanban). */
+/* #268: a missing input (Unowned / No input / Not its turn yet) is a warning, not an error: amber and dashed; red stays for errors and irreversible acts. The class names stay (tests, list, kanban). */
 #tvk#tvk .dugum.sorun{border-color:var(--nefes);border-style:dashed}
 #tvk#tvk .dugum.hedef{outline:2px dashed var(--an);outline-offset:3px}
 #tvk#tvk .dugum.yol{box-shadow:0 0 0 2px var(--yazi)}
@@ -140,7 +140,7 @@ body.tv-tam .iskelet{display:none}
 #tvk#tvk .darbogaz{position:absolute;left:10px;top:-11px;font:700 var(--t-2)/1 var(--mono);letter-spacing:.08em;background:var(--nefes);color:var(--ters);padding:var(--b-1) 6px;text-transform:uppercase}
 #tvk#tvk .kabul{position:absolute;transform:translate(-50%,-50%);font:600 var(--t-2)/1 var(--govde);padding:5px var(--b-2);background:var(--kart);border:1px dashed var(--oneri);color:var(--oneri);white-space:nowrap;z-index:3}
 #tvk#tvk .kabul:hover{background:var(--oneri);color:var(--ters)}
-/* uzak görünüm: yalnız aşamalar */
+/* far view: stages only */
 #tvk#tvk .ozet{position:absolute;display:none;width:220px;padding:18px;background:var(--kart);border:1px solid var(--zemin4)}
 #tvk#tvk .ozet b{display:block;font:650 var(--t-8)/1 var(--baslik);text-transform:uppercase}
 #tvk#tvk .ozet .sayi{font:600 var(--t-3)/1.4 var(--mono);color:var(--gri2);margin-top:var(--b-2)}
@@ -150,7 +150,7 @@ body.tv-tam .iskelet{display:none}
 #tvk#tvk .yakin-ipucu button{width:var(--b-6);height:var(--b-6);background:var(--kart);border:1px solid var(--zemin4);font:600 var(--t-4)/1 var(--govde)}
 #tvk#tvk .yakin-ipucu button.genis{width:auto;padding:0 10px;font-size:var(--b-3)}
 #tvk#tvk .yakin-ipucu .yuzde{font:500 var(--t-2)/1 var(--mono);color:var(--gri);margin-left:var(--b-1);background:var(--kart);padding:9px var(--b-2);border:1px solid var(--zemin4)}
-/* ekip rafı */
+/* team shelf */
 #tvk#tvk .ekip{position:absolute;right:236px;bottom:var(--b-4);display:flex;align-items:center;gap:var(--b-2);background:var(--kart);border:1px solid var(--zemin4);padding:var(--b-2) 10px;box-shadow:0 var(--b-1) var(--b-4) rgba(26,31,54,.08)}
 #tvk#tvk .ekip .rozet{cursor:grab;padding:5px 9px 5px 5px;font-size:var(--b-3)}
 #tvk#tvk .ekip .rozet .av{width:20px;height:20px}
@@ -162,7 +162,7 @@ body.tv-tam .iskelet{display:none}
 #tvk#tvk .menu button small{margin-left:auto;font:500 var(--t-2)/1 var(--mono);color:var(--gri)}
 #tvk#tvk .menu .ayrac{height:1px;background:var(--zemin3);margin:5px 0}
 
-/* sağ panel */
+/* right panel */
 #tvk#tvk .panel{border-left:1px solid var(--zemin3);overflow-y:auto;background:var(--kart)}
 #tvk#tvk .blok{padding:18px;border-bottom:1px solid var(--zemin3)}
 #tvk#tvk .blok h2{font:650 var(--t-6)/1.05 var(--baslik);text-transform:uppercase;letter-spacing:.02em;margin:6px 0 var(--b-1);padding-top:.08em}
@@ -188,7 +188,7 @@ body.tv-tam .iskelet{display:none}
 #tvk#tvk .lejant i{width:22px;height:0;border-top:2px solid var(--gri2);display:inline-block}
 #tvk#tvk .lejant i.k{border-color:var(--nefes);border-top-style:dashed} #tvk#tvk .lejant i.o{border-top:2px dashed var(--oneri)} #tvk#tvk .lejant i.y{border-top-width:var(--b-1);border-color:var(--yazi)}
 
-/* liste ve takvim */
+/* list and calendar */
 #tvk#tvk #liste,#tvk#tvk #takvim{display:none;overflow:auto;padding:22px 26px 120px;background:var(--zemin2)}
 #tvk#tvk .gorunum-liste #tuvalKap,#tvk#tvk .gorunum-takvim #tuvalKap{display:none}
 #tvk#tvk .gorunum-liste #liste{display:block}#tvk#tvk .gorunum-takvim #takvim{display:block}
@@ -210,19 +210,19 @@ body.tv-tam .iskelet{display:none}
 #tvk#tvk .tk-kart{padding:7px 10px;border:1px solid var(--zemin4);background:var(--zemin2);font-size:var(--t-3);display:flex;gap:var(--b-2);align-items:center}
 #tvk#tvk .tk-kart.yol{border-color:var(--yazi);box-shadow:inset 3px 0 0 var(--yazi)}
 
-/* telefon: dikey akış */
-/* serbest sürükleme: şerit mıknatıs gibi hafifçe yanar */
-#tvk#tvk .serit{transition:background .15s;pointer-events:none} /* şerit, bağlantı katmanının üstünde; tıklamayı yutmasın */
+/* phone: vertical flow */
+/* free drag: the lane glows faintly, like a magnet */
+#tvk#tvk .serit{transition:background .15s;pointer-events:none} /* the lane sits above the link layer; it must not swallow clicks */
 #tvk#tvk .serit.mikn{background:var(--mikn)}
-/* bağlantı: tıklanır (n8n'deki gibi üstünde ekle/kaldır) */
+/* link: clickable (add/remove on it, as in n8n) */
 #tvk#tvk #kenarlar .vur{pointer-events:stroke;stroke:transparent;stroke-width:16;fill:none;cursor:pointer}
 #tvk#tvk .kenar-dug{position:absolute;transform:translate(-50%,-50%);display:flex;gap:var(--b-1);z-index:4}
 #tvk#tvk .kenar-dug button{width:26px;height:26px;display:grid;place-items:center;background:var(--kart);border:1px solid var(--zemin4);font:600 var(--t-4)/1 var(--govde);box-shadow:0 2px var(--b-2) rgba(0,0,0,.12)}
 #tvk#tvk .kenar-dug button:hover{border-color:var(--yazi)} #tvk#tvk .kenar-dug button.sil:hover{border-color:var(--hata);color:var(--hata)}
-/* sağ palet: sürükle-bırak */
+/* right palette: drag and drop */
 #tvk#tvk .palet{position:absolute;right:var(--b-3);top:var(--b-3);width:46px;overflow:hidden;transition:width .15s;background:var(--kart);border:1px solid var(--zemin4);box-shadow:0 var(--b-1) var(--b-4) rgba(0,0,0,.08);padding:var(--b-2);display:flex;flex-direction:column;gap:2px;z-index:5}
 #tvk#tvk .palet .etiket{padding:2px var(--b-1) 6px;white-space:nowrap;text-align:right}
-#tvk#tvk .palet:hover,#tvk#tvk .palet:has(:focus-visible),#tvk#tvk .palet.sabit{width:150px} /* dar dururken tuvali kapatmaz, üstüne gelince adlar açılır */
+#tvk#tvk .palet:hover,#tvk#tvk .palet:has(:focus-visible),#tvk#tvk .palet.sabit{width:150px} /* narrow, it does not cover the canvas; names open on hover */
 #tvk#tvk .pal-oge{white-space:nowrap}
 #tvk#tvk .pal-oge{display:flex;flex-direction:row-reverse;justify-content:flex-start;align-items:center;gap:var(--b-2);padding:6px;font:500 var(--t-3)/1.1 var(--govde);color:var(--yazi2);cursor:grab;user-select:none;touch-action:none;text-align:left;width:100%}
 #tvk#tvk .pal-oge:hover{background:var(--zemin2);color:var(--yazi)}
@@ -237,7 +237,7 @@ body.tv-tam .iskelet{display:none}
 #tvk#tvk .palet-alt button:hover{border-color:var(--yazi);color:var(--yazi)}
 #tvk#tvk .palet-alt button:disabled{opacity:.35;cursor:default}
 #tvk#tvk .ucan.pal{background:var(--kart);border:1px solid var(--yazi);padding:6px 10px;font:600 var(--b-3)/1 var(--govde);color:var(--yazi)}
-/* arama paleti (çıkıştan boşluğa bırakınca da açılır) */
+/* search palette (also opens when dropped from an output onto empty space) */
 #tvk#tvk .menu input{width:100%;padding:var(--b-2) 10px;border:1px solid var(--zemin4);background:var(--zemin2);margin-bottom:var(--b-1)}
 #tvk#tvk .menu .liste{max-height:320px;overflow:auto}
 #tvk#tvk .menu button.ilk{background:var(--zemin2)}
@@ -249,7 +249,7 @@ body.tv-tam .iskelet{display:none}
 #tvk#tvk .harita .h-d{fill:var(--gri)} #tvk#tvk .harita .h-d.b{fill:var(--an)} #tvk#tvk .harita .h-d.s{fill:var(--nefes)} #tvk#tvk .harita .h-d.h{fill:var(--oneri)}
 #tvk#tvk .harita .h-v{fill:none;stroke:var(--yazi);stroke-width:2.5;vector-effect:non-scaling-stroke}
 #tvk#tvk .harita[hidden]{display:none}
-/* Tuvale söyle: hayalet düğümler */
+/* Tell the canvas: ghost nodes */
 #tvk#tvk .dugum.hayal{border:1.5px dashed var(--oneri);background:var(--kart);opacity:.92;cursor:default;box-shadow:0 0 0 var(--b-1) rgba(83,58,253,.07)}
 #tvk#tvk .dugum.hayal .tur{color:var(--oneri)}
 #tvk#tvk .soyle form{display:flex;gap:6px;margin-top:10px}
@@ -265,7 +265,7 @@ body.tv-tam .iskelet{display:none}
 #tvk#tvk .hay-sat .im{font:700 var(--b-3)/1.3 var(--mono);color:var(--an)}#tvk#tvk .hay-sat .im.s{color:var(--hata)}#tvk#tvk .hay-sat .im.o{color:var(--oneri)}#tvk#tvk .hay-sat .im.r{color:var(--gri)}
 #tvk#tvk .hay-sat.red span:nth-child(2){text-decoration:line-through;color:var(--gri)}
 #tvk#tvk .hay-sat .tek{display:inline-flex;gap:2px;margin-left:var(--b-1)}#tvk#tvk .hay-sat .tek button{width:22px;height:22px;border:1px solid var(--cizgi2);border-radius:var(--hap);background:none;color:var(--yazi2);font:600 var(--t-2)/1 var(--mono);cursor:pointer;padding:0}#tvk#tvk .hay-sat .tek button:hover{color:var(--oneri);border-color:var(--oneri)}
-/* Tuval asistanı: kim yardım eder, hayalet değişiklik, Asistan'a sor */
+/* Canvas assistant: who helps, ghost change, Ask the assistant */
 #tvk#tvk .asistan-sec{display:grid;gap:5px;margin-top:10px}
 #tvk#tvk .as-kart{display:grid;grid-template-columns:1fr auto;gap:3px var(--b-2);align-items:center;text-align:left;padding:7px 9px;border:1px solid var(--zemin4)}
 #tvk#tvk .as-kart:hover{background:var(--zemin2)}
@@ -293,16 +293,16 @@ body.tv-tam .iskelet{display:none}
 #tvk#tvk .dugum.hay-eski{opacity:.45;outline:2px dashed var(--oneri);outline-offset:3px}
 #tvk#tvk .dugum .tur .tv-gizli{color:var(--nefes)}
 #tvk#tvk .hay-ozet{margin-top:var(--b-2);padding:var(--b-2) 10px;background:var(--zemin2);font-size:var(--t-3);line-height:1.45;color:var(--yazi2);border-radius:var(--b-3)}
-/* kısayol penceresi */
+/* shortcut window */
 #tvk#tvk .kisayol{position:fixed;inset:0;background:rgba(0,0,0,.35);display:grid;place-items:center;z-index:120}
 #tvk#tvk .kisayol[hidden]{display:none}
 #tvk#tvk .kisayol>div{background:var(--kart);border:1px solid var(--zemin4);padding:20px 22px;width:min(440px,92vw);box-shadow:0 20px 50px rgba(0,0,0,.3)}
 #tvk#tvk .kisayol h2{font:650 var(--t-6)/1.05 var(--baslik);text-transform:uppercase;margin-bottom:var(--b-3);padding-top:.08em}
 #tvk#tvk .kisayol dl{display:grid;grid-template-columns:auto 1fr;gap:7px 14px;font-size:var(--t-3);color:var(--yazi2)}
 #tvk#tvk .kisayol kbd{font:600 var(--t-1)/1 var(--mono);padding:var(--b-1) 6px;border:1px solid var(--zemin4);background:var(--zemin2);color:var(--yazi);white-space:nowrap}
-/* palet: pencere kısa olunca kendi içinde kayar, mini haritanın altında kalmaz (800 px dersi) */
+/* palette: scrolls inside itself when the window is short, never under the mini map (800 px lesson) */
 #tvk#tvk .palet{max-height:calc(100% - 200px);overflow-y:auto;overflow-x:hidden;scrollbar-width:thin}
-/* asistan seçici: açılır liste, gruplar, etiketler, gizli işte bulut kilidi */
+/* assistant picker: drop-down list, groups, labels, cloud lock on private work */
 #tvk#tvk .secici{position:relative;margin-top:10px}
 #tvk#tvk .sec-dug{display:grid;grid-template-columns:1fr auto;gap:var(--b-1) var(--b-2);width:100%;text-align:left;padding:var(--b-2) 10px;border:1px solid var(--oneri);box-shadow:inset 3px 0 0 var(--oneri)}
 #tvk#tvk .sec-dug b{font:600 var(--t-3)/1.2 var(--govde)}#tvk#tvk .sec-dug b small{font:500 var(--t-2)/1 var(--mono);color:var(--gri2);margin-left:6px}
@@ -317,7 +317,7 @@ body.tv-tam .iskelet{display:none}
 #tvk#tvk .sec-sat b{font:600 var(--t-3)/1.2 var(--govde)}#tvk#tvk .sec-sat b small{font:500 var(--t-2)/1 var(--mono);color:var(--gri2);margin-left:6px}
 #tvk#tvk .sec-sat .neden{grid-column:1/-1;font:500 var(--t-2)/1.3 var(--mono);color:var(--nefes)}
 #tvk#tvk .nk{width:7px;height:7px;background:var(--an);display:inline-block;margin-right:var(--b-1)}
-/* Ajanlar ayarı (maket) */
+/* Agents setting (mock-up) */
 #tvk#tvk dialog.pencere{margin:auto;border:1px solid var(--zemin4);background:var(--kart);color:var(--yazi);width:min(620px,94vw);max-height:88vh;padding:0;box-shadow:0 20px 60px rgba(0,0,0,.35)}
 #tvk#tvk dialog.pencere::backdrop{background:rgba(0,0,0,.35)}
 #tvk#tvk .pen-ic{padding:20px 22px;overflow:auto;max-height:88vh}
@@ -332,7 +332,7 @@ body.tv-tam .iskelet{display:none}
 #tvk#tvk .ae-ok{color:var(--an);font:600 var(--b-3)/1.4 var(--mono);margin-top:6px}
 #tvk#tvk .pen-ic input,#tvk#tvk .pen-ic select{padding:var(--b-2) 10px;border:1px solid var(--zemin4);background:var(--zemin2);width:100%}
 #tvk#tvk .varsay{display:grid;grid-template-columns:140px 1fr;gap:6px 10px;align-items:center;font-size:var(--t-3)}
-/* çizim alanı (Excalidraw, MIT) */
+/* drawing area (Excalidraw, MIT) */
 #tvk#tvk #cizim,#tvk#tvk #kanban{display:none;background:var(--zemin2);min-height:0}
 #tvk#tvk .gorunum-cizim #tuvalKap,#tvk#tvk .gorunum-kanban #tuvalKap{display:none}
 #tvk#tvk .gorunum-cizim #cizim{display:flex;flex-direction:column}#tvk#tvk .gorunum-kanban #kanban{display:block;overflow:auto;padding:18px 22px 60px}
@@ -341,7 +341,7 @@ body.tv-tam .iskelet{display:none}
 #tvk#tvk #czAlan{flex:1;min-height:0;position:relative}
 #tvk#tvk .cz-yuk{padding:30px}
 #tvk#tvk .cz-davet{padding:10px 14px;background:var(--zemin2);border-bottom:1px solid var(--zemin3);font-size:var(--t-3)}
-/* kanban: aynı veri, durum sütunları */
+/* kanban: the same data, status columns */
 #tvk#tvk .kb{display:grid;grid-template-columns:repeat(5,minmax(180px,1fr));gap:var(--b-3);align-items:start}
 #tvk#tvk .kb-kol{background:var(--kart);border:1px solid var(--zemin3);padding:10px;min-height:300px}
 #tvk#tvk .kb-kol.ust{outline:2px dashed var(--an);outline-offset:-2px}
@@ -352,18 +352,18 @@ body.tv-tam .iskelet{display:none}
 #tvk#tvk .kb-kart.canli{outline:2px solid #E8590C}
 #tvk#tvk .kb-sor{margin-bottom:var(--b-3);padding:10px var(--b-3);border-left:3px solid var(--nefes);background:var(--uys);font-size:var(--t-3);display:flex;gap:var(--b-2);align-items:center;flex-wrap:wrap}
 #tvk#tvk .ucan.kb{background:var(--kart);border:1px solid var(--yazi);padding:var(--b-2) 10px;font:600 var(--b-3)/1.2 var(--govde);width:200px}
-/* canlı ortak çalışma (maket: Ece canlandırması) */
+/* live co-working (mock-up: Ece animation) */
 #tvk#tvk .imlec{position:absolute;z-index:6;pointer-events:none;transition:left 1.1s ease,top 1.1s ease;display:flex;align-items:flex-start;gap:2px}
 #tvk#tvk .imlec span{background:#E8590C;color:#fff;font:600 var(--t-2)/1 var(--govde);padding:var(--b-1) 6px;margin-top:14px}
 #tvk#tvk .dugum.canli{outline:2px solid #E8590C;outline-offset:3px}
 #tvk#tvk .canli-rozet{position:absolute;right:-1px;bottom:100%;margin-bottom:var(--b-1);background:#E8590C;color:#fff;font:700 var(--t-2)/1 var(--mono);padding:5px 7px;letter-spacing:.04em;white-space:nowrap}
 #tvk#tvk .kisiler{display:inline-flex}#tvk#tvk .kisiler i{width:20px;height:20px;display:grid;place-items:center;font:700 var(--t-2)/1 var(--mono);color:#fff;font-style:normal;margin-left:-4px;border:2px solid var(--zemin)}
-/* notlar: iş ve projede Markdown not, tuvalde yapışkan not; asistan okur */
+/* notes: Markdown notes on work and project, sticky notes on the canvas; the assistant reads them */
 #tvk#tvk .alan textarea{padding:var(--b-2) 10px;border:1px solid var(--zemin4);background:var(--kart);width:100%;font:var(--t-3)/1.4 var(--mono);resize:vertical}
 #tvk#tvk .not-gor{font:500 var(--t-2)/1.3 var(--mono);color:var(--an);min-height:14px}
 #tvk#tvk .dugum.notk{background:var(--notz);border-color:var(--notk)}
 #tvk#tvk{--notz:#FFF4BF;--notk:#E0C24A}:root:not([data-tema="gunduz"]) #tvk#tvk{--notz:#2E2A14;--notk:#8A7A2A}
-/* sonsuz pano: yapıştır, bırak, kanıt ipi, küme, zaman şeridi, asistan dedektif (21 Eki) */
+/* endless board: paste, drop, evidence thread, cluster, time strip, assistant detective (21 Oct) */
 #tvk#tvk{--pn-zemin:#EFE9DD;--pn-nokta:#D9CFBD;--pn-ip:#C8102E;--pn-golge:0 1px 2px rgba(26,31,54,.14),0 2px 6px rgba(26,31,54,.08);--pn-kalk:0 18px 34px rgba(26,31,54,.28),0 var(--b-1) 10px rgba(26,31,54,.14)}
 :root:not([data-tema="gunduz"]) #tvk#tvk{--pn-zemin:#0E161D;--pn-nokta:#1E2B36;--pn-ip:#FF4655;--pn-golge:0 1px 2px rgba(0,0,0,.5),0 2px var(--b-2) rgba(0,0,0,.35);--pn-kalk:0 20px 40px rgba(0,0,0,.6),0 var(--b-1) var(--b-3) rgba(0,0,0,.4)}
 #tvk#tvk #pano{display:none;min-height:0;flex-direction:column;background:var(--pn-zemin)}
@@ -481,7 +481,7 @@ body.tv-tam .iskelet{display:none}
 #tvk#tvk .kurallar{margin-top:14px;display:grid;gap:5px}#tvk#tvk .kural{display:flex;gap:7px;align-items:flex-start;font-size:var(--t-3)}#tvk#tvk .kural-yaz{display:flex;gap:6px}#tvk#tvk .kural-yaz input{flex:1;min-width:0;padding:7px 9px;border:1px solid var(--zemin4);background:var(--kart)}
 #tvk#tvk .kural-on{display:flex;gap:var(--b-2);align-items:center;flex-wrap:wrap;padding:var(--b-2) 10px;border:1px dashed var(--oneri);font-size:var(--t-3)}#tvk#tvk .kural-on .ana{background:var(--oneri);color:var(--ters);border-color:var(--oneri)}
 #tvk#tvk .kontrol-sat{margin-top:var(--b-2);font-size:var(--t-3);line-height:1.45;color:var(--gri2)}
-#tvk#tvk .tk-gelen{border:1px dashed var(--zemin4);padding:var(--b-2);background:var(--kart);display:grid;gap:6px;align-content:start}#tvk#tvk .tk-gelen .tk-kart{cursor:grab}#tvk#tvk .tk-ust{display:grid;grid-template-columns:220px 1fr;gap:var(--b-4);align-items:start}#tvk#tvk .tk-gun.ust{outline:2px dashed var(--an)}
+#tvk#tvk .tk-gelen{border:1px dashed var(--zemin4);padding:var(--b-2);background:var(--kart);display:grid;gap:6px;align-content:start;position:sticky;top:0;z-index:1}#tvk#tvk .tk-gelen .tk-kart{cursor:grab}#tvk#tvk .tk-ust{display:grid;grid-template-columns:220px 1fr;gap:var(--b-4);align-items:start}#tvk#tvk .tk-gun.ust{outline:2px dashed var(--an)}
 #tvk#tvk .el-yazi{position:fixed;z-index:80;width:260px;min-height:64px;padding:var(--b-2) 10px;font:var(--t-6)/1.3 var(--govde);border:2px solid var(--oneri);background:var(--kart);color:var(--yazi)}
 #tvk#tvk .oneri .metin strong{color:var(--yazi);font-weight:600}
 /* ---- #269 wow moments, #268 focus mode and ink buttons ---- */
@@ -495,11 +495,11 @@ body.tv-tam .iskelet{display:none}
 html.odak #tvk .tv-serit,html.odak #tvk .tv-oda>.ust,html.odak #tvk .panel{display:none!important}
 html.odak #tvk#tvk .govde{grid-template-columns:1fr;height:100%}
 
-/* header on narrower screens: the project name keeps its room, nothing sits on "Proje alanı" (design review 22 Oct) */
+/* header on narrower screens: the project name keeps its room, nothing sits on "Project space" (design review 22 Oct) */
 #tvk#tvk .ust .proje{flex:0 1 220px;min-width:130px;overflow:hidden}
 #tvk#tvk .ust .proje .etiket{display:block;white-space:nowrap}
 #tvk#tvk .ust>*{flex-shrink:0}#tvk#tvk .ust>.proje{flex-shrink:1}
-/* the header carries the words "Tam ekran F" and "Canlı · 2 kişi" now (owner could not read the icons): it gives that
+/* the header carries the words "Full screen F" and "Live · 2 people" now (owner could not read the icons): it gives that
    room back from padding and the budget bar, so it still fits and the room never scrolls sideways (a hidden scroll
    moved the board under the selection bar) */
 /* full screen button: icon + words + key badge, always visible (owner could not find it) */
@@ -512,9 +512,9 @@ html.odak #tvk#tvk .govde{grid-template-columns:1fr;height:100%}
 #tvk#tvk .canli-bilgi ul{margin:2px 0 var(--b-2) var(--b-4);padding:0}#tvk#tvk .canli-bilgi .etiket{margin-top:var(--b-1)}
 #tvk#tvk .nefes{overflow:hidden}#tvk#tvk .nefes .ust-sat b{overflow:hidden;text-overflow:ellipsis;min-width:0}#tvk#tvk .nefes .ust-sat{min-width:0}
 
-/* ===== Sade masa (defter #280): the room sits inside the desk (the menu stays on the left), F = the one full-screen
-   layer with a visible "Tam ekrandan çık · Esc"; header = 6 views as tabs (owner 22 Oct: none of them is hidden), full
-   screen, "⋯" for the rest, Share, Assistant. Colours come from the desk tokens (sade.css). ===== */
+/* ===== Simple desk (ledger #280): the room sits inside the desk (the menu stays on the left), F = the one full-screen
+   layer with a visible "Exit full screen · Esc"; header = 6 views as tabs (owner 22 Oct: none of them is hidden), full
+   screen, "..." for the rest, Share, Assistant. Colours come from the desk tokens (sade.css). ===== */
 :root[data-tema] #tvk#tvk{
   --zemin:var(--lac); --zemin2:var(--lac2); --zemin3:var(--cizgi); --zemin4:var(--cizgi2);
   --yazi:var(--kemik); --yazi2:var(--kemik2); --an:var(--vurgu); --nefes:#B7791F; --hata:var(--kir);
@@ -577,9 +577,9 @@ html.odak #tvk{left:0;bottom:0;z-index:58}
 #tvk#tvk .ust-daha-ic .nefes .ust-sat>span{display:inline}
 #tvk#tvk .tv-mudahale{left:auto;right:auto;transform:none;top:auto;bottom:100px;left:50%;transform:translateX(-50%)}
 
-/* ===== Tuval önce (defter #298-#301, approved mock-up option A + B's "Yan yana"): top tabs like a browser, a second bar
-   with the title and the 6 views, the canvas fills the rest; the side panel opens on demand ("Öneriler"). Work card
-   264×112, 13 px, 3 rows (radar/raporlar/tuval-n8n-kullanim.md §4). ===== */
+/* ===== Canvas first (ledger #298-#301, approved mock-up option A + B's "Side by side"): top tabs like a browser, a second bar
+   with the title and the 6 views, the canvas fills the rest; the side panel opens on demand ("Suggestions"). Work card
+   264x112, 13 px, 3 rows (radar/raporlar/tuval-n8n-kullanim.md §4). ===== */
 #tvk#tvk{--W:264px;--H:112px}
 #tvk#tvk .tv-oda{display:flex;flex-direction:column}
 #tvk#tvk .tv-sekmeler{height:40px;flex:none;display:flex;align-items:flex-end;gap:2px;padding:0 10px;background:var(--lac2);border-bottom:1px solid var(--cizgi)}
@@ -620,7 +620,7 @@ html.odak #tvk{left:0;bottom:0;z-index:58}
 #tvk#tvk .govde{flex:1;min-height:0;height:auto;grid-template-columns:minmax(0,1fr)}
 #tvk#tvk .govde:not(.panel-acik) .panel{display:none}
 #tvk#tvk .govde.panel-acik{grid-template-columns:minmax(0,1fr) 330px}
-/* "Yan yana": the infinite notebook (Excalidraw) on the left, the work canvas on the right (option B's split) */
+/* "Side by side": the infinite notebook (Excalidraw) on the left, the work canvas on the right (option B's split) */
 #tvk#tvk .govde.yanyana{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 #tvk#tvk .govde.yanyana.panel-acik{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 330px}
 #tvk#tvk .govde.yanyana #cizim{display:flex;flex-direction:column;border-right:1px solid var(--cizgi);grid-column:1;grid-row:1;min-width:0}
@@ -689,7 +689,7 @@ html.odak #tvk{left:0;bottom:0;z-index:58}
 #tvk#tvk .dugum-arac button{min-width:28px;height:28px;padding:0 6px;border-radius:var(--b-2);display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;color:var(--kemik2)}
 #tvk#tvk .dugum-arac button:first-child{background:var(--vurgu-ince);color:var(--vurgu-yazi)}
 #tvk#tvk .dugum-arac button:hover{background:var(--lac3);color:var(--kemik)}
-/* link labels: "N kaynak · ₺x" */
+/* link labels: "N sources · amount" */
 #tvk#tvk .bag-etk{position:absolute;transform:translate(-50%,-50%);height:20px;padding:0 7px;border-radius:999px;background:var(--lac);border:1px solid var(--cizgi2);font:500 var(--t-2)/1 var(--mono);color:var(--kemik2);white-space:nowrap;display:flex;align-items:center;gap:5px;z-index:2;width:auto;pointer-events:none}
 #tvk#tvk .bag-etk.akan{border-color:color-mix(in srgb,var(--kanit) 45%,transparent);color:var(--kanit);background:color-mix(in srgb,var(--kanit) 8%,var(--lac))}
 #tvk#tvk .bag-etk.akan::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--kanit);box-shadow:0 0 6px var(--kanit)}
@@ -724,7 +724,7 @@ html.odak #tvk{left:0;bottom:0;z-index:58}
 #tvk#tvk .menu .baslik{padding:6px var(--b-2) 3px;font:500 var(--t-2)/1.2 var(--govde);color:var(--gri)}
 #tvk#tvk .tv-secici .tv-ara{margin:3px 3px 5px;width:calc(100% - 6px);border-radius:9px}
 #tvk#tvk .tv-secici .pr small{margin-left:auto;margin-right:6px}
-/* detail panel: girdi | iş | çıktı */
+/* detail panel: input | work | output */
 #tvk#tvk .ayrinti{position:absolute;left:var(--b-4);bottom:var(--b-4);width:min(680px,calc(100% - var(--b-6)));z-index:40;max-height:calc(100% - var(--b-6));overflow-y:auto;border-radius:20px;background:var(--lac);border:1px solid var(--cizgi);box-shadow:0 2px var(--b-2) rgba(0,0,0,.12),0 28px 70px -18px rgba(0,0,0,.45);overflow-x:hidden;font:400 var(--t-3)/1.4 var(--govde);color:var(--kemik)}
 #tvk#tvk .ayrinti header{display:flex;align-items:center;gap:10px;padding:var(--b-3) 14px 10px;border-bottom:1px solid var(--cizgi)}
 #tvk#tvk .ay-bas{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
@@ -798,9 +798,9 @@ html.odak #tvk .tv-sekmeler{display:none!important}
 #tvk#tvk .dugum .not-cip{font:500 var(--t-2)/1 var(--govde);color:var(--gri);white-space:nowrap}
 #tvk#tvk .serit h3 .darbogaz{position:static;display:inline-block;margin-left:var(--b-2);vertical-align:1px;font:600 var(--t-2)/1 var(--govde);letter-spacing:0;text-transform:none;padding:3px 7px;border-radius:999px;background:var(--nefes);color:#111}
 #tvk#tvk .cz-birak{outline:2px dashed var(--an);outline-offset:-8px}#tvk#tvk .cz-birak::after{content:attr(data-birak);position:absolute;top:14px;left:50%;transform:translateX(-50%);z-index:9;padding:6px var(--b-3);background:var(--an);color:var(--ters);font:600 var(--b-3)/1 var(--govde);pointer-events:none}
-/* hata avı O12: the template chip sits above the zoom bar (bottom left), not over the column titles and counts */
+/* bug hunt O12: the template chip sits above the zoom bar (bottom left), not over the column titles and counts */
 #tvk#tvk .sablon-cip,#tvk#tvk .taslak-ipucu~.sablon-cip,#tvk#tvk .sablon-cip:has(~.taslak-ipucu){top:auto;right:auto;left:var(--b-4);bottom:60px}
-/* hata avı O5: on a phone the top bar wraps onto its own rows (the later fixed 46px height cut it, the list covered
+/* bug hunt O5: on a phone the top bar wraps onto its own rows (the later fixed 46px height cut it, the list covered
    the view switcher) and the project name takes the full width instead of 300px */
 
 /* ================================================================ Tur 3 PR 7 · canvas layout (TUR3-DUZEN-SISTEMI §3.11)
@@ -850,7 +850,7 @@ html.odak #tvk .tv-sekmeler{display:none!important}
 /* ================================================================ Tur 3 PR 7 · three break points only (600 / 900 / 1200)
    Every narrow-screen rule of the room lives here, in its old order. Wider screens need no width rule: the top bar
    measures itself (ustSigdir in tuval.js: .sik1-.sik4) instead of guessing at 1360/1400/1460/1600/1700. */
-/* ---------- Çizim › Anlamını çıkar (Tur 16): panel over the drawing, scan while reading, cards beside the sketch ---------- */
+/* ---------- Drawing › Find its meaning (Tur 16): panel over the drawing, scan while reading, cards beside the sketch ---------- */
 #tvk#tvk #cizim{position:relative}
 #tvk#tvk .cz-anlam{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;background:var(--zemin2);font-family:var(--govde);animation:ca-gel .22s ease-out both}
 #tvk#tvk .cz-anlam.kapaniyor{animation:ca-git .18s ease-in both}
@@ -915,7 +915,7 @@ html.odak #tvk .tv-sekmeler{display:none!important}
 #tvk#tvk .ca-duz[open],#tvk#tvk .ca-tarif[open]{display:flex;flex-direction:column;gap:var(--b-2)}
 #tvk#tvk .ca-duz p,#tvk#tvk .ca-tarif p{margin:0}
 
-/* Tur 17 · "Şunu anladım" reads like someone telling you (word by word), then what it turned into, counted; pointing at
+/* Tur 17 · "Here is what I understood" reads like someone telling you (word by word), then what it turned into, counted; pointing at
    a card lights its shapes. "Show and fix" over the canvas (d8): an orange frame, strokes, a glass panel at the bottom. */
 #tvk#tvk .ca-kelime{display:inline-block;animation:ca-gel .32s ease-out both;animation-delay:var(--k)}
 #tvk#tvk .ca-ozet{display:flex;flex-wrap:wrap;gap:var(--b-1);animation:ca-gel .3s ease-out both;animation-delay:.25s}
@@ -1008,7 +1008,7 @@ html.odak #tvk .tv-sekmeler{display:none!important}
   #tvk#tvk .gunluk-pen{left:var(--b-2);right:var(--b-2);width:auto;max-height:62%}
   #tvk#tvk .gunluk-pen.gunluk-sabit{left:var(--b-2);right:var(--b-2);width:auto;bottom:var(--b-7)}
 }
-#tvk#tvk .dugum.hayal .hay-gun{font-family:var(--govde)} /* ghost chips speak plain words (Sıra 4.3) */
+#tvk#tvk .dugum.hayal .hay-gun{font-family:var(--govde)} /* ghost chips speak plain words (Order 4.3) */
 
 /* history panel over the room when the canvas box is hidden (list, board, phone) */
 #tvk#tvk .gunluk-pen.gunluk-sabit{position:fixed;left:auto;right:var(--b-4);bottom:var(--b-4);width:min(var(--kap-okuma),calc(100vw - 2*var(--b-4)));max-height:70vh;z-index:60}

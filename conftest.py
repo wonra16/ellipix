@@ -8,6 +8,10 @@ import pytest
 os.environ["ROTA_KASA"] = "bellek"  # pano_core.ajanlar.BellekKasa (inherited by desk subprocesses)
 # the vault's file fallback (pano_core.kasa) stays out of the person's folders too, even with a broken stub keychain
 os.environ.setdefault("ROTA_KASA_DIR", tempfile.mkdtemp(prefix="rota-kasa-test-"))
+# agent apps (claude, codex, opencode) are looked up in an empty folder: no desk a test starts runs the machine's
+# real CLIs (a cold `--version` of an npm CLI took seconds and timed requests out on a loaded Windows runner);
+# a test that needs a CLI passes its own `which`
+os.environ.setdefault("ROTA_CLI_PATH", tempfile.mkdtemp(prefix="rota-cli-test-"))
 
 
 def pytest_configure(config: pytest.Config) -> None:

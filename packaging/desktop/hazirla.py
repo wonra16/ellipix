@@ -55,8 +55,8 @@ def linux_root() -> Path:
         shutil.rmtree(root)  # our own build output
     for app in portable.APPS:
         shutil.copytree(REPO / "apps" / app, root / "app" / app, ignore=portable._skip)
-    for name in ("LICENSE", "THIRD-PARTY-NOTICES"):
-        shutil.copy2(REPO / name, root / name)
+    (root / "LICENSE").write_text(portable.app_licence(), encoding="utf-8", newline="\n")
+    shutil.copy2(REPO / "THIRD-PARTY-NOTICES", root / "THIRD-PARTY-NOTICES")
     return root
 
 

@@ -1,8 +1,8 @@
-/* PANO 2.0 · OKUMA ve TEMA · cekirdek.js'ten sonra yüklenir · Opus · Claude · wonra
-   Sahibi 19 Eki: "Gündüz modu ve sayfa düzeni 01 Stripe gibi; rapor okuma 10 Josh Comeau gibi (dar sütun, sağda içindekiler). Rapor kimlik kartı da olsun."
-   Gece modunda okuma metni Linear changelog renkleri (sahibi: "Linear da hoş"). Ölçüler: referans/okuma/NOTLAR.md. */
+/* DESK 2.0 · READING and THEME · loaded after cekirdek.js · Opus · Claude · wonra
+   Owner 19 Oct: "day mode and page layout like 01 Stripe; report reading like 10 Josh Comeau (narrow column, contents on the right). And a report identity card."
+   In night mode the reading text uses Linear changelog colours (owner: "Linear is nice too"). Measures: referans/okuma/NOTLAR.md. */
 
-/* ================= TEMA: gündüz / gece (kayıt: ayarlar_v2.json "tema"; ilk boyamada yanıp sönmesin diye tarayıcıda da son değer) ================= */
+/* ================= THEME: day / night (saved: ayarlar_v2.json "tema"; the last value in the browser too, so the first paint does not flash) ================= */
 sozlukEkle({ en:{ temaGunduz:'☀ Day', temaGece:'☾ Night' }, tr:{ temaGunduz:'☀ Gündüz', temaGece:'☾ Gece' } });
 /* the theme button shows the CURRENT theme; the tooltip says where a click goes (3-ekranlar #22) */
 function temaYaz(){ const b = $('#tema'); if(!b) return; const g = A.tema==='gunduz'; b.textContent = g ? T('temaGunduz') : T('temaGece'); b.title = b.ariaLabel = '→ ' + (g ? T('temaGece') : T('temaGunduz')); }
@@ -17,15 +17,15 @@ function temaSecimi(){
 }
 /* the profile menu's three-way choice (#283): Day, Night or follow the system; remembered in this browser */
 async function temaSec(v){ if(!['gunduz','gece','sistem'].includes(v)) return; yerel.koy(TEMA_SECIM, v); temaBoya(temaSecimi());
-  if(v === 'sistem' || window.ROTA_KIP === 'sample') return; try{ await post('/api/v2/ayar', {tema:v}); }catch(_){ tost(T('hata')); } }
+  if(v === 'sistem' || window.ROTA_KIP === 'sample') return; try{ await post('/api/v2/settings', {tema:v}); }catch(_){ tost(T('hata')); } }
 try{ matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if(yerel.al(TEMA_SECIM) === 'sistem') temaBoya(temaSecimi()); }); }catch(_){}
 function temaBoya(t){ A.tema = t; document.documentElement.dataset.tema = t; yerel.koy('pano2-tema', t); temaYaz(); }
 function temaUygula(){ temaBoya(temaSecimi()); }
 $('#tema').onclick = async () => { const t = A.tema==='gunduz' ? 'gece' : 'gunduz'; yerel.koy(TEMA_SECIM, t); temaBoya(t);
   if(window.ROTA_KIP === 'sample') return;  // the shared sample is not rewritten for one visitor's taste
-  try{ await post('/api/v2/ayar', {tema:t}); }catch(_){ tost(T('hata')); } };
+  try{ await post('/api/v2/settings', {tema:t}); }catch(_){ tost(T('hata')); } };
 
-/* ================= İÇİNDEKİLER + okuma süresi ================= */
+/* ================= CONTENTS + reading time ================= */
 sozlukEkle({ en:{ icindekiler:'Contents', okumaSure:n=>`${n} min read` }, tr:{ icindekiler:'İçindekiler', okumaSure:n=>`${n} dk okuma` } });
 function okuyucuKur(md, toc){
   if(!md || !toc) return;
@@ -33,7 +33,7 @@ function okuyucuKur(md, toc){
   const dis = [...md.querySelectorAll('a[href^="http"]')].filter(a => !a.closest('.kaynaklar-son')), U = [];
   dis.forEach(a => { let i = U.indexOf(a.href); if(i < 0){ U.push(a.href); i = U.length - 1; } if(!(a.nextElementSibling && a.nextElementSibling.classList.contains('kaynak-no'))) a.insertAdjacentHTML('afterend', `<sup class="kaynak-no"><a href="#kaynak-${i+1}">[${i+1}]</a></sup>`); });
   if(U.length && !md.querySelector('.kaynaklar-son')) md.insertAdjacentHTML('beforeend', `<section class="kaynaklar-son"><div class="etiket">${A.dil==='tr'?'Kaynaklar':'Sources'}</div><ol>${U.map((u,i)=>`<li id="kaynak-${i+1}"><a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(u)}</a></li>`).join('')}</ol></section>`);
-  // tablolar: kısa hücre tek satır ("18,87 Mn" alt alta kırılmasın), sütun başlıkları zaten tek satır
+  // tables: a short cell on one line ("18,87 Mn" must not break onto two lines), the column headers are one line already
   md.querySelectorAll('td, th').forEach(td => { const tx = td.textContent.trim(); if(tx.length <= (td.tagName==='TH' ? 14 : 16)) td.classList.add('kisa'); if(/\S{21,}/.test(tx)) td.classList.add('uzun'); });
   const H = [...md.querySelectorAll('h2, h3')].filter(h => h.textContent.trim());
   H.forEach((h, i) => { h.id = 'b-' + i; });
@@ -42,10 +42,10 @@ function okuyucuKur(md, toc){
   toc.onclick = e => { const a = e.target.closest('[data-b-git]'); if(!a) return; e.preventDefault(); const h = document.getElementById(a.dataset.bGit); if(h) md.scrollTo({top: h.offsetTop - 16, behavior:'smooth'}); };
   const isaretle = () => { let son = H[0]; for(const h of H){ if(h.offsetTop - md.scrollTop <= 90) son = h; } toc.querySelectorAll('a').forEach(a => a.classList.toggle('on', !!son && a.dataset.bGit === son.id)); };
   md.onscroll = isaretle; isaretle();
-  // başlık yoksa içindekiler sütunu kalkar (alan metne geçer); okuma süresi kimlik kartının altında kalır
+  // without headings the contents column goes (the space goes to the text); the reading time stays under the identity card
   const ok = md.closest('.okuyucu'); if(ok) ok.classList.toggle('toc-yok', !H.length);
   if(ok) odakKur(ok);
-  // sığmayan tablo: üstüne açık uyarı + "listeyi gizle" (gizli yana kaydırma yerine)
+  // a table that does not fit: a plain warning on top + "hide the list" (instead of a hidden sideways scroll)
   setTimeout(() => md.querySelectorAll('.tablo').forEach(t => {
     const prev = t.previousElementSibling; if(prev && prev.classList.contains('tablo-not')) prev.remove();
     if(t.scrollWidth - t.clientWidth > 4){
@@ -56,7 +56,7 @@ function okuyucuKur(md, toc){
     }
   }), 30);
 }
-/* Odak düğmesi: soldaki listeyi katla / aç (tercih tarayıcıda hatırlanır) */
+/* Focus button: fold / unfold the list on the left (the choice is remembered in the browser) */
 sozlukEkle({ en:{ listeGizle:'⟨ Hide list', listeAc:'List ⟩', tabloGenis:'This table is wide: scroll sideways →' }, tr:{ listeGizle:'⟨ Listeyi gizle', listeAc:'Liste ⟩', tabloGenis:'Bu tablo geniş: yana kaydır →' } });
 function odakKur(ok){
   const L = ok.querySelector('.ok-liste'); if(!L) return;
@@ -67,7 +67,7 @@ function odakKur(ok){
   b.textContent = acik ? T('listeAc') : T('listeGizle');
 }
 
-/* ================= RAPOR KİMLİK KARTI: ne · kim yazdı · ne zaman · ne oldu (sahibi: "bazı raporları kim nasıl işliyor anlamakta zorlanıyorum") ================= */
+/* ================= REPORT IDENTITY CARD: what · who wrote it · when · what happened (owner: "I find it hard to understand who handles some reports and how") ================= */
 sozlukEkle({
 en:{ rkNe:'What', rkKim:'Written by', rkZaman:'When', rkOldu:'What happened', rkBagli:'Linked to', rkNotVar:'The agent left a note about it', rkOto:'Automatic report, no action needed', rkIslenmedi:'Not tied to any job yet', rkImza:'signature in title',
   rkt_radar:'Radar', rkt_derin:'Deep review', rkt_x:'X scan', rkt_taslak:'X drafts', rkt_arastirma:'Research', rkt_diger:'Other',
@@ -101,8 +101,8 @@ function raporKarti(ad){
     <dt>${T('rkZaman')}</dt><dd>${guzelTarih(r.tarih)}${isNaN(d) ? '' : ' · '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}</dd>
     <dt>${T('rkOldu')}</dt><dd>${oldu}</dd></dl>${oto ? '' : `<div data-rkgenel>${raporEylem(ad, baslik)}</div>`}</div>`;
 }
-/* 20 Eki (sahibi: "raporlardan gelenlere bir şey yapamıyorum, bunu beğendim denemek istiyorum"): her raporda
-   "Bununla içerik yap" (radar/hizli.py içerik fikri) + "Bunu iş olarak aç / Yeniden yap" (kartIs → ana masa) */
+/* 20 Oct (owner: "I can do nothing with what comes from the reports; I liked this, I want to try it"): on every report
+   "Make content with this" (radar/hizli.py content idea) + "Open this as work / Do it again" (kartIs -> main desk) */
 function raporEylem(ad, baslik){
   const tr = A.dil==='tr';
   return `<div style="margin-top:10px"><div class="dugmeler" style="margin:0 0 4px">${icerikDugme({baslik:String(baslik).slice(0,280), url:'', id:('rapor:'+ad).slice(0,40), tur:'rapor'})}</div>
@@ -111,25 +111,25 @@ function raporEylem(ad, baslik){
 document.addEventListener('click', async e => {
   const b = e.target.closest('[data-rkicerik]'); if(!b) return;
   e.stopPropagation();
-  try{ await post('/api/v2/icerik-fikri', {bulgu:JSON.parse(b.dataset.rkicerik)}); tost(A.dil==='tr'?'Gönderildi: içerik fikri hazırlanıyor, İçerik bölümünde görünecek.':'Sent: content idea is being prepared.'); await tazele(true); }catch(err){ tost(err.message||T('hata')); }
+  try{ await post('/api/v2/content-idea', {bulgu:JSON.parse(b.dataset.rkicerik)}); tost(A.dil==='tr'?'Gönderildi: içerik fikri hazırlanıyor, İçerik bölümünde görünecek.':'Sent: content idea is being prepared.'); await tazele(true); }catch(err){ tost(err.message||T('hata')); }
 }, true);
-/* metni yükle + (rapor ise) kimlik kartı + içindekiler; okuyucu metni kendi içinde başa döner, sayfa kımıldamaz */
+/* load the text + (for a report) the identity card + contents; the reader text returns to the top inside itself, the page does not move */
 async function okuyucuYukle(md, toc, url, raporAd){
   await mdYukle(md, url);
   if(raporAd) md.insertAdjacentHTML('afterbegin', raporKarti(raporAd));
   if(raporAd) maddeEylem(md, raporAd);
   okuyucuKur(md, toc); md.scrollTop = 0;
 }
-/* 20 Eki (sahibi: "bir inceleme içinde birçok inceleme var, hangisini yapacağım? biraz mantık"): düğmeler HER BULGUNUN altında.
-   Bulgu = "[10] ..." / "d-251 ..." başlığı ya da "**[9] ...**" ile başlayan liste maddesi. Bulgu varsa üstteki genel düğme kalkar. */
+/* 20 Oct (owner: "one review holds many reviews, which one do I do? a little logic"): the buttons sit under EVERY FIND.
+   A find = a "[10] ..." / "d-251 ..." heading or a list item starting with "**[9] ...**". When there is a find the general button on top goes. */
 function maddeEylem(md, ad){
   const tr = A.dil==='tr', ISARET = /^\s*(\[\d+\]|d-\d+\b)/;
   const basliklar = [...md.querySelectorAll('h2,h3')].filter(h=>!h.closest('.rapor-kart') && ISARET.test(h.textContent));
-  const maddeler = [...md.querySelectorAll('li')].filter(li=>{ const f = li.firstElementChild; return f && f.tagName==='STRONG' && /^\s*(\[\d+\]|@\w)/.test(f.textContent); });  // 21 Eki: + X taraması maddesi (**@hesap ...**)
-  /* 21 Eki: tablo satırı bulgusu (puan doğrulama raporu: "Bulgu" sütunu); her satır kendi konusu + linkiyle, altına tam genişlik satır */
+  const maddeler = [...md.querySelectorAll('li')].filter(li=>{ const f = li.firstElementChild; return f && f.tagName==='STRONG' && /^\s*(\[\d+\]|@\w)/.test(f.textContent); });  // 21 Oct: + an X scan item (**@account ...**)
+  /* 21 Oct: a table-row find (the score check report: the "Find" column); each row with its own topic + link, a full-width row under it */
   const tablolar = [...md.querySelectorAll('table')].map(t=>({t, s:[...t.querySelectorAll('tr:first-child th, thead th')].findIndex(th=>/^(bulgu|finding)$/i.test(th.textContent.trim())), l:[...t.querySelectorAll('tr:first-child th, thead th')].findIndex(th=>/^(link|url|kaynak|source)$/i.test(th.textContent.trim()))})).filter(x=>x.s>=0);
   const URLRE = /https?:\/\/[^\s<>"')\]|]+/;
-  const linkBul = el => { const a = (el.querySelectorAll ? [...el.querySelectorAll('a[href^="http"]')] : [])[0]; return a ? a.href : ((el.textContent||'').match(URLRE)||[])[0] || ''; };  // 21 Eki: düz metin link de (gece raporu "· https://...")
+  const linkBul = el => { const a = (el.querySelectorAll ? [...el.querySelectorAll('a[href^="http"]')] : [])[0]; return a ? a.href : ((el.textContent||'').match(URLRE)||[])[0] || ''; };  // 21 Oct: a plain-text link too (night report "· https://...")
   const bolumLink = h => { let n = h.nextElementSibling; while(n && !/^H[1-3]$/.test(n.tagName)){ const l = n.matches('a[href^="http"]') ? n.href : linkBul(n); if(l) return l; n = n.nextElementSibling; } return ''; };
   const kutu = (i, baslik, url) => { const ref = 'rapor:' + ad + '.' + i, temiz = String(baslik).replace(ISARET,'').replace(/\s+/g,' ').trim().slice(0,280);
     return `<div class="madde-eylem" style="margin:6px 0 14px;padding:8px 10px;border-left:3px solid var(--kir,#e11d48);background:var(--yuzey,transparent)">
@@ -137,7 +137,7 @@ function maddeEylem(md, ad){
       ${typeof kartIs==='function' ? kartIs(ref, temiz) : ''}</div>`; };
   let i = 0;
   basliklar.forEach(h => { i++; h.insertAdjacentHTML('afterend', kutu(i, h.textContent, bolumLink(h))); });
-  /* 21 Eki: md okuyucu alt maddeleri düzleştiriyor ("- 💡 ...", "- YZ X @x · https://..." kardeş li); link yoksa sonraki bulguya kadar kardeşlere bak */
+  /* 21 Oct: the md reader flattens sub-items ("- ...", "- YZ X @x · https://..." sibling li); with no link look at the siblings up to the next find */
   const maddeLink = li => { let l = linkBul(li), n = li.nextElementSibling; while(!l && n && !maddeler.includes(n)){ l = linkBul(n); n = n.nextElementSibling; } return l; };
   maddeler.forEach(li => { i++; li.insertAdjacentHTML('beforeend', kutu(i, li.firstElementChild.textContent, maddeLink(li))); });
   tablolar.forEach(({t, s, l}) => [...t.querySelectorAll('tr')].filter(r=>!r.querySelector('th')).forEach(row => { const c = row.children, b = c[s] && c[s].textContent.trim(); if(!b) return;

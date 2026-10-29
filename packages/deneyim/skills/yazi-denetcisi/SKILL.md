@@ -1,9 +1,9 @@
 ---
 name: yazi-denetcisi
 description: Writing check before a research delivery or report reaches a person. Flags stock phrases, filler, chat residue, borrowed authority, rhythm by rule, long sentences and claims without a link, and checks the delivery contract. TR and EN. Use for "yazıyı denetle", "check this report".
-license: Proprietary (Ellipix)
+license: PolyForm-Noncommercial-1.0.0
 metadata:
-  rota-version: "1.0.4"
+  rota-version: "1.0.5"
   rota-tier: "core"
   rota-trust: "markdown_only"
 ---

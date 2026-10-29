@@ -85,6 +85,12 @@ UNDO = (
 LEGACY = "RotaHQ"  # the product's name before the rename (0.3.x)
 
 
+def app_licence() -> str:
+    """The downloaded app's licence (owner decision 28 Oct): PolyForm Noncommercial 1.0.0, licensor Ellipix (#738)."""
+    text = (REPO / "packaging" / "LICENSE-APP.md").read_text(encoding="utf-8").rstrip()
+    return text + "\n\nRequired Notice: Copyright (c) 2026 Ellipix\n"
+
+
 def zip_package(root: Path, base: str) -> Path:
     """<base>.zip of the package. The folder inside keeps the name before the rename: a 0.3.x desk's updater opens
     <zip>/RotaHQ/ and nothing else (update.py apply of that version); this version's updater takes either."""
@@ -184,8 +190,8 @@ def build(out: Path, arch: str = "amd64", cache: Path | None = None, embed_zip: 
         # the same file under the name before the rename: a 0.3.x desk updates itself only into a package that has
         # RotaHQ.cmd, and moves only the parts it knows (apps/desk/yerel/update.py PACKAGE_PARTS of that version)
         (root / name.replace("Ellipix", LEGACY)).write_bytes(text.encode("ascii"))
-    for name in ("LICENSE", "THIRD-PARTY-NOTICES"):  # proprietary licence + the shipped components' licences (#310)
-        shutil.copy2(REPO / name, root / name)
+    (root / "LICENSE").write_text(app_licence(), encoding="utf-8", newline="\n")  # the app's own licence (28 Oct)
+    shutil.copy2(REPO / "THIRD-PARTY-NOTICES", root / "THIRD-PARTY-NOTICES")  # the shipped components' licences (#310)
     readme = (Path(__file__).parent / "BENI-OKU.txt").read_text(encoding="utf-8")
     (root / "BENI-OKU.txt").write_bytes(readme.replace("\n", "\r\n").encode("utf-8-sig"))  # Notepad-friendly
     if _runs_here(arch):
@@ -218,7 +224,10 @@ def kod(root: Path) -> Path:
 
 
 def ustalik(out: Path) -> None:
-    """Each pack's running parts (USTALIK_PARCA) and the marker that tells the pack loader it is an install."""
+    """Each pack's running parts (USTALIK_PARCA) and the marker that tells the pack loader it is an install.
+    The packs are not in every checkout (the public mirror leaves them out): then the install has no packs folder."""
+    if not USTALIK.is_dir():
+        return
     for pk in sorted(d for d in USTALIK.iterdir() if (d / "paket.json").is_file()):
         for parca in USTALIK_PARCA:
             for f in sorted(pk.glob(parca)):
@@ -247,6 +256,8 @@ def bytecode_only(root: Path, own: list[str], arch: str) -> None:
     )
     for rel in own:
         d = root / rel
+        if not d.is_dir():  # packages/ustalik is absent in a checkout without the packs
+            continue
         subprocess.run([*py, "-I", "-m", "compileall", "-q", "-b", "-j", "0", str(d)], check=True)  # noqa: S603 - fixed argv
         for f in d.rglob("*.py"):
             if f.with_suffix(".pyc").is_file():

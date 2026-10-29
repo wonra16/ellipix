@@ -20,6 +20,7 @@ Routes (the person's; an agent runs its own steps through the card protocol):
     POST /api/v2/kod-adim/plan       {plan_id}   run every open code step card of an approved plan, in order
     POST /api/v2/plan/cita-topla     {plan_id}   before approval: collect the plan's quality bar examples by code
     POST /api/v2/yapim/olustur       {proje | plan_id}   the production file (#451) of a project: page, PDF, preview
+    POST /api/v2/production-desk/open  {plan_id, ne}  the person's computer opens the page or shows it in its folder
 Product words live in veri_tohum/kod_adimlari.json; the source stays ASCII.
 """
 
@@ -42,7 +43,7 @@ from typing import Any
 
 from rota_shared import ortam
 
-from pano_core import kosu
+from pano_core import kosu, route_aliases
 from pano_core.kart import (
     Hata,
     _kanit_dogrula,
@@ -948,31 +949,43 @@ def yapim_kur(store: Any, plan: dict[str, Any], paket: dict[str, Any], klasor: P
             for n, b in enumerate(birimler, 1)
         ]
     kartlar = [c for c in oku(store, "kartlar", []) if c.get("plan_id") == plan.get("id")]
-    y.update(
-        bicim=1,
-        paket=paket.get("ad") or "",
-        baslik=str(plan.get("baslik") or ""),
-        alt_baslik=str(paket.get("baslik") or ""),
-        teslim=dict(paket.get("teslim") or {"bolumler": ["kunye", "planlar", "tablolar"], "gorsel_zorunlu": False}),
-        kunye=[
-            {"ad": "Plan", "deger": str(plan.get("id"))},
-            {"ad": "Tarih", "deger": zaman()[:10]},
-            *(
-                {"ad": veri()["alan_adlari"]["tr"].get(a, a), "deger": str(kok.get(a))}
-                for a in (veri()["kok"].get(str(paket.get("ad"))) or {})
-                if kok.get(a)
-            ),
-        ],
-        tablolar=[
+    teslim = dict(paket.get("teslim") or {"bolumler": ["kunye", "planlar", "tablolar"], "gorsel_zorunlu": False})
+    # credits and tables a person or an agent wrote are kept (28 Oct: a rebuild replaced the Nosferatu credits with
+    # an inner plan id); ours are merged in by name, and the cards table only when the package asks for tables
+    bizim = [
+        {"ad": "Tarih", "deger": zaman()[:10]},
+        *(
+            {"ad": veri()["alan_adlari"]["tr"].get(a, a), "deger": str(kok.get(a))}
+            for a in (veri()["kok"].get(str(paket.get("ad"))) or {})
+            if kok.get(a)
+        ),
+    ]
+    kunye = [k for k in y.get("kunye") or [] if k.get("ad") != "Plan"]  # an inner id is no credit (older files)
+    adlar = {k.get("ad") for k in kunye}
+    kunye = [next((b for b in bizim if b["ad"] == k.get("ad")), k) for k in kunye] + [
+        b for b in bizim if b["ad"] not in adlar
+    ]
+    cards_title = veri()["rapor"]["kartlar_baslik"]
+    tablolar = [t for t in y.get("tablolar") or [] if t.get("baslik") != cards_title]
+    if "tablolar" in (teslim.get("bolumler") or []):
+        tablolar.append(
             {
-                "baslik": veri()["rapor"]["kartlar_baslik"],
+                "baslik": cards_title,
                 "sutunlar": veri()["rapor"]["sutun"]["yapim_kartlar"],
                 "satirlar": [
                     [c["baslik"], c["durum"], ", ".join(str(e.get("value")) for e in c.get("kanitlar") or [])]
                     for c in kartlar
                 ],
             }
-        ],
+        )
+    y.update(
+        bicim=1,
+        paket=paket.get("ad") or "",
+        baslik=str(y.get("baslik") or plan.get("baslik") or ""),
+        alt_baslik=str(y.get("alt_baslik") or paket.get("baslik") or ""),
+        teslim=teslim,
+        kunye=kunye,
+        tablolar=tablolar,
     )
     for p in y["planlar"]:  # every recipe without a place gets the plan's; a place the person wrote is kept
         if p.get("tarif") and not str(p["tarif"].get("nerede") or "").strip():
@@ -986,13 +999,18 @@ def yapim_kur(store: Any, plan: dict[str, Any], paket: dict[str, Any], klasor: P
     return t
 
 
-def yapim_olustur(store: Any, plan: dict[str, Any], paket: dict[str, Any], klasor: Path) -> dict[str, Any]:
+def yapim_olustur(
+    store: Any, plan: dict[str, Any], paket: dict[str, Any], klasor: Path, keep_old: bool = True
+) -> dict[str, Any]:
+    """Build the production file. keep_old: the file as it was is first kept under teslim/eski/<time>/ (out["eski"])."""
     from pano_core import yapim  # noqa: PLC0415
 
+    eski = yapim.keep_old(klasor / "teslim") if keep_old and (klasor / "teslim").is_dir() else None
     t = yapim_kur(store, plan, paket, klasor)
     yapim.topla(t)
     out = yapim.olustur(t)
     out["klasor"] = "teslim"
+    out["eski"] = f"teslim/{eski}" if eski else None
     return out
 
 
@@ -1007,11 +1025,13 @@ def r_yapim_dosyasi(i: Is) -> dict[str, Any]:
 def r_teslim_paketi(i: Is) -> dict[str, Any]:
     """Plan gate (k1) and delivery gate (k2) on the production file, then the sharing pack: description, time and
     cover. Sharing itself is the person's click."""
-    t = yapim_kur(i.store, i.plan, i.paket, i.klasor)
     from pano_core import yapim  # noqa: PLC0415
 
+    if (i.klasor / "teslim").is_dir():
+        yapim.keep_old(i.klasor / "teslim")  # kept once, before the build below writes
+    t = yapim_kur(i.store, i.plan, i.paket, i.klasor)
     sorun = i.betik("scripts/plan_kontrol.py").kontrol(yapim.oku(t))
-    out = yapim_olustur(i.store, i.plan, i.paket, i.klasor)
+    out = yapim_olustur(i.store, i.plan, i.paket, i.klasor, keep_old=False)
     r = veri()["rapor"]
     kapak = next((Path(p) for p in out.get("gorsel") or []), None)
     if kapak is not None:
@@ -1314,14 +1334,40 @@ def cita_topla(store: Any, actor: dict[str, Any], req: dict[str, Any]) -> dict[s
     return zarf({**out["data"], "eklenen": len(iyi[:50]), "notlar": d["notlar"][:10]})
 
 
-def yapim_rota(store: Any, actor: dict[str, Any], req: dict[str, Any]) -> dict[str, Any]:
-    """The production file of a project (#451): the button on the plan and the agent's delivery_build tool."""
+def _production_plan(store: Any, req: dict[str, Any]) -> dict[str, Any]:
     pid = str(req.get("plan_id") or "").strip()
     proje = str(req.get("proje") or req.get("project_id") or "").strip()
     planlar = [x for x in oku(store, "planlar", []) if isinstance(x, dict) and x.get("durum") == "acildi"]
     p = next((x for x in planlar if x.get("id") == pid or (proje and x.get("proje") == proje)), None)
     if p is None:
         raise Hata("NOT_FOUND", "No approved plan for this project.", field="plan_id")
+    return p
+
+
+def production_open(store: Any, actor: dict[str, Any], req: dict[str, Any]) -> dict[str, Any]:
+    """The person's own computer shows the built production file: ne "dosya" opens the page in the default browser,
+    "klasor" shows it selected in the file manager. 28 Oct: the desktop window does not open a new tab for the page,
+    so the desk asks the system (yerel.os_adapters, as the folder button does). /api/v2/yapim is desk-only."""
+    insan_sart(actor, "open the production file")
+    p = _production_plan(store, req)
+    klasor = kosu.proje_klasoru(store, str(p.get("proje") or ""))
+    from pano_core import yapim  # noqa: PLC0415
+
+    f = klasor / "teslim" / yapim.SAYFA if klasor is not None else None
+    if f is None or not f.is_file():
+        raise Hata("NOT_FOUND", "The production file is not built yet.", field="plan_id")
+    try:
+        from yerel import os_adapters  # noqa: PLC0415 - own install only
+    except ImportError as e:
+        raise Hata("INVALID_INPUT", "Files open only on the person's own computer.", field="ne") from e
+    ne = str(req.get("ne") or "dosya")
+    acildi = os_adapters.reveal(f) if ne == "klasor" else os_adapters.open_browser(f.resolve().as_uri())
+    return zarf({"acildi": bool(acildi), "ne": ne, "dosya": f"teslim/{yapim.SAYFA}"})
+
+
+def yapim_rota(store: Any, actor: dict[str, Any], req: dict[str, Any]) -> dict[str, Any]:
+    """The production file of a project (#451): the button on the plan and the agent's delivery_build tool."""
+    p = _production_plan(store, req)
     if not insan(actor):  # an agent builds it only while holding a card of that project
         from pano_core import kok_harita  # noqa: PLC0415
 
@@ -1349,4 +1395,5 @@ ROUTES = {
     ("POST", "/api/v2/kod-adim/plan"): plan_calistir,
     ("POST", "/api/v2/plan/cita-topla"): cita_topla,
     ("POST", "/api/v2/yapim/olustur"): yapim_rota,
+    ("POST", route_aliases.internal("/api/v2/production-desk/open")): production_open,
 }

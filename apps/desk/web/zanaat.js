@@ -1,6 +1,6 @@
-/* Ellipix · İÇERİK ZANAATI: 10 kontrol (yukselis-13 "Rota'ya eklenecek 10", karar #228). Modelsiz; her kontrol
-   {kod, durum: 'tamam'|'uyari'|'dur'|'bilgi', tr, en} döner. İçerik kartında "İçerik kontrolü" katlamasında görünür.
-   Saf mantık: DOM yok, böylece testte node ile çalıştırılır (tests/test_desk_product_face.py). */
+/* Ellipix · CONTENT CRAFT: 10 checks (yukselis-13 "the 10 to add", decision #228). Model-free; every check
+   returns {kod, durum: 'tamam'|'uyari'|'dur'|'bilgi', tr, en}. Shows in the "Content check" fold of the content card.
+   Pure logic: no DOM, so tests run it with node (tests/test_desk_product_face.py). */
 (function(kok){
   const fold = s => String(s||'').replace(/[Iİı]/g,'i').toLocaleLowerCase('tr').normalize('NFD').replace(/[̀-ͯ]/g,'');
   const ilkCumle = m => String(m||'').trim().split(/(?<=[.!?…])\s+|\n/)[0] || '';

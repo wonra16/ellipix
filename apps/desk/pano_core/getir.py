@@ -553,6 +553,8 @@ def incele(store: Any, actor: dict[str, Any], req: dict[str, Any]) -> dict[str, 
         "tarih": zaman(),
         "durum": "aday",
         "anahtar_var": bool(anahtar),
+        # the catalog card it came from (connected mark); the old key name too
+        "catalog_card": str(req.get("catalog_card") or req.get("katalog_kart") or "")[:120],
         **{k: v for k, v in t.items() if k != "env"},
         "env_adlari": sorted(t["env"])[:20],
         "dosyalar": [f["ad"] for f in dosyalar],
@@ -1000,4 +1002,12 @@ ROUTES = {
     ("POST", "/api/v2/getir/liste"): liste_al,
     ("GET", "/api/v2/getir/araclar"): araclar_ajana,
     ("POST", "/api/v2/getir/cagir"): cagir,
+    # connection_propose: the agent asks the person to connect a catalog card (source_catalog)
+    ("POST", "/api/v2/connection-propose"): lambda store, actor, req: _catalog().oner(store, actor, req),
 }
+
+
+def _catalog() -> ModuleType:
+    from pano_core import source_catalog  # noqa: PLC0415 - source_catalog imports this module
+
+    return source_catalog

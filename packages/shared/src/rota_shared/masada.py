@@ -16,6 +16,11 @@ DESK_ONLY = (
     # Tur 14 audit K1: bring-your-own runs the person's command and fetches the addresses they typed; on the server it
     # would run a member's command and reach internal addresses. It runs on the person's own computer only (#402).
     "/api/v2/getir",
+    "/api/v2/source-catalog/import",  # reads an old depo.json from a folder of this computer
+    "/api/v2/sounds/library",  # links a folder of this computer as the sound library (0.3.6)
+    "/api/v2/sources/found",  # looks for an old sources list near the work folder on this computer (0.3.6)
+    "/api/v2/radar/url-read",  # K3: the Radar access router runs local readers on this computer
+    "/api/v2/radar/quick",  # K3: a quick scan starts the Radar child process here
     # Tur 22: signing the person's agent app in starts it on this computer
     "/api/v2/asistan/kur",
     "/api/v2/ajanlar/test",  # calls the address the person typed

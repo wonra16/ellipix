@@ -233,12 +233,15 @@ def _delete_account(r: dict[str, Any], data: str, req: dict[str, Any]) -> Reply:
     return Reply(200, {**res, "mesaj": t("delete_done", language)})
 
 
-def _moved_in() -> bool:
-    """The per-user config says this install's work was copied from an earlier one (move_home sets it)."""
+def _moved_in(data: str) -> bool:
+    """The per-user config says this install's work was copied from an earlier one (move_home sets it), and this desk
+    serves that install's data folder: a desk started on another folder (a test, a sample) is never asked."""
     try:
         from yerel import runtime  # noqa: PLC0415 - local install only
 
-        return bool(runtime.read_config().get("baslangic_sor"))
+        return bool(runtime.read_config().get("baslangic_sor")) and os.path.realpath(data) == os.path.realpath(
+            runtime.data_dir()
+        )
     except ImportError:
         return False
 
@@ -300,7 +303,7 @@ def _route(r: dict[str, Any], path: str, method: str) -> Reply:
             mark = _read(os.path.join(data, "KOPYA.json"))
             # ask once only where the work came from an earlier install (yerel/runtime.move_home) and the person has
             # not chosen; never on the sample or a live view. Settings > Your data offers it any time.
-            d["sor"] = bool(d["sor"] and _moved_in() and mark.get("kind") != "sample" and not mark.get("live"))
+            d["sor"] = bool(d["sor"] and _moved_in(data) and mark.get("kind") != "sample" and not mark.get("live"))
             return Reply(200, {"ok": True, **d})
         if path == "/api/v2/hesap/baslangic/liste":  # the checklist of one clean-start backup
             q = {k: v[0] if isinstance(v, list) else v for k, v in (r.get("query") or {}).items()}

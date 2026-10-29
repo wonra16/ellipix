@@ -40,8 +40,8 @@ const acik = {}, taslak = {};
 let ortam = null;  // {bulut: true} in the cloud; {bulut: false, url} on the person's computer
 async function ortamAl(){
   if(ortam) return ortam;
-  try{ const r = await fetch('/api/v2/hesap/ben'); if(r.ok){ const j = await r.json(), d = j.data || j; if(d.kip === 'yerel') return (ortam = {bulut:false, url:((d.bulut||{}).url || 'https://beta.getrotahq.com').replace(/\/$/, '')}); } }catch(_){ /* not the local install */ }
-  try{ const j = await (await fetch('/api/v2/kopya')).json(); ortam = {bulut: j.kip === 'bulut' || !!j.bulut_ornek}; }catch(_){ ortam = {bulut:false, url:''}; }
+  try{ const r = await fetch('/api/v2/account/me'); if(r.ok){ const j = await r.json(), d = j.data || j; if(d.kip === 'yerel') return (ortam = {bulut:false, url:((d.bulut||{}).url || 'https://beta.getrotahq.com').replace(/\/$/, '')}); } }catch(_){ /* not the local install */ }
+  try{ const j = await (await fetch('/api/v2/copy')).json(); ortam = {bulut: j.kip === 'bulut' || !!j.bulut_ornek}; }catch(_){ ortam = {bulut:false, url:''}; }
   return ortam;
 }
 const hataYaz = e => { const k = ((e && e.veri) || {}).kod; return (T('ts_kod') || {})[k] || (e && e.message) || T('hata'); };
@@ -73,7 +73,7 @@ function paketHtml(p, k, o){
   const S = k.surumler || [], son = S[S.length - 1] || {}, id = esc(k.id), y = k.yayin || {}, herkes = k.erisim === 'herkes';
   const yayin = o.bulut
     ? `<button class="dug yesil kucuk" data-tsyayinla="${id}" data-surum="${son.n}">${T('ts_yayinla', son.n)}</button>`
-    : `<a class="dug ikinci kucuk" href="/api/v2/teslim/zip?id=${encodeURIComponent(k.id)}&v=${son.n}" download data-test="teslim-zip">${T('ts_zip')}</a>${o.url ? `<a class="cip kucuk" href="${esc(o.url)}/yayinla" target="_blank" rel="noopener">${T('ts_bulutaGit')} ↗</a>` : ''}`;
+    : `<a class="dug ikinci kucuk" href="/api/v2/delivery/zip?id=${encodeURIComponent(k.id)}&v=${son.n}" download data-test="teslim-zip">${T('ts_zip')}</a>${o.url ? `<a class="cip kucuk" href="${esc(o.url)}/yayinla" target="_blank" rel="noopener">${T('ts_bulutaGit')} ↗</a>` : ''}`;
   return `<div class="ts-paket" data-paket="${id}" style="margin-top:10px">
     <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center"><span class="etiket">${T('ts_surumler')}:</span>${[...S].reverse().map(s => `<a class="cip kucuk" data-test="teslim-surum" href="/v2/teslim.html?id=${encodeURIComponent(k.id)}&v=${s.n}&dil=${A.dil}" target="_blank" rel="noopener" title="${esc(saatTarih(s.tarih))}">v${s.n}</a>`).join('')}
       <a class="cip kucuk" data-test="teslim-onizle" href="/v2/teslim.html?id=${encodeURIComponent(k.id)}&dil=${A.dil}" target="_blank" rel="noopener">${T('ts_onizle')} ↗</a>
@@ -89,7 +89,7 @@ function paketHtml(p, k, o){
 }
 async function ciz(p){
   const kutu = document.getElementById('ts-' + p.id); if(!kutu) return;
-  let a; try{ a = await al('/api/v2/teslim/aday?proje=' + encodeURIComponent(p.id)); }
+  let a; try{ a = await al('/api/v2/delivery/candidate?proje=' + encodeURIComponent(p.id)); }
   catch(e){ if(((e.veri||{}).kod) === 'GIZLI_IS'){ kutu.hidden = false; kutu.innerHTML = `<h2 class="b-kucuk">${T('ts_bas')}</h2><p class="soluk" style="margin-top:4px">${T('ts_kod').GIZLI_IS}</p>`; } else kutu.hidden = true; return; }
   const o = await ortamAl(), k = a.paketler[0], n = k ? Math.max(...(k.surumler||[]).map(s => s.n), 0) + 1 : 1;
   kutu.hidden = false; kutu.setAttribute('aria-labelledby', 'ts-bas-' + p.id); kutu.dataset.test = 'teslim-kutu';
@@ -103,9 +103,9 @@ async function ciz(p){
 async function degisti(e, p){
   const d = e.target.dataset, id = d.tserisim || d.tsgaleri; if(!id) return;
   const kutu = e.target.closest('.ts-paket'), erisim = (kutu.querySelector('[data-tserisim]:checked')||{}).value || 'davetli', g = kutu.querySelector('[data-tsgaleri]');
-  try{ await post('/api/v2/teslim/ayar', {id, erisim, galeri: erisim === 'herkes' && g.checked});
-    const o = await ortamAl(), y = await al('/api/v2/teslim/paket?id=' + encodeURIComponent(id));
-    if(o.bulut && y.yayin && y.yayin.link) await fetch(`/api/v2/yayin/kaynak/${encodeURIComponent(id)}/ayar`, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({erisim, galeri: erisim === 'herkes' && g.checked})});
+  try{ await post('/api/v2/delivery/settings', {id, erisim, galeri: erisim === 'herkes' && g.checked});
+    const o = await ortamAl(), y = await al('/api/v2/delivery/pack?id=' + encodeURIComponent(id));
+    if(o.bulut && y.yayin && y.yayin.link) await fetch(`/api/v2/publish/source/${encodeURIComponent(id)}/ayar`, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({erisim, galeri: erisim === 'herkes' && g.checked})});
   }catch(err){ tost(hataYaz(err)); }
   ciz(p);
 }
@@ -119,19 +119,19 @@ async function tikla(e, p){
       const kutu = document.getElementById('ts-' + p.id), dosyalar = [...kutu.querySelectorAll('[data-tsdosya]:checked')].map(x => x.dataset.tsdosya);
       if(!dosyalar.length) return tost(T('ts_secYok'));
       t.disabled = true;
-      const r = await post('/api/v2/teslim/olustur', {proje:p.id, dosyalar, aciklama:taslak[p.id] || ''});
+      const r = await post('/api/v2/delivery/create', {proje:p.id, dosyalar, aciklama:taslak[p.id] || ''});
       delete acik[p.id]; delete taslak[p.id]; tost(T('ts_muhurlendi', r.surum)); return ciz(p);
     }
     if(d.tsyayinla){
       t.disabled = true;
       const kutu = t.closest('.ts-paket'), erisim = (kutu.querySelector('[data-tserisim]:checked')||{}).value || 'davetli', galeri = erisim === 'herkes' && kutu.querySelector('[data-tsgaleri]').checked;
-      const zip = await (await fetch(`/api/v2/teslim/zip?id=${encodeURIComponent(d.tsyayinla)}&v=${d.surum}`)).blob();
-      const r = await fetch(`/api/v2/yayin?erisim=${erisim}&galeri=${galeri}`, {method:'POST', headers:{'Content-Type':'application/zip'}, body:zip}), j = await r.json().catch(() => ({}));
+      const zip = await (await fetch(`/api/v2/delivery/zip?id=${encodeURIComponent(d.tsyayinla)}&v=${d.surum}`)).blob();
+      const r = await fetch(`/api/v2/publish?erisim=${erisim}&galeri=${galeri}`, {method:'POST', headers:{'Content-Type':'application/zip'}, body:zip}), j = await r.json().catch(() => ({}));
       if(!r.ok) throw Object.assign(new Error((j.error||{}).message || T('hata')), {veri:{kod:j.kod}});
-      await post('/api/v2/teslim/ayar', {id:d.tsyayinla, erisim, galeri, link:j.data.link, surum:j.data.surum});
+      await post('/api/v2/delivery/settings', {id:d.tsyayinla, erisim, galeri, link:j.data.link, surum:j.data.surum});
       tost(T('ts_yayinlandi')); return ciz(p);
     }
-    if(d.tsgeri){ const r = await post('/api/v2/teslim/geri-bildirim-al', {id:d.tsgeri}); tost(T('ts_geriYeni', r.yeni)); if(typeof tazele === 'function') await tazele(true); return; }
+    if(d.tsgeri){ const r = await post('/api/v2/delivery/feedback-receive', {id:d.tsgeri}); tost(T('ts_geriYeni', r.yeni)); if(typeof tazele === 'function') await tazele(true); return; }
   }catch(err){ t.disabled = false; tost(hataYaz(err)); }
 }
 window.teslimMasa = ciz;

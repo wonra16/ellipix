@@ -1,6 +1,6 @@
-/* Ellipix · Tuval önce (defter #298-#301): the room's top tabs (Taslak + open projects, switcher, old projects), the work
-   card's right-click menu and detail panel (girdi | iş | çıktı), multi-select bar, groups, sticky notes, paste at the
-   cursor, editable columns and project-type templates, the "Yan yana" notebook and "Projeye çevir".
+/* Ellipix · Canvas first (ledger #298-#301): the room's top tabs (Draft + open projects, switcher, old projects), the work
+   card's right-click menu and detail panel (input | work | output), multi-select bar, groups, sticky notes, paste at the
+   cursor, editable columns and project-type templates, the "Side by side" notebook and "Turn into a project".
    Every feature traces to research: radar/raporlar/tuval-n8n-kullanim.md (§4 card spec, §6 top 10),
    projeler/studyo/vizyon/IS-AKISI-TUVALI.md, radar/raporlar/vizyon-15-excalidraw-tersine.md.
    Rule (#301): a button that cannot work now is not drawn. */
@@ -10,7 +10,7 @@ window.TUVAL_MODUL = window.TUVAL_MODUL || [];
 (() => {
   const ESLE = { video: 'kisa-video-serisi', content: 'kisa-video-serisi', research: 'arastirma-raporu', software: 'tuval-yazilim',
     business: 'musteri-teklif', design: 'musteri-teklif', learning: 'tuval-kisisel', other: 'tuval-kisisel' };
-  let L = null; fetch('/api/v2/sablonlar').then(r => r.ok ? r.json() : null).then(j => { L = (j && j.hazir) || []; }).catch(() => { L = []; });
+  let L = null; fetch('/api/v2/templates').then(r => r.ok ? r.json() : null).then(j => { L = (j && j.hazir) || []; }).catch(() => { L = []; });
   window.ilkSablon = hedef => { const t = (L || []).find(x => x.id === ESLE[hedef]); window.ilkSablon.id = t ? t.id : ''; if (!t) return null;
     const x = t[typeof A !== 'undefined' && A.dil === 'en' ? 'en' : 'tr'] || t.tr; return (x.kartlar || []).map(k => ({ asama: x.sutunlar[k.s], ne: k.m })); };
 })();
@@ -72,7 +72,7 @@ function ac(pid) { yerel.koy('ellipix-tuval-son', pid); if (window.tuvalAc && pi
 // waits for the project really to be on screen (however slow the connection), not a fixed few seconds
 function acBekle(pid) { const b = ns.acildi(pid); ac(pid); return b; }
 
-/* switcher: "Yeni proje", the 4 most recent (keys 1-4), the other open projects, "Eskiyi yükle" */
+/* switcher: "New project", the 4 most recent (keys 1-4), the other open projects, "Load an old one" */
 function menuAcYer(m, x, y) { KOK.appendChild(m); const r = m.getBoundingClientRect(); m.style.left = Math.max(8, Math.min(x, innerWidth - r.width - 10)) + 'px'; m.style.top = Math.max(8, Math.min(y, innerHeight - r.height - 10)) + 'px'; }
 function seciciAc(btn) {
   ns.menuKapat(); const r = btn.getBoundingClientRect(), m = document.createElement('div'); m.className = 'menu tv-secici'; m.id = 'tvMenu'; m.setAttribute('role', 'menu');
@@ -90,9 +90,9 @@ function seciciAc(btn) {
     if (b.dataset.pac) return ac(b.dataset.pac); if (b.dataset.yeni) return sablonAc({}); if (b.dataset.eski) return eskiAc(); });
 }
 
-/* ================================================================ templates: "Yeni proje" and "Projeye çevir" */
+/* ================================================================ templates: "New project" and "Turn into a project" */
 let SB = null;
-async function sablonlar() { if (!SB) { try { const r = await fetch('/api/v2/sablonlar'); SB = r.ok ? await r.json() : null; } catch (_) { SB = null; } } return ((SB && SB.hazir) || []).filter(t => (t.tr || {}).sutunlar); }
+async function sablonlar() { if (!SB) { try { const r = await fetch('/api/v2/templates'); SB = r.ok ? await r.json() : null; } catch (_) { SB = null; } } return ((SB && SB.hazir) || []).filter(t => (t.tr || {}).sutunlar); }
 function pencere(id, html) { kapatPen(); const d = document.createElement('div'); d.className = 'tv-pen'; d.id = id; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true');
   d.innerHTML = `<div class="tv-pen-ic">${html}</div>`; KOK.querySelector('.tv-oda').appendChild(d);
   d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-penkapat]')) kapatPen(); });
@@ -123,7 +123,7 @@ async function sablonAc({ cevir }) {
    Nothing is installed from here: the button takes the person to Connections, the project still opens without it. */
 async function eksikGoster(d, t, dil) {
   const kutu = d.querySelector('#sbEksik'); kutu.hidden = true; if (!t || !(t.gerekir || []).length) return;
-  let rows = []; try { const r = await fetch('/api/v2/baglantilar'); rows = r.ok ? (((await r.json()).data || {}).baglantilar || []) : []; } catch (_) { rows = []; }
+  let rows = []; try { const r = await fetch('/api/v2/connections'); rows = r.ok ? (((await r.json()).data || {}).baglantilar || []) : []; } catch (_) { rows = []; }
   const var_ = g => rows.some(k => k.durum !== 'kaldirildi' && (k.saglayici === g.id || k.tur === g.id || k.id === g.id));
   const eksik = t.gerekir.filter(g => !var_(g)); if (!eksik.length || d.querySelector('[aria-pressed="true"]')?.dataset.sb !== t.id) return;
   kutu.innerHTML = `<p>${ns.TS("sbIstiyor").replace("{n}", eksik.length)} <b>${eksik.map(g => esc(g[dil] || g.tr)).join(', ')}</b>. ${ns.TS("sbKurayimMi")}</p>
@@ -138,9 +138,9 @@ async function projeOlustur(tid, ad, cevir) {
   ad = ad || (t ? (t[dil] || t.tr).ad : 'Yeni proje');
   // the Taslak's cards and drawing travel with it (read before the project opens)
   const tasi = cevir ? { dugumler: JSON.parse(JSON.stringify(S.dugumler)), kenarlar: JSON.parse(JSON.stringify(S.kenarlar)), gruplar: JSON.parse(JSON.stringify(S.gruplar || [])) } : null;
-  let cizim = null, dosya = null; if (cevir) { await ns.kaydet(); const j = await ns.istek('/api/v2/tuval/durum?proje=taslak'); cizim = j && j.cizim; dosya = j && j.cizim_dosya; }
+  let cizim = null, dosya = null; if (cevir) { await ns.kaydet(); const j = await ns.istek('/api/v2/canvas/status?proje=taslak'); cizim = j && j.cizim; dosya = j && j.cizim_dosya; }
   let pid;
-  try { pid = tid ? (await post('/api/v2/sablonlar', { islem: 'ac', id: tid, ad, dil })).proje : (await post('/api/ekle', { liste: 'projeler', alanlar: { ad } })).id; }
+  try { pid = tid ? (await post('/api/v2/templates', { islem: 'ac', id: tid, ad, dil })).proje : (await post('/api/ekle', { liste: 'projeler', alanlar: { ad } })).id; }
   catch (err) { toast('Proje açılamadı: ' + err.message, true); if (btn) btn.disabled = false; return; }
   kapatPen(); await yenileMasa(); sekmeKoy([...sekmeler(), pid]);
   if (!await acBekle(pid)) { toast(ns.TS(cevir ? "cevirAcilmadi" : "projeAcilmadi"), true); return; }  // never a silent half
@@ -156,19 +156,19 @@ async function projeOlustur(tid, ad, cevir) {
   if (cizim) await ns.parcaKaydet('cizim', cizim);
   if (cizim && dosya && Object.keys(dosya).length) await ns.parcaKaydet('cizim_dosya', dosya);  // the pictures move with it
   if (cevir) { // the Taslak starts clean (its old content is now the project's)
-    const j = await ns.istek('/api/v2/tuval/durum?proje=taslak');
-    await ns.istek('/api/v2/tuval/kaydet', { proje: 'taslak', surum: (j && j.surum) || 0, durum: { dugumler: [], kenarlar: [], gizlenen: [], sayac: 1 } });
-    const j2 = await ns.istek('/api/v2/tuval/durum?proje=taslak'); await ns.istek('/api/v2/tuval/kaydet', { proje: 'taslak', surum: (j2 && j2.surum) || 0, parca: 'cizim', veri: null });
+    const j = await ns.istek('/api/v2/canvas/status?proje=taslak');
+    await ns.istek('/api/v2/canvas/save', { proje: 'taslak', surum: (j && j.surum) || 0, durum: { dugumler: [], kenarlar: [], gizlenen: [], sayac: 1 } });
+    const j2 = await ns.istek('/api/v2/canvas/status?proje=taslak'); await ns.istek('/api/v2/canvas/save', { proje: 'taslak', surum: (j2 && j2.surum) || 0, parca: 'cizim', veri: null });
     if (cizim && ns.cizimYukle) ns.cizimYukle(cizim, true, dosya);
   }
   toast(cevir ? `Projeye çevrildi: ${ad}` : `Proje açıldı: ${ad}`);
 }
 
-/* old projects: archived / finished / stopped ones come back through the desk's own paths; kept versions through /api/v2/geri-yukle */
+/* old projects: archived / finished / stopped ones come back through the desk's own paths; kept versions through /api/v2/restore */
 async function eskiAc() {
   const P = projeler().filter(p => !acikProje(p) && !p.gelen && p.id !== 'p-gelen');
   const durumAd = { arsiv: 'arşivde', tuttu: 'bitti · tuttu', tutmadi: 'bitti · tutmadı', durduruldu: 'durduruldu' };
-  let yedek = []; try { const r = await fetch('/api/v2/gecmis?ad=projeler'); yedek = r.ok ? ((await r.json()).eski || []).slice(0, 8) : []; } catch (_) {}
+  let yedek = []; try { const r = await fetch('/api/v2/history?ad=projeler'); yedek = r.ok ? ((await r.json()).eski || []).slice(0, 8) : []; } catch (_) {}
   const zaman = s => new Date(s * 1000).toLocaleString('tr-TR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
   const d = pencere('eskiPen', `<header><h2>${ns.TS("eskiyiYukle2")}</h2><button type="button" class="x" data-penkapat aria-label="Kapat">${ik(IK.kapat, 16)}</button></header>
     <h3>${ns.TS("arsivdekiVeBitenProjeler")}</h3>${P.length ? `<div class="eski-liste">${P.map(p => `<div class="eski-sat"><i class="dot" style="background:${pRenk(p.id)}"></i><b>${esc(p.ad)}</b><small>${durumAd[p.durum] || p.durum} · ${(p.adimlar || []).length} ${ns.TS("is2")}</small><button type="button" class="dug2" data-geri="${esc(p.id)}">Geri getir ve aç</button></div>`).join('')}</div>` : '<p class="soluk">'+ns.TS("arsivdeProjeYok")+'</p>'}
@@ -178,11 +178,11 @@ async function eskiAc() {
       if (g) { const p = P.find(x => x.id === g.dataset.geri); g.disabled = true;
         if (p.durum === 'durduruldu') await post('/api/proje-durum', { id: p.id, islem: 'devam' }); else await post('/api/kaydet', { liste: 'projeler', id: p.id, alanlar: { durum: 'yapiliyor' } });
         kapatPen(); await yenileMasa(); sekmeKoy([...sekmeler(), p.id]); toast(`Geri geldi: ${p.ad}`); ac(p.id); }
-      if (y) { if (!confirm('Bu yedek yüklensin mi? Bugünkü proje listesi de saklanır.')) return; await post('/api/v2/geri-yukle', { ad: 'projeler', surum: +y.dataset.yedek }); kapatPen(); await yenileMasa(); sekmeCiz(); toast(ns.TS("yedekYuklendi")); }
+      if (y) { if (!confirm('Bu yedek yüklensin mi? Bugünkü proje listesi de saklanır.')) return; await post('/api/v2/restore', { ad: 'projeler', surum: +y.dataset.yedek }); kapatPen(); await yenileMasa(); sekmeCiz(); toast(ns.TS("yedekYuklendi")); }
     } catch (err) { toast('Olmadı: ' + err.message, true); } });
 }
 
-/* ================================================================ columns ("Sütunları düzenle") + the template chip on the canvas */
+/* ================================================================ columns ("Edit columns") + the template chip on the canvas */
 function sutunAc() {
   const say = i => S.dugumler.filter(d => d.asama === i).length;
   let L = ASAMA.map((ad, i) => ({ ad, eski: i }));
@@ -253,8 +253,8 @@ function menuEylem(k, d) {
     S.kenarlar.splice(0, S.kenarlar.length, ...S.kenarlar.filter(([a, b]) => !L.some(x => x.id === a || x.id === b))); V.coklu = null; V.secili = null; toast(`${L.length} ${ns.TS("isArsiveTasindiCtrl")}`); return ciz(); }
 }
 // "Ata…": the owner is a person, an agent only helps (owner feedback 22 Oct)
-/* Tur 2a step 8 · a work card goes to the person or to one connected agent ("Ata › Claude Code"): the same list
-   Bağlantılar › Ajanlar shows; only that connection sees the card in its queue and its session hook names it. */
+/* Tur 2a step 8 · a work card goes to the person or to one connected agent ("Assign › Claude Code"): the same list
+   Connections › Agents shows; only that connection sees the card in its queue and its session hook names it. */
 async function kartAta(d, r) {
   ns.menuKapat(); const m = document.createElement('div'); m.className = 'menu ata-menu'; m.id = 'tvMenu'; m.setAttribute('role', 'menu'); m.dataset.kartata = d.id;
   const ciz_ = L => { m.innerHTML = `<button role="menuitem" data-ben="1">${ns.kisiAv(ns.benUye(), 18)}<span>${ns.TS("benYaparim")}</span></button>${ayir}<div class="baslik">Ajana ata</div>`
@@ -263,16 +263,16 @@ async function kartAta(d, r) {
       : `<button role="menuitem" data-git="baglantilar" data-altgit="ajanlar">${ik(IK.ata)}<span>${ns.TS("birAjanBagla")}</span></button>`); };
   ciz_(null); menuAcYer(m, r.right + 4, r.top);
   let L = [];
-  try { const j = await ns.istek('/api/v2/ajan-bagla', { islem: 'liste' }); L = ((j && j.ajanlar) || []).filter(a => a.bagli && a.baglanti && !a.eski); } catch (_) {}
+  try { const j = await ns.istek('/api/v2/agent-connect', { islem: 'liste' }); L = ((j && j.ajanlar) || []).filter(a => a.bagli && a.baglanti && !a.eski); } catch (_) {}
   if (document.getElementById('tvMenu') === m) ciz_(L);
   m.addEventListener('click', async e => { const b = e.target.closest('button'); if (!b) return; ns.menuKapat();
-    if (b.dataset.ben) {  // "Ben yaparım": the person takes it; the card gets its "Nasıl yaparım?" box (rule: every owner step has one)
-      const j = await ns.istek('/api/v2/kart/ata', { work_id: d.id, kim: 'sahip' });
+    if (b.dataset.ben) {  // "I will do it": the person takes it; the card gets its "How do I do this?" box (rule: every owner step has one)
+      const j = await ns.istek('/api/v2/card/assign', { work_id: d.id, kim: 'sahip' });
       if (j && j.ok !== false && !(j._kod >= 400)) { toast(ns.TS("buIsArtikSende")); await ns.durumAl(ns.PID(), true); ayrintiAc(d.id); }
       return;
     }
-    if (!b.dataset.bag) return;  // "Bir ajan bağla" goes on to Bağlantılar
-    const j = await ns.istek('/api/v2/kart/ata', { work_id: d.id, kim: 'ajan', baglanti: b.dataset.bag });
+    if (!b.dataset.bag) return;  // "Connect an agent" goes on to Connections
+    const j = await ns.istek('/api/v2/card/assign', { work_id: d.id, kim: 'ajan', baglanti: b.dataset.bag });
     if (j && j.ok !== false && !(j._kod >= 400)) { toast(`${ns.TS("atandi")} ${b.dataset.ad}. Ajanı aç, iş onu bekliyor.`); await ns.durumAl(ns.PID(), true); } });
 }
 function ataMenu(ids, r) {
@@ -313,16 +313,29 @@ function grupAdlandir(gid) { const g = (S.gruplar || []).find(x => x.id === gid)
   el.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter') { e.preventDefault(); bitir(true); } if (e.key === 'Escape') bitir(false); });
   el.addEventListener('blur', () => bitir(true), { once: true }); }
 
-/* ================================================================ detail panel: girdi | iş | çıktı (n8n's INPUT · PARAMETERS · OUTPUT, our words) */
+/* ================================================================ detail panel: input | work | output (n8n's INPUT · PARAMETERS · OUTPUT, our words) */
 let AY = null; // open panel's card id
 function ayrintiKapat() { const p = $('#ayrinti'); if (!p) return false; p.remove(); AY = null; return true; }
+/* 28 Oct (owner): a click outside the panel closes it. On the dimmed canvas that click does only that (no card under
+   it opens); anywhere else (the menu rail, the top bar) it also does its own job, so no click is ever swallowed there. */
+document.addEventListener('pointerdown', e => {
+  const p = $('#ayrinti');
+  if (!p || p.contains(e.target) || e.target.closest('dialog, .menu, [role="dialog"], [role="alertdialog"]')) return;
+  ayrintiKapat();
+  // a right-click gives no click to eat: arming the eater swallowed the next menu pick (Open) within 600 ms (a CI canvas spec)
+  if (e.button !== 0 || !e.target.closest('.tv-oda')) return;
+  e.stopPropagation(); e.preventDefault();
+  const yut = ev => { ev.stopPropagation(); ev.preventDefault(); };
+  document.addEventListener('click', yut, { capture: true, once: true });
+  setTimeout(() => document.removeEventListener('click', yut, true), 600);  // a drag gives no click: never eat a later one
+}, true);
 /* Tur 2a step 9 · the delivery sits on the card: the agent's one readable line, each criterion with its results, then
-   Kabul et / Düzelt. A criterion without a result: Kabul stays closed and says why; Düzelt goes back to the same agent. */
+   Accept / Fix. A criterion without a result: Accept stays closed and says why; Fix goes back to the same agent. */
 /* Tur 9 · the card's own contract (only the person sets it): outside connections it needs and its longest run.
    An agent claiming it waits for the person's yes on those connections (pano_core/baglantilar.plan_kapisi). */
 async function sozlesmeDoldur(d) {
   let k = null;
-  try { const r = await fetch('/api/v2/kart/getir?detail=full&id=' + encodeURIComponent(d.id)); k = ((await r.json()) || {}).data; } catch (_) { return; }
+  try { const r = await fetch('/api/v2/card/bring?detail=full&id=' + encodeURIComponent(d.id)); k = ((await r.json()) || {}).data; } catch (_) { return; }
   const kutu = $('#ayrinti [data-sozlesme]'); if (!kutu || AY !== d.id || !k || ['bitti', 'arsiv'].includes(k.status)) return;
   const E = ns.TS('szErisim') || {};
   const satir = (c = {}) => `<div class="alt-sira" data-szsatir style="gap:6px;flex-wrap:wrap;margin-bottom:4px"><input data-szad maxlength="40" aria-label="${esc(ns.TS('szAd'))}" placeholder="${esc(ns.TS('szAd'))}" value="${esc(c.name || '')}" style="flex:1;min-width:120px">
@@ -345,20 +358,20 @@ async function sozlesmeDoldur(d) {
     if (b.dataset.szkaydet == null) return;
     const L = [...kutu.querySelectorAll('[data-szsatir]')].map(r => ({ name: r.querySelector('[data-szad]').value.trim(), access: r.querySelector('[data-szerisim]').value, what: r.querySelector('[data-szne]').value.trim() })).filter(c => c.name);
     const v = parseInt(($('#szSure') || {}).value || '', 10);
-    const j = await ns.istek('/api/v2/kart/sozlesme', { work_id: d.id, baglantilar: L, sure_dk: v > 0 ? v : null });
+    const j = await ns.istek('/api/v2/card/contract', { work_id: d.id, baglantilar: L, sure_dk: v > 0 ? v : null });
     if (j && j.ok !== false && !(j._kod >= 400)) { k.connections = L; k.max_minutes = v > 0 ? v : null; ciz_(L, ns.TS('szKaydedildi')); }
   });
 }
-/* #386 · the desk's rule-based proposal in one sentence ("Bu iş Drive ile dosya okuyacak, ElevenLabs ile ses yapacak.") */
+/* #386 · the desk's rule-based proposal in one sentence ("This job will read files with Drive and make sound with ElevenLabs.") */
 function oneriCumle(L) {
   const en = MASA.dil() === 'en', ne = ns.TS('onerNe') || {};
   return `${ns.TS('onerIs')} ${L.map(c => en ? `${ne[c.what] || c.what} with ${c.name}` : `${c.name} ile ${c.what}`).join(', ')}.`;
 }
 const para = k => k == null ? '' : `${(k / 100).toLocaleString(MASA.dil() === 'en' ? 'en-GB' : 'tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} \u20ba`;
-/* #386 · "Bu iş nasıl yapıldı": every connection or tool called for this job, when, how it ended, the spend if known */
+/* #386 · "How this job was done": every connection or tool called for this job, when, how it ended, the spend if known */
 async function izDoldur(d) {
   let k = null;
-  try { const r = await fetch('/api/v2/kart/getir?detail=full&id=' + encodeURIComponent(d.id)); k = ((await r.json()) || {}).data; } catch (_) { return; }
+  try { const r = await fetch('/api/v2/card/bring?detail=full&id=' + encodeURIComponent(d.id)); k = ((await r.json()) || {}).data; } catch (_) { return; }
   const kutu = $('#ayrinti [data-iz]'); if (!kutu || AY !== d.id || !k) return;
   const L = k.trace || [], U = k.production || [], D = ns.TS('izDurum') || {};
   const loc = MASA.dil() === 'en' ? 'en-GB' : 'tr-TR', saat = t => { try { return new Date(t).toLocaleString(loc, { dateStyle: 'short', timeStyle: 'short' }); } catch (_) { return t; } };
@@ -371,15 +384,23 @@ async function izDoldur(d) {
 }
 async function teslimDoldur(d) {
   let k = null;
-  try { const r = await fetch('/api/v2/kart/getir?detail=full&id=' + encodeURIComponent(d.id)); k = ((await r.json()) || {}).data; } catch (_) { return; }
+  try { const r = await fetch('/api/v2/card/bring?detail=full&id=' + encodeURIComponent(d.id)); k = ((await r.json()) || {}).data; } catch (_) { return; }
   const kutu = $('#ayrinti [data-teslim]'), t = k && k.delivery;
-  if (kutu && AY === d.id && k && k.owner === 'sahip' && k.guide && ['hazir', 'calisiyor', 'review_pending'].includes(k.status)) return rehberDoldur(kutu, d, k.guide);
+  if (kutu && AY === d.id && k && k.owner === 'sahip' && k.guide && ['hazir', 'calisiyor', 'review_pending'].includes(k.status)) return rehberDoldur(kutu, d, k.guide, k);
   if (!kutu || AY !== d.id || !t || !['kabul_bekliyor', 'review_pending', 'bitti'].includes(k.status)) return;
   const ev = k.evidence || [], eksik = t.eksik || [], bitti = k.status === 'bitti';
   const en = MASA.dil() === 'en', dl = x => (x && (en ? x.en : x.tr)) || '';
   const hk = t.hakem || [], sonH = hk[hk.length - 1], kirmizi = (t.kontrol || []).reduce((a, c) => a + (c.kirmizi || 0), 0);
-  const bekle = !bitti && (kirmizi > 0 || (sonH && sonH.karar === 'kaldi'));
-  const dzUrl = v => '/api/v2/dosya?k=projeler&p=' + encodeURIComponent(((ns.PROJE() || {}).klasor || ns.PID()) + '/' + v);  // the folder the desk wrote to
+  /* K4: an agent's delivery waits for a pass from someone other than its producer (another agent, or the person) */
+  const reviewWaits = !bitti && !!(t.reviewer_needed || t['hakem_gerekli']) && !hk.some(h => h.karar === 'gecti' && h.kim !== t.ajan);
+  const lookCheck = t.look_check || t['gorsel_kapi'] || [], review = t.review_request || t['hakem_istek'];
+  const lookRed = lookCheck.filter(i => i.durum === 'kirmizi');
+  const writingRed = t.yazi_kontrol && typeof t.yazi_kontrol.puan === 'number' && t.yazi_kontrol.puan < 50;
+  const bekle = !bitti && (kirmizi > 0 || (sonH && sonH.karar === 'kaldi') || reviewWaits || lookRed.length > 0 || writingRed);
+  const reviewHtml = reviewWaits ? `<div data-bagimsiz class="uyari" style="margin:0 0 8px">${esc(ns.TS('independentReview'))}${review && review.status === 'sent' ? ` <span class="soluk" data-hakemgitti>${esc(ns.TS('reviewerSent', review.by))}</span>` : ''}
+    <div style="margin-top:6px"><button type="button" class="dug2" data-kendimbak>${esc(ns.TS('selfChecked'))}</button></div></div>` : '';
+  const lookHtml = lookCheck.length ? `<div data-gorselkapi style="margin:0 0 8px;font-size:var(--t-3)"><b>${esc(ns.TS('lookCheckTitle'))}</b>${lookCheck.map(i => `<div data-gmadde="${esc(i.kod)}" data-durum="${esc(i.durum)}">${i.durum === 'kirmizi' ? '✕' : i.durum === 'temiz' ? '✓' : '·'} ${esc(MASA.dil() === 'en' ? i.en : i.tr)}</div>`).join('')}</div>` : '';
+  const dzUrl = v => '/api/v2/file?k=projeler&p=' + encodeURIComponent(((ns.PROJE() || {}).klasor || ns.PID()) + '/' + v);  // the folder the desk wrote to
   /* one verdict, one look: the badge reads the same sonuc as the report (teslim_dene._kapat / rapor_yaz) */
   const rozet = (r, n) => `<span class="dn-rozet" data-rozet="${r === 'gecti' ? 'hazir' : r === 'kaldi' ? 'kirmizi' : r === 'yapilamadi' || (r === 'eksik' && !n) ? 'gri' : 'sari'}">${r === 'gecti' ? '✓' : r === 'kaldi' ? '✕' : '!'} ${esc(ns.TS('dnRozet', r, n))}</span>`;
   const kare = v => `<button type="button" class="dn-kare" aria-label="${esc(ns.TS('dnBuyut') + ': ' + ns.TS('kanitAd', v))}"><img data-buyut src="${dzUrl(v)}" alt="${esc(ns.TS('kanitAd', v))}" loading="lazy"><span>${esc(ns.TS('kanitAd', v))}</span></button>`;
@@ -409,7 +430,7 @@ async function teslimDoldur(d) {
       <select id="dnOzen" aria-label="${esc(ns.TS('ozenAd'))}" title="${esc(ns.TS('ozenAciklama'))}">${['hizli', 'dengeli', 'en_iyisi'].map(o => `<option value="${o}" ${o === ((k.ozen || {}).level || 'dengeli') ? 'selected' : ''}>${esc(ns.TS('ozen_' + o))}</option>`).join('')}</select>
       <label><input type="checkbox" id="dnIzle"> ${esc(ns.TS('denemeIzle'))}</label>
       <button type="button" class="dug2 dn-dene" data-dndene>${esc(ns.TS('denemeDugme'))}</button></div>`}</section>`;
-  /* U2 "Göstererek düzelt": the delivered pictures and videos; a click marks the spot (time, point, screenshot) */
+  /* U2 "Fix by showing": the delivered pictures and videos; a click marks the spot (time, point, screenshot) */
   const gorsel = [...new Set(ev.filter(x => ['file', 'frame', 'screenshot'].includes(x.type)).map(x => String(x.value)))]
     .filter(v => /\.(png|jpe?g|webp|mp4|webm|mov)$/i.test(v) && !/^(https?:|\/|\.\.)/.test(v))
     .filter(v => !(k.preview_stale && /(^|\/)onizleme\.mp4$/.test(v))).slice(0, 4); // a stale cut is not shown
@@ -424,13 +445,14 @@ async function teslimDoldur(d) {
       <button type="button" class="dug2 on" data-dzgonder>${esc(ns.TS('dzGonder'))}</button></div></div>`;
   let dz = null;
   const deger = x => /^https?:\/\//.test(String(x.value)) ? `<a href="${esc(x.value)}" target="_blank" rel="noopener">${esc(kisalt(x.value, 70))}</a>` : esc(kisalt(x.value, 240));
-  kutu.innerHTML = `<h4 style="margin:0 0 6px">${bitti ? 'Teslim · kabul edildi' : ns.TS("teslimSeninKararin")}</h4>
+  kutu.innerHTML = `${bitti ? '' : `<p data-teslimne style="margin:0 0 6px;font-weight:600">${esc(ns.TS('deliveryWhatNext'))}</p>`}<h4 style="margin:0 0 6px">${bitti ? 'Teslim · kabul edildi' : ns.TS("teslimSeninKararin")}</h4>
     ${t.ozet ? `<p style="margin:0 0 8px">${t.ajan_ad ? `<b data-ozetkim>${esc(t.ajan_ad)}</b>: ` : ''}<span data-ozet>${esc(t.ozet)}</span> <span class="soluk" data-ozetsay>(${(k.criteria || []).length - eksik.length}/${(k.criteria || []).length} ölçütün sonucu var${bitti ? '' : eksik.length ? '' : ', kararını bekliyor'})</span></p>` : ''}
     ${k.usage && k.usage.source === 'unknown' ? `<p class="soluk" style="margin:0 0 8px;font-size:var(--t-3)" data-isjeton="yok">${esc(ns.TS('isJetonYok'))}</p>` : k.usage && k.usage.tokens != null ? `<p class="soluk" style="margin:0 0 8px;font-size:var(--t-3)" data-isjeton title="${esc((ns.TS('isJetonKaynak') || {})[k.usage.source] || '')}">${esc(ns.TS('isJeton', Number(k.usage.tokens).toLocaleString(MASA.dil() === 'en' ? 'en-GB' : 'tr-TR'), k.usage.share_of_plan))}</p>` : ''}
     ${t.yazi_kontrol ? `<p class="soluk" style="margin:0 0 8px;font-size:var(--t-3)" data-yazikontrol="${esc(String(t.yazi_kontrol.puan))}" title="${esc((t.yazi_kontrol.ornek || []).join(' · '))}">${esc(ns.TS('yaziKontrol', t.yazi_kontrol.puan, t.yazi_kontrol.bulgu))} ${t.yazi_kontrol.neden ? `<b>${esc(ns.TS('yaziNeden'))}:</b> <span data-yazineden>${esc(t.yazi_kontrol.neden)}</span>` : esc(ns.TS('yaziNedenYok'))}</p>` : ''}
-    ${kontrolHtml}${denemeHtml}${dzHtml}
+    ${reviewHtml}${lookHtml}${kontrolHtml}${denemeHtml}${dzHtml}
     <ul style="margin:0;padding-left:18px;display:grid;gap:6px">${(k.criteria || []).map(o => { const e = ev.filter(x => x.criterion_id === o.id);
-      return `<li data-olcut="${esc(o.id)}" data-sonucvar="${e.length ? 1 : 0}"><b>${e.length ? '✓' : '✗'}</b> ${esc(o.metin)}${e.map(x => `<div class="soluk" style="font-size:var(--t-3);overflow-wrap:anywhere">${deger(x)}</div>`).join('')}</li>`; }).join('')}</ul>
+      return `<li data-olcut="${esc(o.id)}" data-sonucvar="${e.length ? 1 : 0}"><b>${e.length ? '✓' : '✗'}</b> ${esc(o.metin)}${e.map(x => `<div class="soluk" style="font-size:var(--t-3);overflow-wrap:anywhere">${deger(x)}${x.kopya && x.kopya.from ? `<div data-kopya>${esc(ns.TS('copyArrived', x.kopya.from))}</div>` : ''}</div>`).join('')}</li>`; }).join('')}</ul>
+    ${extraNoteHtml(k)}${folderHtml(k)}
     ${bitti ? '' : `${eksik.length ? `<div class="uyari" role="alert" data-eksik style="margin-top:8px">${eksik.length} ${ns.TS("olcutunSonucuYokBu")}</div>` : ''}
     <div class="dugmeler" style="margin:10px 0 0;gap:8px"><button type="button" class="dug2 on" data-tkabul ${bekle ? 'data-bekle' : ''} ${eksik.length ? 'disabled' : ''}>${bekle ? esc(ns.TS('kontrolBekliyor')) : 'Kabul et'}</button><button type="button" class="dug2" data-tduzelt>${ns.TS("duzelt")}</button></div>
     <div data-tgerekce hidden style="margin-top:8px"><textarea id="tGerekce" rows="2" aria-label="${esc(ns.TS('kontrolGerekce'))}" placeholder="${esc(ns.TS('kontrolGerekce'))}" style="width:100%;margin-bottom:6px"></textarea><button type="button" class="dug2" data-tgecis>${esc(ns.TS('gerekceyleKabul'))}</button></div>
@@ -471,14 +493,20 @@ async function teslimDoldur(d) {
       const sec = $('#dzPlan'), plan = sec ? sec.value : '';
       if (sec && !plan && !/(^|\/)onizleme\.mp4$/.test(dz.dosya)) return toast(ns.TS('dzCekimSec'));
       b.disabled = true;
-      const j = await ns.istek('/api/v2/kart/duzelt', { work_id: d.id, not, oge: ($('#dzOge').value || '').trim(), ...dz, ...(plan ? { plan } : {}) });
+      const j = await ns.istek('/api/v2/card/fix', { work_id: d.id, not, oge: ($('#dzOge').value || '').trim(), ...dz, ...(plan ? { plan } : {}) });
       if (j && j.ok !== false && !(j._kod >= 400)) { const v = j.data || {}; toast(ns.TS('dzGitti', v.plan, (v.locked || []).length)); await ns.durumAl(ns.PID(), true); ayrintiTazele(); } else b.disabled = false;
       return;
     }
     if (b.dataset.dndene != null) {
       const cita = ($('#dnCita').value || '').trim(); b.disabled = true; toast(ns.TS('denemeSuruyor'));
-      const j = await ns.istek('/api/v2/kart/teslim-dene', { work_id: d.id, watch: !!$('#dnIzle').checked, ozen: $('#dnOzen').value, ...(cita ? { reference: cita } : {}), reason: 'person: check the delivery' });
+      const j = await ns.istek('/api/v2/card/delivery-check', { work_id: d.id, watch: !!$('#dnIzle').checked, ozen: $('#dnOzen').value, ...(cita ? { reference: cita } : {}), reason: 'person: check the delivery' });
       if (j && j.ok !== false && !(j._kod >= 400)) { toast(ns.TS('denemeBitti', (j.data || {}).result)); ayrintiTazele(); } else b.disabled = false;
+      return;
+    }
+    if (b.dataset.kendimbak != null) { // K4: the person is the independent reviewer; a review_note in their name
+      b.disabled = true;
+      const j = await ns.istek('/api/v2/card/check', { work_id: d.id, karar: 'gecti', not: ns.TS('selfCheckedNote'), reason: 'person: reviewed it myself' });
+      if (j && j.ok !== false && !(j._kod >= 400)) { await ns.durumAl(ns.PID(), true); ayrintiTazele(); } else b.disabled = false;
       return;
     }
     if (b.dataset.tduzelt != null) { kutu.querySelector('[data-tnot]').hidden = false; return $('#tNot').focus(); }
@@ -488,19 +516,36 @@ async function teslimDoldur(d) {
     const geri = b.dataset.tgonder != null; if (!geri && !gecis && b.dataset.tkabul == null) return;
     const not = geri ? ($('#tNot').value || '').trim() : ''; if (geri && !not) return toast(ns.TS("neDuzelmeliBirCumle"));
     b.disabled = true;
-    const j = await ns.istek('/api/v2/kart/kabul', { work_id: d.id, karar: geri ? 'geri' : 'kabul', not, ...(gecis ? { gerekce } : {}) });
+    const j = await ns.istek('/api/v2/card/accept', { work_id: d.id, karar: geri ? 'geri' : 'kabul', not, ...(gecis ? { gerekce } : {}) });
     if (j && j.ok !== false && !(j._kod >= 400)) { toast(geri ? ns.TS("duzeltmeAjanaGeriGitti") : 'Kabul edildi'); await ns.durumAl(ns.PID(), true); ayrintiTazele(); } else b.disabled = false;
   });
 }
-/* "Ben yaparım" · the person's own work: the "Nasıl yaparım?" box (steps, what comes out) and Bitirdim closes it */
-function rehberDoldur(kutu, d, g) {
+/* "I will do it" · the person's own work: the "How do I do this?" box (steps, what comes out) and I'm done closes it */
+/* where this work's files go (28 Oct, Nosferatu: the frames sat in the project root, never picked up): one
+   "Open folder" on the incoming folder and a plain line for files left outside it (listed only, never moved) */
+function folderHtml(k) {
+  const pf = k && k.project_folder; if (!pf || !pf.key) return '';
+  const dis = pf.outside_incoming || [];
+  return `<div data-tklasorkutu style="margin:8px 0 0;font-size:var(--t-3)"><button type="button" class="dug2" data-tklasor="${esc(pf.key + '/teslim/gelen')}">${esc(ns.TS('openFolder'))}</button>${dis.length ? `<p data-gelendisi class="soluk" style="margin:6px 0 0;overflow-wrap:anywhere">${esc(ns.TS('outsideIncoming', dis.join(', ')))}</p>` : ''}</div>`;
+}
+/* dated notes the agent added to a delivery waiting for acceptance (delivery_note_add): appended, never rewritten */
+function extraNoteHtml(k) {
+  const L = (k && k.delivery_notes) || []; if (!L.length) return '';
+  return `<div data-eknotlar style="margin-top:8px;font-size:var(--t-3)"><b>${esc(ns.TS('extraNoteHead'))}</b>${L.map(n => `<div data-eknot style="margin-top:4px"><span class="soluk">${esc(String(n.tarih || '').slice(0, 16).replace('T', ' '))} · ${esc(n.ad || n.kim || '')}</span> ${esc(n.metin || '')}</div>`).join('')}</div>`;
+}
+document.addEventListener('click', async e => {
+  const b = e.target.closest('#ayrinti [data-tklasor]'); if (!b) return;
+  const j = await ns.istek('/api/v2/klasor-ac', { k: 'projeler', p: b.dataset.tklasor });
+  if (!j || j.ok === false || j._kod >= 400) toast(ns.TS('folderOpenFailed'));
+});
+function rehberDoldur(kutu, d, g, k) {
   kutu.innerHTML = `<h4 style="margin:0 0 6px">${ns.TS("nasilYaparim")}</h4>
     <ol data-rehber style="margin:0;padding-left:20px;display:grid;gap:4px">${(g.nasil || []).map(x => `<li>${esc(x)}</li>`).join('')}</ol>
     ${g.cikti ? `<p class="soluk" style="margin:8px 0 0;font-size:var(--t-3)">${ns.TS("neCikacak")} ${esc(g.cikti)}</p>` : ''}
-    <div class="dugmeler" style="margin:10px 0 0"><button type="button" class="dug2 on" data-tbitir>Bitirdim</button></div>`;
+    <div class="dugmeler" style="margin:10px 0 0"><button type="button" class="dug2 on" data-tbitir>Bitirdim</button></div>${folderHtml(k)}`;
   kutu.hidden = false;
   kutu.querySelector('[data-tbitir]').addEventListener('click', async e => { const b = e.currentTarget; b.disabled = true;
-    const j = await ns.istek('/api/v2/kart/kabul', { work_id: d.id, karar: 'kabul' });
+    const j = await ns.istek('/api/v2/card/accept', { work_id: d.id, karar: 'kabul' });
     if (j && j.ok !== false && !(j._kod >= 400)) { toast(ns.TS("bittiIsKapandi")); await ns.durumAl(ns.PID(), true); ayrintiTazele(); } else b.disabled = false; });
 }
 function ayrintiTazele() { if (AY && dug(AY)) ayrintiAc(AY, { koru: true }); else ayrintiKapat(); }
@@ -579,14 +624,14 @@ function ayrintiAc(id, o = {}) {
   on('#ayAc', 'click', () => { d.durum = 'sirada'; toast(ns.TS("yenidenAcildi")); ciz(); ayrintiTazele(); });
   p.querySelectorAll('[data-aysec]').forEach(b => b.addEventListener('click', async () => { const c = b.dataset.aysec;
     if (d.adim && d.secenekler) { const j = await ns.istek('/api/adim', { id: ns.PID(), adim: d.adim, cevap: c }); if (j && j.ok !== false) { toast(`Karar verildi: ${c}`); await ns.durumAl(ns.PID(), true); ayrintiTazele(); } return; }
-    if (d.secim && ns.yerelKarar) { ns.yerelKarar(d, c); return ayrintiTazele(); } // "İki ajanla dene": the other try goes to the archive
+    if (d.secim && ns.yerelKarar) { ns.yerelKarar(d, c); return ayrintiTazele(); } // "Try with two agents": the other try goes to the archive
     d.cevap = c; d.durum = 'bitti'; d.kanit = 'seçildi: ' + c; toast(`Karar verildi: ${c}`); ciz(); ayrintiTazele(); }));
   p.querySelectorAll('[data-aygit]').forEach(b => b.addEventListener('click', () => { V.secili = b.dataset.aygit; ciz(); ns.gorunurYap(dug(V.secili)); ayrintiAc(V.secili); }));
   p.querySelectorAll('[data-aykay]').forEach(b => b.addEventListener('click', () => { panelAc(true); V.kaynak = d.id; V.secili = d.id; ciz(); }));
   if (odak && $p('#' + odak)) $p('#' + odak).focus(); else if (!o.koru) (o.kaynak ? ($p('#ayKaySel') || $p('#ayKayUrl')) : $p('#ayKapat')).focus();
 }
 
-/* ================================================================ side panel and "Yan yana" (option B's split: notebook beside the canvas) */
+/* ================================================================ side panel and "Side by side" (option B's split: notebook beside the canvas) */
 function panelAc(ac_) { V.panelAcik = !!ac_; yerel.koy('ellipix-tuval-panel', V.panelAcik ? '1' : '0'); /* remembered in this browser only */ const g = $('#govde'); g.classList.toggle('panel-acik', V.panelAcik); const b = $('#panelDug'); if (b) b.setAttribute('aria-pressed', V.panelAcik); requestAnimationFrame(() => { if (V.g === 'tuval') ns.sigdir(); }); }
 function yanYana(ac_) { V.yanyana = !!ac_; yerel.koy('ellipix-yanyana-' + ns.PID(), V.yanyana ? '1' : '0'); ns.gorunumSec('tuval');
   const b = $('#yanDug'); if (b) b.setAttribute('aria-pressed', V.yanyana); }

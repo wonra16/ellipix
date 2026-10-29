@@ -1,7 +1,7 @@
-/* #227 "Okudum, anladım" · the person's own consent before their agent is connected (K2 + K7, text v0.1).
-   Boxes come unticked, one topic per box, TR and EN; "Onayla" opens only when every box shown is ticked.
-   window.onamIste() -> Promise<boolean>: true when nothing is missing or the person confirmed; false on "Vazgeç".
-   Server side: pano_core/onam.py (GET/POST /api/v2/onam); ajan-bagla "bagla" answers ONAM_GEREKLI without it. */
+/* #227 "I read it, I understand" · the person's own consent before their agent is connected (K2 + K7, text v0.1).
+   Boxes come unticked, one topic per box, TR and EN; "Approve" opens only when every box shown is ticked.
+   window.onamIste() -> Promise<boolean>: true when nothing is missing or the person confirmed; false on "Cancel".
+   Server side: pano_core/onam.py (GET/POST /api/v2/consent); ajan-bagla "bagla" answers ONAM_GEREKLI without it. */
 (() => {
 const M = {
   tr: {
@@ -34,7 +34,7 @@ const e = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;'
 
 window.onamIste = async () => {
   let d;
-  try { d = ((await (await fetch('/api/v2/onam')).json()) || {}).data || {}; } catch (_) { return false; }
+  try { d = ((await (await fetch('/api/v2/consent')).json()) || {}).data || {}; } catch (_) { return false; }
   const eksik = d.eksik || [];
   if (!eksik.length) return true;
   const m = M[dil()];
@@ -64,7 +64,7 @@ window.onamIste = async () => {
     tamam.onclick = async () => {
       tamam.disabled = true;
       try {
-        await post('/api/v2/onam', { kodlar: eksik, surum: d.surum, cihaz: navigator.userAgent.slice(0, 200) });
+        await post('/api/v2/consent', { kodlar: eksik, surum: d.surum, cihaz: navigator.userAgent.slice(0, 200) });
         kapat(true);
       } catch (_) { const h = pen.querySelector('#onamHata'); h.textContent = m.hata; h.hidden = false; tamam.disabled = false; }
     };

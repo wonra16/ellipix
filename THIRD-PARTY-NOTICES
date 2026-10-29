@@ -40,9 +40,12 @@ Bundled runtimes, web code and fonts:
 - Node.js 24.21.0 - MIT (node/LICENSE in the Windows package)
 - Excalidraw 0.17.6 - MIT (apps/desk/web/vendor/excalidraw/LICENSE-excalidraw.txt)
 - React, React DOM 18 - MIT (apps/desk/web/vendor/excalidraw/LICENSE-react.txt)
-- Inter - OFL-1.1 (apps/desk/web/fonts/LICENSE-inter.txt)
-- Inter Tight - OFL-1.1 (apps/desk/web/fonts/LICENSE-inter-tight.txt)
-- Geist Mono - OFL-1.1 (apps/desk/web/fonts/LICENSE-geist-mono.txt)
+- Quicksand Fontsource 5.3.0 - OFL-1.1 (apps/desk/web/fonts/LICENSE-quicksand.txt)
+- Nunito Fontsource 5.3.0 - OFL-1.1 (apps/desk/web/fonts/LICENSE-nunito.txt)
+- DM Mono Fontsource 5.3.0 - OFL-1.1 (apps/desk/web/fonts/LICENSE-dm-mono.txt)
+- Inter - OFL-1.1 (apps/desk/web/fonts/arsiv/LICENSE-inter.txt)
+- Inter Tight - OFL-1.1 (apps/desk/web/fonts/arsiv/LICENSE-inter-tight.txt)
+- Geist Mono - OFL-1.1 (apps/desk/web/fonts/arsiv/LICENSE-geist-mono.txt)
 - Archivo - OFL-1.1 (apps/desk/web/fonts/arsiv/LICENSE-archivo.txt)
 - Big Shoulders Display - OFL-1.1 (apps/desk/web/fonts/arsiv/LICENSE-big-shoulders-display.txt)
 - Tauri (desktop shell) 2 - MIT OR Apache-2.0 (https://github.com/tauri-apps/tauri)
@@ -57,14 +60,15 @@ Code adapted from other projects (credited):
 - ECC skill cards (names, links and licence fields; no skill text copied) - MIT; the inventory-demand-planning skill Apache-2.0 (no NOTICE file upstream) (https://github.com/affaan-m/ECC), linked in packages/yetenek/secilmis.json. Copyright (c) 2026 Affaan Mustafa; inventory-demand-planning by evos.
 - OhMyGame turn checkpoints (snapshot per turn, Undo / Redo, .gitignore rules, daily prune) - Apache-2.0 (no NOTICE file upstream) (https://github.com/WhiteTowerAI/ohmygame), method only (no code copied) in apps/desk/pano_core/dosya_gecmisi.py. Copyright (c) 2026 WhiteTowerAI.
 - ohmygame agent runtime method (control-request flow, quota windows, environment allowlist) - Apache-2.0 (no NOTICE file upstream) (https://github.com/WhiteTowerAI/ohmygame), method adapted, rewritten in Python in apps/desk/pano_core/ajan_surucu.py. Copyright (c) 2026 WhiteTowerAI.
-- ohmygame annotate-and-send (draw on a screenshot, send it to the agent as the fix note) - Apache-2.0, no NOTICE file upstream (https://github.com/WhiteTowerAI/ohmygame), method only (no code copied) in apps/desk/web/bolumler/cizim-anla.js ("show and fix"). Copyright WhiteTowerAI.
+- ohmygame annotate-and-send (draw on a screenshot, send it to the agent as the fix note) - Apache-2.0 (no NOTICE file upstream) (https://github.com/WhiteTowerAI/ohmygame), method only (no code copied) in apps/desk/web/bolumler/cizim-anla.js ("show and fix"). Copyright WhiteTowerAI.
 - figjam-mcp arrow and cluster reading (connector ends bound to shapes, nearness for loose ends) - MIT (https://github.com/ecestnrkl/figjam-mcp), method only (no code copied) in apps/desk/pano_core/cizim_anla.py (kural_oklari). Copyright (c) 2026 ecestnrkl.
 - stickyship review-before-import and no duplicate on a second import - MIT (https://github.com/aiconceptlab/stickyship), method only (no code copied) in apps/desk/web/bolumler/cizim-anla.js (onayla). Copyright (c) 2026 AI Concept Lab.
 - claude-ocr-pipeline task fields (who does it, how it is checked) - MIT (https://github.com/lucbeaulieu/claude-ocr-pipeline), method only (no code copied) in apps/desk/pano_core/cizim_anla.py (ISTEM: yapan, olcut). Copyright (c) 2026 lucbeaulieu.
 - StarFlow finding that models read arrows poorly (relation F1 0.02-0.48), so bound and touching arrows are a fixed rule - Apache-2.0 (https://github.com/ServiceNow/StarFlow), paper finding only (no code copied) in apps/desk/pano_core/cizim_anla.py. Copyright ServiceNow.
-- ohmygame - Apache-2.0 (no NOTICE file upstream) (https://github.com/WhiteTowerAI/ohmygame), method only (no code copied): the child process environment allowlist and skill copies without symbolic links in packages/shared/src/rota_shared/ortam.py, apps/mcp/src/rota_mcp/skills.py and packages/deneyim/install.mjs; "a made file is not done until the delivery uses it" in apps/desk/pano_core/birlestirme.py. Copyright WhiteTowerAI.
-- Claude Code Game Studios - MIT (https://github.com/Donchitos/Claude-Code-Game-Studios), method only (no code copied): "where are you starting from?", the first delivery scope cut, done evidence on a step, reviewer briefs in their own file and the per-kind skill quality rubric, in apps/desk/pano_core/plan.py, packages/shared/src/rota_shared/paket.py, packages/deneyim/server/review.md and apps/api/src/rota_api/kalite_olcutu.json. Copyright (c) 2026 Donchitos.
-- agent-skills (constraint-driven-development) - MIT (https://github.com/addyosmani/agent-skills), method only (no text copied): the bar as a written record with the command that measures it and a floor guard against lowering it, in apps/api/src/rota_api/kalite_olcutu.json and apps/api/src/rota_api/uzman.py. Copyright (c) 2025 Addy Osmani.
+- ohmygame child process environment allowlist and skill copies without symbolic links - Apache-2.0 (no NOTICE file upstream) (https://github.com/WhiteTowerAI/ohmygame), method only (no code copied) in packages/shared/src/rota_shared/ortam.py, apps/mcp/src/rota_mcp/skills.py and packages/deneyim/install.mjs. Copyright WhiteTowerAI.
+- ohmygame "a made file is not done until the delivery uses it" - Apache-2.0 (no NOTICE file upstream) (https://github.com/WhiteTowerAI/ohmygame), method only (no code copied) in apps/desk/pano_core/birlestirme.py. Copyright WhiteTowerAI.
+- Claude Code Game Studios ("where are you starting from?", the first delivery scope cut, done evidence on a step, reviewer briefs in their own file, the per-kind skill quality rubric) - MIT (https://github.com/Donchitos/Claude-Code-Game-Studios), method only (no code copied) in apps/desk/pano_core/plan.py, packages/shared/src/rota_shared/paket.py, packages/deneyim/server/review.md and apps/api/src/rota_api/kalite_olcutu.json. Copyright (c) 2026 Donchitos.
+- agent-skills constraint-driven-development (the bar as a written record with the command that measures it and a floor guard against lowering it) - MIT (https://github.com/addyosmani/agent-skills), method only (no text copied) in apps/api/src/rota_api/kalite_olcutu.json and apps/api/src/rota_api/uzman.py. Copyright (c) 2025 Addy Osmani.
 
 MIT licence text for the MIT components above:
 

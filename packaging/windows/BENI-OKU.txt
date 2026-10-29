@@ -36,5 +36,5 @@ Verilerin bu klasörde değil, kendi kullanıcı klasöründe durur (AppData\Loc
 7. Geri almak istersen: Ellipix-Paketi-Geri-Al.cmd
    Deneyim paketini ajanından çıkarır. Dosyalar silinmez, .ellipix\archive klasörüne taşınır. Ajan bağlantısı yerinde kalır.
 
-Bir şey ters giderse: AppData\Local\Ellipix\veri klasöründeki ellipix-sunucu.log ve ellipix-mcp.log dosyalarına bak
+Bir şey ters giderse: Belgeler\Ellipix klasöründeki (eski kurulumda AppData\Local\Ellipix\veri) ellipix-sunucu.log ve ellipix-mcp.log dosyalarına bak
 ya da bu iki dosyayı bize gönder.

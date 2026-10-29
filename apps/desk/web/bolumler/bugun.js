@@ -1,5 +1,5 @@
-/* Ellipix · BUGÜN bölümü · eski Ellipix "Bugün" sekmesinin hepsi burada (13-17 Eki kuralları aynen):
-   Sıra sende (pano_bekci.sira_sende ile AYNI kurallar), Bugün ne oldu / ne olmadı, Ne değişti, Şef şu an, Sistem sağlığı, Hızlı yakala, Nöbetçi.
+/* Ellipix · TODAY section · everything of the old desk's "Today" tab is here (13-17 Oct rules as they were):
+   Your turn (the SAME rules as pano_bekci.sira_sende), What happened / did not happen today, What changed, The assistant now, System health, Quick capture, Watch.
    */
 sozlukEkle({
 en:{ b_bugun:'Today', n_bugun:'<b>What needs you right now</b>, what your agent did, and where everything stands — in one look.',
@@ -16,7 +16,7 @@ en:{ b_bugun:'Today', n_bugun:'<b>What needs you right now</b>, what your agent 
   gunBas:'What happened today, what didn\'t', gunAlt:'Incoming reports, what the system did, proposals, content and lessons · evidence from files',
   yapilmadi:'Not done', kirmiziYok:'No red; every report was tied to a job.', denetim:'Audit', denetimYok:'today\'s audit is written at 23:50',
   raporGelen:'Reports (24 h)', yeniOneri:'New proposals', icerikB:'Content', iyilestirme:'Improvements the system applied', projeNot:'Notes on projects', loncaYeni:'Rules & lessons: new sources',
-  bugunYok:'none today', rutinNot:n=>`Routine closing notes (${n})`, raporIslenmedi:'Report not processed:', otomatik:'automatic', notVar:'agent note exists', islenmedi:'not processed', dunden:'from yesterday',
+  routineError:a=>`Routine failed: ${a}`, bugunYok:'none today', rutinNot:n=>`Routine closing notes (${n})`, raporIslenmedi:'Report not processed:', otomatik:'automatic', notVar:'agent note exists', islenmedi:'not processed', dunden:'from yesterday',
   degisti:'What changed', degistiAlt:n=>`last 30 days · ${n} records · who, what, why`, df_hepsi:'All', df_onemli:'Important', df_sen:'Your decisions', df_claude:'Agent / routines', filtredeYok:'No records in this filter.',
   yeniOneriK:'New proposal', yeniProje:'New project', siraK:'order', oncelikK:'priority', asamaK:'stage', adAmac:'Name/goal changed', neden:'why',
   simdi:n=>`${n} right now`, sonDurum:n=>`${n}: last known status`, eskiDurum:'not confirmed as running now', bosta:n=>`${n} isn't working on anything right now.`, projeyeGit:'go to project', yarimKalan:n=>`${n} unfinished:`, saat:'h', siraSende2:'your turn', siraAjanda:n=>`${n}'s turn`,
@@ -52,7 +52,7 @@ tr:{ b_bugun:'Bugün', n_bugun:'<b>Şu an seni bekleyenler</b>, ajanının yapt�
   gunBas:'Bugün ne oldu, ne olmadı', gunAlt:'Gelen raporlar, sistemin yaptıkları, iş önerileri, içerik ve öğrenilenler · kaynak dosyalardan',
   yapilmadi:'Yapılmadı', kirmiziYok:'Kırmızı yok; her rapor bir işe bağlandı.', denetim:'Denetim', denetimYok:'bugünün denetimi 23:50\'de yazılır',
   raporGelen:'Gelen raporlar (24 sa)', yeniOneri:'Yeni iş önerileri', icerikB:'İçerik', iyilestirme:'Sistemin uyguladığı iyileştirmeler', projeNot:'Projelere düşen notlar', loncaYeni:'Kurallar ve dersler: yeni kaynaklar',
-  bugunYok:'bugün yok', rutinNot:n=>`Rutin kapanış notları (${n})`, raporIslenmedi:'Rapor işlenmedi:', otomatik:'otomatik', notVar:'ajan notu var', islenmedi:'işlenmedi', dunden:'dünden',
+  routineError:a=>`Rutin hata verdi: ${a}`, bugunYok:'bugün yok', rutinNot:n=>`Rutin kapanış notları (${n})`, raporIslenmedi:'Rapor işlenmedi:', otomatik:'otomatik', notVar:'ajan notu var', islenmedi:'işlenmedi', dunden:'dünden',
   degisti:'Ne değişti', degistiAlt:n=>`son 30 gün · ${n} kayıt · kim, ne, neden`, df_hepsi:'Hepsi', df_onemli:'Önemliler', df_sen:'Senin kararların', df_claude:'Ajan / rutinler', filtredeYok:'Bu filtrede kayıt yok.',
   yeniOneriK:'Yeni iş önerisi', yeniProje:'Yeni proje', siraK:'sıra', oncelikK:'öncelik', asamaK:'aşama', adAmac:'Ad/amaç değişti', neden:'neden',
   simdi:n=>`${n} şu an`, sonDurum:n=>`${n}: son bilinen durum`, eskiDurum:'şu an çalıştığı doğrulanmadı', bosta:n=>`${n} şu an bir iş üzerinde değil.`, projeyeGit:'projeye git', yarimKalan:n=>`Yarım kalan ${n} iş:`, saat:'sa', siraSende2:'sıra sende', siraAjanda:n=>`sıra ${ek(n,'de')}`,
@@ -84,7 +84,7 @@ function sureTahmin(a){
   if(/kör test|ölç|kayıt|çek|yaz|dene/.test(m)) return ['1 saat', true];
   return ['?', true];
 }
-/* SIRA SENDE: araclar/pano_bekci.py sira_sende() ile AYNI kurallar (testler.py sayıyı karşılaştırır) */
+/* YOUR TURN: the SAME rules as araclar/pano_bekci.py sira_sende() (testler.py compares the count) */
 function siraSende(){
   const L = [], P = V.projeler||[];
   P.filter(p=>['fikir','yapiliyor'].includes(p.durum)).forEach(p => {
@@ -92,35 +92,37 @@ function siraSende(){
     const gelen = p.id === 'p-gelen';  // 23 Eki (38): the inbox is a tray, not a job: empty it asks nothing, it never "blocks the work"
     if(p.durum==='yapiliyor' && !acik.length){ if(gelen) return; L.push({tur:'sonuc', metin:A.dil==='tr'?'Bütün adımlar bitti: sonucu gir (Tuttu / Tutmadı)':'All steps done: enter the result (worked / didn\'t)', alt:p.ad, proje:p.id, sure:'15 dk', durdurur:true}); return; }
     if(!sen.length) return;
-    /* 20 Eki (sahibi: "bekleyen onaylar ve cevapsız sorular tek listede"): projedeki BÜTÜN karar adımları + ilk normal adım görünür.
-       Eskiden yalnız ilk adım görünüyordu, arkadaki kararlar saklanıyordu. pano_bekci.sira_sende ile AYNI kural. */
+    /* 20 Oct (owner: "pending approvals and unanswered questions in one list"): ALL decision steps of the project + the first normal step show.
+       Before, only the first step showed and the decisions behind it were hidden. The SAME rule as pano_bekci.sira_sende. */
     const kararMi = a => !!((a.secenekler||[]).length || /^KARAR/i.test(a.metin));
     const ilkNormal = sen.find(a=>!kararMi(a)), gor = sen.filter(a=>kararMi(a) || a===ilkNormal);
     gor.forEach(a => { const [s, tahmin] = sureTahmin(a);
       L.push({tur:'adim', metin:a.metin, alt:p.ad, proje:p.id, adim:a.id, karar:kararMi(a), sure:s, tahmin, durdurur:!gelen && acik[0]===a, ek:a===ilkNormal ? sen.length-gor.length : 0}); });
   });
   P.filter(p=>p.durum==='sonuc_bekleniyor').forEach(p => L.push({tur:'sonuc', metin:A.dil==='tr'?'Sonucu gir: Tuttu mu, tutmadı mı?':'Enter the result: did it work?', alt:p.ad, proje:p.id, sure:'15 dk', durdurur:true}));
-  // önizlemeli onay kartları (dilim 2): kartı aç → projenin onay sayfası (#proje/<id>)
-  (V.onaylar_v2||[]).filter(o=>o.durum==='bekliyor' && !o.test).forEach(o => L.push({tur:'onay', onay:o.id, takildi:o.eylem==='takildi', oneri_var:o.eylem==='plan' && ((o.yuk||{}).baglantilar||[]).some(r=>r.suggested), metin:o.baslik, alt:o.neden||'', proje:o.proje, karar:true, sure:'15 dk', durdurur:true}));
+  // approval cards with previews (slice 2): open the card -> the project's approval page (#proje/<id>)
+  (V.onaylar_v2||[]).filter(o=>o.durum==='bekliyor' && !o.test).forEach(o => L.push({tur:'onay', onay:o.id, takildi:o.eylem==='takildi', correction:o.eylem==='correction', eski:!!(o.yuk||{}).eski, oneri_var:o.eylem==='plan' && ((o.yuk||{}).baglantilar||[]).some(r=>r.suggested), metin:o.baslik, alt:o.neden||'', proje:o.proje, karar:true, sure:'15 dk', durdurur:true}));
   (V.oneriler||[]).filter(o=>o.durum==='bekliyor').forEach(o => L.push({tur:'oneri', oneri:o.id, karar:true, metin:o.baslik, alt:A.dil==='tr'?'Onayla ya da reddet':'Approve or reject', git:'projeler', altgit:'oneriler', sure:'15 dk', durdurur:false}));
   const tm = (V.temizlik||[]).filter(t=>t.durum==='oneri').length;
   if(tm) L.push({tur:'temizlik', metin:A.dil==='tr'?`Temizlik: ${tm} öneri onayını bekliyor`:`Cleanup: ${tm} suggestions await approval`, alt:T('b_bilgi'), git:'bilgi', altgit:'temizlik', sure:'15 dk', durdurur:false});
   (V.icerik||[]).filter(x=>x.durum==='hazir' && !['yanit','takip'].includes(x.tur)).forEach(x => L.push({tur:'icerik', metin:`${(x.metin||'').split('\n')[0].slice(0,70)}`, alt:T('b_icerik'), git:'icerik', altgit:'masa', sure:'15 dk', durdurur:false}));
   (V.depo||[]).filter(d=>d.durum==='deneniyor' && d.deneme_baslangic && gunFark(d.deneme_baslangic) < -3).forEach(d => L.push({tur:'deneme', metin:(A.dil==='tr'?`Deneme ${-gunFark(d.deneme_baslangic)} gündür sürüyor: "${d.ad}" devam mı, bitsin mi?`:`Trial running for ${-gunFark(d.deneme_baslangic)} days: "${d.ad}" continue or finish?`), alt:T('b_bilgi'), git:'bilgi', altgit:'kaynaklar', depo:d.ad, sure:'15 dk', durdurur:false}));
+  // own desk routines (yerel/routines.py): a run that failed today is a line here until it runs well again
+  (V.rutinler||[]).filter(r=>r.last_status==='hata' && String(r.son_kosu||'').startsWith(bugunStr())).forEach(r => L.push({tur:'rutin', metin:T('routineError', r.ad), alt:String(r.son_not||''), git:'radar', altgit:'rutinler', sure:'15 dk', durdurur:false}));
   (V.sorular||[]).filter(s=>s.durum!=='cevaplandi').forEach(s => L.push({tur:'soru', metin:s.soru, alt:T('b_arsiv'), git:'arsiv', altgit:'sorular', sure:'15 dk', durdurur:false}));
   ((V.bekci||{}).hatirlatmalar||[]).filter(h=>h.kim==='sen' && h.tur==='sistem').forEach(h => L.push({tur:'sistem', metin:h.metin, alt:A.dil==='tr'?'Bekçi':'Watcher', proje:h.proje||'', sure:h.sure||'15 dk', durdurur:false}));
   return L.sort((a,b)=>(SURE_SIRA[a.sure]||2.5)-(SURE_SIRA[b.sure]||2.5) || (b.durdurur?1:0)-(a.durdurur?1:0));
 }
 const hedefAttr = x => x.proje ? `data-projegit="${esc(x.proje)}"` : `data-git="${x.git}"${x.altgit?` data-altgit="${x.altgit}"`:''}${x.depo?` data-depoara="${esc(x.depo)}"`:''}`;
-/* 21 Eki tasarım gözü: en üstte "N KARAR SENİ BEKLİYOR"; onay türündeki satırda satır içi Onayla · Düzelt · Sonra.
-   Onayla = kartı açınca kullanılan uçların AYNISI (/api/v2/onay, /api/oneri). Düzelt = kartın kendi sayfası (not/ret orada). Sonra = yalnız bu tarayıcıda bugünlük aşağı alır.
-   Ekran başına tek kırmızı: yalnız en üstteki kararın ana düğmesi dolu. */
+/* 21 Oct design eye: on top "N DECISIONS WAIT FOR YOU"; on an approval row, in-line Approve · Fix · Later.
+   Approve = the SAME endpoints used when the card is opened (/api/v2/approval, /api/oneri). Fix = the card's own page (note/reject there). Later = moves it down for today in this browser only.
+   One red per screen: only the main button of the top decision is filled. */
 const kararTur = x => !!x.karar || ['sonuc','deneme','soru','temizlik','icerik'].includes(x.tur);
 const sonraAnahtar = x => x.onay ? 'o:'+x.onay : x.oneri ? 'n:'+x.oneri : x.adim ? 'a:'+x.adim : 'm:'+x.tur+':'+String(x.metin).slice(0,60);
 const sonraListe = () => { try{ const d = JSON.parse(yerel.al('pano2-sonra')||'{}'); return d.gun===bugunStr() ? d.L||[] : []; }catch(_){ return []; } };
-const ILK_KARAR = 3;  // sade masa: the three most urgent on screen, the rest one click away
-/* Tur 1 (#351 "sayılar tek kaynaktan"): Bugün'ün başlığındaki sayı ile menü rozeti AYNI seçiciden gelir.
-   Karar varsa karar sayısı ("N KARAR SENİ BEKLİYOR"), yoksa bekleyen adım sayısı; ikisi de yoksa 0. */
+const ILK_KARAR = 3;  // simple desk: the three most urgent on screen, the rest one click away
+/* Tur 1 (#351 "numbers from one source"): the number in Today's title and the menu badge come from the SAME selector.
+   With decisions, the decision count ("N DECISIONS WAIT FOR YOU"), else the waiting step count; with neither, 0. */
 function bugunSayi(L = siraSende()){ const k = L.filter(kararTur).length; return k || L.length - k; }
 window.bugunSayi = bugunSayi;
 function siraSendeKart(){
@@ -130,7 +132,9 @@ function siraSendeKart(){
   const satir = (x, ilk) => { const sonra_ = ert.includes(sonraAnahtar(x)), hizli = x.onay || x.oneri;
     const ana = ilk && !sonra_ ? 'dug kucuk' : 'dug ikinci kucuk';
     // Tur 7 watchdog card: three answers, each its own button (kart/takildi), no "Approve" that would do nothing
-    const dug = x.takildi ? ['devral','yeniden_ata','beklet'].map((c, i) => `<button class="${i === 0 ? ana : 'dug ikinci kucuk'}" data-takildi="${esc(x.onay)}" data-secim="${c}">${T('tk_' + c)}</button>`).join('')
+    // 29 Oct: corrected after delivery: accept (the evidence takes the new files) or go back (card/correction)
+    const dug = x.correction ? ['kabul', ...(x.eski ? ['eski'] : [])].map((c, i) => `<button class="${i === 0 ? ana : 'dug ikinci kucuk'}" data-correction="${esc(x.onay)}" data-secim="${c}">${T(c === 'eski' ? 'corr_back' : 'corr_accept')}</button>`).join('')
+      : x.takildi ? ['devral','yeniden_ata','beklet'].map((c, i) => `<button class="${i === 0 ? ana : 'dug ikinci kucuk'}" data-takildi="${esc(x.onay)}" data-secim="${c}">${T('tk_' + c)}</button>`).join('')
       : hizli
       ? `<button class="${ana}" data-hizlionay="${esc(x.onay||x.oneri)}" data-hizlitur="${x.onay?'onay':'oneri'}">${T('onayla')}</button>${x.oneri_var?`<button class="metin-dug" data-hizlionay="${esc(x.onay)}" data-hizlitur="onay" data-cikar="oneri">${T('onerisiz')}</button>`:''}<button class="metin-dug" ${hedefAttr(x)}>${T('duzelt')}</button>${sonra_?'':`<button class="metin-dug gri-c" data-sonra="${esc(sonraAnahtar(x))}">${T('sonraDug')}</button>`}`
       : `<button class="${ilk && !sonra_ ? 'dug kucuk' : 'dug ikinci kucuk'}" ${hedefAttr(x)}>${ilk && !sonra_ && x.karar ? T('kararVer') : T('ac')}</button>${kararTur(x)&&!sonra_?`<button class="metin-dug gri-c" data-sonra="${esc(sonraAnahtar(x))}">${T('sonraDug')}</button>`:''}`;
@@ -160,10 +164,10 @@ function ajanCevaplari(){
   return L.sort((a,b)=>String(b.tarih).localeCompare(a.tarih));
 }
 function projeKucuk(p){
-  const ad = p.adimlar||[], bit = ad.filter(a=>a.yapildi).length, sir = ad.find(a=>!a.yapildi), as = +p.asama||1;
+  const ad = p.adimlar||[], bit = ad.filter(a=>a.yapildi).length, sir = ad.find(a=>!a.yapildi), as = Math.min(7, window.iskelet8(p)) + 1;  // the 8 steps of the strip
   return `<article class="kart tik" data-projegit="${esc(p.id)}" data-tikla="1">
-    <div class="ust-sira"><span class="etiket">${T('asama')} ${as}/10</span><span class="etiket">${bit}/${ad.length} ${T('adim')}</span></div>
-    <div class="asamalar">${Array.from({length:10},(_,i)=>`<i class="${i+1<as?'dolu':i+1===as?'simdi':''}"></i>`).join('')}</div>
+    <div class="ust-sira"><span class="etiket">${T('asama')} ${as}/8</span><span class="etiket">${bit}/${ad.length} ${T('adim')}</span></div>
+    <div class="asamalar">${Array.from({length:8},(_,i)=>`<i class="${i+1<as?'dolu':i+1===as?'simdi':''}"></i>`).join('')}</div>
     <h3>${esc(kisalt(p.ad,70))}</h3><p>${esc(kisalt(p.amac,150))}</p>
     ${sir?`<div class="sol-cizgi ${sir.kim==='sen'?'kir-c':''}"><div class="etiket">${T('siradaki')} ${kimEt(sir.kim==='sen'?'sen':'ajan')}</div><div style="font-size:var(--t-4);margin-top:4px">${esc(kisalt(soruMetni(sir.metin),130))}</div></div>`:''}
   </article>`;
@@ -178,7 +182,7 @@ function makbuz(){
     : `<p class="soluk" style="margin:6px 0 0">${T('mk_bos')}</p>`;
   return `<div class="makbuz-ic" aria-label="${esc(T('mk_bas'))}"><div class="blok-bas"><span class="b-kucuk">${T('mk_bas')}</span><span class="etiket">${guzelTarih(g)}</span></div>${ic}</div>`;
 }
-/* Tur 3 right panel (B): the strongest Radar find not yet acted on. Ekibin is the left menu strip; active projects stay in the fold */
+/* Tur 3 right panel (B): the strongest Radar find not yet acted on. The team is the left menu strip; active projects stay in the fold */
 function radarFikir(){
   const x = ((V.radar_onemli||{}).liste||[]).find(r => !r.akibet); if(!x) return '';
   return `<div class="b-kucuk">${T('radarFikir')}</div><p style="margin:6px 0 0">${esc(kisalt(x.baslik, 90))}</p>${x.neden ? `<p class="soluk" style="margin:4px 0 0">${esc(kisalt(x.neden, 120))}</p>` : ''}<div class="dugmeler"><button class="metin-dug" data-git="radar">${T('radaraGit')} →</button></div>`;
@@ -205,7 +209,7 @@ function ozet(){
   <section class="blok"><div class="blok-bas"><h2 class="b-orta">${T('aktifProjeler')}</h2><button class="cip" data-git="projeler">${T('tumu')} →</button></div>
     <div class="izgara">${ak.map(projeKucuk).join('')}</div></section></details>`, [makbuz(), radarFikir(), window.xMasaBugun ? xMasaBugun() : ''].filter(Boolean));
 }
-/* BUGÜN NE OLDU / NE OLMADI (Fable #5, gunluk_denetim.py ile aynı ölçü) */
+/* WHAT HAPPENED / DID NOT HAPPEN TODAY (Fable #5, the same measure as gunluk_denetim.py) */
 function gun(){
   const t = bugunStr(), bugunMu_ = x => String(x||'').startsWith(t), P = V.projeler||[];
   const projeAd = ad => { const p = P.find(p=>(p.raporlar||[]).some(r=>String(r).includes(ad))); return p ? p.ad.slice(0,40) : ''; };
@@ -239,7 +243,7 @@ function gun(){
     </div>
     ${rutin.length?`<details class="panel ic" style="margin-top:16px"><summary class="etiket">${T('rutinNot', rutin.length)}</summary>${rutin.slice().reverse().map(n=>`<div class="soluk sol-cizgi" style="font-size:var(--t-3)">${esc(kisalt(String(n.m),260))}</div>`).join('')}</details>`:''}`;
 }
-/* NE DEĞİŞTİ (veri/degisiklikler.jsonl · kim/ne/neden) */
+/* WHAT CHANGED (veri/degisiklikler.jsonl · who/what/why) */
 let degF = 'hepsi';
 function degisti(){
   const L = V.degisiklikler||[], sen = r => String(r.kim).startsWith('sen'), onemli = r => r.ne!=='adım bitti' && r.ne!=='adım eklendi';
@@ -265,11 +269,11 @@ function yakalaKart(){
   return `<div class="panel"><div class="b-kucuk">${T('yakala')}</div><div class="soluk" style="font-size:var(--t-3);margin-top:6px">${T('yakalaAlt')} ${bek?`<b>${T('yakalaSira', bek)}</b>`:''}</div>
     <div class="mini-form"><input id="yakala-metin" placeholder="${esc(T('yakalaPh'))}" aria-label="capture"><button class="dug ikinci kucuk" data-yakala="1">${T('yakalaDug')}</button></div></div>`;
 }
-/* ŞEF ŞU AN (durum.py "simdi" + nabız) + NÖBETÇİ */
+/* THE ASSISTANT NOW (durum.py "simdi" + pulse) + WATCH */
 let izSuz = 'hepsi';
 function sistem(){
   const du = V.durum||{}, sm = du.simdi||{}, so = V.sorunlar||{}, nb = V.nabiz||[];
-  const eski = sm.metin && !(sm.basladi && Date.now() - new Date(sm.basladi) < 2*36e5);  // Ş-H1: an old status is not "working now"
+  const eski = sm.metin && !(sm.basladi && Date.now() - new Date(sm.basladi) < 2*36e5);  // S-H1: an old status is not "working now"
   const aktif = (V.projeler||[]).filter(p=>p.durum==='yapiliyor'), sira = (V.projeler||[]).filter(p=>p.durum==='sirada');
   const b = V.bekci||{}, cl = (b.hatirlatmalar||[]).filter(h=>h.kim!=='sen'), Sx = b.sorunlar||[], O = b.oneriler||[], ko = V.koordinator||{};
   return `<div class="panel">
@@ -294,10 +298,10 @@ function sistem(){
   <div class="iki" style="margin-top:24px;gap:16px"><div>${saglikKart()}</div><div>${yakalaKart()}</div></div>
   ${nobetci()}`;
 }
-/* 21 Eki: olay türü sütunu insan dilinde; iç kimlik (sahip_karar…) alt satırda, yalnız kurucu modunda; kelime ortasından kırılmaz */
+/* 21 Oct: the event kind column in human words; the internal id (sahip_karar...) on the line below, only in founder mode; never broken mid-word */
 const olayHucre = t => `<b>${esc((T('olay')||{})[t] || String(t).replace(/_/g,' '))}</b><code class="olay-kimlik ic">${esc(t)}</code>`;
 function nobetci(){
-  if (!V.kural || !Object.keys(V.kural).length) return '';  // nöbetçi yalnız tam kurulumda var (ürün paketinde yok)
+  if (!V.kural || !Object.keys(V.kural).length) return '';  // the watch exists only in the full install (not in the product package)
   const K = V.kural||{}, TT = K.turler||{}, N = V.nobetci||{}, E =K.eylemler||['usta_uyandir','ucuz_cevap','kalfa_kutu','sadece_kaydet','yok_say'], say = N.bugun||{};
   const ead = e => T('e_'+e) !== 'e_'+e ? T('e_'+e) : e;
   const secim = (tur, alan) => `<select data-kural="${esc(tur)}" data-alan="${alan}" aria-label="${alan}">${E.map(e=>`<option value="${e}" ${TT[tur][alan]===e?'selected':''}>${esc(ead(e))}</option>`).join('')}</select>`;
@@ -317,8 +321,8 @@ function nobetci(){
   </section>`;
 }
 
-/* 20 Eki · KAPANIŞ KARTLARI (sahibi: "kimse sormuyor: bulduk, ne yapalım, elimizde bunlar var, daha iyisini ister misin, iş akışı kuralım mı")
-   Veri: pano/veri/kapanis.json (STUDYO/araclar/kapanis.py; öğle derin rutini her gün yeniler, kart silinmez). Seçim → projeye "KAPANIŞ KARARI" notu (yazan: sen, /api/not) → ajan okur ve uygular. */
+/* 20 Oct · CLOSING CARDS (owner: "nobody asks: we found it, what do we do, here is what we have, do you want better, shall we set up a workflow")
+   Data: pano/veri/kapanis.json (STUDYO/araclar/kapanis.py; the noon deep routine renews it every day, a card is never deleted). A choice -> a "CLOSING DECISION" note on the project (writer: you, /api/not) -> the agent reads and applies it. */
 sozlukEkle({
 en:{ kp_bas:'Where each project stands', kp_alt:'what we have · what is missing · your options · my suggestion', kp_el:'We have', kp_eks:'Missing / wrong', kp_oneri:'My suggestion', kp_uyari:'Warning',
   kp_daha_iyisi:'Do it better', kp_is_akisi:'Turn into a workflow', kp_durdur:'Stop', kp_secildi:t=>`you chose: ${t} · waiting`, kp_uygulandi:t=>`applied: ${t}`, kp_gitti:'Sent: the agent will apply it.', kp_kanit:'evidence' },
@@ -326,7 +330,7 @@ tr:{ kp_bas:'Projeler: elimizde ne var', kp_alt:'elimizde ne var · ne eksik · 
   kp_daha_iyisi:'Daha iyisi', kp_is_akisi:'İş akışına çevir', kp_durdur:'Durdur', kp_secildi:t=>`seçimin: ${t} · uygulanacak`, kp_uygulandi:t=>`uygulandı: ${t}`, kp_gitti:'Gönderildi: ajan okuyup uygulayacak.', kp_kanit:'sonuç' }
 });
 function kapanisSecim(pid){
-  /* son seçimin: projeye düşen "KAPANIŞ KARARI" notu · uygulandıysa kartın secimler listesinde (STUDYO/araclar/kapanis.py isle) */
+  /* your last choice: the "CLOSING DECISION" note on the project · when applied, in the card's choices list (STUDYO/araclar/kapanis.py isle) */
   const p = (V.projeler||[]).find(x=>x.id===pid), k = ((V.kapanis||{}).kartlar||{})[pid]||{};
   const n = ((p||{}).notlar||[]).filter(n=>n.yazan==='sen' && /^KAPANIŞ KARARI/.test(n.metin||'')).pop();
   if(!n) return null;
@@ -353,30 +357,36 @@ function kapanisKart(){
 
 BOLUM.bugun = {
   alt: [['ozet','bg_ozet'],['gun','bg_gun'],['degisti','bg_degisti'],['sistem','bg_sistem']],
-  ic: ['degisti','sistem'],   // 21 Eki: ham kayıt ve tanı; yalnız kurucu modunda
+  ic: ['degisti','sistem'],   // 21 Oct: raw record and diagnosis; only in founder mode
   rozet: () => bugunSayi(),
   sayac: k => k==='ozet' ? bugunSayi() : k==='gun' ? (((V.denetim||{}).kirmizi||[]).length) : 0,
-  ciz(a){ const g = {gun, degisti, sistem}[a]; return g ? bolumBas('bugun') + g() : ozet(); },  // Özet draws its own header (the decisions)
+  ciz(a){ const g = {gun, degisti, sistem}[a]; return g ? bolumBas('bugun') + g() : ozet(); },  // The summary draws its own header (the decisions)
   async tikla(e, t){
-    if(t.dataset.projegit){ if(window.tuvalAc) return window.tuvalAc(t.dataset.projegit); window.projeOdak = t.dataset.projegit; return git('projeler', 'projeler'); }  // hata avı: the open button goes to that project canvas, not an empty Inbox
+    if(t.dataset.projegit){ if(window.tuvalAc) return window.tuvalAc(t.dataset.projegit); window.projeOdak = t.dataset.projegit; return git('projeler', 'projeler'); }  // bug hunt: the open button goes to that project canvas, not an empty Inbox
     if(t.dataset.kpsec){
       const k = ((V.kapanis||{}).kartlar||{})[t.dataset.kpsec]||{}, o = (k.secenekler||[]).find(x=>x.tur===t.dataset.kptur)||{};
       try{ await post('/api/not', {liste:'projeler', id:t.dataset.kpsec, metin:`KAPANIŞ KARARI → ${T('kp_'+t.dataset.kptur)}: ${o.metin||''}`}); tost(T('kp_gitti')); await tazele(true); }catch(_){ tost(T('hata')); }
       return;
     }
+    if(t.dataset.correction){
+      t.disabled = true;
+      try{ await post('/api/v2/card/correction', {id:t.dataset.correction, secim:t.dataset.secim}); await tazele(true); tost(T('kaydedildi')); }
+      catch(err){ t.disabled = false; tost(err && err.message ? err.message : T('hata')); }
+      return;
+    }
     if(t.dataset.takildi){
       t.disabled = true;
-      try{ await post('/api/v2/kart/takildi', {id:t.dataset.takildi, secim:t.dataset.secim}); await tazele(true); tost(T('kaydedildi')); }
+      try{ await post('/api/v2/card/stuck', {id:t.dataset.takildi, secim:t.dataset.secim}); await tazele(true); tost(T('kaydedildi')); }
       catch(err){ t.disabled = false; tost(err && err.message ? err.message : T('hata')); }
       return;
     }
     if(t.dataset.hizlionay){
-      /* kartı açınca basılan düğmeyle AYNI uç: onay kartı → /api/v2/onay, iş önerisi → /api/oneri */
+      /* the SAME endpoint as the button pressed when the card is opened: approval card -> /api/v2/approval, work proposal -> /api/oneri */
       t.disabled = true;
-      try{ const r = t.dataset.hizlitur==='onay' ? await post('/api/v2/onay', {id:t.dataset.hizlionay, karar:'onayla', not:'', ...(t.dataset.cikar ? {cikar:t.dataset.cikar} : {})})
+      try{ const r = t.dataset.hizlitur==='onay' ? await post('/api/v2/approval', {id:t.dataset.hizlionay, karar:'onayla', not:'', ...(t.dataset.cikar ? {cikar:t.dataset.cikar} : {})})
           : await post('/api/oneri', {id:t.dataset.hizlionay, karar:'onayla', not:''});
         await tazele(true);
-        // hata avı Y3: say what happened (an approved job became a project); "the agent will see it" only when one reads
+        // bug hunt Y3: say what happened (an approved job became a project); "the agent will see it" only when one reads
         const p = r && r.proje && (V.projeler||[]).find(x => x.id === r.proje);
         if(p && window.tostAc) window.tostAc(T('onaylandiProje', kisalt(p.ad || '', 40)), T('projeyiAc'), () => window.tuvalAc ? window.tuvalAc(p.id) : git('projeler', 'projeler'));
         else tost(T(V.ajan_okuyan===false ? 'onaylandiYalin' : 'onaylandiTost')); }
@@ -406,5 +416,5 @@ BOLUM.bugun = {
     const f = e.target.closest('select[data-izsuz]'); if(f){ izSuz = f.value; ciz(); }
   }
 };
-window.siraSende = siraSende;  // Projeler bölümü de aynı listeyi kullanabilir
+window.siraSende = siraSende;  // the Projects section can use the same list
 })();

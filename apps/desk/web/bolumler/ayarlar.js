@@ -42,7 +42,7 @@ const ALT = { genel:[['genel','sd_ayGenel'], ['profil','sd_ayProfil'], ['kullani
   kurallar:[['>kurallar','ay_kurallar'], ['>kontrol','ay_otomasyon'], ['>tanima','ay_tanima']],
   hesap:[['>hesap','ay_hesap'], ['>yonetim','ay_yonetim']] };
 const UST = {}; Object.entries(ALT).forEach(([u, L]) => L.forEach(([k]) => { UST[k.replace('>', '')] = u; }));
-const ICINDE = ['baglantilar', 'ajanlar', 'kurallar', 'kontrol', 'kurulum', 'yonetim', 'hesap', 'tanima'];
+const ICINDE = ['ajanlar', 'kurallar', 'kontrol', 'kurulum', 'yonetim', 'hesap', 'tanima'];  // 28 Oct owner: Connections is its own place, not inside the Settings frame
 const var_ = h => !!(BOLUM[h] && bolumAcik(h));
 const gor = k => k[0] !== '>' || var_(k.slice(1));
 window.ayarAilesi = s => ICINDE.includes(s) && var_(s);
@@ -62,7 +62,7 @@ window.ayarKabuk = (s, html) => `<div id="ayar-pen" class="ayar-sayfa" data-rota
   <div class="ay-govde">${menu(s === 'ajanlar' ? 'ajan' : s)}<section class="ay-ic ay-gomulu" role="tabpanel">${window.ayarAltSec(s)}${String(html).replace(/<h1 class="b-sayfa"([^>]*)>([\s\S]*?)<\/h1>/, '<h2 class="b-sayfa"$1>$2</h2>')}</section></div></div>`;
 document.addEventListener('click', e => { const t = e.target.closest('#ayar-pen [data-ayargit]'); if(t) git(t.dataset.ayargit); });
 BOLUM.ayarlar = {
-  // Tur 3 PR 5 (§3.9): a settings page, one address per part (#ayarlar/genel …); the right column is filled by sade.js (ayarDoldur)
+  // Tur 3 PR 5 (§3.9): a settings page, one address per part (#ayarlar/genel ...); the right column is filled by sade.js (ayarDoldur)
   tip: 'ayar',
   alt: [['genel','sd_ayGenel'], ['gorunum','sd_ayGorunum'], ['ajan','sd_ayAjan'], ['radar','sd_ayRadar'], ['veri','sd_ayVeri'], ['gizlilik','sd_ayGizlilik'],
     ['ozen','sd_ayOzen'], ['profil','sd_ayProfil'], ['kullanim','sd_ayKullanim'], ['guncel','sd_ayGuncel'], ['deneysel','sd_ayDeneysel']],

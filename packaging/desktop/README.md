@@ -4,8 +4,8 @@ The same local desk (`apps/desk`) in its own window: own icon, no browser tab, n
 splash, the first run shows the component chooser (technical parts only: the desk, the agent bridge, start at login),
 then the desk loads from `127.0.0.1:<free port>`. Quitting the app stops the desk it started.
 
-Everything else is chosen inside the desk, where it means something (#295): after the intro, "Önce örnekle bak" (the
-separate sample desk) or "Kendi alanımı kur" (what you work on, work folder, Radar sources, then **Ajanını bağla**:
+Everything else is chosen inside the desk, where it means something (#295): after the intro, "Look at the sample first" (the
+separate sample desk) or "Set up my own space" (what you work on, work folder, Radar sources, then **Connect your agent**:
 the agent apps found on this computer, exactly what will be written, connect after a yes, undo any time, optional
 bundled skills with our check badge). The same box lives in Settings › Setup › Connections. Radar › Sources has
 "who does which scan"; turning on a scan that reads with your own session explains the Chrome extension first.
@@ -74,7 +74,7 @@ portable package); "start at login" must use the MSIX `windows.startupTask` exte
 runs the desk (stdlib only); the agent bridge is not in the Linux package yet. Build inside WSL/Ubuntu after
 `hazirla.py --linux`. Signing with the owner's own GPG key:
 
-1. On your own machine (Linux or WSL), once: `bash packaging/desktop/linux/anahtar-olustur.sh "Ellipix Paket İmzası <e-posta>"`.
+1. On your own machine (Linux or WSL), once: `bash packaging/desktop/linux/anahtar-olustur.sh "Ellipix Package Signature <email>"`.
    gpg asks for a passphrase twice in its own window. Choose a long one, write it down offline. Nobody else sees it.
 2. Commit only `packaging/desktop/linux/ellipix-paket.pub.asc` (the public key). Never commit `~/.gnupg`.
 3. Back up the private key offline: `gpg --export-secret-keys --armor <fingerprint> > ellipix-gizli.asc` to a USB stick, then delete that file from the disk.

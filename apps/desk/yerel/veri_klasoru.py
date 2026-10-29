@@ -185,7 +185,16 @@ def handle(req: dict[str, Any], data: Path) -> tuple[int, dict[str, Any]]:
     step = str(req.get("islem", "bilgi"))
     try:
         if step == "bilgi":
-            return 200, {"ok": True, "klasor": str(data), "esitleme": esitleme.provider(data)}
+            root = runtime.projects_root(data)
+            return 200, {"ok": True, "klasor": str(data), "esitleme": esitleme.provider(data),
+                         "projects_root": str(root) if root else ""}  # fmt: skip
+        if step == "projects_root":  # Settings: where NEW projects get their folder; old ones stay where they are
+            root = Path(os.path.expanduser(str(req.get("klasor", "")).strip().strip('"')))
+            if not root.is_absolute() or root == Path(root.anchor):
+                return 200, {"ok": False, "sorun": "tam_yol"}
+            root.mkdir(parents=True, exist_ok=True)
+            runtime.save_config(projects_root=str(root.resolve()))
+            return 200, {"ok": True, "projects_root": str(root.resolve())}
         if step == "ac":
             return 200, {"ok": os_adapters.reveal(data / "KOPYA.json")}
         if step == "gozat":

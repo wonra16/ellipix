@@ -1,6 +1,6 @@
-/* Ellipix · İÇERİK bölümü · eski "İçerik · X": İçerik masası (hazır gönderi, yanıt/takip önerisi, kopyala, Paylaştım + link, Atla,
-   ilgi görenlerin devamı, paylaşılanlar + 48 sa / 7 gün ölçüm) ve X hesabı (hedef halkaları, gönderi başına gösterim, ölçüm tablosu).
-   Paylaşım her zaman sahibinin elinde; Ellipix yalnız kaydeder. */
+/* Ellipix · CONTENT section · the old "Content · X": Content desk (ready post, reply/follow suggestion, copy, I shared it + link, Skip,
+   follow-ups to what got attention, shared posts + 48 h / 7 day measurement) and the X account (goal rings, views per post, measurement table).
+   Sharing is always in the owner's hands; Ellipix only records. */
 sozlukEkle({
 en:{ b_icerik:'Content', n_icerik:'<b>Posts and videos in the pipeline.</b> Ready drafts, what you shared, and how it did after 48 h / 7 days. Publishing is always yours.',
   zn_bas:n=>n?`Content check · ${n} to look at`:'Content check · all clear', zn_kapak:'Cover', zn_kanca:'Hook', zn_takvim:'Calendar', zn_platform:'Platform', zn_otopsi:'Stats', zn_hesap:'Account', zn_story:'Story', zn_isbirligi:'Partnership label', zn_tutma:'Retention', zn_yasakli:'Platform rules',
@@ -38,7 +38,7 @@ tr:{ b_icerik:'İçerik', n_icerik:'<b>Hattaki gönderi ve videolar.</b> Hazır 
 }});
 (() => {
 const it = t => T('it_'+t) !== 'it_'+t ? T('it_'+t) : t;
-/* 20 Eki şartname E: ürün + tıklanır link en üstte, kim denedi, medya açılır, atla nedenli, paylaştım notlu */
+/* 20 Oct spec E: product + clickable link on top, who tried it, media opens, skip with a reason, shared with a note */
 const atlaAcik = new Set();
 function urunBul(x){
   const metin = [x.urun_link, x.yanit1, x.kaynak].join(' ');
@@ -52,7 +52,7 @@ function medyaHtml(x){
   if(!x.medya) return '';
   return String(x.medya).split(/[;|]| \+ /).map(s=>s.trim()).filter(Boolean).slice(0,4).map(s=>{ const y = medyaYol(s);
     if(!y) return `<div class="soluk" style="font-size:var(--t-3)">${T('medya')}: ${esc(s)}</div>`;
-    const u = `/api/v2/dosya?k=${y.k}&p=${encodeURIComponent(y.p)}`, vid = /\.(mp4|mov|webm)$/i.test(y.p);
+    const u = `/api/v2/file?k=${y.k}&p=${encodeURIComponent(y.p)}`, vid = /\.(mp4|mov|webm)$/i.test(y.p);
     return `<div style="display:inline-block;margin:8px 8px 0 0;vertical-align:top">${vid?`<video src="${u}" controls preload="metadata" style="max-width:260px;max-height:200px;border:1px solid var(--cizgi)"></video>`:`<img src="${u}" alt="" data-medyabuyut="${esc(u)}" style="max-width:260px;max-height:200px;border:1px solid var(--cizgi);cursor:zoom-in">`}
       <div class="dugmeler" style="margin:4px 0 0">${vid?'':`<button class="cip kucuk" data-medyabuyut="${esc(u)}">${T('buyut')}</button>`}<button class="cip kucuk" data-medyaklasor="${esc(y.k)}|${esc(y.p)}">${T('klasor')}</button></div></div>`; }).join('');
 }
@@ -63,7 +63,7 @@ function medyaGorucu(u){
   g.onclick = () => g.remove();
 }
 const xAdres = h => /^@\w+$/.test(h||'') ? 'https://x.com/'+h.slice(1) : (/^(www\.)?(x|twitter)\.com\//.test(h||'') ? 'https://'+h : h);
-/* İçerik zanaatı (yukselis-13, #228): 10 modelsiz kontrol, web/zanaat.js. Uyarı ya da dur varsa katlama açık gelir. */
+/* Content craft (yukselis-13, #228): 10 model-free checks, web/zanaat.js. With a warning or a stop the fold comes open. */
 function zanaatKutu(x){
   if(typeof zanaatKontrol !== 'function') return '';
   const L = zanaatKontrol(x, {tarihler:(V.icerik||[]).map(i=>i.paylasim_tarih||i.tarih).filter(Boolean)}), sorun = L.filter(c=>c.durum==='uyari'||c.durum==='dur').length;
@@ -129,23 +129,23 @@ function xHesap(){
     </div>`;
 }
 BOLUM.icerik = {
-  alt: [['masa','ic_masa'],['fikirler','ic_fikir'],['plan','ic_plan'],['x','ic_x']],  /* 20 Eki: Plan masası (plan.js) */
+  alt: [['masa','ic_masa'],['fikirler','ic_fikir'],['plan','ic_plan'],['x','ic_x']],  /* 20 Oct: Plan desk (plan.js) */
   rozet: () => (V.icerik||[]).filter(x=>x.durum==='hazir').length,
   sayac: k => k==='masa' ? (V.icerik||[]).filter(x=>x.durum==='hazir').length : k==='plan' ? (V.planlar||[]).filter(x=>['soru','hazir'].includes(x.durum)).length : 0,
   ciz(a){ return bolumBas('icerik') + (a==='x' ? xHesap() : a==='fikirler' ? fikirler() : a==='plan' && window.planMasasi ? planMasasi() : masa()); },
   async tikla(e, t){
     const d = t.dataset;
     try{
-      if(d.ifsec){ await post('/api/v2/duzen/icfikir', {id:d.ifsec, sec:+d.n}); tost(T('kaydedildi')); return tazele(true); }
+      if(d.ifsec){ await post('/api/v2/layout/inner-idea', {id:d.ifsec, sec:+d.n}); tost(T('kaydedildi')); return tazele(true); }
       if(d.ifkart){ window.depoAra = d.ifkart; return git('bilgi', 'kaynaklar'); }
       if(d.medyabuyut) return medyaGorucu(d.medyabuyut);
-      if(d.medyaklasor){ const [k, p] = d.medyaklasor.split('|'); await post('/api/v2/klasor-ac', {k, p}); return; }
+      if(d.medyaklasor){ const [k, p] = d.medyaklasor.split('|'); await post('/api/v2/folder-open', {k, p}); return; }
       if(d.bendenedim){ await post('/api/icerik', {no:+d.bendenedim, islem:'denedim', not:(document.getElementById('dn-'+d.bendenedim)||{}).value||''}); tost(T('kaydedildi')); return tazele(true); }
       if(d.atlaac){ const n = +d.atlaac; atlaAcik.has(n) ? atlaAcik.delete(n) : atlaAcik.add(n); await ciz(); const i = document.getElementById('at-'+n); if(i) i.focus(); return; }
       if(d.paylastim){ const link = (document.querySelector(`[data-paylink="${d.paylastim}"]`)||{}).value||'', not = (document.querySelector(`[data-paynot="${d.paylastim}"]`)||{}).value||''; try{ await post('/api/icerik', {no:+d.paylastim, islem:'paylastim', link, not}); }catch(err){ return tost(err.message); } tost(T('kaydedildi48')); return tazele(true); }
       if(d.yaptim){ await post('/api/icerik', {no:+d.yaptim, islem:'yaptim'}); tost(T('isaretlendi')); return tazele(true); }
       if(d.atla){ const m = ((document.getElementById('at-'+d.atla)||{}).value||'').trim(); if(m.length < 3) return tost(T('nedenGerek')); await post('/api/icerik', {no:+d.atla, islem:'atla', metin:m}); atlaAcik.delete(+d.atla); return tazele(true); }
-    }catch(err){ tost(d.paylastim ? T('linkGerek') : (err && err.message && err.message.length < 160 ? err.message : T('hata'))); }  /* 20 Eki: sunucunun açık nedeni (ör. kart listede yok) görünsün */
+    }catch(err){ tost(d.paylastim ? T('linkGerek') : (err && err.message && err.message.length < 160 ? err.message : T('hata'))); }  /* 20 Oct: the server's open reason (e.g. the card is not in the list) shows */
   }
 };
 })();

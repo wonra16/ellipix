@@ -135,6 +135,7 @@
    "sorular": [
     {
      "id": "q1",
+     "alan": "his",
      "soru": "Video nasıl bir his bıraksın?",
      "secenekler": [
       "Sıcak ve samimi (Önerilen)",
@@ -354,29 +355,16 @@
   "genel": {
    "asamalar": [
     {
-     "ad": "Netleştir",
-     "kalemler": [
-      {
-       "id": "K01",
-       "ne": "Amacı ve 'şu olunca bitti'yi yaz",
-       "kim": "ajan",
-       "fiyat": "kendi_ajan_adim",
-       "miktar": 1,
-       "olcut": "Amaç ve bitiş ölçütü kartta",
-       "jeton": 3000
-      }
-     ]
-    },
-    {
      "ad": "Araştır",
      "kalemler": [
       {
-       "id": "K02",
-       "ne": "Kim yapmış, nasıl, ne olmuş",
+       "id": "K01",
+       "ne": "Kim yapmış, nasıl yapmış: 3-5 örnek ve kısa not",
        "kim": "ajan",
        "fiyat": "kendi_ajan_adim",
        "miktar": 1,
-       "olcut": "En az 3 kaynaklı özet",
+       "olcut": "3-5 kaynaklı kısa not proje klasöründe",
+       "cikti": "Araştırma notu (arastirma.md)",
        "jeton": 12000
       }
      ]
@@ -385,13 +373,54 @@
      "ad": "Plan",
      "kalemler": [
       {
-       "id": "K03",
-       "ne": "Adım listesi ve süre",
+       "id": "K02",
+       "ne": "Adım listesi, süre ve gereken malzeme",
        "kim": "ajan",
        "fiyat": "kendi_ajan_adim",
        "miktar": 1,
-       "olcut": "Adımlar sıralı ve süreli",
+       "olcut": "Adımlar sıralı, süreli; malzeme listesi var",
+       "cikti": "Adım ve malzeme listesi",
        "jeton": 5000
+      }
+     ]
+    },
+    {
+     "ad": "Malzeme",
+     "kalemler": [
+      {
+       "id": "K03",
+       "ne": "Elindeki malzemeyi (dosya, bağlantı, not) proje klasörüne koy",
+       "kim": "sahip",
+       "fiyat": "insan_saat",
+       "miktar": 1,
+       "olcut": "Malzeme teslim/gelen klasöründe ya da 'malzeme yok' notu",
+       "cikti": "Malzeme klasörü",
+       "rehber": {
+        "nasil": [
+         "Proje klasörünü aç",
+         "Elindeki dosyaları teslim/gelen içine koy",
+         "Yoksa kartı 'malzeme yok' diye bitir"
+        ],
+        "cikti": "malzeme dosyaları",
+        "yer": "proje klasörü",
+        "zorluk": "kolay",
+        "sure": "15 dakika"
+       }
+      }
+     ]
+    },
+    {
+     "ad": "İlk örnek",
+     "kalemler": [
+      {
+       "id": "K04",
+       "ne": "Küçük bir ilk örnek: işin bir parçası, baştan sona",
+       "kim": "ajan",
+       "fiyat": "kendi_ajan_adim",
+       "miktar": 1,
+       "olcut": "İlk örnek proje klasöründe, sana gösterildi",
+       "cikti": "İlk örnek",
+       "jeton": 8000
       }
      ]
     },
@@ -399,23 +428,14 @@
      "ad": "Yap",
      "kalemler": [
       {
-       "id": "K04",
-       "ne": "İşin kendisi",
-       "kim": "sahip",
-       "fiyat": "insan_saat",
-       "miktar": 2,
-       "olcut": "Çıktı klasörde",
-       "rehber": {
-        "nasil": [
-         "Plandaki ilk adımı aç",
-         "Adımları sırayla yap",
-         "Çıktıyı karta ekle"
-        ],
-        "cikti": "işin çıktısı",
-        "yer": "proje klasörü",
-        "zorluk": "orta",
-        "sure": "2 saat"
-       }
+       "id": "K05",
+       "ne": "İşin tamamı, ilk örnekteki notlarınla",
+       "kim": "ajan",
+       "fiyat": "kendi_ajan_adim",
+       "miktar": 1,
+       "olcut": "Çıktı proje klasöründe, her adım işaretli",
+       "cikti": "İşin çıktısı",
+       "jeton": 20000
       }
      ]
     },
@@ -423,12 +443,13 @@
      "ad": "Kontrol",
      "kalemler": [
       {
-       "id": "K05",
-       "ne": "Ölçütlere göre kontrol",
+       "id": "K06",
+       "ne": "Ölçütlere göre kontrol, eksik varsa düzelt",
        "kim": "ajan",
        "fiyat": "kendi_ajan_adim",
        "miktar": 1,
-       "olcut": "Her ölçüt için kanıt",
+       "olcut": "Her ölçüt için bir kanıt",
+       "cikti": "Kontrol listesi",
        "jeton": 4000
       }
      ]
@@ -437,12 +458,38 @@
      "ad": "Teslim",
      "kalemler": [
       {
-       "id": "K06",
-       "ne": "Teslim ve ders notu",
+       "id": "K07",
+       "ne": "Sonuca bak, onayla ya da düzeltme iste",
+       "kim": "sahip",
+       "fiyat": "insan_saat",
+       "miktar": 1,
+       "olcut": "Sen onayladın ya da düzeltme notu yazdın",
+       "cikti": "Onaylı teslim",
+       "rehber": {
+        "nasil": [
+         "Teslim klasörünü aç",
+         "Ölçütlerle karşılaştır",
+         "Onayla ya da kısa bir düzeltme notu yaz"
+        ],
+        "cikti": "onay ya da düzeltme notu",
+        "yer": "proje klasörü",
+        "zorluk": "kolay",
+        "sure": "20 dakika"
+       }
+      }
+     ]
+    },
+    {
+     "ad": "Sonuç",
+     "kalemler": [
+      {
+       "id": "K08",
+       "ne": "İşe yaradı mı: bir ders notu",
        "kim": "ajan",
        "fiyat": "kendi_ajan_adim",
        "miktar": 1,
-       "olcut": "Teslim notu ve bir ders",
+       "olcut": "Bir ders notu proje klasöründe",
+       "cikti": "Ders notu",
        "jeton": 2000
       }
      ]
@@ -451,6 +498,44 @@
    "sorular": [
     {
      "id": "q1",
+     "alan": "cikti",
+     "soru": "Bitince elinde ne olsun?",
+     "secenekler": [
+      "Bir dosya ya da belge (Önerilen)",
+      "Bir video ya da görsel",
+      "Bir sayfa ya da uygulama",
+      "Bir karar ya da liste"
+     ],
+     "onerilen": 0,
+     "neden": "Son çıktı belli olunca adımlar ona göre kurulur."
+    },
+    {
+     "id": "q2",
+     "alan": "kitle",
+     "soru": "Kim için?",
+     "secenekler": [
+      "Kendim için (Önerilen)",
+      "Bir müşteri için",
+      "Ekibim için",
+      "Herkese açık"
+     ],
+     "onerilen": 0,
+     "neden": "Kime gideceği dili ve ayrıntı düzeyini belirler."
+    },
+    {
+     "id": "q3",
+     "alan": "bitti",
+     "soru": "Ne olunca bitti diyelim?",
+     "secenekler": [
+      "Elimde kullanılabilir ilk sürüm olunca (Önerilen)",
+      "Başkası da beğenince",
+      "Tam ve eksiksiz olunca"
+     ],
+     "onerilen": 0,
+     "neden": "Bitiş ölçütü olmayan iş büyür, bitmez."
+    },
+    {
+     "id": "q4",
      "soru": "Ne zamana bitsin?",
      "secenekler": [
       "Bu hafta (Önerilen)",
@@ -459,24 +544,13 @@
      ],
      "onerilen": 0,
      "neden": "Adımların büyüklüğü ve son tarihler buna göre kesilir."
-    },
-    {
-     "id": "q2",
-     "soru": "Kim yapsın?",
-     "secenekler": [
-      "Ajan hazırlasın, ben bitireyim (Önerilen)",
-      "Hepsini ajan yapsın",
-      "Hepsini ben yapayım"
-     ],
-     "onerilen": 0,
-     "neden": "Kalemler sana ya da ajana bu cevaba göre bölünür."
     }
    ],
    "on_olum": [
     {
      "risk": "İş büyür, bitmez.",
      "onlem": "Her kalemin 'şu olunca bitti' ölçütü var; ölçütsüz kalem atanamaz.",
-     "kalem": "K01"
+     "kalem": "K02"
     }
    ],
    "olcu": {
@@ -503,6 +577,9 @@
   "kredi_sifir": " · bize ek ücret yok",
   "jeton_uyari": "Bu iş büyük; tek seferde bitmeyebilir. 3 parçaya bölelim mi?",
   "onay_istegi": "{eylem}: onay isteği",
+  "connection_proposal_question": "Ajanın bu iş için bir araç öneriyor: {ad}. Bağlansın mı?",
+  "connection_proposal_connect": "Bağla",
+  "connection_proposal_skip": "Gerek yok",
   "izin_sor_baslik": "{ad} senden izin istiyor: {eylem}",
   "izin_sor_neden": "Bu bağlantı için \"Önce sor\" seçili. Onaylarsan bu bir istek yapılır; reddedersen yapılmaz. ({arac})",
   "izin_sinif_oku": "işlerini okumak",
@@ -542,6 +619,8 @@
   "tavan_doldu": "Bu ayın ajan jeton tavanı doldu ({kullanilan} / {tavan} jeton). Yeni iş başlamadı; tavanı Bağlantılar › Ajanlar'dan yükseltebilirsin.",
   "takildi_baslik": "Takıldı: \"{baslik}\" · devral, yeniden ata ya da beklet",
   "takildi_neden": "{kim} bu işte {saat} saattir ilerleme yazmadı (kira bitti ya da adım gelmedi). Devral: iş sana geçer. Yeniden ata: başka bir ajan alabilir. Beklet: şimdilik dokunma. Uzun bir iş (render gibi) hâlâ sürüyor olabilir: yeniden atamadan önce ilk ajanın durduğuna bak.",
+  "correction_title": "Teslimden sonra düzeltildi: \"{baslik}\" · kabul et ya da eski hâline dön",
+  "correction_why": "{kim} teslim edilmiş bu işte {n} dosyayı düzeltti. Kabul et: kartın kanıtı yeni dosyalara geçer. Eski hâline dön: teslim/eski içindeki önceki hâli geri gelir, düzeltilmiş hâli de arşivde kalır; hiçbir şey silinmez.",
   "plan_onay_baslik": "{ad} bu işi {n} bağlantıyla yapmak istiyor: {is_}",
   "plan_onay_neden": "Bu iş şu bağlantıları kullanacak: {liste}. Onaylarsan iş bu planla başlar; reddedersen başlamaz.",
   "plan_profil": "izni: {profil}",
@@ -624,6 +703,7 @@
   "satir_kim_tarif": "Kim: sen dışarıda üretirsin, tarif kartıyla",
   "satir_model_yok": " · model gerekmez",
   "satir_nasil": "Nasıl: {araclar}",
+  "tool_reason_agent": "Ajanın araştırmasında bu adım için seçildi",
   "satir_nasil_bos": "Nasıl: kartın içindeki adımlarla",
   "satir_tl": "Ne kadar: {tl} ₺ · {arac}",
   "tahmin_yok": "tahmin, güven düşük: fiyat tablosunda yok",

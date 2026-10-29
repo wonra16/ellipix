@@ -1,9 +1,9 @@
 ---
 name: ellipix-workspace
 description: Work in the user's Ellipix workspace from any agent. Use when the task touches a project, plan, canvas, work item, Radar finding or the decision ledger, or the user says "Ellipix", "tuval", "plan", "iş", "projeye çevir", "prova", "planı parlat". Preview big work, claim first, finish with evidence.
-license: Proprietary (Ellipix)
+license: PolyForm-Noncommercial-1.0.0
 metadata:
-  rota-version: "1.1.2"
+  rota-version: "1.1.10"
   rota-tier: "core"
   rota-trust: "markdown_only"
 ---
@@ -45,6 +45,11 @@ When the user brings a drawing (`sketch_read` shows you the one on their canvas)
 2. Work in small steps. Card steps go through `step_submit`; if it fails, fix exactly what `checks[]` and `fix[]` say, no more.
 3. Keep a short progress line on the work item (what is done, what is next). If your context fills, the next session continues from it via `next_action`.
 4. A promise for later ("I'll do it tomorrow") becomes a work item at once, never only a chat line.
+5. **Where files go:** the claim (and `item_get`) carries **project_folder**: `path` (the project folder, absolute), `outputs` (`kod/<step>/`, your files), `delivery` (`teslim/`), `incoming` (`teslim/gelen/`, where the person's files belong) and **outside_incoming** (files the person left elsewhere in the folder: tell them, never move them without a yes). Write inside `path`, not in your own working folder; send file evidence relative to it. A file you send from outside is copied into `kod/<work id>/` and the answer says so (**copied_in**); still, write inside next time.
+6. **Never move files out of Ellipix's data folder**, not even to an archive of your own: an old version you replace goes to `teslim/eski/<timestamp>/` in the same project folder.
+   **Never hand-edit Ellipix's data files** either (cards, notes, deliveries, its JSON): change its state only through its tools.
+7. You cannot see Ellipix's window (and must not try): `project_view` gives the stage, the cards, what waits for the person and the delivery summary (shots, frames present and missing).
+8. Your delivery waits for acceptance and something in it is out of date: `delivery_note_add` (a dated note, the evidence stays). Do not re-deliver only to change a sentence. A delivered, **done** item needs a fix: copy the files as they were into `teslim/eski/<timestamp>/`, fix them, then `delivery_note_add` with `files` [{value, sha256}] and `old_version`; the person accepts it or goes back on Today. Never leave a fix only as files in a folder.
 
 ## 7. Done means proven
 - `work_submit` carries **one piece of evidence per acceptance criterion**: a test output, a file, a screenshot, a measurement, a link. Without evidence it is not done.
@@ -64,6 +69,11 @@ When the user brings a drawing (`sketch_read` shows you the one on their canvas)
 - **Code steps** (cards marked as model-free) are run by the desk itself and leave real files in the project folder. Do not claim them; read their files and their result.
 - **Check before you deliver**: `deliverable_check` opens and uses the delivery the way the receiver will; fix what its report finds before `work_submit`. Evidence files are compared with the file on disk by hash, so send the file as it is.
 - **Root record**: a project's fixed facts (`root_read`). When it changes, the cards built on it go out of date; redo them before delivering.
+- **Which tool for a step** (`capability_search`): search the Ellipix catalog and the person's own sources before you guess one; say the licence, whether it is free and how strong its evidence is. Never call a card verified unless `verified` is true. A free status nobody checked is "not checked" (bakılmadı), never "free".
+- **Tools in the plan**: when you plan, `capability_search` each step and send your pick with `plan_create` as card.tools (item id to card ids). The plan sheet shows them per step; the approval names the ones not connected and the person connects them.
+- **A tool you lack, mid-work** (the chain): `capability_search` → connected (mine, or in `own_tools_list`)? use it with `own_tool_call` and log each use with `trace_add`. Not connected → `connection_propose` (work_id, card, why, step) once: it puts Connect / Not needed in the person's inbox and never connects by itself → `wait_for_event` while you do the parts you can → after Connect, `own_tools_list` until it shows, then `own_tool_call` + `trace_add`. Not needed: go on without it and say so in the delivery.
+- **Reading the web on a research card**: `url_read` (url) reads one page through the Radar's access network and says which path worked; `quick_scan` (text) starts a Radar quick scan of a topic or a link, `quick_scan` (id) reads it. Grade each source A-D. Never LinkedIn, private addresses or the person's own session.
+- **Delivering from a desk-run card**: write every output as a file in the project folder and end your answer with `EVIDENCE:` and one `<criterion id>: <relative path>` line per criterion. Your answer text is not evidence; a criterion without a file stays open. A separate reviewer (another agent, or the person) checks it before the person accepts.
 - **The person's own tools** (`own_tools_list`): a writing call waits for their yes on Today.
 - Spending limit, outside network, private (local-only) work and read-only workspaces are the person's settings: you never change them. What each refusal means and what you say: `references/ERRORS.md`.
 

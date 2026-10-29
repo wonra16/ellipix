@@ -54,6 +54,7 @@ from pano_core import (  # noqa: E402
     kimlik,
     kurallar,
     onam,
+    route_aliases,
     yetenek,
 )
 from rota_shared import masada, meta  # noqa: E402
@@ -149,6 +150,18 @@ try:  # #338: synced folder, a second computer, the sync app's conflict copies (
     sync_guard: Any = importlib.import_module("yerel.esitleme")
 except ImportError:  # a copy without the local install package
     sync_guard = None
+try:  # Radar > Routines on the own install (the route lives in its module, ADR 0002)
+    ROUTINE_ROUTE: str = importlib.import_module("yerel.routines").ROUTE
+except ImportError:  # a copy without the local install package
+    ROUTINE_ROUTE = ""
+try:  # Knowledge > Sounds: the person's own linked sound library (read from its folder, nothing copied)
+    sound_library: Any = importlib.import_module("yerel.sound_library")
+except ImportError:  # a copy without the local install package
+    sound_library = None
+try:  # Connections > Agents > MCP servers: names only, read from the agent apps' own config files
+    mcp_servers: Any = importlib.import_module("yerel.mcp_servers")
+except ImportError:  # a copy without the local install package
+    mcp_servers = None
 DATA_FOLDER_ROUTE = "/api/v2/veri-klasoru"  # local install: Settings > Your data (yerel/veri_klasoru.py)
 OWN_ROUTE = "/api/v2/kendi-alan"  # the sample desk on this computer: back to the person's own workspace
 FOLDER_ROUTE = (
@@ -203,11 +216,15 @@ def w_reveal(req: dict[str, Any]) -> dict[str, Any]:
 
     target = CFG["data"]
     rel = "/".join(str(req.get(k) or "") for k in ("k", "p") if req.get(k)) or (
-        f"projeler/{req['id']}" if req.get("id") else ""
+        f"projeler/{folder_key(str(req['id']))}" if req.get("id") else ""  # the folder is the id's key, not the id
     )
     if rel:
         try:
             cand = medya.safe_path(CFG["data"], rel)
+            # a part not made yet (the incoming folder before the first file): its nearest existing folder in the data
+            inside = os.path.normcase(os.path.realpath(CFG["data"])) + os.sep
+            while not os.path.isdir(cand) and os.path.normcase(cand).startswith(inside):
+                cand = os.path.dirname(cand)
             target = cand if os.path.isdir(cand) else target
         except ValueError:
             pass
@@ -264,6 +281,7 @@ from pano_core import drive as drive_routes  # noqa: E402  (Tur 4: Google Drive,
 from pano_core import geri as undo_capture  # noqa: E402  (Tur 11 I5: what one request wrote, item by item)
 from pano_core import ilk_deneyim as first_run  # noqa: E402  (WS-4: /api/v2/ilk-deneyim)
 from pano_core import kart as work_engine  # noqa: E402  (WS-2)
+from pano_core import source_catalog as sources  # noqa: E402  (Knowledge > Sources two layers, capability_search)
 
 # ADR 0003: deny by default for agents; the allowlist and why each route is on it: pano_core/ajan_kapisi.py
 AGENT_ROUTES = ajan_kapisi.rotalar()
@@ -1017,6 +1035,12 @@ def all_data() -> dict[str, Any]:
         d[key] = calc.get(key, empty)
     if radar_mount:  # WS-9: Radar views computed from the data folder's own files (local install, imported folder)
         d.update(radar_mount.views(CFG))
+    d["own_desk"] = own_desk()  # Radar > Routines and Quick scan run here
+    if own_desk():  # the person's own routines; old imported ones are offered paused (yerel/routines.py)
+        from yerel import routines  # noqa: PLC0415 - own install only
+
+        sched = ROUTINES.sched if ROUTINES else None
+        d["rutinler"] = routines.view(load(routines.NAME, []), d.get("rutinler") or [], lang(), sched)
     d["raporlar"] = reports()
     if radar_dil:  # #367: suggestions carry both languages; old one-language records get it on reading, file unchanged
         d["oneriler"] = [radar_dil.oneri_metni(o) if isinstance(o, dict) else o for o in d.get("oneriler") or []]
@@ -1260,7 +1284,7 @@ def project_page(pid: str, projects: list[dict[str, Any]]) -> dict[str, Any]:
     if not p:
         raise KeyError(pid)
     jobs = []
-    files = medya.assets(os.path.dirname(dpath("projeler", folder_key(pid))), pid)
+    files = medya.assets_in(project_dir(pid))
     for j in project_jobs(pid, p):
         cur = max(1, min(STAGES, int(j.get("asama") or 1)))
         explicit = {int(n): v for n, v in (j.get("cikti") or {}).items()}
@@ -1328,17 +1352,35 @@ def project_page(pid: str, projects: list[dict[str, Any]]) -> dict[str, Any]:
             }
         )
     keys = ("id", "ad", "amac", "his", "durum", "asama", "olcut", "baslangic", "depo", "raporlar", "oncelik")
+    from pano_core.tuval import card_lane  # noqa: PLC0415 - the canvas module is mounted later
+
+    # the work-engine cards (a plan's real state): the stage strip and "next step" follow them, not the old 1-10 stage
+    plan_cards = [
+        {
+            "id": k["id"],
+            "baslik": str(k.get("baslik", ""))[:300],
+            "durum": k.get("durum"),
+            "kim": k.get("kim"),
+            "sutun": card_lane(k),
+            "olcum": bool(k.get("olcum")),
+        }
+        for k in load("kartlar", [])
+        if isinstance(k, dict) and k.get("proje") == pid and k.get("id") and k.get("durum") not in ("arsiv", None)
+    ]
     return {
+        "kartlar": plan_cards,
         "proje": {k: p.get(k) for k in keys},
         "klasor": folder_key(pid),
-        "klasor_var": os.path.isdir(dpath("projeler", folder_key(pid))),
+        "klasor_var": os.path.isdir(project_dir(pid)),
+        # pictures and clips left outside the incoming folder (the page lists them with "Open folder"; nothing is moved)
+        "outside_incoming": kart.outside_incoming(project_dir(pid)),
         "isler": jobs,
         "adimlar": steps,
         "onaylar": [
             o for o in cards() if o.get("proje") == pid and not (o.get("test") and o.get("durum") != "bekliyor")
         ],
         "varlik_sayac": {k: sum(1 for x in files if x["t"] == k) for k in {x["t"] for x in files}},
-        "akis_tanimli": bool((load("akis_v2", {}).get(pid) or {}).get("isler")),
+        "flow_defined": bool((load("akis_v2", {}).get(pid) or {}).get("isler")),
     }
 
 
@@ -1650,8 +1692,11 @@ def w_add(req: dict[str, Any]) -> dict[str, Any]:
         )
         item.update(kaynak="sen", proje="", bolum=str(a.get("bolum", "")) or "genel", etiketler=[])
     else:
-        item = {
-            "id": new_id("p"),
+        item = {  # the folder reads like the title (owner, Nosferatu run); a taken id or folder gets -2, -3...
+            "id": medya.new_project_id(
+                title,
+                lambda pid: any(x.get("id") == pid for x in data) or os.path.isdir(dpath("projeler", folder_key(pid))),
+            ),
             "ad": title,
             "amac": str(a.get("amac", ""))[:2000],
             "his": str(a.get("his", ""))[:300],
@@ -1660,6 +1705,9 @@ def w_add(req: dict[str, Any]) -> dict[str, Any]:
             durum="fikir", baslangic=now()[:10], olcut="", raporlar=[], depo=[], adimlar=[], notlar=[], kaynak="sen"
         )
         item.update(sonuc="", sonuc_notu="", sonuc_tarih="")
+        home = new_project_home(title)
+        if home:  # owner 29 Oct: Documents/Ellipix/<title>; a later rename never moves it
+            item["klasor"] = home
     data.append(item)
     save(lst, data)
     log_change(lst, item, "eklendi")
@@ -1973,8 +2021,112 @@ def w_tool_approve(req: dict[str, Any]) -> dict[str, Any]:
     return {"ok": True, "onaylanan": len(wanted), "reddedilen": len(dropped)}
 
 
+ROUTINES: Any = None  # yerel.routines.Runner: the person's routines on their own install, started in main()
+
+
+def new_project_home(title: str) -> str:
+    """A new project's own folder on the person's own install (yerel/runtime.projects_root), made now so the person
+    finds it; '' elsewhere (the project lives under the data folder as before)."""
+    if not own_desk():
+        return ""
+    try:
+        root = importlib.import_module("yerel.runtime").projects_root(CFG["data"])
+        if root is None:
+            return ""
+        home = medya.readable_folder(str(root), title)
+        os.makedirs(os.path.join(home, "teslim", "gelen"), exist_ok=True)
+    except (ImportError, OSError):
+        return ""  # a folder that cannot be made: the old place, never a failed project
+    return home
+
+
+def project_dir(pid: str) -> str:
+    """The project's folder: the one stored on its row (new projects), else <data>/projeler/<folder_key>."""
+    row = next((p for p in load("projeler", []) if isinstance(p, dict) and p.get("id") == pid), None)
+    stored = str((row or {}).get("klasor") or "")
+    return stored if stored and os.path.isabs(stored) else dpath("projeler", folder_key(pid))
+
+
+def own_desk() -> bool:
+    return CFG["kind"] in ("yerel", "local") and not CFG["live"]
+
+
+def w_sound_library(req: dict[str, Any]) -> dict[str, Any]:
+    """Knowledge > Sounds: link the person's own sound library folder (kept as a link, nothing copied) or unlink it."""
+    if sound_library is None or not own_desk():
+        raise Refused(off_msg(t("w_klasor")))
+    if req.get("action") == "unlink":
+        save(sound_library.NAME, {})
+        return {"ok": True}
+    try:
+        rec = sound_library.link(str(req.get("path") or ""), dpath("ses", "yildizlar.json"), now())
+    except ValueError:
+        return {"ok": False, "hata": t("sound_library_none")}
+    save(sound_library.NAME, rec)
+    return {"ok": True, "linked": rec}
+
+
+def w_routine(req: dict[str, Any]) -> dict[str, Any]:
+    """Radar > Routines on the person's own install: on/off, time, scope, new, run now (yerel/routines.py)."""
+    from yerel import routines  # noqa: PLC0415 - own install only
+
+    if req.get("islem") == "getir":  # bring the computer's routines: the page shows the summary and what was left out
+        rows, report = routines.bring(load_w(routines.NAME), routines.scan_machine(lang()), lang(), now())
+        save(routines.NAME, rows)
+        return {"ok": True, **report}
+    rows, run = routines.change(load_w(routines.NAME), derived().get("rutinler") or [], req, lang(), now())
+    save(routines.NAME, rows)
+    return {"ok": True, **({"not": routine_run(run)} if run else {})}
+
+
+def routine_run(r: dict[str, Any]) -> str:
+    """One routine's work: the radar presses the Radar page's own "Run radar now"; any other routine becomes a job
+    in the person's agent inbox. Called under the desk LOCK (a write) or by the scheduler (takes it itself)."""
+    from yerel import routines  # noqa: PLC0415 - own install only
+
+    if r.get("is") == "radar":
+        if radar_mount is None:
+            return t("off_yerel", what=t("w_radar"))
+        _, res = radar_mount.handle("/api/radar-tara", {}, CFG, None, True)
+        if not res.get("ok"):
+            return str(res.get("hata") or t("w_radar"))
+        key = "radar_already" if res.get("zaten") else "radar_queued" if res.get("sirada") else "radar_started"
+        return routines.m(lang(), key)
+    if r.get("ajan"):  # the routine's own agent, headless in its folder; its answer lands on the card when it ends
+        return routines.agent_start(STORE, r, lang(), lambda i, n, ok: routines.record(routine_update, i, n, ok, now()))
+    text = "\n".join(x for x in (f"Rutin: {r.get('ad')}", str(r.get("ne") or ""), str(r.get("kapsam") or "")) if x)
+    data = load("mesajlar", [])
+    msg = {"id": new_id("m"), "tarih": now(), "yazan": "Ellipix", "metin": text, "ekler": [], "etiket": "rutin"}
+    data.append({**msg, "okundu": False, "yanitlar": []})  # the same shape as w_message; the agent reads it
+    STORE.yaz("mesajlar", data, None)
+    return routines.m(lang(), "to_agent")
+
+
+def routine_update(fn: Any) -> None:
+    from yerel import routines  # noqa: PLC0415 - own install only
+
+    with LOCK:
+        rows = load(routines.NAME, [])
+        fn(rows)
+        STORE.yaz(routines.NAME, rows, None)
+
+
+def start_routines() -> None:
+    global ROUTINES
+    from yerel import routines  # noqa: PLC0415 - own install only
+
+    def run(r: dict[str, Any]) -> str:
+        with LOCK:
+            return routine_run(r)
+
+    ROUTINES = routines.Runner(lambda: load(routines.NAME, []), routine_update, run, lang).start()
+    atexit.register(ROUTINES.stop)
+
+
 WRITES = {
     "/api/v2/arac-onay": w_tool_approve,
+    ROUTINE_ROUTE: w_routine,  # own install only (the refusal below lets it through there)
+    **({sound_library.ROUTE: w_sound_library} if sound_library is not None else {}),  # own install only
     ders_devri.ROUTE: w_lesson,
     "/api/v2/guncelleme": w_update,
     "/api/kaydet": w_save,
@@ -2008,9 +2160,22 @@ def author() -> str:
     return "sen" if kimlik.is_human(actor) else "ajan:" + str(actor.get("id") or "ajan")[:40]
 
 
+def sound_base() -> str:
+    """Where the sounds are: the library the person linked (own install), else the desk's own ses/ folder."""
+    if sound_library is not None and own_desk():
+        linked = str((load(sound_library.NAME, {}) or {}).get("path") or "")
+        if linked and os.path.isdir(linked):
+            return linked
+    return dpath("ses")
+
+
+def sound_catalog() -> list[dict[str, Any]]:
+    return [x for x in read_json(os.path.join(sound_base(), "katalog.json"), []) if isinstance(x, dict)]
+
+
 def capabilities() -> dict[str, Any]:
     has_media = os.path.isdir(dpath("projeler"))
-    has_sounds = bool(read_json(dpath("ses", "katalog.json"), []))
+    has_sounds = bool(sound_catalog())
     return yetenek.capabilities(CFG["kind"], CFG["live"], has_media, has_sounds)
 
 
@@ -2092,6 +2257,12 @@ class Handler(BaseHTTPRequestHandler):
         """Runs before every do_* (GET, POST, HEAD...): a Host we do not answer to (DNS rebinding) gets no data."""
         if not super().parse_request():
             return False
+        lengths = self.headers.get_all("Content-Length") or []
+        if len(lengths) > 1 or any(not v.strip().isdigit() for v in lengths):  # body boundary unclear on a kept line
+            self.close_connection = True
+            self.send(400, "content-length", "text/plain; charset=utf-8")
+            return False
+        self.path = route_aliases.internal(self.path)  # Tur 24: an English route reaches the handler of its old name
         port = self.connection.getsockname()[1]  # the port really bound (beta: Caddy sends Host 127.0.0.1:7799)
         hosts = {f"{h}:{port}" for h in ("127.0.0.1", "localhost", "[::1]")}
         hosts |= {urlparse(o).netloc.lower() for o in CFG["origins"]}  # --origin / ROTA_ORIGINS public hosts
@@ -2342,6 +2513,25 @@ class Handler(BaseHTTPRequestHandler):
             if CFG["kind"] not in ("yerel", "local") or CFG["live"]:
                 return self.send(200, {"ok": True, "data": {"durum": "kapali"}})
             return self.send(200, drive_routes.durum(STORE, self.actor(), {}))
+        if sound_library is not None and path in (
+            sound_library.ROUTE,
+            sound_library.SOURCES_FOUND,
+        ):  # the empty pages name what is on this computer; nothing is linked or copied here
+            if not own_desk() or not kimlik.is_human(self.actor()):
+                return self.send(404, {})
+            work = str(importlib.import_module("yerel.runtime").read_config().get("work_folder") or "")
+            if path == sound_library.SOURCES_FOUND:
+                return self.send(200, {"ok": True, "data": {"found": sound_library.sources_found(work)}})
+            linked = load(sound_library.NAME, {}) or None
+            found = None if linked else sound_library.sounds_found(work)
+            return self.send(
+                200, {"ok": True, "data": {"linked": linked, "found": found, "count": len(sound_catalog())}}
+            )
+        if mcp_servers is not None and path == route_aliases.internal(mcp_servers.ROUTE):  # own install, the person
+            if not own_desk() or not kimlik.is_human(self.actor()):
+                return self.send(404, {})
+            rows = mcp_servers.with_catalog(mcp_servers.listing(*mcp_servers.homes()), sources.katalog(mount_read))
+            return self.send(200, {"ok": True, "data": rows})
         if takvim_google is not None and path == takvim_google.DURUM:  # #99: own install only
             if CFG["kind"] not in ("yerel", "local") or CFG["live"]:
                 return self.send(200, {"ok": True, "data": {"durum": "kapali"}})
@@ -2415,10 +2605,7 @@ class Handler(BaseHTTPRequestHandler):
             if not p:
                 return self.send(404, {"hata": "yok"})
             jobs = project_jobs(p["id"], p)
-            files = [
-                {**x, "i": medya.job_of(x["p"], jobs)}
-                for x in medya.assets(os.path.dirname(dpath("projeler", folder_key(p["id"]))), p["id"])
-            ]
+            files = [{**x, "i": medya.job_of(x["p"], jobs)} for x in medya.assets_in(project_dir(p["id"]))]
             listed = [{"id": j["id"], "ad": j.get("ad", ""), "klasor": (j.get("klasorler") or [""])[0]} for j in jobs]
             return self.send(200, {"klasor": folder_key(p["id"]), "varliklar": files, "isler": listed})
         if path == "/api/v2/tuval":
@@ -2429,18 +2616,19 @@ class Handler(BaseHTTPRequestHandler):
         if path in ("/api/v2/kucuk", "/api/v2/dosya"):
             return self.media(path.endswith("kucuk"), arg("k", "projeler"), arg("p"))
         if path == "/api/ses":
-            s_ = next((x for x in read_json(dpath("ses", "katalog.json"), []) if x.get("id") == arg("id")), None)
-            f = str((s_ or {}).get("yol", ""))
-            if f and os.path.isfile(f) and inside(f, dpath("ses")):
+            s_ = next((x for x in sound_catalog() if x.get("id") == arg("id")), None)
+            if sound_library is not None:  # real path inside the library folder, an audio file (no ../, no link out)
+                f = sound_library.file_of(s_, sound_base())
+            else:
+                f = str((s_ or {}).get("yol", ""))
+                f = f if f and os.path.isfile(f) and inside(f, dpath("ses")) else ""
+            if f:
                 return self.stream(f, medya.MIME.get(os.path.splitext(f)[1].lower(), "application/octet-stream"))
             return self.send(404, {"hata": "yok"})
         if path == "/api/v2/yonetim/lisanslar":
             return self.send(200, {"liste": [], "anahtar_var": False})
         if path == "/api/ses-katalog":
-            sounds = [
-                {k: v for k, v in s.items() if k not in ("yol", "oz")}
-                for s in read_json(dpath("ses", "katalog.json"), [])
-            ]
+            sounds = [{k: v for k, v in s.items() if k not in ("yol", "oz")} for s in sound_catalog()]
             return self.send(200, {"sesler": sounds, "yildiz": read_json(dpath("ses", "yildizlar.json"), {})})
         if path == "/api/veri":
             return self.data()
@@ -2521,8 +2709,11 @@ class Handler(BaseHTTPRequestHandler):
     def media(self, thumb: bool, root: str, rel: str) -> None:
         if root not in ("projeler", "paylasim") or not os.path.isdir(dpath(root)):
             return self.send(200, PLACEHOLDER, "image/svg+xml", "max-age=3600")
-        try:
-            full = medya.safe_path(dpath(root), rel)
+        head, _, rest = rel.replace("\\", "/").partition("/")
+        row = next((p for p in load("projeler", []) if root == "projeler" and isinstance(p, dict)
+                    and p.get("klasor") and folder_key(str(p.get("id"))) == head), None)  # fmt: skip
+        try:  # a project with its own folder (Documents/Ellipix/<name>): the path after its key is inside that folder
+            full = medya.safe_path(str(row["klasor"]), rest) if row else medya.safe_path(dpath(root), rel)
         except ValueError:
             return self.send(400, {"hata": "yol"})
         # .json is no media kind (no gallery card), only a text preview
@@ -2547,7 +2738,7 @@ class Handler(BaseHTTPRequestHandler):
             req,
             STORE,
             delivery_rules.Depo(dpath("teslim")),
-            lambda pid: dpath("projeler", folder_key(pid)),
+            project_dir,
             self.actor(),
             delivery.cek_bulut if own else None,
             SECRET.encode(),
@@ -2605,6 +2796,7 @@ class Handler(BaseHTTPRequestHandler):
         return (
             (first_run is not None and path == getattr(first_run, "ROUTE", "/api/v2/ilk-deneyim"))
             or (flags is not None and path == flags.ROUTE)
+            or path in sources.ROUTES
             or (my_rules is not None and path in my_rules_paths())
             or (my_rules is not None and path == radar_proje.ROUTE)
             or (radar_mount is not None and path == xmasa_proje.ROUTE)
@@ -2628,6 +2820,8 @@ class Handler(BaseHTTPRequestHandler):
                 if isinstance(getattr(REQ, "client", None), dict):
                     REQ.client.pop("ayarlar_v2", None)
                 r = flags.handle(method, path, req, mount_read, mount_write)
+        if r is None and path in sources.ROUTES:
+            r = sources.handle(method, path, req, mount_read, mount_write, self.actor())
         if r is None and my_rules is not None:
             r = my_rules.handle(method, path, req, mount_read, mount_write, self.actor())
         if r is None and my_rules is not None and method == "POST":
@@ -2788,7 +2982,11 @@ class Handler(BaseHTTPRequestHandler):
         return self.send(200, html.replace("<!--ROTA-->", inject, 1), "text/html; charset=utf-8")
 
     def do_POST(self) -> None:  # noqa: N802 - stdlib name
-        self.close_connection = True  # a refused POST may leave its body unread; never reuse that connection
+        # a refused POST may leave its body unread: never reuse that connection. Once the whole body is read the
+        # connection stays open (keep-alive): closing after every save left one socket in TIME_WAIT per write, and a
+        # busy canvas on a loaded Windows machine ran out of them (Chrome: ERR_NO_BUFFER_SPACE, maket FT-110)
+        keep = not self.close_connection and not self.headers.get("Transfer-Encoding")
+        self.close_connection = True
         path = urlparse(self.path).path
         origin = self.headers.get("Origin", "")
         if self.agent_gate("POST", path) or self.desk_only("POST", path) or self.stranger(path):
@@ -2807,6 +3005,7 @@ class Handler(BaseHTTPRequestHandler):
                     return self.send(rep_.status, rep_.body)
                 raise ValueError("cok buyuk")
             raw: Any = spool(self.rfile, size) if restore else self.rfile.read(size)
+            self.close_connection = not (keep and not restore and len(raw) == size)
             try:
                 if self.account("POST", path, {}, raw):
                     return
@@ -2964,7 +3163,9 @@ class Handler(BaseHTTPRequestHandler):
             fn = WRITES.get(path)
             if path in TO_AGENT and CFG["kind"] in ("yerel", "local") and not CFG["live"]:
                 fn = TO_AGENT[path]
-            elif path in DISABLED or path.startswith(("/api/v2/duzen/", "/api/v2/yonetim/")):
+            elif (path in DISABLED or path.startswith(("/api/v2/duzen/", "/api/v2/yonetim/"))) and not (
+                path == ROUTINE_ROUTE and own_desk()
+            ):
                 key = DISABLED.get(path) or ("w_duzen" if "/duzen/" in path else "w_yonetim")
                 raise Refused(off_msg(t(key)))
             if fn is None and not self.is_mounted(path):
@@ -3185,6 +3386,7 @@ def main(argv: list[str] | None = None) -> None:
         ajan_bagla.executor_wiring()  # d1: the person's own CLI agents run through the one executor gate
         threading.Thread(target=daily_backups, args=(CFG["data"],), daemon=True).start()
         threading.Thread(target=desk_watchdog, daemon=True).start()
+        start_routines()  # Radar > Routines run while the desk is open; a run missed while closed runs once now
     srv = Server((a.host, a.port), Handler)
     if STALL_S:
         threading.Thread(target=stall_watch, args=(a.port, STALL_S), daemon=True, name="stall-watch").start()

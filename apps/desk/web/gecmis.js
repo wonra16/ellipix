@@ -1,7 +1,7 @@
 /* Ellipix · CHANGE AND STATUS HISTORY (#413 item 7, owner 13 Oct; #108 live work log) + meaningful-change notice (#129).
    One renderer for the project page and the canvas log panel, per project and per card: what changed, what was moved
    earlier, what was paused or stopped, what finished, what is half done; who did it (your profile name, or the agent)
-   and when. The rows come from the records the desk already keeps (GET /api/v2/tuval/gunluk, pano_core/gecmis.py).
+   and when. The rows come from the records the desk already keeps (GET /api/v2/canvas/log, pano_core/gecmis.py).
    The notice: V.onemli_degisiklik holds only the changes that matter (direction changed or you are needed, someone
    else did it); a project shows how many are new since you last opened its history, and those rows are marked.
    The direction stays yours: this screen only shows; every change is made where it was made. */
@@ -35,7 +35,7 @@ tr:{ gc_bas:'Geçmiş', gc_basKart:t=>`Geçmiş · ${t}`, gc_alt:'Ne değişti, 
     yarim_proje:x=>`Yarım: ${x} adım bitti`, yarim_adim:'Alındı, bitmedi', yarim_kart:'Başladı, bitmedi'},
   gc_durum:{fikir:'Fikir', sirada:'Sırada', yapiliyor:'Yapılıyor', durduruldu:'Durduruldu', sonuc_bekleniyor:'Sonuç bekleniyor', tuttu:'Tuttu', tutmadi:'Tutmadı', arsiv:'Arşivde', calisiyor:'Çalışıyor', takildi:'Takıldı', kabul_bekliyor:'Seni bekliyor', review_pending:'İncelemede', devredildi:'Devredildi'} }
 });
-/* #142/#383 lessons hand-over: lessons of a similar, closed job are offered at this job's start (GET /api/v2/ders-devri) */
+/* #142/#383 lessons hand-over: lessons of a similar, closed job are offered at this job's start (GET /api/v2/lesson-handoff) */
 sozlukEkle({
 en:{ dd_bas:'Lessons from similar jobs', dd_alt:'These jobs are closed; what they taught can help this one. Take one in and it becomes a note your agent reads.',
   dd_al:'Use in this job', dd_gec:'Not needed', dd_alindi:'Lesson added to this job as a note.', dd_gecildi:'Skipped; it will not be offered here again.', dd_ortak:'Shared words' },
@@ -75,7 +75,7 @@ tr:{ dd_bas:'Benzer işlerden dersler', dd_alt:'Bu işler kapandı; öğrettikle
     kok.dataset.gecmis = pid; kok.setAttribute('role', 'region'); kok.setAttribute('aria-label', T('gc_bas'));
     kok.innerHTML = `<p class="soluk">${T('gc_yukleniyor')}</p>`;
     try{
-      const q = '/api/v2/tuval/gunluk?proje=' + encodeURIComponent(pid) + (opt.kart ? '&kart=' + encodeURIComponent(opt.kart) : '');
+      const q = '/api/v2/canvas/log?proje=' + encodeURIComponent(pid) + (opt.kart ? '&kart=' + encodeURIComponent(opt.kart) : '');
       const r = await fetch(q, {headers: {'X-Rota-Dil': A.dil}}); if(!r.ok) throw new Error(r.status);
       let L = (await r.json()).gunluk || [];
       if(opt.anahtar && !opt.kart){ const a = String(opt.anahtar).toLocaleLowerCase('tr').slice(0, 24); L = L.filter(x => String(x.ayrinti || '').toLocaleLowerCase('tr').includes(a)); }

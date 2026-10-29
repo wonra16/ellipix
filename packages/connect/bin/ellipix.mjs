@@ -728,7 +728,7 @@ async function loadPack() {
   return existsSync(url) ? import(url.href) : null;
 }
 
-// For the desk ("Ajanını bağla"): every client, whether it is on this computer, whether it is connected, exactly what
+// For the desk ("Connect your agent"): every client, whether it is on this computer, whether it is connected, exactly what
 // connecting would write, and the bundled skills it could add. Reads only; writes nothing.
 export async function agents(opts) {
   const local = String(opts.local === true || !opts.local ? DEFAULT_LOCAL : opts.local).replace(/\/+$/, "");

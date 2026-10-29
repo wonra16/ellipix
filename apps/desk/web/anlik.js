@@ -1,7 +1,7 @@
-/* PANO 2.0 · ANINDA İŞLER (20 Eki, sahibi: "bir düğmeye basacağım, değiştirdiğim şeyler anında analiz edilecek, uygulanacak")
-   Üst çubukta UYGULA (n): n = son basıştan beri Ellipix'te yaptığın değişiklikler (V.bekleyen_degisiklik).
-   Basınca: POST /api/v2/uygula → Nöbetçi → Usta (Opus) işler → STUDYO/araclar/uygula.py bitti → burada "bitti".
-   Bugün > "Anında işler": Uygula basışları + hızlı taramalar + Opus denetimleri. Opus · Claude · wonra */
+/* DESK 2.0 · INSTANT WORK (20 Oct, owner: "I will press one button, and what I changed will be analysed and applied at once")
+   APPLY (n) in the top bar: n = the changes you made in Ellipix since the last press (V.bekleyen_degisiklik).
+   On press: POST /api/v2/apply -> Watch -> lead (Opus) works -> STUDYO/araclar/uygula.py done -> "done" here.
+   Today > "Instant work": Apply presses + quick scans + Opus reviews. Opus · Claude · wonra */
 const AY = {
   en:{ uygula:n=>n?`Apply (${n})`:'Apply', uygulaSor:n=>n?`Send ${n} change(s) to the agent now? It analyses and applies them (~5-15 min).`:'No new changes. Send anyway? The agent checks everything waiting for it.',
     uygulaGitti:'Sent. The agent wakes up in under 2 min; result appears in Today > Live jobs.', anBas:'Live jobs', anAlt:'Apply presses · quick scans · second checks',
@@ -21,7 +21,7 @@ function uygulaCiz(){
   if(!b){ const yer = document.getElementById('fikir-ac'); if(!yer) return; b = document.createElement('button'); b.id = 'uygula-dug'; b.className = 'dug yesil kucuk'; yer.before(b);
     b.onclick = () => uygulaPencere(); }
   const n = bekleyenIstek().length, calisan = ((V&&V.uygula||{}).istekler||[]).some(i=>['bekliyor','uyandirildi'].includes(i.durum));
-  b.textContent = (calisan?'⏳ ':'') + (innerWidth < 700 ? '✓' + (n ? ' ' + n : '') : AT('uygula', n));  /* telefonda arama kutusu sıkışmasın */ b.title = calisan ? AT('d_uyandirildi') : '';
+  b.textContent = (calisan?'⏳ ':'') + (innerWidth < 700 ? '✓' + (n ? ' ' + n : '') : AT('uygula', n));  /* the search box must not get squeezed on a phone */ b.title = calisan ? AT('d_uyandirildi') : '';
 }
 function uygulaPencere(){
   const L = V.bekleyen_degisiklik||[];
@@ -46,20 +46,20 @@ function uygulaPencere(){
   k.querySelector('#uy-gonder').onclick = async () => {
     const sec = kutular().filter(c=>c.checked).map(c=>L[+c.dataset.uyref].ref);
     if(L.length && !sec.length) return tost(AT('onceSec'));
-    try{ const j = await post('/api/v2/uygula', {secili: L.length ? sec : []}); kapat(); tost(AT('uygulaGitti') + (L.length - sec.length ? ' ' + AT('kalan', L.length - sec.length) : '')); await tazele(true); }catch(err){ tost(err.message||T('hata')); }
+    try{ const j = await post('/api/v2/apply', {secili: L.length ? sec : []}); kapat(); tost(AT('uygulaGitti') + (L.length - sec.length ? ' ' + AT('kalan', L.length - sec.length) : '')); await tazele(true); }catch(err){ tost(err.message||T('hata')); }
   };
 }
 (() => { const eski = acilCiz; acilCiz = function(){ eski.apply(this, arguments); try{ uygulaCiz(); }catch(_){} }; })();
 
-/* 20 Eki şartname G · KARTTAN İŞ: her kartta "Bunu iş olarak aç" / "Yeniden yap" → not (+ link, görsel) → POST /api/v2/kart-is
-   (hemen Uygula hattıyla ana ajana) → kartın altında iş durumu ve sonucu. kartIs(ref, baslik) her bölümde kullanılır. */
+/* 20 Oct spec G · WORK FROM A CARD: on every card "Open this as work" / "Do it again" -> note (+ link, image) -> POST /api/v2/card-job
+   (straight to the main agent through the Apply line) -> the work's state and result under the card. kartIs(ref, baslik) is used in every section. */
 const KI = {en:{is:'Open as a job', yeniden:'Redo', ph:'What should be done? e.g. "get the video, edit it, fix the text"', link:'Link (optional)', resim:'Image', gonder:'Send to the agent now', vazgec:'Cancel', gitti:'Sent: the agent is waking up; status shows on this card.', d_bekliyor:'job: waiting', d_suruyor:'job: in progress', d_bitti:'job: done', not:'Write a short note first.'},
   tr:{is:'Bunu iş olarak aç', yeniden:'Yeniden yap', ph:'Ne yapılsın? ör. "videosunu al, editle, metni düzelt"', link:'Link (isteğe bağlı)', resim:'Görsel', gonder:'ajana şimdi gönder', vazgec:'Vazgeç', gitti:'Gönderildi: ana ajan uyanıyor; durum bu kartın altında.', d_bekliyor:'iş: bekliyor', d_suruyor:'iş: sürüyor', d_bitti:'iş: bitti', not:'Önce kısa bir not yaz.'}};
 const KT = k => (KI[A.dil]||KI.tr)[k] || KI.tr[k];
 const kiAcik = {}; const kiEk = {};
 function kartIs(ref, baslik){
   const L = (V.kart_isler||[]).filter(x=>x.kart===ref).slice(-3), a = kiAcik[ref], r = esc(ref);
-  const dosya = p => { const m = String(p).replace(/\\/g,'/').match(/STUDYO\/(paylasim|projeler)\/(.+)$/); return m ? `<a class="cip kucuk" href="/api/v2/dosya?k=${m[1]}&p=${encodeURIComponent(m[2])}" target="_blank" rel="noopener">📎 ${esc(m[2].split('/').pop())}</a>` : `<span class="cip kucuk durgun">${esc(String(p).split(/[\\/]/).pop())}</span>`; };
+  const dosya = p => { const m = String(p).replace(/\\/g,'/').match(/STUDYO\/(paylasim|projeler)\/(.+)$/); return m ? `<a class="cip kucuk" href="/api/v2/file?k=${m[1]}&p=${encodeURIComponent(m[2])}" target="_blank" rel="noopener">📎 ${esc(m[2].split('/').pop())}</a>` : `<span class="cip kucuk durgun">${esc(String(p).split(/[\\/]/).pop())}</span>`; };
   return `<div class="kartis" data-kartis="${r}" style="margin-top:10px;border-top:1px dashed var(--cizgi);padding-top:8px">
     ${L.map(x=>`<div class="sol-cizgi ${x.durum==='bitti'?'an-c':'sari-c'}" style="font-size:var(--t-3);margin-bottom:6px"><b>${KT('d_'+x.durum)}</b> · ${esc(KT(x.tip))}: ${esc(kisalt(x.not,160))}${x.ara_not&&x.durum!=='bitti'?` · <i>${esc(x.ara_not)}</i>`:''}${x.sonuc?`<div style="margin-top:4px">${esc(x.sonuc)}</div>`:''}${(x.dosyalar||[]).length?`<div class="dugmeler" style="margin:4px 0 0">${x.dosyalar.map(dosya).join('')}</div>`:''}</div>`).join('')}
     ${a?`<div style="display:grid;gap:6px"><textarea id="ki-not-${r}" rows="2" placeholder="${esc(KT('ph'))}"></textarea><input id="ki-link-${r}" placeholder="${esc(KT('link'))}">
@@ -73,14 +73,14 @@ document.addEventListener('click', async e => {
   if(b.dataset.kiac !== undefined){ const r = b.dataset.kiac; kiAcik[r] = b.dataset.tip || null; if(!kiAcik[r]) delete kiEk[r]; await ciz(); const t = document.getElementById('ki-not-'+r); if(t) t.focus(); return; }
   const r = b.dataset.kigonder, n = ((document.getElementById('ki-not-'+r)||{}).value||'').trim();
   if(n.length < 3) return tost(KT('not'));
-  try{ await post('/api/v2/kart-is', {kart:r, baslik:b.dataset.baslik, tip:b.dataset.tip, not:n, link:((document.getElementById('ki-link-'+r)||{}).value||'').trim(), ekler:(kiEk[r]||[]).map(v=>({veri:v}))});
+  try{ await post('/api/v2/card-job', {kart:r, baslik:b.dataset.baslik, tip:b.dataset.tip, not:n, link:((document.getElementById('ki-link-'+r)||{}).value||'').trim(), ekler:(kiEk[r]||[]).map(v=>({veri:v}))});
     delete kiAcik[r]; delete kiEk[r]; tost(KT('gitti')); await tazele(true); }catch(err){ tost(err.message||T('hata')); }
 }, true);
 document.addEventListener('change', e => { const f = e.target.closest('[data-kidosya]'); if(!f) return; const r = f.dataset.kidosya;
   [...f.files].filter(x=>x.type.startsWith('image/')).slice(0,6).forEach(x=>{ const rd = new FileReader(); rd.onload = () => { (kiEk[r] ||= []).push(rd.result); ciz(); }; rd.readAsDataURL(x); }); });
-/* 20 Eki (sahibi: "bütün radar sekmelerinde lazım, notta ekleyebilmeliyim; bununla içerik yap deyince ne olacak?"):
-   ortak düğme. Basınca not kutusu açılır (isteğe bağlı) + ne olacağı yazar → POST /api/v2/icerik-fikri {bulgu, not}.
-   Sonuç: İçerik > İçerik fikirleri (3 fikir: şaşırtıcı / komik / üst düzey; kanca, 3 soru, araç zinciri) → ana ajan denetler → sen seçersin → "Bunu iş olarak aç". */
+/* 20 Oct (owner: "needed on every Radar tab, I must be able to add a note; what happens when I say make content with this?"):
+   a shared button. On press a note box opens (optional) + it says what will happen -> POST /api/v2/content-idea {bulgu, not}.
+   Result: Content > Content ideas (3 ideas: surprising / funny / top level; hook, 3 questions, tool chain) -> the main agent reviews -> you pick -> "Open this as work". */
 const icAcik = {};
 const icAnahtar = b => String(b.id || b.baslik || '').slice(0, 80);
 function icerikDugme(b){
@@ -98,13 +98,13 @@ document.addEventListener('click', async e => {
   if(b.dataset.icac){ icAcik[k] = 1; await ciz(); const t = document.getElementById('ic-not-'+k); if(t) t.focus(); return; }
   if(b.dataset.icvazgec){ delete icAcik[k]; return ciz(); }
   const n = ((document.getElementById('ic-not-'+k)||{}).value||'').trim();
-  try{ await post('/api/v2/icerik-fikri', {bulgu:v, not:n}); delete icAcik[k];
+  try{ await post('/api/v2/content-idea', {bulgu:v, not:n}); delete icAcik[k];
     tost(A.dil==='tr'?'Gönderildi: fikirler hazırlanıyor (1-3 dk). İçerik › İçerik fikirleri’nde görünecek.':'Sent: ideas are being drafted.'); await tazele(true); }catch(err){ tost(err.message||T('hata')); }
 }, true);
-/* 21 Eki (sahibi: "bütün taramalar için derin tarama ... gelmeli; konular farklı olabilir tarama içinde"): ortak "Derin incele".
-   Yeni uç yok: POST /api/v2/hizli-tarama → radar/hizli.py (radar_araclar.derin_incele ile aynı yol: sayfa metni → güvenlik kapısı → beyin,
-   + kendi aramamız + Opus denetimi). Öğe KENDİ konusuyla gider: link varsa link (tek öğe, çift tarama olmasın), yoksa başlık (konu araması).
-   İlk basış yalnız ne olacağını gösterir; tarama ikinci basışta başlar. Sonuç Radar › Hızlı tarama'da. */
+/* 21 Oct (owner: "a deep scan should come for every scan ...; topics may differ inside a scan"): a shared "Look deeper".
+   No new endpoint: POST /api/v2/quick-scan -> radar/hizli.py (the same path as radar_araclar.derin_incele: page text -> safety gate -> brain,
+   + our own search + Opus review). The item goes with ITS OWN topic: its link when it has one (one item, no double scan), else its title (topic search).
+   The first press only shows what will happen; the scan starts on the second press. The result is in Radar › Quick scan. */
 const drAcik = {};
 function derinDugme(b){
   const tr = A.dil==='tr', k = icAnahtar(b), d = esc(JSON.stringify({baslik:String(b.baslik||'').slice(0,280), url:b.url||'', id:b.id||''}));
@@ -120,12 +120,12 @@ document.addEventListener('click', async e => {
   if(b.dataset.derinac){ drAcik[k] = 1; return ciz(); }
   if(b.dataset.derinvazgec){ delete drAcik[k]; return ciz(); }
   b.disabled = true;
-  try{ await post('/api/v2/hizli-tarama', {metin:(v.url || v.baslik), ekler:[]}); delete drAcik[k];
+  try{ await post('/api/v2/quick-scan', {metin:(v.url || v.baslik), ekler:[]}); delete drAcik[k];
     tost(A.dil==='tr'?'Gönderildi: derin inceleme başladı. Sonuç Radar › Hızlı tarama’da görünecek.':'Sent: deep review started (Radar › Quick scan).'); await tazele(true); }catch(err){ tost(err.message||T('hata')); b.disabled = false; }
 }, true);
 const anCip = d => `<span class="cip kucuk durgun ${d==='bitti'?'an-c':d==='hata'?'kir-c':'sari-c'}">${AT('d_'+d)}</span>`;
 function anlikKart(){
-  const U = ((V.uygula||{}).istekler||[]).map(i=>({tarih:i.tarih, tur:AT('t_'+i.tur), durum:i.durum, ust:i.tur==='uygula'?AT('degisiklik', (Array.isArray(i.paket)?i.paket:[]).length):(i.ozet||''), metin:i.sonuc||'', alt:[(Array.isArray(i.paket)?i.paket:[]).slice(0,4).map(p=>`[${(p||{}).tur||''}] ${(p||{}).ozet||''}`).join(' · '), i.durum==='bitti'?AT('sayilmadi'):''].filter(Boolean).join(' · ')}));  // 20 Eki; Tur 9: an agent's own word is never a count: paket dizi değilse Bugün çökmesin
+  const U = ((V.uygula||{}).istekler||[]).map(i=>({tarih:i.tarih, tur:AT('t_'+i.tur), durum:i.durum, ust:i.tur==='uygula'?AT('degisiklik', (Array.isArray(i.paket)?i.paket:[]).length):(i.ozet||''), metin:i.sonuc||'', alt:[(Array.isArray(i.paket)?i.paket:[]).slice(0,4).map(p=>`[${(p||{}).tur||''}] ${(p||{}).ozet||''}`).join(' · '), i.durum==='bitti'?AT('sayilmadi'):''].filter(Boolean).join(' · ')}));  // 20 Oct; Tur 9: an agent's own word is never a count: when paket is not an array, Today must not crash
   const H = (V.hizli||[]).map(x=>({tarih:x.tarih, tur:AT(x.mod==='icerik'?'t_icfikir':'t_hizli'), durum:x.durum, ust:kisalt(x.metin||'',120), metin:(x.sonuclar||[]).map(s=>s.engel?`${kisalt(s.oge,50)}: ${s.engel}`:`${s.baslik}: ${s.karar||''}`).join(' · '), alt:x.usta&&x.usta.durum?`${A.dil==='tr'?'İkinci kontrol':'Second check'}: ${x.usta.durum}${x.usta.not?' · '+x.usta.not:''}`:'', git:x.mod==='icerik'?'icerik':'radar', altgit:x.mod==='icerik'?'fikirler':'hizli'}));
   const L = [...U, ...H].sort((a,b)=>String(b.tarih).localeCompare(a.tarih)).slice(0,8);
   return `<section class="blok"><div class="blok-bas"><h2 class="b-orta">${AT('anBas')}</h2><span class="etiket ic">${AT('anAlt')}</span></div>

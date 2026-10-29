@@ -201,6 +201,11 @@ def proje_klasoru(store: Any, proje: str) -> Path | None:
     if not root or not ad:
         return None
     here = store.yer_kok(proje) if hasattr(store, "yer_kok") else None
+    if here is None:  # owner 29 Oct: a new project keeps its own folder (Documents/Ellipix/<name>) on its row
+        row = next((p for p in oku(store, "projeler", []) or [] if isinstance(p, dict) and p.get("id") == proje), None)
+        stored = str((row or {}).get("klasor") or "")
+        if stored and os.path.isabs(stored):
+            return Path(stored)
     return Path(str(here) if here is not None else os.path.dirname(root)) / "projeler" / ad
 
 
@@ -227,6 +232,29 @@ def birlestir(store: Any, actor: dict[str, Any], req: dict[str, Any]) -> dict[st
     parcalar = [r for r in gunluk(store) if r.get("plan") == pid]
     proje = str(p.get("proje") or next((r["proje"] for r in parcalar), ""))
     return zarf(birlestirme.kapi(_plan_adimlari(p), parcalar, proje_klasoru(store, proje)))
+
+
+def last_delivery_gate(store: Any, wid: str) -> dict[str, Any] | None:
+    """K7 (#445 "the parts are merged at the end"): when this card is its plan's last work card and the plan made more
+    than one part, the merge gate (merge_gate) runs before the final delivery; the delivery records it and a gate
+    that is not tamam holds it (kart.kontrol_bekliyor). None: not a final delivery, or one part only."""
+    from pano_core import work_rules  # noqa: PLC0415 - work_rules reads the card core
+
+    L = [c for c in oku(store, "kartlar", []) if isinstance(c, dict)]
+    k = next((c for c in L if c.get("id") == wid), None)
+    pid = str((k or {}).get("plan_id") or "")
+    is_ = [c for c in L if pid and c.get("plan_id") == pid and not c.get("olcum") and c.get("durum") != "arsiv"]
+    if not is_ or is_[-1].get("id") != wid or sum(work_rules.tur(c) == "uretim" for c in is_) < 2:
+        return None
+    p = next((x for x in oku(store, "planlar", []) if isinstance(x, dict) and x.get("id") == pid), None)
+    if p is None:
+        return None
+    kendi = set(str((k or {}).get("kalem") or "").split("+"))  # this delivery's own steps are what it delivers now
+    parcalar = [r for r in gunluk(store) if r.get("plan") == pid]
+    proje = str(p.get("proje") or next((r["proje"] for r in parcalar), ""))
+    adimlar = [a for a in _plan_adimlari(p) if str(a["id"]) not in kendi]
+    g = birlestirme.kapi(adimlar, parcalar, proje_klasoru(store, proje))
+    return {"tamam": g["tamam"], "bekliyor": g["bekliyor"][:20], "sorunlar": [str(x) for x in g["sorunlar"]][:8]}
 
 
 ROUTES = {

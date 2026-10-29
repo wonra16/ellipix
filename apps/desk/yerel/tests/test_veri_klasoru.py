@@ -89,7 +89,10 @@ def test_unwritable_folder_is_refused(current: Path, tmp_path: Path, monkeypatch
 
 
 def test_handle_answers_codes_not_errors(current: Path) -> None:
-    assert vk.handle({"islem": "bilgi"}, current) == (200, {"ok": True, "klasor": str(current), "esitleme": None})
+    assert vk.handle({"islem": "bilgi"}, current) == (
+        200,
+        {"ok": True, "klasor": str(current), "esitleme": None, "projects_root": ""},
+    )
     assert vk.handle({"islem": "denetle", "klasor": str(Path.home())}, current) == (
         200,
         {"ok": False, "sorun": "sistem"},

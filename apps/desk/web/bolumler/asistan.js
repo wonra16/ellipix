@@ -1,27 +1,27 @@
-/* Ellipix · Tuval asistanı, "Kim yardım etsin?" seçici, hayalet öneri, notlar, Ajanlar ve modeller (WS-3). */
+/* Ellipix · Canvas assistant, the "Who should help?" picker, ghost proposals, notes, Agents and models (WS-3). */
 window.TUVAL_MODUL = window.TUVAL_MODUL || [];
 TUVAL_MODUL.push(ns => {
 "use strict";
 const {tavan,S,V,UYE,ASAMA,TIP,LW,NH,UST,KOK,$,tl,esc,trk,uye,dug,gelen,giden,ulasir,baglaDene,uyarilar,kilitli,burada,enIyiAjan,oneriler,bosYer,ciz,sigdir,toast,geriAl,tipVeri,ORNEK,istek,kaydetPlanla} = ns;
-/* ---------- Tuval asistanı: kim yardım eder, hayalet değişiklik, doğrulama, Uygula / Düzelt / Vazgeç, tek tıkla geri al, Asistan'a sor ----------
-   Asistan tuvale serbest yazamaz: yalnız 5 tuval eylemi önerir (ekle, bağla, ata, taşı, kaldır). Her eylem doğrulanır; uygulamak insanın işidir.
-   Önce bu bilgisayarda kurallı yardımcı (model yok, ücretsiz) anında bir taslak gösterir; seçilen ajan gerçek isteği
-   /api/v2/tuval/asistan üzerinden alır: kendi ajanın (MCP) gelen kutusundan okur ve canvas_propose ile önerir, yerel model
-   bu bilgisayarda cevap verir, bulut bu kopyada kapalıdır (ücret yok). Gizli iş yerel olmayan ajana hiç gönderilmez. */
-const ASISTAN={ // grup: bagli = kullanıcının bağladığı ajan/anahtar · yerel = bu bilgisayar · bulut = Ellipix
+/* ---------- Canvas assistant: who helps, ghost change, validation, Apply / Fix / Cancel, one-click undo, Ask the assistant ----------
+   The assistant cannot write the canvas freely: it only proposes 5 canvas actions (add, link, assign, move, remove). Each action is validated; applying is the human's job.
+   First a rule-based helper on this computer (no model, free) shows a draft at once; the chosen agent gets the real request
+   through /api/v2/canvas/assistant: your own agent (MCP) reads it from its inbox and proposes with canvas_propose, a local model
+   answers on this computer, the cloud is off in this copy (no charge). Private work is never sent to a non-local agent. */
+const ASISTAN={ // group: linked = an agent/key the user connected · local = this computer · cloud = Ellipix
   bulut:{ad:"Ellipix asistanı",alt:"bulut · bu kopyada kapalı",grup:"bulut",tip:"bulut",mal:"bu kopyada kapalı",giz:"bulut",hiz:"hızlı",yerel:false,istek:.04}};
 // agents the workspace knows (Settings › Agents): added to the picker, never a key
 // what the workspace really has (the main agent from settings, Settings > Agents records); nothing is invented
 const KURAL={ad:"Kurallı yardımcı",alt:"model yok · bu bilgisayarda",grup:"",tip:null,mal:"ücretsiz",giz:"dışarı çıkmaz",hiz:"anında",yerel:true,istek:0};
 const mcpAd={claude_code:"Claude Code",codex:"Codex",cursor:"Cursor",opencode:"OpenCode"};
-function ajanlarAl(){return istek("/api/v2/tuval/ajanlar").then(j=>{((j&&j.ajanlar)||[]).forEach(x=>{ASISTAN[x.id]={ad:x.ad,alt:x.alt,grup:x.grup,tip:x.tip,uc:x.uc,mal:x.yerel?ns.TS("ucretsiz"):x.tip==="mcp"?ns.TS("seninAboneligin"):ns.TS("seninAnahtarinUcretSaglayici"),giz:x.yerel?ns.TS("gizliDisariCikmaz"):"model bulutta",hiz:x.yerel?ns.TS("yavas"):ns.TS("hizli"),yerel:!!x.yerel,istek:0};});
+function ajanlarAl(){return istek("/api/v2/canvas/agents").then(j=>{((j&&j.ajanlar)||[]).forEach(x=>{ASISTAN[x.id]={ad:x.ad,alt:x.alt,grup:x.grup,tip:x.tip,uc:x.uc,mal:x.yerel?ns.TS("ucretsiz"):x.tip==="mcp"?ns.TS("seninAboneligin"):ns.TS("seninAnahtarinUcretSaglayici"),giz:x.yerel?ns.TS("gizliDisariCikmaz"):"model bulutta",hiz:x.yerel?ns.TS("yavas"):ns.TS("hizli"),yerel:!!x.yerel,istek:0};});
   if(!ASISTAN[V.asistan])V.asistan=Object.keys(ASISTAN).find(k=>ASISTAN[k].grup==="bagli")||Object.keys(ASISTAN).find(k=>ASISTAN[k].grup==="yerel")||null;asistanCiz();});}
 const GRUP={bagli:"Bağlı ajanlarım",yerel:"Yerel modeller",bulut:"Ellipix bulutu"};
 const EYLEM={ekle:{ad:ns.TS("hkYeniKart"),im:"+",s:""},bagla:{ad:ns.TS("hkBaglanir"),im:"→",s:"o"},ata:{ad:ns.TS("hkYapanDegisir"),im:"@",s:"o"},tasi:{ad:ns.TS("hkSutunDegisir"),im:"↦",s:"o"},kaldir:{ad:ns.TS("hkArsiveGider"),im:"−",s:"s"},adlandir:{ad:ns.TS("hkAdDegisir"),im:"Aa",s:"o"}};
 V.asistan="sef";V.sohbet=[];V.baglam=null;V.geriSon=null;
 const ORNEK_CUMLE=["Reels için kapak ve metni ajan yapsın, ben onaylayayım","Müzik işini kaldır","Ders notunu Teslim'e taşı","Kurguyu Ece yapsın","Ece ders notunu yapsın","Kapak görsellerini Kurgucu yapsın","Rakipleri araştırsın, bulguları ben seçeyim","Reklama başlamadan onay kapısı ekle"];
 // example sentences: the sample flow's own; for a real project they are built from its cards and team
-function ornekCumleler(){const en=ns.MASA.dil()==="en";if((S.ipuclari||[]).length)return S.ipuclari; // the template's own hints (Sıra 4.3)
+function ornekCumleler(){const en=ns.MASA.dil()==="en";if((S.ipuclari||[]).length)return S.ipuclari; // the template's own hints (Order 4.3)
   if(ORNEK()&&!en)return ORNEK_CUMLE; // in English the examples quote the cards' own words, so the rule helper finds them
   if(en){const acik=S.dugumler.filter(d=>d.durum!=="bitti"&&d.tur!=="not"),ilk=acik[0],ajan=UYE.find(u=>u.tur==="ajan"),kisa=d=>d.baslik.split(/\s+/).slice(0,3).join(" ");
     return[ilk&&ajan&&`${ajan.ad} does ${kisa(ilk)}`,ilk&&`Remove ${kisa(ilk)}`,acik[1]&&`Move ${kisa(acik[1])} to Delivery`,"Research the competitors, I pick the finds","Add a proof step","Add an approval gate before the ad"].filter(Boolean);}const acik=S.dugumler.filter(d=>d.durum!=="bitti"&&d.tur!=="not"),ilk=acik[0],ajan=UYE.find(u=>u.tur==="ajan"),kisa=d=>d.baslik.split(/\s+/).slice(0,3).join(" ");
@@ -31,7 +31,7 @@ function ornekCiz(){$("#ornekler").innerHTML=ornekCumleler().map(o=>`<button typ
 ornekCiz();
 $("#ornekler").addEventListener("click",e=>{const b=e.target.closest("[data-ornek]");if(b){$("#soyleGir").value=b.dataset.ornek;soyle(b.dataset.ornek);}});
 $("#soyleForm").addEventListener("submit",e=>{e.preventDefault();const m=$("#soyleGir").value.trim();if(m)soyle(m);});
-// gizli bağlam: seçili iş, sohbet bağlamı ya da durdurulan istek gizliyse bulut seçenekleri kilitlenir (üründe sunucu da eler)
+// private context: when the selected work, the chat context or the paused request is private, cloud options lock (in the product the server filters too)
 function gizliBag(){const h=V.hayalet;return [dug(V.baglam),dug(V.secili),h&&h.engel?dug(h.gizli):null].find(d=>d&&d.gizli)||null;}
 const etk=a=>`<span class="etk"><span class="cip ${a.istek?"sari":"an"}">${a.mal}</span><span class="cip ${a.yerel?"an":""}">${a.giz}</span><span class="cip">${a.hiz}</span></span>`;
 function asistanCiz(){const a=ASISTAN[V.asistan]||{ad:ns.TS("bagliAjanYok"),alt:ns.TS("secYaDaAjanlar"),grup:"",mal:"—",giz:"—",hiz:"—",yerel:true,istek:0},g=gizliBag();
@@ -41,7 +41,7 @@ function asistanCiz(){const a=ASISTAN[V.asistan]||{ad:ns.TS("bagliAjanYok"),alt:
       ks.forEach(k=>{const x=ASISTAN[k],kil=g&&!x.yerel;h+=`<button type="button" class="sec-sat" role="option" data-as="${k}" aria-selected="${V.asistan===k}" ${kil?"disabled":""}><b>${esc(x.ad)}<small>${esc(x.alt)}</small></b><span>${V.asistan===k?"✓":""}</span>${etk(x)}${kil?`<span class="neden">⊘ Kilitli: '${esc(g.baslik)}${ns.TS("gizliIsYalnizYerel2")}</span>`:""}</button>`;});});
     h+=`<button type="button" class="dug2" id="secAjanEkle" style="margin:8px 6px 4px">+ Ajan ekle (Ayarlar › Ajanlar)</button></div>`;}
   $("#asistanSec").innerHTML=h+`</div>`;}
-// iş kartında aynı seçicinin yerli hali: gruplu liste, gizli işte bulut kapalı
+// the same picker inside the work card: grouped list, cloud off on private work
 function modelSelect(d){const v=d.model||(d.gizli?"yerel":V.asistan);return`<select id="fModel">${Object.keys(GRUP).map(gr=>`<optgroup label="${GRUP[gr]}">${Object.keys(ASISTAN).filter(k=>ASISTAN[k].grup===gr).map(k=>{const x=ASISTAN[k],kil=d.gizli&&!x.yerel;return`<option value="${k}" ${k===v?"selected":""} ${kil?"disabled":""}>${esc(x.ad)} · ${x.mal} · ${x.hiz}${kil?" · kilitli (gizli iş)":""}</option>`;}).join("")}</optgroup>`).join("")}</select>`;}
 $("#asistanSec").addEventListener("click",e=>{
   if(e.target.closest("#asSecDug")){V.secAcik=!V.secAcik;asistanCiz();return;}
@@ -58,7 +58,7 @@ function dogrula(o){const d=dug(o.id||o.b);if(!d)return"İş bulunamadı";
   if(o.tur==="bagla"&&(!dug(o.a)||ulasir(o.b,o.a)||S.kenarlar.some(k=>k[0]===o.a&&k[1]===o.b)))return"Bağlantı döngü kurar ya da zaten var";
   if(o.tur==="adlandir"&&(!String(o.baslik||"").trim()||o.baslik===d.baslik))return"Aynı ad";
   return null;}
-function sefCevap(d){ // Asistan'a sor: iş bağlamından kurallı cevap; cevap bir eylemse hayalet olur
+function sefCevap(d){ // Ask the assistant: a rule-based answer from the work context; an answer that is an action becomes a ghost
   const u=uyarilar(d),ops=[];let ad,ds=[],ks=[],anc=null;
   // the owner is always a person (#301); a card with no helper agent gets one suggested (the person stays the owner)
   if(d.tur==="is"&&d.durum!=="bitti"&&!ns.ajanOf(d)&&enIyiAjan(d)){const a=enIyiAjan(d);ops.push({tur:"ata",id:d.id,yapan:a.id});ad=`Bu işte yardımcı yok. ${a.ad} ajanı bu beceride iyi; yardımcı olarak öneriyorum, sahibi yine sensin`;}
@@ -66,7 +66,7 @@ function sefCevap(d){ // Asistan'a sor: iş bağlamından kurallı cevap; cevap 
   if(u.some(x=>x.k==="Girdisiz")&&ke){ops.push({tur:"bagla",a:ke.a,b:d.id});ad=(ad?ad+". Ayrıca":"Bu iş neyi beklediğini bilmiyor;")+` '${dug(ke.a).baslik}' sonrasına bağlamayı öneriyorum`;}
   if(!ops.length&&d.durum!=="bitti"&&d.tur!=="kanit"&&!giden(d.id).some(x=>dug(x).tur==="kanit")){ds=[{tip:"kanit",baslik:"Kaynak: "+d.baslik.slice(0,30),yapan:"deniz",maliyet:0,gun:.5,bec:"test",kol:0,sat:0}];ks=[[-1,0]];anc=d.id;ad="Sorun görmüyorum. Bitince ne gördüğümüzü kaynaklayan bir adım ekleyelim";}
   if(!ad)ad="Bu iş yolunda; yapılacak bir değişiklik görmüyorum";
-  if(d.not)ad=`Notunu okudum ("${d.not.replace(/\*/g,"").slice(0,48)}…"). `+ad; // not, asistana bağlam olarak gider
+  if(d.not)ad=`Notunu okudum ("${d.not.replace(/\*/g,"").slice(0,48)}…"). `+ad; // the note goes to the assistant as context
   return{ad,ds,ks,ops,anc};}
 function soyle(metin,tekrar,sef){
   const m=trk(metin),onay=/onay|sec|bak|kontrol|ben|approve|pick|\bi\b|\bme\b/.test(m),bag=dug(V.baglam);
@@ -98,7 +98,7 @@ function soyle(metin,tekrar,sef){
   ds.forEach(d=>{const v=tipVeri(d.tip);Object.assign(d,{tur:v.tur,uyg:v.uyg,durum:v.durum,yapan:d.yapan??null,ox:24+d.kol*LW,oy:by+d.sat*(NH+40)});});
   ops.forEach(o=>{o.neden=dogrula(o);o.ok=!o.neden;});
   const a=ASISTAN[V.asistan]||KURAL,ancId=anc&&ks.some(k=>k[0]<0)?anc.id:null;
-  // gizli işaretli iş yerel olmayan asistana gitmez: bağlam, çapa ya da dokunulan iş gizliyse dur
+  // private-marked work never goes to a non-local assistant: stop when the context, anchor or touched work is private
   const gizli=[V.baglam,ancId,...ops.map(o=>o.id||o.b)].map(dug).find(d=>d&&d.gizli);
   if(!tekrar)V.sohbet.push({kim:"sen",metin});
   if(gizli&&!a.yerel){V.hayalet={engel:true,sef,gizli:gizli.id,ad,metin,ds:[],ks:[],ops:[],as};V.sohbet.push({kim:a.ad,metin:`'${gizli.baslik}' gizli işaretli. Bu istek ${ek(a.ad,'e')} gönderilmedi.`});V.geriSon=null;ciz();return;}
@@ -110,8 +110,8 @@ function soyle(metin,tekrar,sef){
 // the chosen agent gets the real request (server checks privacy again; nothing that costs money is called)
 async function ajanaSor(metin,ids,h){const a=ASISTAN[V.asistan],k=V.asistan;
   if(!a||!a.tip){V.sohbet.push({kim:"Ellipix",metin:ns.TS("bagliAjanYokYukaridaki")});soyleCiz();return;}
-  const j=await istek("/api/v2/tuval/asistan",{proje:ns.PID(),asistan:{tip:a.tip,id:k,uc:a.uc||"",model:a.model||""},metin,ids,gizli:ids.filter(id=>dug(id)&&dug(id).gizli)});
-  if(!j||V.hayalet!==h)return;const ekle=t=>{V.sohbet.push({kim:a.ad,metin:t});h.cagri.push(`POST /api/v2/tuval/asistan → ${a.ad} (${a.tip})`);};
+  const j=await istek("/api/v2/canvas/assistant",{proje:ns.PID(),asistan:{tip:a.tip,id:k,uc:a.uc||"",model:a.model||""},metin,ids,gizli:ids.filter(id=>dug(id)&&dug(id).gizli)});
+  if(!j||V.hayalet!==h)return;const ekle=t=>{V.sohbet.push({kim:a.ad,metin:t});h.cagri.push(`POST /api/v2/canvas/assistant → ${a.ad} (${a.tip})`);};
   if(j.engel)ekle(j.mesaj);else if(j.kapali||j.ulasilamadi)ekle(j.mesaj+" Kurallı taslak duruyor.");
   else if(j.bekliyor){ekle(j.mesaj);ids.forEach(id=>{const d=dug(id);if(d&&d.not)V.notGor[id]=a.ad;});}
   else if(j.ops&&j.ops.length){ids.forEach(id=>{const d=dug(id);if(d&&d.not)V.notGor[id]=a.ad;});const yeni=opsHayalet(j.ops,h);V.hayalet=yeni;ekle(`${yeni.ds.length+yeni.ops.length} eylem önerdi; tuvalde kesik çizgiyle duruyor.`);ciz();return;}
@@ -138,7 +138,7 @@ function opSatir(o,i){const e=EYLEM[o.tur],d=dug(o.id||o.b);if(!d)return"";
   const ne=o.tur==="ata"?`${esc(d.baslik)} → ${uye(o.yapan).ad}`:o.tur==="tasi"?`${esc(d.baslik)} → ${ASAMA[o.asama]}`:o.tur==="bagla"?`${esc(dug(o.a).baslik)} → ${esc(d.baslik)}`:o.tur==="adlandir"?`${esc(d.baslik)} → ${esc(o.baslik)}`:esc(d.baslik);
   return`<div class="hay-sat ${o.ok?"":"red"}"><span class="im ${o.ok?e.s:"r"}">${o.ok?e.im:"✕"}</span><span>${ne}</span><span class="tekyer">${o.ok?tekDug("o",i):""}</span><small>${o.ok?e.ad:ns.TS("hkOlmaz")+": "+esc(o.neden)}</small></div>`;}
 function soyleCiz(){const el=$("#soyleSonuc"),h=V.hayalet,a=ASISTAN[V.asistan]||KURAL;asistanCiz();$("#ornekKut").open=!h;
-  // Uygula / Düzelt / Vazgeç live in this panel: a proposal made while it is closed (side by side, a drawing dropped on the canvas) opens it once, else it waits unreachable (owner 26 Oct)
+  // Apply / Fix / Cancel live in this panel: a proposal made while it is closed (side by side, a drawing dropped on the canvas) opens it once, else it waits unreachable (owner 26 Oct)
   if(h&&!h.panelGoster&&!V.panelAcik&&ns.panelAc){h.panelGoster=true;ns.panelAc(true);}
   const b=dug(V.baglam);$("#baglamYer").innerHTML=b?`<div class="baglam">${ns.TS("baglam")} ${esc(b.baslik)}${b.gizli?" · gizli":""}<button type="button" id="baglamKapat" aria-label="${ns.TS("baglamiKaldir")}">✕</button></div>`:"";
   if(b)$("#baglamKapat").onclick=()=>{V.baglam=null;$("#soyleGir").placeholder=ns.TS("ornReelsKapaginiAjan");soyleCiz();};
@@ -166,10 +166,10 @@ function soyleCiz(){const el=$("#soyleSonuc"),h=V.hayalet,a=ASISTAN[V.asistan]||
   el.querySelectorAll("[data-tek],[data-at]").forEach(b=>{b.onclick=()=>{const k=b.dataset.tek||b.dataset.at;tekOge(k[0],+k.slice(1),!!b.dataset.tek);};});
   $("#hayDuzelt").onclick=()=>{h.duz=!h.duz;soyleCiz();if(h.duz)$("#hayDuzGir").focus();};
   if(h.duz)$("#hayDuzForm").onsubmit=e=>{e.preventDefault();const fb=$("#hayDuzGir").value.trim();if(fb)duzelt(h,fb);};}
-/* Düzelt goes back to whoever proposed, with the person's words: an agent's proposal closes and the note lands in that
+/* Fix goes back to whoever proposed, with the person's words: an agent's proposal closes and the note lands in that
    agent's inbox (its next canvas_propose answers it); the assistant's own ghost is asked again with the note. */
 async function duzelt(h,fb){V.hayalet=null;V.sohbet.push({kim:"sen",metin:fb});
-  if(h.oneriId){const j=await istek("/api/v2/tuval/oneri-kapat",{id:h.oneriId,durum:"duzelt",not:fb});if(j&&j.ok)V.sohbet.push({kim:h.ad||"Ajan",metin:ns.TS("duzeltmeAjanaGeriGitti")});ciz();return;}
+  if(h.oneriId){const j=await istek("/api/v2/canvas/suggestion-close",{id:h.oneriId,durum:"duzelt",not:fb});if(j&&j.ok)V.sohbet.push({kim:h.ad||"Ajan",metin:ns.TS("duzeltmeAjanaGeriGitti")});ciz();return;}
   if(h.yeniden)return h.yeniden(fb);
   soyle(`${h.metin}. ${fb}`,true);V.sohbet.push({kim:"Ellipix",metin:ns.TS("hkYenidenSoruldu")});}
 // shared by "Uygula" (all) and the per-row ✓ (one): the same validation again at apply time
@@ -177,8 +177,8 @@ const uc=(h,x,ids)=>typeof x==="string"?x:x<0?h.anc:ids[x];
 function uygula(h){const ids=h.ds.map(()=>"n"+(S.sayac++));
   h.ds.forEach((d,i)=>{if(d.kart&&ns.tahtaBagla)ns.tahtaBagla(d.kart,ids[i]);if(d.sekil&&ns.cizimBagla)ns.cizimBagla(d.sekil,ids[i]);S.dugumler.push({yazan:"ajan",secim:d.secim,id:ids[i],asama:d.as??h.as,ox:d.ox,oy:d.oy,tur:d.tur,uyg:d.uyg,baslik:d.baslik,...(d.not?{not:d.not}:{}),...(d.malzeme?{malzeme:d.malzeme}:{}),...(d.olcut?{olcut:d.olcut}:{}),yapan:d.yapan,durum:d.durum,maliyet:d.maliyet,tavan:d.tavan,gun:d.gun,bec:d.bec||""});});
   h.ks.forEach(([i,j])=>baglaDene(uc(h,i,ids),uc(h,j,ids)));
-  const ml=h.ds.flatMap(d=>d.malzeme||[]);if(ml.length)istek("/api/v2/tuval/malzeme",{proje:ns.PID(),linkler:ml}); // a copy in the project's own folder too
-  let n=ids.length;h.ops.forEach(o=>{if(!o.ok||dogrula(o))return;const d=dug(o.id||o.b);n++; // uygularken yeniden doğrula: arada tuval değişmiş olabilir
+  const ml=h.ds.flatMap(d=>d.malzeme||[]);if(ml.length)istek("/api/v2/canvas/material",{proje:ns.PID(),linkler:ml}); // a copy in the project's own folder too
+  let n=ids.length;h.ops.forEach(o=>{if(!o.ok||dogrula(o))return;const d=dug(o.id||o.b);n++; // validate again on apply: the canvas may have changed in between
     if(o.tur==="ata")d.yapan=o.yapan;
     else if(o.tur==="adlandir")d.baslik=o.baslik;
     else if(o.tur==="tasi"){d.asama=o.asama;d.ox=24;d.oy=bosYer(o.asama,24,UST);}
@@ -198,7 +198,7 @@ function tekOge(t,i,ok){const h=V.hayalet;if(!h||h.engel)return;
   if(!h.ds.length&&!h.ops.some(o=>o.ok)){oneriKapat(h,h.uyg?"uygulandi":"vazgecildi");V.hayalet=null;if(h.uyg)uygulandi(h.uyg);}
   else if(ok)toast(ns.TS("oneriUygulandi"));
   ciz();}
-/* ---------- notlar: iş ve proje notu (Markdown), asistan bağlam olarak okur; gizli işin notu yalnız yerel modele gider ---------- */
+/* ---------- notes: work and project notes (Markdown), the assistant reads them as context; a private work's note goes only to a local model ---------- */
 V.notGor={};
 function notBagla(o,alan,gizli,anahtar){const t=$("#fNot"),g=$("#notGor");if(!t)return;
   const yaz=()=>{g.textContent=V.notGor[anahtar]?(gizli?`✓ ${V.notGor[anahtar]} bu notu gördü · gizli: buluta gitmez`:`✓ ${V.notGor[anahtar]} bu notu gördü · bağlam olarak gider`):(o[alan]?"Not kaydedildi · asistan bir sonraki istekte okur":"");};yaz();
@@ -206,7 +206,7 @@ function notBagla(o,alan,gizli,anahtar){const t=$("#fNot"),g=$("#notGor");if(!t)
   // redraw a moment later: the click that took the focus away (e.g. "Bunu Asistan'a sor") must land on its button first
   t.addEventListener("change",()=>{if(o.id)setTimeout(()=>{if(document.querySelector(`.dugum[data-id="${o.id}"]`))ciz();},250);});}
 
-/* ---------- Ajanlar ve modeller: ekle, test et, varsayılanlar. Anahtar bu sayfadan sunucuya gitmez, hiçbir yere yazılmaz ---------- */
+/* ---------- Agents and models: add, test, defaults. The key never goes from this page to the server and is never written anywhere ---------- */
 const SAGLAYICI={
   anthropic:{ad:"Anthropic",alt:"Claude · API anahtarı",tip:"anahtar",ornek:"Claude Sonnet"},openai:{ad:"OpenAI",alt:"GPT · API anahtarı",tip:"anahtar",ornek:"GPT"},
   google:{ad:"Google",alt:"Gemini · API anahtarı",tip:"anahtar",ornek:"Gemini"},openrouter:{ad:"OpenRouter",alt:"çok model · tek anahtar",tip:"anahtar",ornek:"OpenRouter · Llama"},
@@ -241,11 +241,11 @@ $("#ajanIc").addEventListener("click",e=>{const b=e.target.closest("button");if(
     $("#aeTestSonuc").textContent="Deneniyor…";const s=SAGLAYICI[ae.sag];
     if(s.tip==="anahtar"){const ok=i.value.trim().length>=16;i.value=""; // the key is never kept: not on the page, not in the browser, not sent
       ae.test=ok?"✓ Anahtar biçimi uygun · bu kopya dışarı bağlanmaz, gerçek deneme kapalı · anahtar kaydedilmedi":"";if(!ok){$("#aeTestSonuc").textContent=ns.TS("buBirApiAnahtarina");return;}ajanCiz();return;}
-    istek("/api/v2/tuval/ajan-test",{tip:s.tip,uc:i.value.trim()}).then(j=>{if(!j)return;ae.test=(j.ok?"✓ ":"✕ ")+j.mesaj;ae.uc=i.value.trim();if(!j.ok){$("#aeTestSonuc").textContent=ae.test;ae.test=null;return;}ajanCiz();});return;}
+    istek("/api/v2/canvas/agent-test",{tip:s.tip,uc:i.value.trim()}).then(j=>{if(!j)return;ae.test=(j.ok?"✓ ":"✕ ")+j.mesaj;ae.uc=i.value.trim();if(!j.ok){$("#aeTestSonuc").textContent=ae.test;ae.test=null;return;}ajanCiz();});return;}
   else if(b.id==="aeIleri")ae.adim=3;
   else if(b.id==="aeGeri")ae.adim=Math.max(1,ae.adim-1);
   else if(b.id==="aeKaydet"){const s=SAGLAYICI[ae.sag],yerel=s.tip==="uc",ad=$("#aeAd").value.trim()||s.ornek,rol=$("#aeRol").value;
-    istek("/api/v2/tuval/ajan",{ad,saglayici:ae.sag,rol,uc:yerel?ae.uc||s.uc:""}).then(j=>{if(!j||!j.ok)return;const k=j.ajan.id;
+    istek("/api/v2/canvas/agent",{ad,saglayici:ae.sag,rol,uc:yerel?ae.uc||s.uc:""}).then(j=>{if(!j||!j.ok)return;const k=j.ajan.id;
       ASISTAN[k]={ad,alt:s.ad+" · "+rol,grup:yerel?"yerel":"bagli",tip:yerel?"yerel":s.tip==="mcp"?"mcp":"anahtar",uc:yerel?j.ajan.uc:"",mal:yerel?ns.TS("ucretsiz"):s.tip==="mcp"?ns.TS("seninAboneligin"):ns.TS("seninAnahtarinUcretSaglayici"),giz:yerel?ns.TS("gizliDisariCikmaz"):"model bulutta",hiz:yerel?ns.TS("yavas"):ns.TS("hizli"),yerel,istek:0,anahtar:s.tip==="anahtar"};
       toast(`Eklendi: ${ad} · artık her seçicide`);V.ae={adim:1};asistanCiz();ajanCiz();});return;}
   else if(b.id==="aeKapat"){$("#ajanPen").close();return;}
@@ -254,9 +254,9 @@ $("#ajanDug").onclick=ajanAc;
 
 // an agent connected over MCP answers with canvas_propose: its real proposal arrives here and is shown as a ghost
 const goruldu=new Set();
-/* #328 prova + seçenekler (behind the "prova" flag, BDA T2): an agent's big proposal shows its short version first;
-   real alternatives come 2-3 side by side and the person picks one; nothing changes until Uygula. */
-const BAYRAK={};istek("/api/v2/bayraklar").then(j=>{((j&&j.bayraklar)||[]).forEach(f=>{BAYRAK[f.ad]=!!f.acik;});const b=$("#secenekDug");if(b)b.style.display=BAYRAK.prova?"":"none";}).catch(()=>{});
+/* #328 rehearsal + options (behind the "prova" flag, BDA T2): an agent's big proposal shows its short version first;
+   real alternatives come 2-3 side by side and the person picks one; nothing changes until Apply. */
+const BAYRAK={};istek("/api/v2/flags").then(j=>{((j&&j.bayraklar)||[]).forEach(f=>{BAYRAK[f.ad]=!!f.acik;});const b=$("#secenekDug");if(b)b.style.display=BAYRAK.prova?"":"none";}).catch(()=>{});
 const provaHtml=p=>p&&(p.summary||(p.steps||[]).length)?`<div class="prova-kutu" style="border:1px dashed var(--cizgi2);border-radius:10px;padding:10px 12px;margin-top:10px"><div class="etiket">${ns.TS("provaIsinKisaHali")}</div>${p.summary?`<p style="margin:6px 0">${esc(p.summary)}</p>`:""}${(p.steps||[]).length?`<ol style="margin:4px 0 0 18px">${p.steps.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`:""}<div class="mono" style="margin-top:6px">${p.cost_tl!=null?"~"+tl(p.cost_tl):""}${p.time?" · "+esc(p.time):""}</div></div>`:"";
 function secenekSec(r,i){const o=(r.secenekler||[])[i];if(!o)return;V.secenek=null;
   const b=burada()||S.dugumler[0],tmp={ad:"",metin:r.reason||ns.TS("ajanOnerisi"),anc:null,as:b?b.asama:3,ds:[],ks:[],ops:[],asistan:V.asistan,cagri:[]};
@@ -267,15 +267,15 @@ function wsOps(ops){return(ops||[]).map(o=>{const d=dug(o.id);
   if(o.op==="assign"){const to=o.to==="sahip"?V.bakan:o.to==="ajan"?(d&&enIyiAjan(d)||{}).id:o.to;return{op:"assign",id:o.id,to};}
   if(o.op==="move")return{op:"move",id:o.id,stage:asamaNo(o.stage)};return o;});}
 async function oneriYokla(){const pid=ns.PID();if(!ns.ODA.acik||!pid||V.hayalet||V.secenek)return;
-  const j=await istek("/api/v2/tuval/oneriler?proje="+encodeURIComponent(pid));const r=((j&&j.oneriler)||[]).find(x=>!goruldu.has(x.id));if(!r||V.hayalet)return;goruldu.add(r.id);
+  const j=await istek("/api/v2/canvas/suggestions?proje="+encodeURIComponent(pid));const r=((j&&j.oneriler)||[]).find(x=>!goruldu.has(x.id));if(!r||V.hayalet)return;goruldu.add(r.id);
   if(BAYRAK.prova&&(r.secenekler||[]).length>1){V.secenek=r;V.sohbet.push({kim:r.kimden||"Ajan",metin:(r.reason?r.reason+" · ":"")+ns.TS("hkYolOnerdi").replace("{n}",r.secenekler.length)});ciz();return;}
   const b=burada()||S.dugumler[0],tmp={ad:"",metin:r.reason||ns.TS("ajanOnerisi"),anc:null,as:b?b.asama:3,ds:[],ks:[],ops:[],asistan:V.asistan,cagri:[]};
   const h=opsHayalet(wsOps(r.ops),tmp);h.oneriId=r.id;if(BAYRAK.prova)h.prova=r.prova;h.ad=`${r.kimden||"Ajan"} önerdi`;h.cagri=[`canvas_propose · ${r.kimden||"ajan"} · ${r.id}`,"Uygulamak senin elinde (canvas_apply yalnız kişi)"];
   V.hayalet=h;V.sohbet.push({kim:r.kimden||"Ajan",metin:(r.reason?r.reason+" · ":"")+ns.TS("hkEylemOnerdi").replace("{n}",h.ds.length+h.ops.length)});ciz();sigdir();}
 setInterval(oneriYokla,8000);
-const oneriKapat=(h,durum)=>{if(h&&h.oneriId)istek("/api/v2/tuval/oneri-kapat",{id:h.oneriId,durum});};
+const oneriKapat=(h,durum)=>{if(h&&h.oneriId)istek("/api/v2/canvas/suggestion-close",{id:h.oneriId,durum});};
 
-/* #336-1 "Asistanla parlat" and #328 "Seçenek göster": they come only when the person calls them (#329), from the card
+/* #336-1 "Polish with the assistant" and #328 "Show options": they come only when the person calls them (#329), from the card
    menu or the two quiet buttons under the box. The brain is the person's own connected assistant (their agent over MCP
    or a model on this computer); with none connected the panel says how to connect one, nothing is invented. */
 function beyin(){const ok=k=>ASISTAN[k]&&(ASISTAN[k].tip==="mcp"||ASISTAN[k].tip==="yerel");return ok(V.asistan)?V.asistan:Object.keys(ASISTAN).find(ok)||null;}
@@ -285,11 +285,11 @@ async function cagir(kip,id,fb){const d=dug(id),k=beyin();if(ns.panelAc)ns.panel
   const ids=d?[d.id]:S.dugumler.map(x=>x.id);
   const metin=(kip==="parlat"?(d?ns.TS("hkIsiParlat"):ns.TS("hkPlaniParlat")):(d?ns.TS("hkIsSecenek"):ns.TS("hkPlanSecenek"))).replace("{ad}",d?d.baslik.slice(0,40):"")+(fb?". "+fb:"");
   V.sohbet.push({kim:"sen",metin});ciz();
-  const j=await istek("/api/v2/tuval/asistan",{proje:ns.PID(),asistan:{tip:a.tip,id:k,uc:a.uc||"",model:a.model||""},metin,ids,kip,gizli:ids.filter(i=>dug(i)&&dug(i).gizli)});
+  const j=await istek("/api/v2/canvas/assistant",{proje:ns.PID(),asistan:{tip:a.tip,id:k,uc:a.uc||"",model:a.model||""},metin,ids,kip,gizli:ids.filter(i=>dug(i)&&dug(i).gizli)});
   if(!j)return;const ekle=t=>V.sohbet.push({kim:a.ad,metin:t});
   if(j.secenekler){V.secenek={id:null,kimden:a.ad,reason:metin,secenekler:j.secenekler};ekle(ns.TS("hkYolOnerdi").replace("{n}",j.secenekler.length));}
   else if(j.ops&&j.ops.length){const b=d||burada()||S.dugumler[0];
-    const h=opsHayalet(wsOps(j.ops),{ad:a.ad,metin,anc:null,as:b?b.asama:3,ds:[],ks:[],ops:[],cagri:[`POST /api/v2/tuval/asistan · ${kip} → ${a.ad} (${a.tip})`]});
+    const h=opsHayalet(wsOps(j.ops),{ad:a.ad,metin,anc:null,as:b?b.asama:3,ds:[],ks:[],ops:[],cagri:[`POST /api/v2/canvas/assistant · ${kip} → ${a.ad} (${a.tip})`]});
     h.yeniden=f=>cagir(kip,id,f);V.hayalet=h;ekle(ns.TS("hkEylemOnerdi").replace("{n}",h.ds.length+h.ops.length));ciz();sigdir();return;}
   else ekle(j.mesaj||ns.TS("hkOnermedi"));
   ciz();}

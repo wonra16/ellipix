@@ -1,8 +1,9 @@
 """Local runtime: where the data lives, which port, start/stop of the desk server, backup.
 
 Data folder: ROTA_DATA_DIR, else the folder saved by `ellipix start --data`, else the platform default
-(Windows %LOCALAPPDATA%/Ellipix, macOS ~/Library/Application Support/Ellipix, Linux $XDG_DATA_HOME/ellipix; the
-RotaHQ folder of an install from before the rename moves there once, see move_home).
+(Windows: an install with %LOCALAPPDATA%/Ellipix/veri keeps it, a new one gets Documents/Ellipix; macOS
+~/Library/Application Support/Ellipix, Linux $XDG_DATA_HOME/ellipix; the RotaHQ folder of an install from before
+the rename moves there once, see move_home).
 Standard library only (platformdirs would add a dependency for the same three lines).
 The server listens on 127.0.0.1 only. Where the MCP server is installed (the portable package), `start` also runs
 it over Streamable HTTP on 127.0.0.1:7798 (the address `ellipix connect --local` writes into the agent), pointed at
@@ -177,6 +178,39 @@ def local_token() -> str:
     return key
 
 
+def documents_dir() -> Path:
+    """The person's Documents folder: Windows' known folder (it follows a OneDrive move), else ~/Documents."""
+    if sys.platform == "win32":
+        try:
+            import ctypes  # noqa: PLC0415 - Windows only
+            import uuid  # noqa: PLC0415
+
+            guid = (ctypes.c_byte * 16).from_buffer_copy(uuid.UUID("FDD39AD0-238F-46AF-ADB4-6C85480369C7").bytes_le)
+            out = ctypes.c_wchar_p()
+            if ctypes.windll.shell32.SHGetKnownFolderPath(ctypes.byref(guid), 0, None, ctypes.byref(out)) == 0:
+                found = out.value
+                ctypes.windll.ole32.CoTaskMemFree(out)
+                if found:
+                    return Path(found)
+        except (OSError, AttributeError, ValueError):
+            pass
+    return Path.home() / "Documents"
+
+
+def projects_root(data: str | Path) -> Path | None:
+    """Where new projects get their folder (owner 29 Oct: "in Documents, inside Ellipix"): the folder the person
+    chose in Settings, else Documents/Ellipix for the person's own workspace. None: another data folder (a sample,
+    a test, a portable copy) keeps its projects inside it, as before."""
+    chosen = read_config().get("projects_root")
+    if chosen:
+        return Path(str(chosen))
+    try:
+        own = Path(data).resolve() == data_dir().resolve()
+    except OSError:
+        own = False
+    return documents_dir() / "Ellipix" if own else None
+
+
 def data_dir(override: str | None = None) -> Path:
     if override:
         return Path(override).expanduser().resolve()
@@ -184,7 +218,16 @@ def data_dir(override: str | None = None) -> Path:
     if env:
         return Path(env).expanduser().resolve()
     saved = read_config().get("data_dir")
-    return Path(saved) if saved else platform_home() / "veri"
+    if saved:
+        return Path(saved)
+    old = platform_home() / "veri"
+    if old.exists() or sys.platform != "win32":
+        return old  # an install that already has its data keeps it where it is (owner, 28 Eki: never moved)
+    # a new Windows install: the work lives where the person finds it (Documents\Ellipix, projects in projeler\),
+    # remembered once so the desk, the launcher and `connect` (cfg.data_dir) agree from now on
+    new = Path.home() / "Documents" / HOME_NAME
+    save_config(data_dir=str(new))
+    return new
 
 
 class DataProblem(SystemExit):

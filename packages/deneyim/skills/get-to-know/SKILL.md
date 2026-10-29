@@ -1,9 +1,9 @@
 ---
 name: get-to-know
 description: Get to know the user and fix their search words. Use on the first day, when the user says "what can I do with this", "find me clients", "my interests are...", when interests change, and before research. Short interview, person card, search terms shown and confirmed.
-license: Proprietary (Ellipix)
+license: PolyForm-Noncommercial-1.0.0
 metadata:
-  rota-version: "1.0.2"
+  rota-version: "1.0.3"
   rota-tier: "core"
   rota-trust: "markdown_only"
 ---

@@ -13,7 +13,8 @@ const out = {};
 for (const f of files) {
   const got = {};
   const ctx = vm.createContext(new Proxy({
-    sozlukEkle: d => { for (const dil in d) for (const k in d[dil]) ((got[dil] ||= {})[k] = flat(d[dil][k])); },
+    // owner: words another file brings for this one (words-tr.js); they count as the owner's own
+    sozlukEkle: (d, owner) => { const g = owner ? (out[owner] ||= {}) : got; for (const dil in d) for (const k in d[dil]) ((g[dil] ||= {})[k] = flat(d[dil][k])); },
     BOLUM: {}, console,
   }, { has: () => true, get: (t, k) => k in t ? t[k] : (k === Symbol.unscopables ? undefined : undefined) }));
   const src = fs.readFileSync(path.join(web, f), 'utf8');
@@ -27,13 +28,13 @@ for (const f of files) {
       break;
     }
   }
-  if (Object.keys(got).length) out[f] = got;
+  for (const dil in got) Object.assign((out[f] ||= {})[dil] ||= {}, got[dil]);
 }
 // core dictionary: cekirdek.js starts with `const S = {...};` before any DOM access
 const core = fs.readFileSync(path.join(web, 'cekirdek.js'), 'utf8');
 const start = core.indexOf('const S = '), end = core.indexOf('\nlet A = ');
 if (start >= 0 && end > start) {
   const S = vm.runInNewContext(core.slice(start, end).replace('const S = ', 'S = ') + ';S', { S: null });
-  out['cekirdek.js'] = Object.fromEntries(Object.entries(S).map(([d, o]) => [d, Object.fromEntries(Object.entries(o).map(([k, v]) => [k, flat(v)]))]));
+  for (const [d, o] of Object.entries(S)) Object.assign((out['cekirdek.js'] ||= {})[d] ||= {}, Object.fromEntries(Object.entries(o).map(([k, v]) => [k, flat(v)])));
 }
 process.stdout.write(JSON.stringify(out));

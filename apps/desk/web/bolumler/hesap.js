@@ -1,6 +1,6 @@
-/* Ellipix · HESAP bölümü (WS-7, 21 Eki 2026): getrotahq hesabını bağlama (hesap, geçiş anahtarı, rol ve üyelik bulutta: WS-5),
-   çalışma klasörünü içe aktarma, yedek al / geri yükle, ajan bağlama yolu, Radar profili.
-   Uçlar: apps/desk/hesap/routes.py (/api/v2/hesap/*). Yalnız bilgisayarın başındaki kişi yazar; sır URL'ye ve tarayıcı deposuna yazılmaz. */
+/* Ellipix · ACCOUNT section (WS-7, 21 Oct 2026): linking the getrotahq account (account, passkey, role and membership in the cloud: WS-5),
+   importing the work folder, take / restore a backup, the agent connection path, the Radar profile.
+   Endpoints: apps/desk/hesap/routes.py (/api/v2/account/*). Only the person at the computer writes; a secret is never written to the URL or browser storage. */
 sozlukEkle({
 en:{ b_hesap:'Account', n_hesap:'<b>Your account and your data.</b> Sign in with your Ellipix account, bring in your work folder or a backup, connect your agent, and set how Radar works for you.',
   h_ozet:'My account', h_klasor:'Work folder', h_yedek:'Backup', h_ajan:'Agent', h_radar:'Radar profile',
@@ -59,9 +59,9 @@ tr:{ b_hesap:'Hesap', n_hesap:'<b>Hesabın ve verin.</b> Ellipix hesabınla gir,
   kopyala:'Kopyala', h_kisi:'Bunu yalnız bilgisayarın başındaki kişi yapabilir. Sayfayı bir kez yenile.'
 }});
 (() => {
-const yol = s => '/api/v2/hesap/' + s;
+const yol = s => '/api/v2/account/' + s;
 const arg = k => new URLSearchParams(location.search).get(k) || '';
-let H = null, ek = {}, bekleZ = null;  // H: /hesap/ben (bulut bağlantısı); ek: sekme verileri
+let H = null, ek = {}, bekleZ = null;  // H: /hesap/ben (cloud link); extra: tab data
 window.HESAP = () => H;
 async function al(u){ const r = await fetch(u, {credentials:'same-origin'}); const j = await r.json().catch(()=>({})); if(!r.ok) throw new Error(j.hata || T('hata')); return j; }
 let yerel = false;  // /hesap/ben answered: the local desk (in the cloud the server checks the role itself)
@@ -166,7 +166,7 @@ async function sekmeVeri(a){
     if(a==='radar') ek.radar = await al(yol('radar-profil'));
   }catch(e){ tost(e.message); }
 }
-function yonetimAyarla(){  // Yönetim yalnız yöneticiye (rol bulut hesabından gelir); sunucu da her uçta denetler
+function yonetimAyarla(){  // Admin only for the admin (the role comes from the cloud account); the server checks it on every endpoint too
   if(!yerel) return;
   const kur = H && H.bulut && H.bulut.bagli && (H.bulut.hesap||{}).rol === 'founder';
   if(!kur && BOLUM.yonetim){ BOLUM._yonetim = BOLUM.yonetim; delete BOLUM.yonetim; }

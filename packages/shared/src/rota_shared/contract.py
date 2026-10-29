@@ -15,7 +15,7 @@ from typing import Any
 from rota_shared.envelope import ENVELOPE_SCHEMA
 from rota_shared.i18n import t as translate
 
-CONTRACT_VERSION = "0.3.0"
+CONTRACT_VERSION = "0.3.1"
 
 # What Claude connectors accept (one bad name rejects the whole server): MCP-MIMARISI-v2 sec. 0 D1.
 CLIENT_NAME_RE = re.compile(r"^[a-zA-Z0-9_-]{1,64}$")
@@ -146,8 +146,8 @@ CORE_TOOLS: tuple[ToolSpec, ...] = (
     ),
     ToolSpec(
         "plan_create",
-        "Create a plan draft from a goal or a radar finding, or fill a skeleton with base_plan_id and card. "
-        "A human approves it; you cannot.",
+        "Create a plan draft from a goal, a radar finding or a skeleton (base_plan_id + card; card.tools maps "
+        "item id to capability_search card ids, each step's tools). A human approves it; you cannot.",
         "plan:write",
         False,
         {

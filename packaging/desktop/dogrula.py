@@ -83,7 +83,7 @@ def read(p: Path) -> str:
     return p.read_text(encoding="utf-8", errors="replace") if p.is_file() else ""
 
 
-# ---------- kaynak ----------
+# ---------- source ----------
 def check_source(root: Path, paths: list[str]) -> dict:
     head = git("rev-parse", "--short", "HEAD")  # no remote URL: the product face never names a person
     notes = []
@@ -120,11 +120,16 @@ def _same(shipped: Path, src: Path, label: str, rel: str = "") -> str:
     return f"{label} depoyla birebir" + (" (commit edilmemi\u015f de\u011fi\u015fiklik var)" if dirty else "")
 
 
-# ---------- lisans ----------
+# ---------- licence ----------
 def own_licence() -> str:
-    return "Ellipix'in kendi kodu, t\u00fcm haklar\u0131 sakl\u0131" + (
-        " (a\u00e7\u0131k lisans se\u00e7imi sahibinde)" if "TODO" in read(REPO / "LICENSE") else ""
-    )
+    """The licence our own code ships under, named from LICENSE's first line (no "all rights reserved" wording)."""
+    text = read(REPO / "packaging" / "LICENSE-APP.md")
+    if "PolyForm Noncommercial" in text or "PolyForm-Noncommercial" in text:
+        return (
+            "Ellipix'in kendi kodu: PolyForm Noncommercial 1.0.0"
+            " (kaynak a\u00e7\u0131k, ticari kullan\u0131m ayr\u0131 lisansla)"
+        )
+    return "Ellipix'in kendi kodu: " + text.strip().splitlines()[0].lstrip("# ").strip()
 
 
 def check_licence(root: Path, comp: str) -> dict:

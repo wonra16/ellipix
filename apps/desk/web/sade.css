@@ -1,11 +1,11 @@
-/* Ellipix · SADE MASA görsel dili (defter #280, #275; sahibi 22 Eki: "renk canlı şeylerde, iskelet sade").
-   Loaded after ortak.css. Every colour is a token in this first block, so a colour direction (Şeker, Pastel stüdyo,
-   Gece neon: paylasim/2026-10-22-tasarim/renk/) is applied by changing this block only.
+/* Ellipix · SIMPLE DESK visual language (ledger #280, #275; owner 22 Oct: "colour on lively things, a plain skeleton").
+   Loaded after ortak.css. Every colour is a token in this first block, so a colour direction (Candy, Pastel studio,
+   Night neon: paylasim/2026-10-22-tasarim/renk/) is applied by changing this block only.
    Rules: one accent (--vurgu); state colours only as small dots; red (--kir) only for errors and what cannot be undone;
    colour lives on characters, projects, soft card grounds and canvas stages; text contrast AA in both themes.
    Type styles: page title (--baslik-font: Inter Tight 650), section title, body, small, menu, number (mono, numbers only). */
 
-/* ================= TOKENS (defter #283 "Grok + parıltı"; values from paylasim/2026-10-22-tasarim/renk/maket.html) ================= */
+/* ================= TOKENS (ledger #283 "Grok + glow"; values from paylasim/2026-10-22-tasarim/renk/maket.html) ================= */
 :root, :root[data-tema="gunduz"]{
   --lac:#FFFFFF; --lac2:#F7F7F7; --lac3:#F0F0F0; --lac4:#E3E3E3;          /* one ground; rail a breath darker; hover; line */
   --kemik:#0D0D0D; --kemik2:#454545; --gri:#666666; --gri2:#5C5C5C;          /* ink, body, quiet (AA on white) */
@@ -22,7 +22,7 @@
   --k-asistan:var(--vurgu); --k-arastirmaci:#12B3A4; --k-yazar:#FF7059; --k-kurgucu:#FF9A1F;
   --p-1:#FF7059; --p-2:#FF9A1F; --p-3:#6F4FF7; --p-4:#FF5FA8; --p-5:#12B3A4; --p-6:#3B82F6; --p-7:#7CC313; --p-8:#B44BE1;
   --zemin-1:var(--lac); --zemin-2:var(--lac); --zemin-3:var(--lac); --zemin-4:var(--lac); --zemin-5:var(--lac); --zemin-6:var(--lac);
-  --tk:6%; --tkc:26%;                                                          /* parıltı: card tint, ring tint */
+  --tk:6%; --tkc:26%;                                                          /* glow: card tint, ring tint */
   --golge:0 1px 2px rgba(0,0,0,.04),0 12px 32px -12px rgba(0,0,0,.12);
   --yuvarlak:18px; --yuvarlak-k:12px; --hap:999px;
   --baslik-font:"Inter Tight","Inter",system-ui,sans-serif;  /* #283: Inter Tight 650 (font file: the font PR); one place */
@@ -179,7 +179,7 @@ input:not(.excalidraw *),select:not(.excalidraw *),textarea:not(.excalidraw *){b
 .avatar{width:28px;height:28px;font:600 var(--t-3)/1 var(--govde);background:var(--lac3);color:var(--kemik);box-shadow:0 0 0 2px var(--lac),0 0 0 4px var(--rol-renk,var(--k-arastirmaci))}  /* role-coloured ring */
 .profil-menu{position:absolute;left:10px;bottom:56px;width:228px;z-index:65;background:var(--lac);border:1px solid var(--cizgi2);border-radius:12px;box-shadow:var(--golge);padding:8px;display:flex;flex-direction:column;gap:8px}
 .profil-menu[hidden]{display:none}
-#profil-menu [hidden]{display:none!important}  /* hata avı #2 #3: hidden switches stay clickable from Settings */
+#profil-menu [hidden]{display:none!important}  /* bug hunt #2 #3: hidden switches stay clickable from Settings */
 .profil-menu [data-pm]{text-align:left;padding:7px 8px;border-radius:6px;font-size:var(--t-4)}
 .profil-menu [data-pm]:hover{background:var(--lac3)}
 .profil-ust{display:flex;justify-content:space-between;gap:8px;padding:2px 8px 6px;border-bottom:1px solid var(--cizgi);font-size:var(--t-3)}
@@ -377,7 +377,7 @@ input:not(.excalidraw *),select:not(.excalidraw *),textarea:not(.excalidraw *){b
 .ray .ara input{border:0!important;background:none!important;padding:0!important;outline:0;min-width:0;width:100%}
 .kopya-serit b,#kopya-serit b{font:600 var(--t-3)/1.4 var(--govde)!important;letter-spacing:0!important;text-transform:none!important;color:var(--kemik)!important}
 .kopya-serit,#kopya-serit{background:var(--lac)!important}
-/* Today: the decisions are the page title in the shared header (Tur 3 §3.3); the other three tabs open from "Günün kaydı" */
+/* Today: the decisions are the page title in the shared header (Tur 3 §3.3); the other three tabs open from "The day's record" */
 .sayfa-kas{display:flex;align-items:center;gap:var(--b-2);margin-bottom:var(--b-1)}
 /* Tur 3 right panel (B): main column + --yan; under 1200 px a closed Summary row instead */
 .sayfa-govde{display:grid;grid-template-columns:minmax(0,1fr) var(--yan-g);gap:var(--b-6);align-items:start}
@@ -440,7 +440,7 @@ textarea:not(.excalidraw *),.cekmece .yaz textarea,.ekle-pen textarea{border-rad
 .md a,.okuyucu a,.icerik a:not(.dug):not(.cip){color:var(--vurgu-yazi)}
 .mudahale .sayac,.mudahale.sende .sayac{color:var(--vurgu-yazi)}
 .durum-nokta.calisiyor,.guven::before{background:var(--vurgu)}
-/* parıltı: cards carry a breath of their character colour; the chosen one gets a glowing ring */
+/* glow: cards carry a breath of their character colour; the chosen one gets a glowing ring */
 .sohbet-kart,.karar-liste,.ck-kim{--rc:var(--vurgu)}
 .sohbet-kart{background:color-mix(in srgb,var(--rc) var(--tk),var(--lac));border-color:color-mix(in srgb,var(--rc) var(--tkc),var(--cizgi))}
 .onay-kart,.soru-kart{background:color-mix(in srgb,var(--vurgu) var(--tk),var(--lac))}
@@ -477,6 +477,7 @@ textarea:not(.excalidraw *),.cekmece .yaz textarea,.ekle-pen textarea{border-rad
 .av-alt{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid var(--cizgi)}
 @media (max-width:900px){.av-ol{grid-template-columns:1fr}}
 #ayar-pen,#avatar-pen,#bag-pen{z-index:95}
+#ayar-pen.ayar-sayfa{z-index:auto}  /* Settings is a page now, not a pop-up: it scrolls under the sticky top bar (28 Oct, "Geri" over "Asistan") */
 .ekle-pen.genis-pen .kutu{width:min(1000px,100%)}
 .kisi-av .cevrimici{max-width:20px;max-height:20px}
 .tost.on{pointer-events:auto;z-index:96}
@@ -497,7 +498,7 @@ textarea:not(.excalidraw *),.cekmece .yaz textarea,.ekle-pen textarea{border-rad
 .secenek.on{border-color:var(--vurgu);box-shadow:0 0 0 3px color-mix(in srgb,var(--vurgu) 20%,transparent)}
 #mini-obje{display:none}
 @media (max-width:900px){html[data-oda="tuval"] .alt-sekme{display:grid}}
-/* type scale lock (#280: "yazı stili maketteki düzeyde"): title 28 · body 15 · small 13, weights 400/500/600 */
+/* type scale lock (#280: "type style at the mock-up's level"): title 28 · body 15 · small 13, weights 400/500/600 */
 .icerik,.ray,.cekmece,.ekle-pen{font-size:var(--t-4)}
 .icerik .soluk,.icerik small,.satir .alt,.etiket,.cip,.cip.kucuk,.dug.kucuk,.metin-dug,.rz,.kim{font-size:var(--t-3)}
 .icerik b,.icerik strong,.icerik h2,.icerik h3,.blok-bas h2,.panel h2,.kart h3,.b-kucuk,.b-orta{font-weight:600}
@@ -509,7 +510,7 @@ textarea:not(.excalidraw *),.cekmece .yaz textarea,.ekle-pen textarea{border-rad
 .sekme-daha-ic{left:auto;right:0}
 @media (max-width:900px){.alt-sekmeler button,.sekme-daha>summary{padding:8px 10px}}
 
-/* ================= PARILTI on Today (#283, renk/ekran/parilti-*-bugun-1440.png) ================= */
+/* ================= GLOW on Today (#283, renk/ekran/parilti-*-bugun-1440.png) ================= */
 .kr-kutu{display:inline-grid;place-items:center;flex:none;width:40px;height:40px;border-radius:12px;background:color-mix(in srgb,var(--rc,var(--vurgu)) 14%,var(--lac));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--rc,var(--vurgu)) 30%,transparent)}
 .kr-kutu.buyuk{width:60px;height:60px;border-radius:18px;--rc:var(--k-asistan)}
 .karar-bas{flex-direction:row;align-items:center;gap:14px}
@@ -544,10 +545,10 @@ textarea:not(.excalidraw *),.cekmece .yaz textarea,.ekle-pen textarea{border-rad
 #ilk h1.b-dev:not(.tanit){max-width:13ch}
 #ilk h1.b-dev:not(.tanit),#ilk h1.b-dev{line-height:1.18;padding-top:.14em!important}
 #kurulum-karti .kk-govde[hidden]{display:none}
-body:has(#cekmece.acik) #kurulum-karti, html[data-oda="tuval"] #kurulum-karti{display:none}  /* hata avı #11: never over the Assistant or the canvas palette */
-.ekle-kutu{position:relative}.ekle-x{position:absolute;top:10px;right:12px}  /* hata avı #20 */
-.ekle-x + .ekle-liste{margin-top:30px}  /* hata avı D1: the ✕ sat on the first row's N shortcut */
-/* hata avı #8: the rail opened over the canvas shows its labels and the project tree again */
+body:has(#cekmece.acik) #kurulum-karti, html[data-oda="tuval"] #kurulum-karti{display:none}  /* bug hunt #11: never over the Assistant or the canvas palette */
+.ekle-kutu{position:relative}.ekle-x{position:absolute;top:10px;right:12px}  /* bug hunt #20 */
+.ekle-x + .ekle-liste{margin-top:30px}  /* bug hunt D1: the close sign sat on the first row's N shortcut */
+/* bug hunt #8: the rail opened over the canvas shows its labels and the project tree again */
 /* owner 23 Oct: the rail showed a sideways scrollbar; team rows are buttons now */
 .ray{overflow-x:hidden}
 .ajan-serit .serit-grup{display:block;width:100%;text-align:left;background:none;border:0;padding:0;cursor:pointer;border-radius:8px}

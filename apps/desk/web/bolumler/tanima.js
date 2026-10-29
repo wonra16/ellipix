@@ -2,7 +2,7 @@
    Card, waiting proposals ("this is how I got to know you, add it to your card?"), recent corrections and the growth
    line. Only the person adds, edits, forgets or keeps a line; the agent only proposes. Nothing is deleted: a forgotten
    or edited line goes to the card archive. Every number comes from the memory folder; no data, no line.
-   API: GET /api/v2/kisi-karti · POST /api/v2/kisi-karti {islem, ...} (pano_core/kisi_karti.py). */
+   API: GET /api/v2/person-card · POST /api/v2/person-card {islem, ...} (pano_core/kisi_karti.py). */
 sozlukEkle({
 en:{ b_tanima:'How I know you', n_tanima:'<b>The card your agent reads at the start of every session.</b> It stays on this computer. Your agent only suggests; every line is your yes.',
   kk_buyume:(g,d,l)=>`Knows you for ${g} day${g===1?'':'s'} · ${d} correction${d===1?'':'s'} · ${l} lesson${l===1?'':'s'}`,
@@ -39,9 +39,9 @@ tr:{ b_tanima:'Seni nasıl tanıyorum', n_tanima:'<b>Ajanının her oturumun ba�
 });
 (() => {
 let K = null, duz = null;
-const yukle = async () => { try{ const r = await fetch('/api/v2/kisi-karti'); K = r.ok ? await r.json() : null; }catch(_){ K = null; } };
+const yukle = async () => { try{ const r = await fetch('/api/v2/person-card'); K = r.ok ? await r.json() : null; }catch(_){ K = null; } };
 async function yaz(govde){
-  const r = await fetch('/api/v2/kisi-karti', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(govde)});
+  const r = await fetch('/api/v2/person-card', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(govde)});
   const j = await r.json().catch(()=>({}));
   if(j.kapali){ kapaliGoster(j.hata); return false; }
   if(!r.ok || !j.ok){ tost((T('kk_hata')||{})[j.kod] || T('hata')); await yukle(); ciz(); return false; }

@@ -38,6 +38,7 @@ from pano_core.kart import (
     zaman,
     zarf,
 )
+from pano_core.route_aliases import internal
 
 SERVICE = "ellipix"
 LEGACY_SERVICE = "rotahq"  # the keychain service before the rename (RotaHQ -> Ellipix), see Gecis
@@ -47,6 +48,7 @@ PROVIDERS = (
     "google",
     "deepseek",
     "openrouter",
+    "opencode_zen",  # OpenCode's gateway (one key, many models; OpenAI-compatible)
     "uyumlu",  # any OpenAI-compatible address (base URL + key), e.g. FreeLLMAPI on this computer
     "yerel",
     "claude_code",
@@ -75,6 +77,7 @@ DEFAULT_CLASS = {
     "opencode": "ucretsiz",
     "deepseek": "ucuz",
     "openrouter": "ucuz",
+    "opencode_zen": "ucuz",
     "uyumlu": "ucuz",
     "google": "orta",
     "openai": "orta",
@@ -89,6 +92,23 @@ AGENT_APPS = {"claude_code", "claude_desktop", "codex", "cursor", "opencode", "g
 LOCAL_MODEL_PORTS = {11434, 1234}  # Ollama, LM Studio: their own models run on this computer
 CLOUD_TAG = re.compile(r"[:-]cloud\b", re.I)  # Ollama cloud models (gpt-oss:120b-cloud, qwen3-coder:480b-cloud)
 DATA_PLACE = {"deepseek": "bulut:cin"}  # where a cloud provider processes the data (karar #353)
+# OpenCode's gateway (owner 29 Oct): its model list answers without a key (checked 29 Oct 2026); the free models
+# work only inside the OpenCode app, so a key is checked with a 1-token answer from its cheapest paid model
+ZEN_MODELS = "https://opencode.ai/inference/v1/models"
+ZEN_TEST_MODEL = "gpt-5-nano"
+ZEN_DATA = {  # what OpenCode says each free model does with the text (shown under the picker)
+    "deepseek-v4.1-flash-free": "zero_retention",
+    "glm-5.3-flash-free": "zero_retention",
+    "big-pickle": "may_train",
+    "flint-40b-free": "may_train",
+    "mimo-v2.6-flash-free": "may_train",
+    "nemotron-3.5-super-vl-free": "trial",
+    "nemotron-3.5-lightning-free": "trial",
+}
+
+
+def zen_free(model: str) -> bool:
+    return model.endswith("-free") or model == "big-pickle"
 
 
 def model_yeri(a: dict[str, Any]) -> str:
@@ -495,6 +515,7 @@ def test_et(store: Any, actor: dict[str, Any], req: dict[str, Any]) -> dict[str,
         "deepseek": "https://api.deepseek.com/v1",
         "openrouter": "https://openrouter.ai/api/v1",
         "google": "https://generativelanguage.googleapis.com/v1beta/openai",
+        "opencode_zen": model_istemci.ADRESLER["opencode_zen"],
     }.get(sag) or uc_oku(a)
     host = urlparse(base).hostname or ""
     if host not in LOOPBACK and not oku(store, "ayarlar_v2", {}).get("dis_ag") and req.get("dene") is not True:
@@ -509,7 +530,7 @@ def test_et(store: Any, actor: dict[str, Any], req: dict[str, Any]) -> dict[str,
             key = anahtarlik().get_password(SERVICE, aid) or ""
         except AnahtarlikYok as e:
             raise Hata("INVALID_INPUT", str(e), field="anahtar") from e
-    model = a.get("model") or ""
+    model = a.get("model") or (ZEN_TEST_MODEL if sag == "opencode_zen" else "")  # its list needs no key
     try:
         if not model:
             hdr = {"x-api-key": key, "anthropic-version": "2023-06-01"} if sag == "anthropic" else (
@@ -552,7 +573,26 @@ def test_et(store: Any, actor: dict[str, Any], req: dict[str, Any]) -> dict[str,
     olay(
         store, actor, "ajan_test", aid, f"{'ok' if ok else 'failed'} {code}", model=model, sonuc="ok" if ok else "hata"
     )
-    return zarf({"id": aid, "ok": ok, "status": code, "model": model, "error": err or None})
+    out = {"id": aid, "ok": ok, "status": code, "model": model, "error": err or None}
+    if sag == "opencode_zen" and not ok and zen_free(model):
+        out["free_only_in_app"] = True  # the screen says: connect the OpenCode agent, or pick a paid model
+    return zarf(out)
+
+
+def zen_models(store: Any, actor: dict[str, Any], req: dict[str, Any]) -> dict[str, Any]:
+    """GET /api/v2/agents/opencode-models: OpenCode's model list (no key needed), free ones marked, with what
+    OpenCode says each free one does with the text. Nothing is sent but the request for the list."""
+    insan_sart(actor, "list OpenCode's models")
+    if not oku(store, "ayarlar_v2", {}).get("dis_ag") and str(req.get("dene")) not in ("1", "true"):
+        raise Hata("SCOPE_DENIED", "Outside network is off in this copy, so the list was not asked for.")
+    try:
+        code, body = _al(ZEN_MODELS, {})
+    except (OSError, ValueError):
+        code, body = 0, {}
+    ids = [str(x.get("id")) for x in body.get("data") or [] if isinstance(x, dict) and x.get("id")]
+    rows = [{"id": i, "free": zen_free(i), "data": ZEN_DATA.get(i, "")} for i in ids]
+    rows.sort(key=lambda r: (not r["free"], r["id"]))
+    return zarf({"ok": 200 <= code < 300, "models": rows})
 
 
 def bagla_istemci(store: Any, actor: dict[str, Any], req: dict[str, Any]) -> dict[str, Any]:
@@ -1086,6 +1126,7 @@ ROUTES = {
     ("POST", "/api/v2/ajanlar/yerel/dene"): yerel_dene,
     ("POST", "/api/v2/ajanlar"): ekle,
     ("POST", "/api/v2/ajanlar/test"): test_et,
+    ("GET", internal("/api/v2/agents/opencode-models")): zen_models,
     ("POST", "/api/v2/ajanlar/bagli"): bagla_istemci,
     ("GET", "/api/v2/ajanlar/sec"): secim,
     ("GET", "/api/v2/ajanlar/kim-yapar"): kim_yapar_uc,

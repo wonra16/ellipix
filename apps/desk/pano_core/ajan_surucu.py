@@ -53,7 +53,8 @@ CLILER: dict[str, dict[str, Any]] = {
         "ikili": "opencode",
         "ad": "OpenCode",
         "npm": "opencode-ai",
-        "ortam": ("OPENCODE_CONFIG_DIR", "OPENCODE_CONFIG"),
+        # OPENCODE_DISABLE_CLAUDE_CODE: opencode otherwise reads ~/.claude/CLAUDE.md and skills (clean-run test)
+        "ortam": ("OPENCODE_CONFIG_DIR", "OPENCODE_CONFIG", "OPENCODE_DISABLE_CLAUDE_CODE"),
     },
 }
 # What a CLI may inherit (ohmygame environment.ts SHARED): paths, locale, temp, proxies, certificates, Windows'
@@ -73,7 +74,7 @@ SURUM = re.compile(r"(\d+)\.(\d+)\.(\d+)")
 OKUR = frozenset({"Read", "Glob", "Grep", "LS", "NotebookRead", "TodoWrite", "WebSearch", "Task", "Agent", "Skill"})
 BIZIM_MCP = "mcp__rota__"  # our tools: the desk's MCP server gates each call itself (baglantilar.kapi)
 OLAY_TAVAN = 4000  # events kept per session (the screen pages by number)
-NO_WINDOW = 0x0800_0000 if sys.platform == "win32" else 0  # no console window (as veri_klasoru.py)
+NO_WINDOW = 0x0800_0000 if sys.platform == "win32" else 0  # no console window (as the data folder module does)
 WIN = sys.platform == "win32"
 
 Karar = Callable[[str, dict[str, Any], Callable[[], bool]], tuple[bool, str]]  # (tool, input, stopped) -> (ok, why)
@@ -99,7 +100,13 @@ def _shim_coz(yol: str, tanim: dict[str, Any]) -> list[str] | None:
     return [str(exe)] if exe else None
 
 
-def bul(cli: str, which: Callable[[str], str | None] = shutil.which, run: Any = subprocess.run) -> dict[str, Any]:
+def _which(name: str) -> str | None:
+    """PATH lookup; ROTA_CLI_PATH replaces the search path (tests point it at an empty folder: a desk under test never
+    runs the machine's real agent apps: a cold `opencode --version` took seconds and timed requests out under load)."""
+    return shutil.which(name, path=os.environ.get("ROTA_CLI_PATH") or None)
+
+
+def bul(cli: str, which: Callable[[str], str | None] = _which, run: Any = subprocess.run) -> dict[str, Any]:
     """{cli, ad, bulundu, komut, surum, dogrulanmis, dogrulanmis_surum, neden}; never raises."""
     tanim = CLILER[cli]
     out: dict[str, Any] = {

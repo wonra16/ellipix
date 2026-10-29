@@ -26,7 +26,15 @@ export const PACK = dirname(fileURLToPath(import.meta.url));
 // plugin gate. Claude Desktop takes skills only as a ZIP in its own app: no folder, so it is not in the list.
 export const CLIENT_INFO = JSON.parse(readFileSync(join(PACK, "clients.json"), "utf8")).clients;
 export const CLIENTS = Object.keys(CLIENT_INFO);
-const skillDirs = (client) => [CLIENT_INFO[client].skills, ...CLIENT_INFO[client].also_seen];
+// K8: a client whose config folder the person moved (CLAUDE_CONFIG_DIR, CODEX_HOME, OPENCODE_CONFIG_DIR) reads its
+// skills from <that folder>/skills; only for the real home, like the claude CLI below (a test or another --home never
+// follows the variable out of its folder)
+export const CONFIG_ENV = { "claude-code": "CLAUDE_CONFIG_DIR", codex: "CODEX_HOME", opencode: "OPENCODE_CONFIG_DIR" };
+export function skillsRoot(home, client) {
+  const moved = process.env[CONFIG_ENV[client]];
+  return moved && resolve(home) === resolve(homedir()) ? join(moved, "skills") : join(home, CLIENT_INFO[client].skills);
+}
+const skillDirs = (home, client) => [skillsRoot(home, client), ...CLIENT_INFO[client].also_seen.map((d) => join(home, d))];
 // Claude Code plugin gate (karar #373): a local marketplace under ~/.ellipix that the claude CLI registers; the folder
 // copy stays as the fallback when the CLI is missing or refuses.
 const MARKET = "ellipix-local";
@@ -150,8 +158,8 @@ export function plan(client, home, project, { only = null, withSet = new Set(), 
       out.push({ ...act, status: fileStatus(target, join(PACK, item.source), receipt), target, source: item.source });
     } else if (kind === "skill") {
       const name = basename(item.source);
-      const target = join(home, CLIENT_INFO[client].skills, name);
-      const seen = skillDirs(client).map((d) => join(home, d));
+      const target = join(skillsRoot(home, client), name);
+      const seen = skillDirs(home, client);
       const twin = (item.equivalent || []).find((e) => seen.some((d) => existsSync(join(d, e))));
       const elsewhere = !existsSync(target) && seen.slice(1).some((d) => existsSync(join(d, name)));
       // a skill copied into the folder earlier stays there; the plugin takes only skills not installed yet
@@ -159,8 +167,11 @@ export function plan(client, home, project, { only = null, withSet = new Set(), 
       const status = twin ? `skip:equivalent:${twin}` : elsewhere ? "skip:seen-elsewhere" : plugged ? "plugin" : fileStatus(target, src(item), receipt);
       out.push({ ...act, status, target: plugged ? join(claudeMarket(home), "ellipix", "skills", name) : target, source: item.source, folder: target });
     } else if (kind === "agent") {
-      const target = join(home, AGENT_DIR, `ellipix-${basename(item.source)}`);
-      out.push({ ...act, status: fileStatus(target, join(PACK, item.source), receipt), target, source: item.source });
+      // with the plugin the sub-agents travel inside it (agents/), like the skills; a copy in ~/.claude/agents stays
+      const folder = join(home, AGENT_DIR, `ellipix-${basename(item.source)}`);
+      const plugged = viaPlugin && !existsSync(folder);
+      const target = plugged ? join(claudeMarket(home), "ellipix", "agents", basename(folder)) : folder;
+      out.push({ ...act, status: plugged ? "plugin" : fileStatus(folder, src(item), receipt), target, source: item.source, folder });
     } else if (kind === "hook") {
       const command = hookCommand(home, item.mode);
       out.push({ ...act, status: hasHook(settings, command) ? "skip:exists" : "new", target: settingsFile, event: item.event, matcher: item.matcher, command });
@@ -176,33 +187,65 @@ export function plan(client, home, project, { only = null, withSet = new Set(), 
 }
 
 // Upgrade from before the rename: the old install (rotahq@rotahq-local plugin, rotahq-* sub-agents, rotahq-workspace,
-// the rotahq_hook.mjs hooks, the rotahq section markers) is taken out by its own receipt, so apply writes the new names
-// once and nothing loads twice. Files of the old folder that something else may point at (tools/, memory/, docs: the
-// person's status line, their notes) stay where they are and pass to the new receipt, so uninstall still finds them.
-export function upgrade(client, home) {
+// the rotahq_hook.mjs hooks, the rotahq section markers) is taken out by its own receipt, so nothing loads twice. Files of
+// the old folder that something else may point at (tools/, memory/, docs: the person's status line, their notes) stay
+// where they are and pass to the new receipt, so uninstall still finds them.
+// Owner 29 Oct (0.3.5 lost his sub-agents): the old install comes out only AFTER the new one is written, and an old
+// sub-agent the new install did not put back stays where it is (passed to the new receipt, listed as kept).
+const PART_OF = { "AGENTS.md": "section", "CLAUDE.md": "line", "settings.json": "hooks" };
+function upgradeStart(client, home) {
   const old = legacyReceipt(home, client);
-  if (!old || existsSync(receiptPath(home, client))) return { upgraded: false, undone: [], kept: [] };
-  const r = JSON.parse(read(old)), root = legacyRota(home);
+  if (!old || existsSync(receiptPath(home, client))) return null;
+  const all = JSON.parse(read(old)), root = legacyRota(home);
+  // our parts of the person's own files (AGENTS.md section, CLAUDE.md line, settings.json hooks) come out first: the
+  // new install writes them again under the new names, and undoing them later would take the new ones out too
+  const part = (e) => Boolean(e.kind || PART_OF[basename(e.path)]);
+  write(old, JSON.stringify({ ...all, created: all.created.filter(part), edited: all.edited.filter(part), plugin: undefined }, null, 2) + "\n");
+  undoReceipt(client, home, root, {});
+  const r = { ...all, created: all.created.filter((e) => !part(e)), edited: all.edited.filter((e) => !part(e)) };
+  write(old, JSON.stringify(r, null, 2) + "\n");
   const stays = (e) => under(e.path, root) && !under(e.path, join(root, "hooks"));
-  write(old, JSON.stringify({ ...r, created: r.created.filter((e) => !stays(e)) }, null, 2) + "\n");
-  const done = undoReceipt(client, home, root, {});
   const kept = r.created.filter(stays);
   if (kept.length) write(receiptPath(home, client), JSON.stringify({ version: 1, client, created: kept, edited: [] }, null, 2) + "\n");
-  return { upgraded: true, undone: done.undone, kept: kept.map((e) => e.path) };
+  return { old, r, root, stays, kept: kept.map((e) => e.path) };
+}
+const agentBase = (p) => basename(p).replace(/^(ellipix|rotahq)-/, "").replace(/\.md$/, "");
+function upgradeFinish(client, home, up, receipt, actions) {
+  const back = new Set(actions.filter((a) => a.kind === "agent" && existsSync(a.target)).map((a) => agentBase(a.target)));
+  const oldAgents = up.r.created.filter((e) => under(e.path, join(home, AGENT_DIR)) && existsSync(e.path));
+  const keep = oldAgents.filter((e) => !back.has(agentBase(e.path)));
+  const out = new Set([...keep.map((e) => e.path)]);
+  write(up.old, JSON.stringify({ ...up.r, created: up.r.created.filter((e) => !up.stays(e) && !out.has(e.path)) }, null, 2) + "\n");
+  const done = undoReceipt(client, home, up.root, {});
+  receipt.created.push(...keep);
+  if (keep.length) receipt.kept_old = [...(receipt.kept_old || []), ...keep.map((e) => e.path)];
+  return { upgraded: true, undone: done.undone, kept: [...up.kept, ...out], kept_agents: [...out] };
+}
+export function upgrade(client, home) {  // the old install out with nothing new written (repair's dry path keeps using apply)
+  const up = upgradeStart(client, home);
+  if (!up) return { upgraded: false, undone: [], kept: [] };
+  return upgradeFinish(client, home, up, loadReceipt(home, client), []);
 }
 const under = (p, dir) => { const rel = relative(resolve(dir), resolve(p)); return rel !== "" && !rel.startsWith("..") && !isAbsolute(rel); };
 
-// All or nothing: when a write fails halfway, what this run wrote is taken back out (uninstall) and the error stands.
+// All or nothing: when a write fails halfway, what this run wrote is taken back out and the error stands; an old
+// install being upgraded is left exactly as it was.
 export function apply(client, home, project, opts = {}) {
-  upgrade(client, home);
+  const up = upgradeStart(client, home);
   const receipt = loadReceipt(home, client);
+  let res;
   try {
-    return applyAll(client, home, project, opts, receipt);
+    res = applyAll(client, home, project, opts, receipt);
   } catch (e) {
+    if (up) receipt.created = receipt.created.filter((x) => !up.kept.includes(x.path));  // the old folder's files stay
     if (hasReceipt(receipt)) write(receiptPath(home, client), JSON.stringify(receipt, null, 2) + "\n");
-    uninstall(client, home);
+    if (up) undoReceipt(client, home, rota(home), {}); else uninstall(client, home);
     throw e;
   }
+  if (!up) return res;
+  const upgraded = upgradeFinish(client, home, up, receipt, res.actions);
+  write(receiptPath(home, client), JSON.stringify(receipt, null, 2) + "\n");
+  return { ...res, upgrade: upgraded };
 }
 
 function applyAll(client, home, project, opts, receipt) {
@@ -286,10 +329,10 @@ function claudePluginInstall(home, acts, receipt) {
     renameSync(market, join(a, `${String(readdirSync(a).length).padStart(3, "0")}-claude-plugin`));
   };
   archiveMarket();
-  for (const a of acts) cpSync(src(a), a.target, { recursive: true, filter: noLink });
+  for (const a of acts) { mkdirSync(dirname(a.target), { recursive: true }); cpSync(src(a), a.target, { recursive: true, filter: noLink }); }
   write(join(market, "ellipix", ".claude-plugin", "plugin.json"), JSON.stringify({ name: "ellipix", version: `${manifest().version}.0.0`, description: DESC, author: { name: "Ellipix" } }, null, 2) + "\n");
   write(join(market, ".claude-plugin", "marketplace.json"), JSON.stringify({ name: MARKET, owner: { name: "Ellipix" }, plugins: [{ name: "ellipix", source: "./ellipix", description: DESC }] }, null, 2) + "\n");
-  const skills = acts.map((a) => a.id);  // which skills the market holds, so repair rebuilds the same set
+  const skills = acts.map((a) => a.id);  // which skills (and sub-agents) the market holds, so repair rebuilds the same set
   if (receipt.plugin) { receipt.plugin.skills = skills; return true; }
   const bin = claudeBin(home);
   const added = Boolean(bin) && runClaude(bin, ["plugin", "marketplace", "add", market]);
@@ -419,11 +462,11 @@ function undoReceipt(client, home, root, { dryRun = false }) {
     mkdirSync(archive, { recursive: true });
     renameSync(p, join(archive, `${String(readdirSync(archive).length).padStart(3, "0")}-${basename(p)}`));
   };
-  const byName = { "AGENTS.md": "section", "CLAUDE.md": "line", "settings.json": "hooks" };
+
   for (const e of [...receipt.edited, ...receipt.created]) {
     const p = e.path;
     if (!existsSync(p) || done.some((d) => d.endsWith(p))) continue;
-    const kind = e.kind || byName[basename(p)];
+    const kind = e.kind || PART_OF[basename(p)];
     done.push(`${kind || "file"}: ${p}`);
     if (dryRun) continue;
     let text;
@@ -474,7 +517,7 @@ export function repair(client, home, project, { dryRun = false, usePlugin = true
   const optional = new Set(Object.keys(optOf));
   const inMarket = (a) => (receipt.plugin?.skills ? receipt.plugin.skills.includes(a.id) : !optional.has(a.id));
   const plug = receipt.plugin ? all.filter((a) => a.status === "plugin" && inMarket(a)) : [];
-  const plugBroken = plug.some((a) => !existsSync(join(a.target, "SKILL.md")));
+  const plugBroken = plug.some((a) => !existsSync(a.kind === "agent" ? a.target : join(a.target, "SKILL.md")));
   // gone (new/add) or broken (a skill folder without its SKILL.md); a newer pack version is apply's job, not repair's
   const gone = (a) => ["new", "add"].includes(a.status) || (a.status === "update" && existsSync(a.target) && sha(a.target) === "");
   // a file of the person's own that we only added a part to (AGENTS.md, CLAUDE.md, settings.json): when our part is
@@ -502,7 +545,7 @@ const OTHER_PACKS = /^(ecc|everything-claude-code)@/i;
 export function overlaps(client, home) {
   if (!CLIENT_INFO[client]) throw new Error(`unknown client ${client}; use one of ${CLIENTS.join(", ")}`);
   const out = [];
-  const dirs = skillDirs(client).map((d) => join(home, d));
+  const dirs = skillDirs(home, client);
   if (client === "claude-code") dirs.push(join(claudeMarket(home), "ellipix", "skills"));
   const items = manifest().items.filter((i) => i.clients.includes(client));
   for (const name of new Set(items.filter((i) => i.kind === "skill").map((i) => basename(i.source)))) {
@@ -571,7 +614,7 @@ export function doctor(home, only = null) {
   const items = Object.fromEntries(manifest().items.filter((i) => i.kind === "skill").map((i) => [basename(i.source), i]));
   return (only ? [only] : CLIENTS).map((client) => {
     if (!CLIENT_INFO[client]) throw new Error(`unknown client ${client}; use one of ${CLIENTS.join(", ")}`);
-    const dirs = skillDirs(client).map((d) => join(home, d));
+    const dirs = skillDirs(home, client);
     if (client === "claude-code") dirs.push(join(claudeMarket(home), "ellipix", "skills"));
     const skills = [];
     for (const s of lk.skills || []) {

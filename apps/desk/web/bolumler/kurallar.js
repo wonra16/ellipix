@@ -1,5 +1,5 @@
-/* Ellipix · KURALLAR VE DERSLER bölümü: alanlar (seviye Başlangıç→Uzman), uzmanlar, yöntemlerimiz + denemeler, kaynaklar, kayıtlar,
-   ürün fikirleri, ölçütler, izlenen hesaplar, alan dosyaları. */
+/* Ellipix · RULES AND LESSONS section: fields (level Beginner -> Expert), experts, our methods + trials, sources, records,
+   product ideas, criteria, followed accounts, field files. */
 sozlukEkle({
 en:{ b_kurallar:'Rules & lessons', n_kurallar:'<b>Radar finds <i>what</i>; this page teaches <i>how</i>.</b> Each area holds the best experts in the field, our tested methods, the strongest sources and records from every job.',
   sektor_icerik_uretimi:'Content production', sektor_oyun_gelistirme:'Game development', sektor_sistem:'System and AI',
@@ -97,10 +97,10 @@ function detay(z){
       ${bl(T('hesaplar'), `${(z.hesaplar||[]).length?`<div class="dugmeler" style="margin:0">${z.hesaplar.map(h=>`<span class="cip kucuk durgun">${esc(h)}</span>`).join('')}</div>`:'<div class="bos">—</div>'}${alan?`<div class="b-kucuk" style="margin:16px 0 8px">${T('dosyalar')}</div><div class="dugmeler" style="margin:0">${['KONTROL','HATALAR','BASARILAR','USTALIK','KAYNAKLAR'].map(d=>`<button class="cip kucuk ${mdAcik===alan+'|'+d?'on':''}" data-zmd="${esc(alan)}|${d}">${esc(T('zd')[d]||d)}</button>`).join('')}</div>`:''}`)}</div>
     ${mdAcik?`<article class="md panel" id="alan-md" style="margin-top:16px"></article>`:''}`;
 }
-/* KURALLARIM (KURAL-KATMANLARI §3-4, sahibinin 20 Eki isteği): 8 temel koruma sabit, gerisi kişinin. Cümle → geri okuma → çakışma →
-   etki → Kaydet / 7 gün dene / Vazgeç. Veri: GET/POST /api/v2/kurallarim (pano_core/ayarlar.py). Kuralı uygulamak kural motorunun işi. */
+/* MY RULES (KURAL-KATMANLARI §3-4, the owner's 20 Oct request): 8 base guards fixed, the rest is the person's. Sentence -> read back -> conflict ->
+   effect -> Save / Try for 7 days / Cancel. Data: GET/POST /api/v2/my-rules (pano_core/ayarlar.py). Applying a rule is the rule engine's job. */
 let KR = null, onizleme = null, krMetin = '', krYerine = '';
-async function krAl(){ try{ const r = await fetch('/api/v2/kurallarim'); KR = r.ok ? await r.json() : null; }catch(_){ KR = null; } }
+async function krAl(){ try{ const r = await fetch('/api/v2/my-rules'); KR = r.ok ? await r.json() : null; }catch(_){ KR = null; } }
 const rozet = (t, c='') => `<span class="cip kucuk durgun ${c}">${esc(t)}</span>`;
 function geriOku(k){ const c = k.kosul||{};
   return k.eylem==='harcama' ? T('kr_harcama', c.tek_sefer_en_cok, c.gunluk_toplam_en_cok) : k.eylem==='kelime' ? T('kr_kelime', (c.yasak_kelime||[]).join(', '))
@@ -141,7 +141,7 @@ function kurallarim(){
     <h2 class="b-orta" style="margin:28px 0 6px">${T('kr_cekirdek')}</h2><p class="soluk" style="margin:0 0 10px">${T('kr_cekirdekP')}</p>
     <div class="liste">${(T('kr_c')||[]).map((c,i)=>`<div class="satir" style="grid-template-columns:auto minmax(0,1fr)"><span class="etiket">🔒 ${i+1}</span><div style="font-size:var(--t-4)">${esc(c)}</div></div>`).join('')}</div>`;
 }
-async function krGonder(govde){ try{ const r = await post('/api/v2/kurallarim', govde); await krAl(); return r; }catch(_){ tost(T('kr_hata')); return null; } }
+async function krGonder(govde){ try{ const r = await post('/api/v2/my-rules', govde); await krAl(); return r; }catch(_){ tost(T('kr_hata')); return null; } }
 BOLUM.kurallar = {
   alt: [['alanlar','kr_alanlar'],['kurallarim','kr_kurallarim']],
   async ciz(a){ if(a==='kurallarim'){ await krAl(); return bolumBas('kurallar') + kurallarim(); }

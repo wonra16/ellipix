@@ -6,6 +6,9 @@ POST /api/v2/ajan-bagla {islem: "liste"}                              -> {ajanla
 POST /api/v2/ajan-bagla {islem: "bagla", ajan, beceriler: bool}       -> {ok, cikti}
 POST /api/v2/ajan-bagla {islem: "geri_al", ajan, beceriler: bool}     -> {ok, sonuc}
 POST /api/v2/ajan-bagla {islem: "dene" | "yeniden_baslat", ajan}       -> {ok, asamalar: [{asama, durum, onar}], sonuc}
+POST /api/v2/ajan-bagla {islem: "beceri_kur", ajan}                    -> {ok, kuruldu, atlandi, durum}
+(K8: the skill pack only, after the person's click; every "liste" row carries its skills chip as `beceri`,
+pano_core/skill_install.py)
 The screen shows the "liste" answer (what will be written) and calls "bagla" only after the person's yes.
 
 POST /api/v2/calisma-klasoru {islem: "bilgi"} | {islem: "sec", klasor}: the work folder of "Kendi alanimi kur", the same
@@ -516,6 +519,10 @@ def handle(req: dict[str, Any], data: Path) -> tuple[int, dict[str, Any]]:
                 if not a.get("baglanti"):
                     a["temas"] = next((t for k, t in seen.items() if CONTACT.get(a.get("id"), "?") in k.lower()), None)
             one_record(agents, data)
+            from pano_core import skill_install  # noqa: PLC0415 - desk modules are on the path where this runs
+
+            for a in agents:  # K8: "Skills: installed 1.1.7 / old / none" on each row (files only, nothing runs)
+                a["beceri"] = skill_install.durum(a.get("id", ""))
             return 200, {
                 "ok": True,
                 "ajanlar": agents,
@@ -536,6 +543,13 @@ def handle(req: dict[str, Any], data: Path) -> tuple[int, dict[str, Any]]:
                 return 500, {"ok": False, "hata": r.stderr[-400:]}
             return 200, {"ok": True, **json.loads(r.stdout)}
         agent = str(req.get("ajan", ""))
+        if step == "beceri_kur":  # K8: only the person's click reaches here (server.py: human only)
+            from pano_core import skill_install  # noqa: PLC0415 - also an agent session's CLI id (claude_code)
+
+            if not skill_install.client_of(agent):
+                return 400, {"ok": False, "hata": "ajan"}
+            r = skill_install.kur(agent)
+            return (200 if r["ok"] else 500), r
         if agent not in CLIENTS:
             return 400, {"ok": False, "hata": "ajan"}
         skills = bool(req.get("beceriler"))

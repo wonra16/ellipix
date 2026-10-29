@@ -1,5 +1,5 @@
 /* Ellipix · PROJECT FOLDER HISTORY (Tur 16 d2): every agent turn's file changes in the project folder, with Undo and
-   Redo for the whole turn or one file. The rows come from pano_core/dosya_gecmisi.py (GET /api/v2/dosya-gecmisi);
+   Redo for the whole turn or one file. The rows come from pano_core/dosya_gecmisi.py (GET /api/v2/file-history);
    an undo is a turn of its own, so it can be undone too (that is Redo). A later edit to the same file is never
    overwritten silently: the desk names it and the person chooses. What is not kept (large files, ignored paths,
    links) is said on the panel. */
@@ -55,7 +55,7 @@ tr:{ dg_bas:'Değişiklik geçmişi', dg_ac:'Değişiklik geçmişi',
     const st = {D: null, acik: new Set(), fark: {}, catisma: null};
     kok.dataset.dosyaGecmisi = pid; kok.setAttribute('role', 'region'); kok.setAttribute('aria-label', T('dg_bas'));
     const yukle = async () => {
-      try{ st.D = await al('/api/v2/dosya-gecmisi?proje=' + encodeURIComponent(pid)); }
+      try{ st.D = await al('/api/v2/file-history?proje=' + encodeURIComponent(pid)); }
       catch(_){ kok.innerHTML = `<p class="soluk">${T('dg_hata')}</p>`; return false; } return true; };
     const ciz = () => {
       const D = st.D, P = D.politika || {};
@@ -82,7 +82,7 @@ tr:{ dg_bas:'Değişiklik geçmişi', dg_ac:'Değişiklik geçmişi',
     };
     const islem = async (tur, yol, yeniden, zorla) => {
       try{
-        const j = await post('/api/v2/dosya-gecmisi/' + (yeniden ? 'yeniden' : 'geri-al'), {proje: pid, tur, ...(yol ? {yol} : {}), ...(zorla ? {zorla: true} : {})});
+        const j = await post('/api/v2/file-history/' + (yeniden ? 'yeniden' : 'geri-al'), {proje: pid, tur, ...(yol ? {yol} : {}), ...(zorla ? {zorla: true} : {})});
         st.catisma = null; tost(T(yeniden ? 'dg_tamamYeniden' : 'dg_tamamGeri', ((j.data || {}).yollar || []).length));
       }catch(err){
         const v = (err && err.veri) || {}, d = v.data || {};
@@ -97,7 +97,7 @@ tr:{ dg_bas:'Değişiklik geçmişi', dg_ac:'Değişiklik geçmişi',
       if(d.dgac){ st.acik.has(d.dgac) ? st.acik.delete(d.dgac) : st.acik.add(d.dgac); ciz(); kok.querySelector(`[data-dgac="${d.dgac}"]`)?.focus(); return; }
       if(d.dgfark){ const [tur, ...r] = d.dgfark.split('|'), yol = r.join('|');
         if(st.fark[d.dgfark]) delete st.fark[d.dgfark];
-        else{ try{ st.fark[d.dgfark] = await al(`/api/v2/dosya-gecmisi/fark?proje=${encodeURIComponent(pid)}&tur=${encodeURIComponent(tur)}&yol=${encodeURIComponent(yol)}`); }catch(_){ return tost(T('dg_hata')); } }
+        else{ try{ st.fark[d.dgfark] = await al(`/api/v2/file-history/diff?proje=${encodeURIComponent(pid)}&tur=${encodeURIComponent(tur)}&yol=${encodeURIComponent(yol)}`); }catch(_){ return tost(T('dg_hata')); } }
         ciz(); return; }
       if(d.dggeri) return islem(d.dggeri, d.dgyol, false, false);
       if(d.dgyeniden) return islem(d.dgyeniden, d.dgyol, true, false);
@@ -106,7 +106,7 @@ tr:{ dg_bas:'Değişiklik geçmişi', dg_ac:'Değişiklik geçmişi',
     };
     kok.onchange = async e => {
       const s = e.target.closest('[data-dgsaklama]'); if(!s) return;
-      try{ await post('/api/v2/dosya-gecmisi/saklama', {gun: +s.value}); tost(T('dg_kaydedildi', +s.value)); }catch(_){ tost(T('dg_hata')); }
+      try{ await post('/api/v2/file-history/retention', {gun: +s.value}); tost(T('dg_kaydedildi', +s.value)); }catch(_){ tost(T('dg_hata')); }
       if(await yukle()) ciz();
     };
     kok.innerHTML = `<p class="soluk">${T('dg_yukleniyor')}</p>`;

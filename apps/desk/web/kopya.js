@@ -31,16 +31,16 @@
   window.ornekVar = () => !canli && (kip === 'yerel' || kip === 'local' || kip === 'bulut');  // elsewhere the server refuses it anyway
   window.ornekAc = async () => {
     const w = window.open('about:blank', '_blank');
-    try{ const j = await post('/api/v2/ornek-alan', {}); if(j.ayni){ if(w) w.close(); location.href = j.url; } else if(w) w.location = j.url; else location.href = j.url; }  // the cloud: one cookie, one workspace, same tab
+    try{ const j = await post('/api/v2/sample-space', {}); if(j.ayni){ if(w) w.close(); location.href = j.url; } else if(w) w.location = j.url; else location.href = j.url; }  // the cloud: one cookie, one workspace, same tab
     catch(err){ if(w) w.close(); if(typeof tost === 'function') tost(err.message || T('hata')); } };
   /* the sample desk on this computer: back to the person's own workspace (that desk opens, this one closes) */
   document.addEventListener('click', async e => { const b = e.target.closest('[data-kendialan],[data-ornekarsiv]'); if(!b) return;
     b.disabled = true; if(typeof tost === 'function') tost(m('aciliyor'));
-    try{ const j = await post(b.dataset.ornekarsiv ? '/api/v2/ornek-alan/arsiv' : '/api/v2/kendi-alan', {}); location.href = j.url; }
+    try{ const j = await post(b.dataset.ornekarsiv ? '/api/v2/sample-space/archive' : '/api/v2/own-space', {}); location.href = j.url; }
     catch(err){ b.disabled = false; if(typeof tost === 'function') tost(err.message || T('hata')); } });
-  fetch('/api/v2/kopya').then(r => r.json()).then(j => { kip = j.kip; canli = !!j.canli; yerelOrnek = !!j.yerel_ornek; bulutOrnek = !!j.bulut_ornek; serit(); }).catch(() => {});
-  /* 409: iki cevap kartı. "Güncel hali gör" sayfayı tazeler (senin yazdığın kaybolmaz, kutuda kalır);
-     "Benimkini yeniden kaydet" güncel sürümleri alıp aynı isteği bir kez daha gönderir. */
+  fetch('/api/v2/copy').then(r => r.json()).then(j => { kip = j.kip; canli = !!j.canli; yerelOrnek = !!j.yerel_ornek; bulutOrnek = !!j.bulut_ornek; serit(); }).catch(() => {});
+  /* 409: the two-answers card. "See the current one" refreshes the page (what you wrote is not lost, it stays in the box);
+     "Save mine again" takes the current versions and sends the same request once more. */
   const C = { tr:{ bas:'Bu kayıt başka bir yerden değişti', gor:'Güncel hali gör', yaz:'Benimkini yeniden kaydet', tamam:'Kaydedildi.' },
               en:{ bas:'This record changed somewhere else', gor:'See the current version', yaz:'Save mine again', tamam:'Saved.' } };
   const c = k => (C[(typeof A!=='undefined' && A.dil)==='en'?'en':'tr'])[k];
@@ -52,7 +52,7 @@
     n.classList.add('on');
     const dug = [...n.querySelectorAll('button')]; dug[1].focus();
     const kapat = () => { n.classList.remove('on'); document.removeEventListener('keydown', tus, true); if(once && once.focus) once.focus(); };
-    const tus = e => {  /* odak kartın içinde kalır; Esc kapatır */
+    const tus = e => {  /* focus stays inside the card; Esc closes it */
       if(e.key === 'Escape'){ e.preventDefault(); kapat(); return; }
       if(e.key === 'Tab'){ const i = dug.indexOf(document.activeElement); e.preventDefault(); dug[(i + (e.shiftKey ? -1 : 1) + dug.length) % dug.length].focus(); }
     };
@@ -62,8 +62,8 @@
       if(V && j._surumler) V._surumler = j._surumler;
       try{ await post(yol, govde, true); tost(c('tamam')); await tazele(true); }catch(err){ tost(err.message || T('hata')); } };
   };
-  /* Geri al (WS-4 bildirimi kullanır): son yazmanın _degisiklik kimliğiyle sunucuda geri alır. */
-  window.geriAl = async id => { const j = await post('/api/v2/geri-al', {degisiklik_id: id}); await tazele(true); return j; };
+  /* Undo (uses the WS-4 notice): undoes the last write on the server with its _degisiklik id. */
+  window.geriAl = async id => { const j = await post('/api/v2/undo', {degisiklik_id: id}); await tazele(true); return j; };
   const menu0 = window.menuCiz;  // redraw the strip whenever the menu redraws (language is known by then)
   if(typeof menu0 === 'function') window.menuCiz = function(){ const r = menu0.apply(this, arguments); serit(); return r; };
   const st = document.createElement('style');
@@ -77,6 +77,6 @@
   .cakisma-kart p{margin:6px 0 12px;color:var(--gri2)}
   .cakisma-dug{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
   .cakisma-kart .dug.vurgu{border-color:var(--an);color:var(--an)}
-  @media (max-width:600px){ .cakisma-kart{right:16px;left:16px;width:auto;bottom:auto;top:16px} .kapali-not{flex-wrap:wrap} }`;  /* hata avı O13: width:max-content above, else left:50% squeezed it to half the phone */
+  @media (max-width:600px){ .cakisma-kart{right:16px;left:16px;width:auto;bottom:auto;top:16px} .kapali-not{flex-wrap:wrap} }`;  /* bug hunt O13: width:max-content above, else left:50% squeezed it to half the phone */
   document.head.appendChild(st);
 })();

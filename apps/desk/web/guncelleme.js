@@ -8,7 +8,7 @@
          dug:'Update', notlar:'What is new', suruyor:'Updating… The desk closes for a few seconds and opens again.', geri:'The new version did not open; you are back on the old version with your backed-up data.', hata:'The update stopped; your old version still works.', giris:'Sign in to your Ellipix account to download it.', girisDug:'Sign in', uzun:'Still working; a large backup can take a few minutes.' }
   };
   const m = k => (M[(typeof A!=='undefined' && A.dil)==='en'?'en':'tr'])[k];
-  const oku = () => fetch('/api/v2/guncelleme').then(r => r.json());
+  const oku = () => fetch('/api/v2/update').then(r => r.json());
   function serit(j){
     if(!j || !j.yeni) return;
     let s = document.getElementById('guncelleme-serit');
@@ -21,7 +21,7 @@
         : `<button class="dug kucuk" type="button" data-test="guncelle">${m('dug')}</button>`);
     if(j.giris === false){ s.querySelector('button').onclick = () => { if(typeof git === 'function') git('hesap'); }; return; }
     s.querySelector('button').onclick = async () => {
-      try{ await post('/api/v2/guncelleme', {}); }catch(_){ return; }
+      try{ await post('/api/v2/update', {}); }catch(_){ return; }
       s.innerHTML = `<b>${m('bas')}</b><span data-test="guncelleme-suruyor">${m('suruyor')}</span>`;
       const hedef = j.yeni, bas = Date.now();
       const bekle = async () => {

@@ -1,14 +1,14 @@
-/* Ellipix · SADE MASA (defter #280): Option A with B's one text box in the Assistant panel.
-   - "+ Ekle" everywhere (rail button, phone "+", Ctrl K, N İ P L D keys inside the box): Note · Job · Project · Link · File.
+/* Ellipix · SIMPLE DESK (ledger #280): Option A with B's one text box in the Assistant panel.
+   - "+ Add" everywhere (rail button, phone "+", Ctrl K, N I P L D keys inside the box): Note · Job · Project · Link · File.
      "Where" = the project you opened last, or the Inbox; a note never lands on a sample board; a new project is blank
      (a template is optional, one link away).
    - Ctrl K finds pages, records and actions; with an empty box it lists the actions first.
    - Assistant panel (right): "Now" (who works, Watch / Take over), waiting changes, chat and one box with
      "Save as note · Open as job · @agent · File".
-   - Small helpers: a toast with one action ("Kafe Pera tuvaline eklendi · Aç"), the profile menu.
+   - Small helpers: a toast with one action ("Added to the Kafe Pera canvas · Open"), the profile menu.
    Loaded after urun.js; wraps window.* the same way urun.js wraps the core. Opus · Claude · wonra */
 sozlukEkle({
-en:{ sd_ekle:'+ Add', sd_ekleBas:'Add', sd_not:'Note', sd_is:'Job', sd_proje:'Project', sd_link:'Link', sd_dosya:'File',
+en:{ corr_accept:'Accept', corr_back:'Go back to the old version', sd_ekle:'+ Add', sd_ekleBas:'Add', sd_not:'Note', sd_is:'Job', sd_proje:'Project', sd_link:'Link', sd_dosya:'File',
   sd_cumleBas:'What do you want to do?', sd_cumlePh:'e.g. a short film from my script, with visuals for each scene', sd_cumleDug:'Start', sd_cumleAlt:'Write it in a sentence: the Assistant suggests where it goes and asks what it needs.', sd_yaDa:'or add one thing',
   sd_nereye:'Where', sd_gelen:'Inbox', sd_son:'(last opened)', sd_kaydet:'Save', sd_vazgec:'Cancel',
   sd_notPh:'Write your note… Enter saves', sd_isPh:'What needs doing?', sd_projePh:'Project name', sd_linkPh:'https://…', sd_linkAdPh:'What is it? (optional)', sd_dosyaA:'Pick an image (files other than images arrive later).',
@@ -39,7 +39,7 @@ en:{ sd_ekle:'+ Add', sd_ekleBas:'Add', sd_not:'Note', sd_is:'Job', sd_proje:'Pr
   sd_izin:'Before your agents act outside Ellipix', sd_izinS:{careful:'Always ask', fast:'Do not ask for small trusted jobs', researcher:'Never (no publishing, no sending)'}, sd_izinA:'This is your rule profile; the agents and the work engine follow it.',
   sd_kullanimA:'Your own agent works on your own subscription; Ellipix charges you no AI fee.', sd_planYonet:'Manage plan',
   sd_surum:v=>`Version ${v}`, sd_guncel:'You are up to date.', sd_yeniVar:v=>`Version ${v} is ready.`, sd_kontrol:'Check for updates', sd_guncelle:'Update (backup first)', sd_guncelYok:'Updates are handled by the package on this copy.', sd_kanalHata:'Could not check for updates; it will try again later.', sd_tekrar:'Try again', sd_girisGerek:'Sign in to your Ellipix account to download it.', sd_girisYap:'Sign in', sd_asama:{basliyor:'Starting the update…', yedek:'Taking a backup…', indiriliyor:'Downloading…', degistiriliyor:'Installing…', tamam:'Updated. Restart Ellipix to use the new version.', hata:'The update stopped; your old version still works.', geri_donuluyor:'Going back to your old version…', geri_donuldu:'Went back to your old version.'}, sd_yeniTost:v=>`Ellipix ${v} is ready`, sd_bak:'See',
-  vk_bas:'Your work folder', vk_alt:'All your data lives in this folder. If you move to another folder, this one stays as it is.', vk_ac:'Show in folder', vk_acildi:'Opened in the file manager.', vk_acilmadi:'The folder could not be shown on this computer.', vk_degistir:'Change folder', vk_aktar:'Import another folder',
+  vk_projects:'New projects are made in:', vk_bas:'Your work folder', vk_alt:'All your data lives in this folder. If you move to another folder, this one stays as it is.', vk_ac:'Show in folder', vk_acildi:'Opened in the file manager.', vk_acilmadi:'The folder could not be shown on this computer.', vk_degistir:'Change folder', vk_aktar:'Import another folder',
   vk_degistirA:'The desk opens on the folder you pick. An empty folder starts a fresh workspace; an Ellipix folder opens as it is. Your current folder is not moved or deleted.', vk_aktarA:'Brings a work folder in to this desk. What is on the desk now is moved aside first (nothing is deleted); the folder you pick is only read.',
   vk_yol:'New folder path', vk_gozat:'Browse…', vk_gec:'Move to this folder', vk_aktarDug:'Import', vk_ne:'What comes in', vk_pano:'Desk work: projects, steps, notes, decisions (always)', vk_radar:'Radar', vk_notlar:'Notes', vk_raporlar:'Old reports', vk_secilmedi:'No folder picked. You can also type the path.', vk_geciliyor:'Opening the desk on the new folder…', vk_okunuyor:'Reading the folder…', vk_aktarildi:n=>`Imported: ${n} files.`,
   vk_sorBos:(y,e)=>`Move the desk to this folder?\n\n${y}\n\nIt is empty, so a fresh workspace starts there. Your current folder stays as it is:\n${e}`, vk_sorAlan:(y,e)=>`Open the Ellipix workspace in this folder?\n\n${y}\n\nYour current folder stays as it is:\n${e}`, vk_aktarSor:y=>`Import this folder?\n\n${y}\n\nWhat is on the desk now is moved aside first; nothing is deleted.`,
@@ -119,8 +119,8 @@ const TURLER = [['not','N','M4 20l4-1 11-11-3-3L5 16z'], ['is','İ','M5 5h14v14H
 const KISA = {n:'not', i:'is', 'İ':'is', p:'proje', l:'link', d:'dosya', g:'ogret'};
 let ekleTur = '';
 function ekleAc(tur){
-  // Tur 23: "Yeni iş" is one sentence on the first screen (bolumler/yeni.js); the small kinds (note, link, file…) keep this window
-  if(!tur && BOLUM.yeni){ ekleKapat(); const pm = document.getElementById('profil-menu'); if(pm) pm.hidden = true;  // one layer at a time (hata avı #18): the first screen closes the profile menu too
+  // Tur 23: "New work" is one sentence on the first screen (bolumler/yeni.js); the small kinds (note, link, file...) keep this window
+  if(!tur && BOLUM.yeni){ ekleKapat(); const pm = document.getElementById('profil-menu'); if(pm) pm.hidden = true;  // one layer at a time (bug hunt #18): the first screen closes the profile menu too
     if(sekme !== 'yeni') git('yeni'); return yeniOdak(); }
   let d = document.getElementById('ekle-pen');
   if(!d){ d = document.createElement('div'); d.id = 'ekle-pen'; d.className = 'ekle-pen'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true');
@@ -149,17 +149,19 @@ function ekleAc(tur){
   d.innerHTML = `<div class="kutu ekle-kutu"><button class="metin-dug ekle-x" type="button" data-penkapat="1" aria-label="${esc(T('kapat'))}">✕</button>${ekleTur
     ? `<div class="ekle-bas"><b>${T('sd_' + ekleTur)}</b>${kapatX()}</div>${form}${nereye}<div class="dugmeler"><button class="dug kucuk" type="button" id="ekle-kaydet">${T('sd_kaydet')}</button><button class="metin-dug" type="button" data-eklevaz="1">${T('sd_vazgec')}</button></div>`
     : `<div class="ekle-cumle" data-rota="ekle-cumle"><label class="etiket" for="ekle-cumle">${T('sd_cumleBas')}</label><div style="display:flex;gap:6px"><input id="ekle-cumle" style="flex:1" placeholder="${esc(T('sd_cumlePh'))}"><button class="dug kucuk" type="button" id="ekle-cumle-dug">${T('sd_cumleDug')}</button></div><p class="soluk" style="font-size:var(--t-3);margin:4px 0 10px">${T('sd_cumleAlt')}</p></div><div class="etiket">${T('sd_yaDa')}</div><div class="ekle-liste" role="menu">${TURLER.map(([k, kis, ik]) => `<button role="menuitem" data-ekletur="${k}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="${ik}"/></svg><span>${T('sd_' + k)}</span><kbd>${kis}</kbd></button>`).join('')}</div>${nereye}`}</div>`;
-  if(ekleTur){ d.querySelector('#ekle-kaydet').onclick = ekleKaydet; } else d.querySelector('#ekle-cumle-dug').onclick = ekleCumle;
+  if(ekleTur){ d.querySelector('#ekle-kaydet').onclick = ekleKaydet; } else d.querySelector('#ekle-cumle-dug').onclick = () => ekleCumle();
   d.classList.add('acik');
   (d.querySelector('#ekle-metin, #ekle-dosya') || d.querySelector('#ekle-cumle')).focus();
 }
 function yeniOdak(n = 0){ const i = document.getElementById('ekle-cumle'); if(i && sekme === 'yeni') return i.focus(); if(n < 40) setTimeout(() => yeniOdak(n + 1), 50); }
 // finding 2: the first choice is a sentence; the Assistant proposes kind, place and method, the person picks
-function ekleCumle(){ const i = document.getElementById('ekle-cumle'), m = (i && i.value || '').trim();
+// owner 28 Oct: the New job page's own box keeps the whole talk on that page (yeni.js window.newStart)
+function ekleCumle(sayfada){ const i = sayfada ? document.querySelector('.yn-yaz #ekle-cumle') : document.getElementById('ekle-cumle'), m = (i && i.value || '').trim();
   if(m.length < 3){ if(i) i.focus(); return tost(T('sd_bosMetin')); }
-  ekleKapat(); window.yeniCumle = m; if(sekme === 'yeni') ciz(); window.asistanOner(m); }
+  ekleKapat(); if(sayfada && window.newStart) return window.newStart(m);
+  window.yeniCumle = m; if(sekme === 'yeni') ciz(); window.asistanOner(m); }
 function ekleKapat(){ const d = document.getElementById('ekle-pen'); if(d) d.classList.remove('acik'); ekleTur = ''; }
-let ekleSuruyor = null;  // hata avı Y4: Enter pressed again while saving joins that save, never a second write (a 409)
+let ekleSuruyor = null;  // bug hunt Y4: Enter pressed again while saving joins that save, never a second write (a 409)
 function ekleKaydet(){ return ekleSuruyor || (ekleSuruyor = ekleKaydet1().finally(() => { ekleSuruyor = null; })); }
 async function ekleKaydet1(){
   const d = document.getElementById('ekle-pen'), v = id => ((d.querySelector('#' + id) || {}).value || '').trim();
@@ -170,26 +172,26 @@ async function ekleKaydet1(){
     else if(ekleTur === 'not'){ const ad = await notKaydet(metin, hedef); ekleKapat(); tost(T('sd_notOldu', ad)); }
     else if(ekleTur === 'is'){ const ad = await isKaydet(metin, hedef); ekleKapat(); tostAc(T('sd_isOldu', ad), T('sd_ac'), () => window.tuvalAc(hedef)); }
     else if(ekleTur === 'proje'){ const id = await projeKaydet(metin); ekleKapat(); await tazele(true); tost(T('sd_projeOldu', metin)); return window.tuvalAc(id); }
-    else if(ekleTur === 'ogret'){ await post('/api/v2/sef', {is:'beceri_ekle', metin, etiket:'', ekler:[]}); ekleKapat(); tost(T('sd_ogretOldu', AD())); }
+    else if(ekleTur === 'ogret'){ await post('/api/v2/chief', {is:'beceri_ekle', metin, etiket:'', ekler:[]}); ekleKapat(); tost(T('sd_ogretOldu', AD())); }
     else if(ekleTur === 'link'){ await linkKaydet(metin, v('ekle-ad')); ekleKapat(); tostAc(T('sd_linkOldu'), T('sd_ac'), () => git('bilgi', 'kaynaklar')); }
     await tazele(true);
   }catch(e){ tost(e.message || T('hata')); }
 }
 window.ekleAc = ekleAc;
 // the canvas room's add palette has its own [data-ekle] buttons (card types: Drive, GitHub…) and removes itself on click, so
-// the button is already detached here: that click opened "+ Ekle" as "sd_Drive / undefined". Only a live "+ Ekle" kind counts.
+// the button is already detached here: that click opened "+ Add" as "sd_Drive / undefined". Only a live "+ Add" kind counts.
 document.addEventListener('click', e => { const b = e.target.closest('[data-ekle]'); if(!b || !b.isConnected || b.closest('#ekle-pen, #tvk') || !['', 'not', 'is', 'proje', 'link', 'dosya', 'ogret'].includes(b.dataset.ekle || '')) return; e.preventDefault(); ekleAc(b.dataset.ekle || ''); });
 const ekleDug = document.getElementById('ekle-ac'); if(ekleDug) ekleDug.onclick = () => ekleAc('');
 document.addEventListener('click', e => { const b = e.target.closest('[data-ekletur]'); if(!b || b.closest('#ekle-pen')) return; e.preventDefault(); ekleAc(b.dataset.ekletur); });
-document.addEventListener('keydown', e => { if(e.target.id !== 'ekle-cumle' || e.target.closest('#ekle-pen') || e.key !== 'Enter' || e.shiftKey) return; e.preventDefault(); ekleCumle(); });
-document.addEventListener('click', e => { if(e.target.closest('#ekle-cumle-dug') && !e.target.closest('#ekle-pen')) ekleCumle(); });
+document.addEventListener('keydown', e => { if(e.target.id !== 'ekle-cumle' || e.target.closest('#ekle-pen') || e.key !== 'Enter' || e.shiftKey) return; e.preventDefault(); ekleCumle(!!e.target.closest('.yn-yaz')); });
+document.addEventListener('click', e => { if(e.target.closest('#ekle-cumle-dug') && !e.target.closest('#ekle-pen')) ekleCumle(!!e.target.closest('.yn-yaz')); });
 
 /* ---- Ctrl K = the command palette (Tur 3 PR 4, §3.7): in the middle of the screen, the page dimmed behind it, one
-   heading per group (Actions · My projects · Pages · People and agents · Settings · the rest), "Ask the Assistant: …"
-   always last, ↑↓ Enter Esc. The core still filters (cekirdek.js); this file only orders, groups and draws. ---- */
+   heading per group (Actions · My projects · Pages · People and agents · Settings · the rest), "Ask the Assistant: ..."
+   always last, up/down Enter Esc. The core still filters (cekirdek.js); this file only orders, groups and draws. ---- */
 sozlukEkle({
 en:{ pl_eylem:'Actions', pl_sayfa:'Pages', pl_kisi:'People and agents', pl_sor:q=>`Ask the Assistant: “${q}”`, pl_ara:'Search or command', pl_ayak:'↑↓ move · Enter open · Esc close', pl_bos:'Nothing found',
-  pl_tum:n=>`All projects (${n})`, pl_sabitle:'Pin to the menu', pl_sabitKaldir:'Unpin', pl_sabitlendi:'Pinned to the menu.', pl_sabitKalkti:'Unpinned.', pl_sabitSinir:'You can pin at most 5 projects.', pl_sabitMenu:p=>`More for ${p}`, pl_geri:'Back', pl_dahaAyar:'More settings' },
+  pl_tum:n=>`All projects (${n})`, pl_sabitle:'Pin to the menu', pl_finish:'Close this job…', pl_sabitKaldir:'Unpin', pl_sabitlendi:'Pinned to the menu.', pl_sabitKalkti:'Unpinned.', pl_sabitSinir:'You can pin at most 5 projects.', pl_sabitMenu:p=>`More for ${p}`, pl_geri:'Back', pl_dahaAyar:'More settings' },
 tr:{ pl_eylem:'Eylemler', pl_sayfa:'Sayfalar', pl_kisi:'Kişiler ve ajanlar', pl_sor:q=>`Asistan’a sor: “${q}”`, pl_ara:'Ara ya da komut', pl_ayak:'↑↓ seç · Enter aç · Esc kapat', pl_bos:'Bir şey bulunamadı',
   pl_tum:n=>`Tüm projeler (${n})`, pl_sabitle:'Menüye sabitle', pl_sabitKaldir:'Sabitlemeyi kaldır', pl_sabitlendi:'Menüye sabitlendi.', pl_sabitKalkti:'Sabitleme kaldırıldı.', pl_sabitSinir:'En çok 5 proje sabitlenebilir.', pl_sabitMenu:p=>`${p} için diğer`, pl_geri:'Geri', pl_dahaAyar:'Diğer ayarlar' }
 });
@@ -275,7 +277,7 @@ let ajanlar = null;
 const DEVRAL = { id:'', baslik:'', proje:'', t0:0 };
 let CANLI = [];
 const sure = s => `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
-async function canliAl(){ let d = null; try{ const r = await fetch('/api/v2/kart/canli'); if(r.ok) d = (await r.json()).data; }catch(_){}
+async function canliAl(){ let d = null; try{ const r = await fetch('/api/v2/card/live'); if(r.ok) d = (await r.json()).data; }catch(_){}
   const yeni = (d && d.running) || [], degisti = JSON.stringify(yeni.map(x => x.id)) !== JSON.stringify(CANLI.map(x => x.id));
   CANLI = yeni; window.CANLI_LISTE = yeni; if(degisti && typeof window.seritCiz === 'function') window.seritCiz(); return d; }
 function mudahaleHtml(yer, proje){
@@ -284,7 +286,7 @@ function mudahaleHtml(yer, proje){
   return `<div class="mudahale" data-rota="mudahale">${window.karakter ? window.karakter(window.rolBul(r.who + ' ' + r.title), 20, 'calisiyor') : ''}<span class="ad"><b>${esc(canliKim(r.who))}</b> · ${esc(kisalt(r.title, 40))}</span><span class="sayi soluk">${esc(T('sd_dk', r.seconds))}</span><button class="dug kucuk" data-mdevral="${esc(r.id)}" data-mbaslik="${esc(r.title)}" data-mproje="${esc(r.project || '')}">${T('sd_durdur')}</button></div>`;
 }
 async function devralYap(b){
-  try{ await post('/api/v2/kart/devral', {work_id: b.dataset.mdevral}); Object.assign(DEVRAL, {id:b.dataset.mdevral, baslik:b.dataset.mbaslik || '', proje:b.dataset.mproje || '', t0:Date.now()}); tost(T('sd_devralindi')); }
+  try{ await post('/api/v2/card/take-over', {work_id: b.dataset.mdevral}); Object.assign(DEVRAL, {id:b.dataset.mdevral, baslik:b.dataset.mbaslik || '', proje:b.dataset.mproje || '', t0:Date.now()}); tost(T('sd_devralindi')); }
   catch(err){ tost(err.message || T('hata')); }
   await canliAl(); mudahaleCiz();
 }
@@ -336,15 +338,18 @@ function detayCiz(){
   const onaylar = (V.onaylar_v2||[]).filter(o => o.durum === 'bekliyor' && !o.test).slice(0, 3);
   const harf = i => String.fromCharCode(65 + i);
   d.innerHTML = `<div class="ck-kim">${window.karakter ? window.karakter('asistan', 48) : ''}<div><b>${esc(AD())}</b><div class="soluk">${T('sd_rolAsistan')}</div></div></div>`
-    + sorular.map(s => `<div class="sohbet-kart soru-kart" data-rota="soru-kart"><b>${esc(s.soru)}</b>${s.neden ? `<p class="soluk">${esc(s.neden)}</p>` : ''}<div class="abc">${s.secenekler.map((c, i) => `<button data-abc="${esc(s.id)}" data-cevap="${esc(c)}"><span class="harf">${harf(i)}</span>${esc(c)}</button>`).join('')}</div></div>`).join('')
+    + sorular.map(s => `<div class="sohbet-kart soru-kart" data-rota="soru-kart"><b>${esc(s.soru)}</b>${s.neden ? `<p class="soluk">${esc(s.neden)}</p>` : ''}${(s.connection_proposal || s['baglanti_oneri']) && window.oneriKart ? window.oneriKart(s) : ''}<div class="abc">${s.secenekler.map((c, i) => `<button data-abc="${esc(s.id)}" data-cevap="${esc(c)}"><span class="harf">${harf(i)}</span>${esc(c)}</button>`).join('')}</div></div>`).join('')
     + onaylar.map(o => `<div class="sohbet-kart onay-kart" data-rota="onay-kart"><b>${esc(o.baslik)}</b>${o.neden ? `<p class="soluk">${esc(kisalt(o.neden, 160))}</p>` : ''}${o.onaylarsa ? `<p>${esc(kisalt(o.onaylarsa, 140))}</p>` : ''}
-      <div class="dugmeler">${o.eylem === 'takildi' ? ['devral','yeniden_ata','beklet'].map((c, i) => `<button class="dug ${i ? 'ikinci ' : ''}kucuk" data-ktakildi="${esc(o.id)}" data-secim="${c}">${T('tk_' + c)}</button>`).join('') : `<button class="dug kucuk" data-konay="${esc(o.id)}">${T('sd_onayla')}</button>`}<button class="metin-dug" data-ksonra="${esc(o.id)}">${T('sd_sonra')}</button></div>${GUVEN()}</div>`).join('');
+      <div class="dugmeler">${o.eylem === 'correction' ? ['kabul', ...((o.yuk||{}).eski ? ['eski'] : [])].map((c, i) => `<button class="dug ${i ? 'ikinci ' : ''}kucuk" data-kcorrection="${esc(o.id)}" data-secim="${c}">${T(c === 'eski' ? 'corr_back' : 'corr_accept')}</button>`).join('') : o.eylem === 'takildi' ? ['devral','yeniden_ata','beklet'].map((c, i) => `<button class="dug ${i ? 'ikinci ' : ''}kucuk" data-ktakildi="${esc(o.id)}" data-secim="${c}">${T('tk_' + c)}</button>`).join('') : `<button class="dug kucuk" data-konay="${esc(o.id)}">${T('sd_onayla')}</button>`}<button class="metin-dug" data-ksonra="${esc(o.id)}">${T('sd_sonra')}</button></div>${GUVEN()}</div>`).join('');
 }
 document.getElementById('ck-detay').addEventListener('click', async e => {
   const b = e.target.closest('button'); if(!b) return;
+  const bo = b.dataset.abc && (V.sorular||[]).find(x => x.id === b.dataset.abc && (x.connection_proposal || x['baglanti_oneri']));
+  if(bo && window.proposalAnswer){ await window.proposalAnswer(bo.id, b.dataset.cevap === bo.secenekler[0]); detayCiz(); return; }  // Connect opens the security check
   if(b.dataset.abc){ if(await kaydet('sorular', b.dataset.abc, {cevap:b.dataset.cevap, cevap_tarih:bugunStr(), durum:'cevaplandi'})){ tost(T('kaydedildi')); await tazele(true); detayCiz(); } return; }
-  if(b.dataset.konay){ try{ await post('/api/v2/onay', {id:b.dataset.konay, karar:'onayla', not:''}); tost(T('kaydedildi')); await tazele(true); detayCiz(); }catch(err){ tost(err.message || T('hata')); } return; }
-  if(b.dataset.ktakildi){ try{ await post('/api/v2/kart/takildi', {id:b.dataset.ktakildi, secim:b.dataset.secim}); tost(T('kaydedildi')); await tazele(true); detayCiz(); }catch(err){ tost(err.message || T('hata')); } return; }
+  if(b.dataset.konay){ try{ await post('/api/v2/approval', {id:b.dataset.konay, karar:'onayla', not:''}); tost(T('kaydedildi')); await tazele(true); detayCiz(); }catch(err){ tost(err.message || T('hata')); } return; }
+  if(b.dataset.kcorrection){ try{ await post('/api/v2/card/correction', {id:b.dataset.kcorrection, secim:b.dataset.secim}); tost(T('kaydedildi')); await tazele(true); detayCiz(); }catch(err){ tost(err.message || T('hata')); } return; }
+  if(b.dataset.ktakildi){ try{ await post('/api/v2/card/stuck', {id:b.dataset.ktakildi, secim:b.dataset.secim}); tost(T('kaydedildi')); await tazele(true); detayCiz(); }catch(err){ tost(err.message || T('hata')); } return; }
   if(b.dataset.ksonra){ b.closest('.onay-kart').remove(); }
 });
 function kitapCiz(){
@@ -366,7 +371,7 @@ document.getElementById('ck-not').onclick = () => kutudan('not');
 document.getElementById('ck-is').onclick = () => kutudan('is');
 document.getElementById('ck-ajan').onclick = async () => {
   const L = document.getElementById('ck-ajanlar'); if(!L.hidden){ L.hidden = true; return; }
-  if(!ajanlar){ ajanlar = [AD()]; try{ const j = await (await fetch('/api/v2/ajanlar')).json(); ajanlar = [...new Set([AD(), ...((j.data || {}).agents || []).map(a => a.ad || a.name).filter(Boolean)])]; }catch(_){} }
+  if(!ajanlar){ ajanlar = [AD()]; try{ const j = await (await fetch('/api/v2/agents')).json(); ajanlar = [...new Set([AD(), ...((j.data || {}).agents || []).map(a => a.ad || a.name).filter(Boolean)])]; }catch(_){} }
   L.innerHTML = ajanlar.map(a => `<button role="option" type="button" data-ckad="${esc(a)}">@${esc(a)}</button>`).join(''); L.hidden = false; L.querySelector('button').focus();
 };
 document.getElementById('ck-ajanlar').addEventListener('click', e => { const b = e.target.closest('[data-ckad]'); if(!b) return; const t = document.getElementById('ck-metin');
@@ -450,16 +455,16 @@ window.baglantiAc = baglantiAc;
 /* ---- Settings as a window (owner 22 Oct, patterns 13-17): General · Agents and computer · Usage and budget ·
    Updates · Your data; the full settings pages stay one click away. Red only for what cannot be undone. ---- */
 let ayBolum = 'profil', guncel = null, kural = null, vk = null, vkSoru = null, vkMod = '';  // vk: Settings › Your data folder
-const VK = '/api/v2/veri-klasoru';
+const VK = '/api/v2/data-folder';
 const VURGU = ['turkuaz','mor','turuncu','pembe','mavi'];  // #283: the mascot colour is the one accent
 function vurguUygula(v){ const x = VURGU.includes(v) ? v : (VURGU.includes(yerel.al('rota-vurgu')) ? yerel.al('rota-vurgu') : 'turkuaz'); document.documentElement.dataset.vurgu = x; yerel.koy('rota-vurgu', x); }
-async function vurguSec(v){ vurguUygula(v); try{ const r = await post('/api/v2/ayar', {vurgu:v}); A = {...A, ...(r.ayar || {}), dil:A.dil}; }catch(err){ /* the sample copy keeps it in this browser */ } }
+async function vurguSec(v){ vurguUygula(v); try{ const r = await post('/api/v2/settings', {vurgu:v}); A = {...A, ...(r.ayar || {}), dil:A.dil}; }catch(err){ /* the sample copy keeps it in this browser */ } }
 const renkSecici = () => `<span class="maskot-sec" role="radiogroup" aria-label="${esc(T('sd_vurgu'))}">${VURGU.map(v => `<button role="radio" aria-checked="${document.documentElement.dataset.vurgu === v}" data-maskot="${v}" title="${esc(T('sd_vurguA')[v])}" style="--m:var(--m-${v})"></button>`).join('')}</span>`;
 const temaSecici = () => { const s_ = yerel.al('rota-tema-secim') || 'gunduz'; return `<span class="dil tema3">${['gunduz','gece','sistem'].map(t => `<button data-temasec="${t}" class="${s_ === t ? 'on' : ''}">${T('sd_' + t)}</button>`).join('')}</span>`; };
 document.addEventListener('click', e => { const m = e.target.closest('[data-maskot]'); if(m){ vurguSec(m.dataset.maskot); document.querySelectorAll('[data-maskot]').forEach(b => b.setAttribute('aria-checked', String(b.dataset.maskot === m.dataset.maskot))); return; }
   const t = e.target.closest('[data-temasec]'); if(t && typeof temaSec === 'function'){ temaSec(t.dataset.temasec); document.querySelectorAll('[data-temasec]').forEach(b => b.classList.toggle('on', b === t || b.dataset.temasec === t.dataset.temasec)); } });
 const DENEYSEL_BAGLI = new Set();  // flag names the app really reads (pano_core/bayrak.py FLAGS); add one when it is wired
-/* Tur 3 PR 5 (§3.9): one Settings, a page with its own address per part (#ayarlar/genel, #ayarlar/veri …); the window is
+/* Tur 3 PR 5 (§3.9): one Settings, a page with its own address per part (#ayarlar/genel, #ayarlar/veri ...); the window is
    gone (pencereAc stays for Connections and the avatar maker). ayarAc(part) goes to that address; on the page it redraws.
    The page itself (header, left menu, "More settings") is bolumler/ayarlar.js; this fills the right column. */
 async function ayarAc(b){
@@ -467,10 +472,10 @@ async function ayarAc(b){
   if(sekme === 'ayarlar' && document.querySelector('#ayar-pen .ay-ic') && altSecili('ayarlar') === ayBolum) return ayarDoldur();
   return git('ayarlar', ayBolum);
 }
-/* T17 care setting (OZEN-AYARI-DENETIM §4): Hızlı / Dengeli / En iyisi, the person's choice in three layers. The
-   numbers come from the one table (GET /api/v2/ozen, rota_shared/ozen.py); the screen never says "token" or "credit". */
+/* T17 care setting (OZEN-AYARI-DENETIM §4): Quick / Balanced / Best, the person's choice in three layers. The
+   numbers come from the one table (GET /api/v2/care, rota_shared/ozen.py); the screen never shows internal billing units. */
 const OZ = ['hizli', 'dengeli', 'en_iyisi'];
-async function ozenYukle(proje){ try{ const j = await (await fetch('/api/v2/ozen' + (proje ? '?proje=' + encodeURIComponent(proje) : ''))).json(); if(!proje) window.ozenV = j.data; return j.data || null; }catch(_){ return null; } }
+async function ozenYukle(proje){ try{ const j = await (await fetch('/api/v2/care' + (proje ? '?proje=' + encodeURIComponent(proje) : ''))).json(); if(!proje) window.ozenV = j.data; return j.data || null; }catch(_){ return null; } }
 function ozenSecici(sev, attr, alt){
   return `<div class="oz-sec" role="radiogroup" aria-label="${esc(T('sd_ayOzen'))}">${OZ.map(s => `<button type="button" role="radio" aria-checked="${s === sev}" ${attr}="${s}"><b>${T('oz_' + s)}</b>${alt ? `<span>${alt(s)}</span>` : ''}</button>`).join('')}</div>`;
 }
@@ -497,18 +502,18 @@ function ozenAyarHtml(){
 window.ozenYukle = ozenYukle; window.ozenSecici = ozenSecici;
 document.addEventListener('click', async e => {
   const b = e.target.closest('[data-ozenhesap]'); if(!b) return;
-  try{ await post('/api/v2/ozen', {ozen: b.dataset.ozenhesap}); tost(T('oz_kaydedildi', T('oz_' + b.dataset.ozenhesap))); await ozenYukle(); ayarDoldur(); }catch(err){ tost(err.message || T('hata')); }
+  try{ await post('/api/v2/care', {ozen: b.dataset.ozenhesap}); tost(T('oz_kaydedildi', T('oz_' + b.dataset.ozenhesap))); await ozenYukle(); ayarDoldur(); }catch(err){ tost(err.message || T('hata')); }
 });
 async function ayarDoldur(b){
   if(b) ayBolum = b === 'tarama' ? 'radar' : b;
   const sol = BOLUM.ayarlar.alt;
   const tl = Number(((V||{}).butce||{}).bugun_tl || 0);
   if(ayBolum === 'ajan' && window.ajanAyarYukle) await ajanAyarYukle();
-  if(ayBolum === 'ajan' && !kural){ try{ kural = await (await fetch('/api/v2/kurallarim')).json(); }catch(_){ kural = {}; } }
+  if(ayBolum === 'ajan' && !kural){ try{ kural = await (await fetch('/api/v2/my-rules')).json(); }catch(_){ kural = {}; } }
   if(ayBolum === 'veri' && !vk && window.ornekVar && ornekVar()){ vkSoru = vkSoru || post(VK, {islem:'bilgi'}).catch(() => ({})); vk = await vkSoru; }  // two draws at once ask once
   if(ayBolum === 'ozen') await ozenYukle();
-  if(ayBolum === 'deneysel'){ try{ window.bayrakVeri = await (await fetch('/api/v2/bayraklar')).json(); }catch(_){ window.bayrakVeri = {bayraklar:[]}; } }
-  if(ayBolum === 'guncel' && !guncel){ try{ const r = await fetch('/api/v2/guncelleme'); guncel = r.ok ? await r.json() : {hata:r.status}; }catch(_){ guncel = {hata:'ag'}; } }  // unreachable is never 'up to date'
+  if(ayBolum === 'deneysel'){ try{ window.bayrakVeri = await (await fetch('/api/v2/flags')).json(); }catch(_){ window.bayrakVeri = {bayraklar:[]}; } }
+  if(ayBolum === 'guncel' && !guncel){ try{ const r = await fetch('/api/v2/update'); guncel = r.ok ? await r.json() : {hata:r.status}; }catch(_){ guncel = {hata:'ag'}; } }  // unreachable is never 'up to date'
   const tavan = ((kural && (kural.profiller||[]).find(p => p.id === kural.profil)) || {}).daily_spend_cap_try;
   const oran = Math.min(100, tl / Math.max(1, typeof tavan === 'number' ? tavan : 50) * 100);
   const sec = (ad, ic) => `<div class="ay-sat"><span>${ad}</span><span>${ic}</span></div>`;
@@ -559,18 +564,19 @@ addEventListener('keydown', e => { if(e.key !== 'Escape' || !ayarda(sekme) || e.
 // the update's stage while the detached updater works (yerel/update.py writes durum.json)
 const ASAMA_IS = ['basliyor', 'yedek', 'indiriliyor', 'degistiriliyor', 'geri_donuluyor'];
 function asamaYazi(du){ const a = du && du.asama, m = a && T('sd_asama')[a]; return m ? `<p class="${a === 'hata' || a === 'geri_donuldu' ? 'uyari-kutu' : 'soluk'}" role="status">${esc(m)}</p>` : ''; }
-async function guncelIzle(){ let n = 0; do { await new Promise(r => setTimeout(r, 2000)); try{ guncel = await (await fetch('/api/v2/guncelleme')).json(); }catch(_){ /* the desk restarts during the swap */ }
+async function guncelIzle(){ let n = 0; do { await new Promise(r => setTimeout(r, 2000)); try{ guncel = await (await fetch('/api/v2/update')).json(); }catch(_){ /* the desk restarts during the swap */ }
   if(document.getElementById('ayar-pen') && ayBolum === 'guncel') ayarAc('guncel'); } while(++n < 300 && guncel && ASAMA_IS.includes((guncel.durum || {}).asama)); }
 // once after opening: a new version announces itself, the person does not have to go looking
-async function guncelBak(){ let g = null; try{ const r = await fetch('/api/v2/guncelleme'); g = r.ok ? await r.json() : {hata:r.status}; }catch(_){ g = {hata:'ag'}; }
+async function guncelBak(){ let g = null; try{ const r = await fetch('/api/v2/update'); g = r.ok ? await r.json() : {hata:r.status}; }catch(_){ g = {hata:'ag'}; }
   if(g.yeni){ guncel = g; tostAc(T('sd_yeniTost', g.yeni), T('sd_bak'), () => ayarAc('guncel')); }
   else if(g.hata){ guncel = null; setTimeout(guncelBak, 10 * 60000); } }  // could not check: the Updates page says so and this tries again (sd_kanalHata)
 setTimeout(guncelBak, 8000);
 /* Settings › Your data: the folder the data lives in; show it, move the desk to another one (the old folder stays as it
-   is), or import another folder (the existing import, /api/v2/hesap/klasor). Local install only (yerel/veri_klasoru.py). */
+   is), or import another folder (the existing import, /api/v2/account/folder). Local install only (yerel/veri_klasoru.py). */
 const vkHtml = () => `<div class="panel" data-rota="veri-klasoru" style="margin-bottom:14px"><div class="b-kucuk">${T('vk_bas')}</div>
   <p class="soluk" style="font-size:var(--t-3);margin:4px 0 8px">${T('vk_alt')}</p><code data-rota="veri-yol" style="display:block;font-family:var(--mono);font-size:var(--t-3);overflow-wrap:anywhere">${esc(vk.klasor || '…')}</code>
   ${vk.esitleme && window.esitlemeNotu ? `<p class="soluk" data-rota="esitleme-not" style="font-size:var(--t-3);margin:6px 0 0">${esc(esitlemeNotu(vk.esitleme))}</p>` : ''}
+  ${vk.projects_root ? `<p style="font-size:var(--t-3);margin:8px 0 0" data-vkprojeler>${T('vk_projects')} <code style="overflow-wrap:anywhere">${esc(vk.projects_root)}</code> <button class="dug ikinci kucuk" data-vk="projeler">${T('vk_degistir')}</button></p>` : ''}
   <div class="dugmeler"><button class="dug ikinci kucuk" data-vk="ac">${T('vk_ac')}</button><button class="dug ikinci kucuk" data-vk="degistir" aria-expanded="${vkMod === 'degistir'}">${T('vk_degistir')}</button><button class="dug ikinci kucuk" data-vk="aktar" aria-expanded="${vkMod === 'aktar'}">${T('vk_aktar')}</button></div>
   ${vkMod ? `<p class="soluk" style="font-size:var(--t-3);margin:8px 0">${T(vkMod === 'aktar' ? 'vk_aktarA' : 'vk_degistirA')}</p>
   <div class="mini-form"><input id="ay-vk-yol" aria-label="${esc(T('vk_yol'))}" placeholder="${esc(T('vk_yol'))}" style="font-family:var(--mono);flex:1;min-width:0"><button class="dug ikinci kucuk" data-vk="gozat">${T('vk_gozat')}</button></div>
@@ -586,12 +592,15 @@ async function vkIs(k, b){
     if(k === 'ac'){ const r = await post(VK, {islem:'ac'}); return r.ok ? tost(T('vk_acildi')) : durum(T('vk_acilmadi')); }
     if(k === 'gozat'){ b.disabled = true; const r = await post(VK, {islem:'gozat', baslangic:yol()}); b.disabled = false;
       if(r.klasor && kutu()){ kutu().value = r.klasor; durum(''); } else durum(T('vk_secilmedi')); return; }
+    if(k === 'projeler'){ b.disabled = true; const r = await post(VK, {islem:'gozat', baslangic:vk.projects_root || ''}); b.disabled = false;  // owner 29 Oct: new projects' folder
+      if(!r.klasor) return durum(T('vk_secilmedi'));
+      const s = await post(VK, {islem:'projects_root', klasor:r.klasor}); if(sorun(s)) return; vk.projects_root = s.projects_root; return ayarAc(); }
     if(k !== 'tamam') return;
     const y = yol(); if(!y) return durum(T('vk_s').bos_yol);
     if(vkMod === 'aktar'){ if(!confirm(T('vk_aktarSor', y))) return; b.disabled = true; durum(T('vk_okunuyor'));
       const secim = [...document.querySelectorAll('[name=vk-secim]:checked')].map(x => x.value);  // #427: desk work always, the rest when ticked
-      const r = await post('/api/v2/hesap/klasor', {kok:y, secim}); b.disabled = false; durum(T('vk_aktarildi', r.dosya)); if(typeof tazele === 'function') tazele(true); return; }
-    durum('');  // hata avı D2: an earlier path's problem does not stay under this one
+      const r = await post('/api/v2/account/folder', {kok:y, secim}); b.disabled = false; durum(T('vk_aktarildi', r.dosya)); if(typeof tazele === 'function') tazele(true); return; }
+    durum('');  // bug hunt D2: an earlier path's problem does not stay under this one
     const r = await post(VK, {islem:'denetle', klasor:y}); if(sorun(r)) return;
     const not = r.esitleme && window.esitlemeNotu ? '\n\n' + esitlemeNotu(r.esitleme) : '';  // #338: said at the choice
     if(!confirm(T(r.durum === 'alan' ? 'vk_sorAlan' : 'vk_sorBos', r.klasor, vk.klasor) + not)) return;
@@ -609,17 +618,17 @@ document.addEventListener('click', async e => {
   if(d.aydil){ const x = document.querySelector(`#dil [data-dil="${d.aydil}"]`); if(x) x.click(); return setTimeout(() => ayarAc(), 50); }
   if(d.aygorunum){ const x = document.querySelector(`#gorunum [data-gorunum="${d.aygorunum}"]`); if(x) x.click(); return ayarAc(); }
   if(d.aykontrol){ guncel = null; return ayarAc('guncel'); }
-  if(d.ayguncelle){ b.disabled = true; try{ await post('/api/v2/guncelleme', {}); guncel = {...guncel, durum:{asama:'basliyor'}}; ayarAc('guncel'); guncelIzle(); }catch(err){ b.disabled = false; tost(err.message || T('hata')); } return; }  // one click: the button goes while the update runs
+  if(d.ayguncelle){ b.disabled = true; try{ await post('/api/v2/update', {}); guncel = {...guncel, durum:{asama:'basliyor'}}; ayarAc('guncel'); guncelIzle(); }catch(err){ b.disabled = false; tost(err.message || T('hata')); } return; }  // one click: the button goes while the update runs
   if(d.vk) return vkIs(d.vk, b);
   if(d.ayornek) return window.ornekAc();
   if(d.aysil){ pen.classList.remove('acik'); return window.hesapSil && window.hesapSil(); }
   if(d.aygit){ pen.classList.remove('acik'); if(d.aygit === '!sihirbaz') return sihirbazAc(); if(d.aygit === '!kisayol') return window.kisayolAc(); if(d.aygit === '!masaustu'){ location.href = 'https://masaustu.ellipix.invalid/bilesenler'; return; } /* the desktop app catches this address */ const [s_, a_] = d.aygit.split('|'); return git(s_, a_ || undefined); }
 });
 document.addEventListener('change', async e => {
-  if(e.target.id === 'ay-izin'){ try{ await post('/api/v2/kurallarim', {islem:'profil', id:e.target.value}); kural = null; tost(T('kaydedildi')); }catch(err){ tost(err.message || T('hata')); } }
+  if(e.target.id === 'ay-izin'){ try{ await post('/api/v2/my-rules', {islem:'profil', id:e.target.value}); kural = null; tost(T('kaydedildi')); }catch(err){ tost(err.message || T('hata')); } }
   if(e.target.id === 'ay-hareket'){ yerel.koy('rota-hareket-az', e.target.checked ? '1' : '0'); document.documentElement.classList.toggle('hareket-az', e.target.checked); }
 });
-// (Tur 3 PR 5: the menu's "Ayarlar" no longer opens a window; the core opens the #ayarlar page like every item)
+// (Tur 3 PR 5: the menu's "Settings" no longer opens a window; the core opens the #ayarlar page like every item)
 
 /* ---- profile menu (pattern 18): usage, Settings, How I know you, Support, Sign out ---- */
 function profilCiz(){
@@ -632,7 +641,7 @@ if(pMenu) pMenu.addEventListener('click', e => { const b = e.target.closest('[da
 if(pDug) pDug.addEventListener('click', () => { const u = pMenu.querySelector('.profil-ust'); if(u){ pMenu.querySelectorAll('.profil-ust,[data-pm],[data-pm-ayar]').forEach(x => x.remove()); } profilCiz(); }, true);
 
 /* ---- delight, small and switchable: characters appear on empty states and while loading; a finished job with proof
-   gets a short celebration; characters blink. Off with "Keyif anları" in Settings or prefers-reduced-motion. ---- */
+   gets a short celebration; characters blink. Off with "Moments of delight" in Settings or prefers-reduced-motion. ---- */
 const hareketAz = () => yerel.al('rota-hareket-az') === '1';
 document.documentElement.classList.toggle('hareket-az', hareketAz());
 function karakterSus(kok){
@@ -652,7 +661,7 @@ function kutla(){
 }
 window.kutla = kutla;
 
-/* ---- trust sentence under every inline approval list (Bugün decisions) ---- */
+/* ---- trust sentence under every inline approval list (Today decisions) ---- */
 // #367: a suggestion in the language the screen reads now (the server sends both; an untranslated one keeps its words)
 const oneriDili = () => ((typeof V !== 'undefined' && V && V.oneriler) || []).forEach(o => { const m = o && o.metin, x = m && (m[A.dil] || m[o.dil]); if(x) Object.assign(o, x); });
 const ciz0 = window.ciz;
@@ -675,11 +684,11 @@ document.addEventListener('click', async e => { const b = e.target.closest('#tvP
 
 /* ---- the person's own mascot: avatar maker (Settings › Profile, and optionally on the first run) ----
    Parts: shape, hair/accessory, expression, colour, skin; "Random"; an optional photo shown in the same ring.
-   Saved to the local profile (/api/v2/ayar "profil") and in this browser, so the sample copy keeps it too. */
+   Saved to the local profile (/api/v2/settings "profil") and in this browser, so the sample copy keeps it too. */
 const PROFIL_ANAHTAR = 'rota-profil';
 function profilAl(){ let p = (A && A.profil) || null; if(!p){ try{ p = JSON.parse(yerel.al(PROFIL_ANAHTAR) || 'null'); }catch(_){ p = null; } } return p || {}; }
 async function profilKaydet(p){ yerel.koy(PROFIL_ANAHTAR, JSON.stringify(p)); A = {...A, profil:p};
-  try{ const r = await post('/api/v2/ayar', {profil:p}); A = {...A, ...(r.ayar || {}), dil:A.dil}; }catch(_){ /* this browser keeps it */ }
+  try{ const r = await post('/api/v2/settings', {profil:p}); A = {...A, ...(r.ayar || {}), dil:A.dil}; }catch(_){ /* this browser keeps it */ }
   window.menuCiz(); }
 window.profilAl = profilAl;
 let avTaslak = null;
@@ -718,12 +727,12 @@ document.addEventListener('click', async e => {
   if(b.dataset.avfotosil){ delete avTaslak.foto; return avatarCiz(); }
   if(b.dataset.avrol !== undefined){ avTaslak.rol = b.dataset.avrol; return avatarCiz(); }
   if(b.dataset.avrolekle){ const yeni = ((document.getElementById('av-rol-yeni') || {}).value || '').trim().slice(0, 40); if(!yeni) return;
-    try{ const r = await post('/api/v2/ayar', {is_rolleri:[...((A && A.is_rolleri) || []), yeni]}); A = {...A, is_rolleri:(r.ayar || {}).is_rolleri || []}; avTaslak.rol = yeni; avatarCiz(); }catch(err){ tost(err.message || T('hata')); } return; }
+    try{ const r = await post('/api/v2/settings', {is_rolleri:[...((A && A.is_rolleri) || []), yeni]}); A = {...A, is_rolleri:(r.ayar || {}).is_rolleri || []}; avTaslak.rol = yeni; avatarCiz(); }catch(err){ tost(err.message || T('hata')); } return; }
   if(b.dataset.avkaydet){ avTaslak.avatar = g; await profilKaydet({...avTaslak}); tost(T('kaydedildi')); const pen = b.closest('.ekle-pen'); if(pen) pen.classList.remove('acik'); }
 });
 document.addEventListener('input', e => { if(e.target.id === 'av-ad' && avTaslak) avTaslak.ad = e.target.value.trim(); });
 document.addEventListener('change', async e => { const b = e.target.closest && e.target.closest('[data-bayrak]'); if(!b) return;
-  try{ window.bayrakVeri = await post('/api/v2/bayraklar', {ad: b.dataset.bayrak, acik: b.checked}); ayarAc('deneysel'); }catch(err){ b.checked = !b.checked; tost(err.message || T('hata')); } });
+  try{ window.bayrakVeri = await post('/api/v2/flags', {ad: b.dataset.bayrak, acik: b.checked}); ayarAc('deneysel'); }catch(err){ b.checked = !b.checked; tost(err.message || T('hata')); } });
 document.addEventListener('change', async e => { if(e.target.id !== 'av-foto' || !avTaslak) return; try{ avTaslak.foto = await fotoKucult(e.target.files[0]); avatarCiz(); }catch(err){ tost(err.message || T('hata')); } });
 function avatarOlustur(){ avTaslak = JSON.parse(JSON.stringify(profilAl())); pencereAc('avatar-pen', `<div class="ekle-bas"><b>${av('bas')}</b><button class="metin-dug" data-penkapat="1" aria-label="${esc(T('kapat'))}">✕</button></div><div data-avkok="1">${avatarHtml()}</div>`, av('bas')); }
 window.avatarOlustur = avatarOlustur;
@@ -731,16 +740,7 @@ document.addEventListener('click', e => { if(e.target.closest('[data-ilkavatar]'
 // while a canvas is open the menu folds to its icons (the canvas needs the width; the five items stay one click away)
 new MutationObserver(() => { const a = document.body.classList.contains('tv-tam'); if((document.documentElement.dataset.oda === 'tuval') !== a){ if(a) document.documentElement.dataset.oda = 'tuval'; else delete document.documentElement.dataset.oda; } }).observe(document.body, {attributes:true, attributeFilter:['class']});
 document.addEventListener('click', e => { const b = e.target.closest('[data-izleproje]'); if(b) window.tuvalAc(b.dataset.izleproje); });
-// hata avı #8: in the canvas room the first click on the icon rail opens the menu over the canvas (the canvas stays);
+// bug hunt #8: in the canvas room the first click on the icon rail opens the menu over the canvas (the canvas stays);
 // only picking an item goes there. Outside click or Esc folds it back.
-const rayEl = document.getElementById('ray'), H_ = document.documentElement;
-if(rayEl){
-  rayEl.addEventListener('click', e => {
-    if(H_.dataset.oda !== 'tuval') return;
-    if(!H_.classList.contains('ray-acik')){ e.preventDefault(); e.stopImmediatePropagation(); H_.classList.add('ray-acik'); return; }
-    if(e.target.closest('nav button')) H_.classList.remove('ray-acik');
-  }, true);
-  document.addEventListener('pointerdown', e => { if(!e.target.closest('#ray')) H_.classList.remove('ray-acik'); });
-  addEventListener('keydown', e => { if(e.key === 'Escape') H_.classList.remove('ray-acik'); });
-}
+// 28 Oct: the rail no longer folds in the canvas room (Tur 23), so no click on it is taken as 'open the rail' any more
 })();

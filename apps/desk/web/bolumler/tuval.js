@@ -1,10 +1,10 @@
-/* Ellipix · TUVAL: a project's full-screen work room (n8n-style canvas).
-   Entry: a project's "Tuvalde aç" ([data-tuval-ac="<id>"] anywhere, or #tuval/<id>); the rail's Tuval item opens the last
+/* Ellipix · CANVAS: a project's full-screen work room (n8n-style canvas).
+   Entry: a project's "Open in canvas" ([data-tuval-ac="<id>"] anywhere, or #tuval/<id>); the rail's Canvas item opens the last
    project. While the room is open the desk's side menu becomes a thin icon strip and the room takes the whole screen.
-   Views: Tuval · Çizim · Tahta · Kanban · Liste · Takvim, one data set (the project's steps + the canvas layer kept by
+   Views: Canvas · Drawing · Board · Kanban · List · Calendar, one data set (the project's steps + the canvas layer kept by
    pano_core/tuval.py: stage, position, links, doers, notes, drawing, board). Every change is saved to the project.
    Files: this one = room, data, canvas core; bolumler/{asistan,kanban,takvim,cizim,tahta}.js register with TUVAL_MODUL;
-   tuval.css = the room's look (scoped to #tvk); vendor/excalidraw = Excalidraw 0.17.6 + React, loaded only for Çizim.
+   tuval.css = the room's look (scoped to #tvk); vendor/excalidraw = Excalidraw 0.17.6 + React, loaded only for Drawing.
    Rule: the assistant and the canvas's own suggestions only propose (dashed "ghost"); a person applies. */
 sozlukEkle({
 en:{ b_tuval:'Canvas', n_tuval:'<b>Plan the work as a flow.</b>', tv_geri:'Back to the project', tv_ornek:'Sample work flow', tv_yuk:'Opening the canvas…', tv_yok:'This project could not be opened.', tv_seninki:'The latest version is open. Ctrl+Z brings yours back.', tv_tur_is:'Work', tv_sen:'You' },
@@ -22,12 +22,12 @@ const MASA = { veri: () => V, git: (b, a) => git(b, a), bolumler: () => gorunenB
   ad: () => AD(), ek: (ad, tur) => ek(ad, tur), // the desk's agent name and Turkish suffix helper (one rule for every screen)
   md: t => md(t), ara: () => { try { return aramaHavuzu(); } catch (_) { return []; } }, kucult: t => kucult(t),
   ac: x => { if (x.rapor) window.raporSecili = x.rapor; if (x.kd) window.kdSecili = x.kd; if (x.sef) return cekmeceAc(); if (x.git) return git(x.git, x.altgit); if (x.link) open(x.link, '_blank', 'noopener'); } };
-// the room's words (yazı turu): bolumler/tuval-sozluk.js, loaded before this file; TS("key") in the desk's language
+// the room's words (wording round): bolumler/tuval-sozluk.js, loaded before this file; TS("key") in the desk's language
 const SOZ = () => (typeof YEREL !== 'undefined' && YEREL['tuval-sozluk']) || {};
 const TS = (k, ...x) => { const y = SOZ(), v = (y[MASA.dil()] || {})[k] ?? (y.tr || {})[k] ?? k; return typeof v === 'function' ? v(...x) : v; };
 const ODA = { acik: false, pid: null, kuruldu: false };
 let KOK = null, CEKIRDEK = null;
-const MODULLER = ['asistan', 'kanban', 'takvim', 'cizim', 'cizim-anla', 'tahta', 'tuval-kart']; // tuval-kart: tabs, card menu, detail panel, columns, templates (#298-#301)
+const MODULLER = ['asistan', 'kanban', 'takvim', 'cizim', 'cizim-anla', 'tahta', 'tuval-kart']; // canvas card: tabs, card menu, detail panel, columns, templates (#298-#301)
 const betik = s => new Promise((ok, no) => { const e = document.createElement('script'); e.src = s; e.async = false; e.onload = ok; e.onerror = no; document.head.appendChild(e); });
 const hazir = (async () => {
   const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '/v2/tuval.css' + (window.vSurum ? vSurum() : '');
@@ -50,7 +50,7 @@ BOLUM.tuval = {
   ciz(){ return `<div id="tv-yer" class="tv-yer"><p class="bos">${MASA.T('tv_yuk')}</p></div>`; },
   async sonra(){ await hazir; odaAc(hedefProje()); }
 };
-// "Tuvalde aç" from anywhere (project cards, project page): <button data-tuval-ac="p-id">
+// "Open in canvas" from anywhere (project cards, project page): <button data-tuval-ac="p-id">
 document.addEventListener('click', e => { const b = e.target.closest('[data-tuval-ac]'); if (!b) return; e.preventDefault(); MASA.git('tuval', b.dataset.tuvalAc); }, true);
 // leaving the section (the desk drew another one into #icerik) closes the room
 new MutationObserver(() => { if (ODA.acik && !document.getElementById('tv-yer')) odaKapat(); }).observe(document.getElementById('icerik') || document.body, { childList: true });
@@ -62,7 +62,7 @@ const IKON = { bugun: 'M12 4v2M12 18v2M4 12h2M18 12h2M6.3 6.3l1.4 1.4M16.3 16.3l
   belgeler: 'M7 3h7l4 4v14H7zM14 3v4h4', kurulum: 'M14 6a4 4 0 00-5 5l-5 5 3 3 5-5a4 4 0 005-5l-2 2-3-3z', yonetim: 'M9 11a3 3 0 100-6 3 3 0 000 6zM3 19a6 6 0 0112 0M17 11a3 3 0 100-6M21 19a6 6 0 00-4-5.6',
   arsiv: 'M4 5h16v4H4zM6 9v10h12V9M10 13h4' };
 function seritCiz(){
-  // sade masa (#280): the strip shows the same five main items as the menu, each with its icon; a section without an
+  // simple desk (#280): the strip shows the same five main items as the menu, each with its icon; a section without an
   // icon or a name is never drawn (the old list showed "b_lonca" and three blank squares)
   const IK = { ...IKON, ...(window.MENU_IKON || {}) };
   const L = ['bugun', 'calisma', 'radar', 'arsiv', 'ayarlar'].filter(b => BOLUM[b] && IK[b] && MASA.T('b_' + b) !== 'b_' + b);
@@ -82,13 +82,12 @@ function odaKur(){
   <div class="tv-baslik"><h1 class="proje-h1"><button class="proje" id="projeSec" type="button" aria-haspopup="listbox" title="Başka bir projenin tuvaline geç"><span class="p-ik" id="projeIk" aria-hidden="true"></span><b id="projeAd">—</b><small id="kayitDurum"><i></i><span>kaydedildi</span></small></button></h1><p class="tv-ozet" id="tvOzet"></p></div>
   <div class="gorunum" role="group" aria-label="Görünüm">
     <span class="seg" role="tablist" aria-label="Görünüm"><button data-g="tuval" class="on" aria-label="Tuval">${GIK.tuval}<span class="g-ad">Tuval</span></button><button data-g="liste" aria-label="Liste">${GIK.liste}<span class="g-ad">Liste</span></button><button data-g="takvim" aria-label="Takvim">${GIK.takvim}<span class="g-ad">Takvim</span></button><button data-g="kanban" aria-label="Kanban">${GIK.kanban}<span class="g-ad">Kanban</span></button></span>
-    <span class="ayir" aria-hidden="true"></span><span class="g-grup" role="group" aria-label="Çiz"><button data-g="cizim" aria-label="Çizim">${GIK.cizim}<span class="g-ad">Çizim</span></button><button data-g="pano" aria-label="Tahta">${GIK.pano}<span class="g-ad">Tahta</span></button></span>
+    <span class="ayir" aria-hidden="true"></span><span class="g-grup" role="group" aria-label="Çiz"><button data-g="cizim" aria-label="Çizim">${GIK.cizim}<span class="g-ad">Çizim</span></button><button data-g="pano" aria-label="Tahta">${GIK.pano}<span class="g-ad">Tahta</span></button></span><span class="ayir" aria-hidden="true"></span><button type="button" id="yanDug" class="yan-dug" aria-pressed="false" aria-label="Çizimle yan yana" title="Çizim ve tuval yan yana">${GIK.yan}</button>
   </div>
   <span class="bosluk"></span>
   <button class="dug2 tam-dug" id="odakDug" title="Tam ekran: yalnız tuval kalır (F) · Esc ile çık" aria-keyshortcuts="F"><span aria-hidden="true">⛶</span> <span class="tam-yazi">Tam ekran</span> <kbd>F</kbd></button>
   <button class="dug2" id="canliDug" aria-expanded="false" aria-controls="canliBilgi" aria-describedby="canliBilgi"><span class="kisiler" id="kisiler"></span><span class="yazi" id="canliYazi">Canlı</span></button><div class="canli-bilgi" id="canliBilgi" role="tooltip" hidden></div>
-  <details class="ust-daha" id="ustDaha"><summary title="Başka görünümler, proje alanı, kritik yol, ajanlar" aria-label="Daha fazla seçenek">⋯</summary><div class="ust-daha-ic">
-  <button type="button" id="yanDug" class="dug2 yan-dug" aria-pressed="false" title="Sonsuz defter (Çizim) ve tuval yan yana: planla, sonra işe çevir">${GIK.yan} Çizimle yan yana</button>
+  <details class="ust-daha" id="ustDaha"><summary title="Proje alanı, kritik yol, ajanlar, gece" aria-label="Daha fazla seçenek">⋯</summary><div class="ust-daha-ic">
   <button class="dug2" id="alanDug" title="Bu işle ilgili her şey: raporlar, kaynaklar, notlar, proje notu">Proje alanı · 0</button>
   <label class="bakan" title="Ekip olunca: kimin gözünden bakıyorsun"><span class="etiket" style="margin-right:6px">Bakan</span><select id="bakan"></select></label>
   <button class="dug2 on" id="oneriDug" title="Tuvalin önerilerini göster ya da gizle">Tuval düşünüyor <span class="say" id="oneriSay">0</span></button>
@@ -172,8 +171,8 @@ function odaKur(){
   const ust = KOK.querySelector('.ust'), ro = new ResizeObserver(() => requestAnimationFrame(ustSigdir));
   ro.observe(ust); [...ust.children].forEach(c => ro.observe(c));
 }
-/* Tur 3 PR 7 · the top bar never cuts a word ("Yan y", 1440 TR). When it does not fit it steps down, one level at a
-   time: 1 lighter buttons, 2 view tabs keep only their icon (the active one keeps its word), 3 Share moves into "⋯",
+/* Tur 3 PR 7 · the top bar never cuts a word ("Side b", 1440 TR). When it does not fit it steps down, one level at a
+   time: 1 lighter buttons, 2 view tabs keep only their icon (the active one keeps its word), 3 Share moves into "...",
    4 every tab an icon and the side buttons only their sign. Measured, so it holds for TR and EN alike. Not on a phone,
    where the tabs have their own scrolling row (§3.10). */
 const SIK = ['sik1', 'sik2', 'sik3', 'sik4'];
@@ -197,10 +196,10 @@ function odaKapat(){ ODA.acik = false; if (KOK) KOK.hidden = true; document.body
 /* ================================================================ canvas core (from the 21 Oct mock-up, every behaviour kept) */
 function kur(){
 const ns = {};
-window.TV = ns; // read-only window for the e2e checks (fare-testi steps run against these names)
+window.TV = ns; // read-only window for the e2e checks (the mouse-test steps run against these names)
 const yerine = (o, y) => { Object.keys(o).forEach(k => delete o[k]); Object.assign(o, y); };
 const ORNEK = () => ODA.pid === 'ornek';
-// columns: the project's own (template or "Sütunları düzenle", saved as S.sutunlar); one array object, changed in place
+// columns: the project's own (template or "Edit columns", saved as S.sutunlar); one array object, changed in place
 const VARSAYILAN_SUTUN=["Araştırma","Fırsat","Plan","İşler","Teslim","Ders"],TASLAK_SUTUN=["Fikir","Plan","Yapım","Teslim"];
 const ASAMA=[...VARSAYILAN_SUTUN];
 function sutunUygula(){const c=Array.isArray(S.sutunlar)&&S.sutunlar.length?S.sutunlar:ODA.pid==="taslak"?TASLAK_SUTUN:VARSAYILAN_SUTUN;
@@ -212,7 +211,7 @@ const ORNEK_EKIP=[
   {id:"yazar",ad:"Yazar",tur:"ajan",rol:"G1 · gözetimli",bec:["yazi","plan"]},
   {id:"kurgucu",ad:"Kurgucu",tur:"ajan",rol:"G1 · gözetimli",bec:["kurgu","gorsel","ses"]},
 ];
-/* Proje alanı: bu işle ilgili her şey tek yerde (Radar, araştırma, kaynak görsel) */
+/* Project space: everything about this work in one place (Radar, research, source image) */
 const ORNEK_KAYNAK={
   r1:{tur:"Radar raporu",ad:"Reels kanca eğilimleri · 21 Eki",ozet:"Son 30 günde en çok kaydedilen ürün Reels'lerinin 7/10'u ilk 2 saniyede soru soruyor. Ortalama süre 14 sn. 4 kaynak, tarihli."},
   r2:{tur:"Radar raporu",ad:"Rakip reklamları · 20 Eki",ozet:"3 rakip hesap aynı müziği kullanıyor; yorumlarda 'yine bu şarkı' şikâyeti var. Fırsat: özgün ses."},
@@ -245,13 +244,13 @@ function ilkVeri(){return{tavan:25,ekip:JSON.parse(JSON.stringify(ORNEK_EKIP)),k
 
 const S={dugumler:[],kenarlar:[],gizlenen:[],sayac:1};
 const V={g:"tuval",olcek:1,tx:40,ty:20,secili:null,oneriAcik:true,yol:false,yeniMuhur:null,bakan:"deniz",kaynak:null,ac:new Set(),kenar:null,hayalet:null};
-const LW=300,NW=264,NH=112,BOS=26,UST=104; // work card 264×112 (tuval-n8n-kullanim §4)
+const LW=300,NW=264,NH=112,BOS=26,UST=104; // work card 264x112 (tuval-n8n-kullanim §4)
 const $=s=>KOK.querySelector(s);
-const tl=n=>n.toLocaleString("tr-TR",{minimumFractionDigits:2,maximumFractionDigits:2})+" ₺"; // the amount, then ₺ (house style)
+const tl=n=>n.toLocaleString("tr-TR",{minimumFractionDigits:2,maximumFractionDigits:2})+" ₺"; // the amount, then the currency sign (house style)
 const uye=id=>UYE.find(u=>u.id===id);
 const dug=id=>S.dugumler.find(d=>d.id===id);
-/* owner and helper (owner feedback 22 Oct): the owner ("Sahibi") is always a person: the card's own person, else the
-   profile user; an agent is shown apart as "Yardımcı" and only when one is attached. Fields kept: yapan (doer, may be
+/* owner and helper (owner feedback 22 Oct): the owner is always a person: the card's own person, else the
+   profile user; an agent is shown apart as "Helper" and only when one is attached. Fields kept: yapan (doer, may be
    an agent, as before) + sahip (the person when an agent does the work). */
 function profil(){try{return (window.profilAl&&window.profilAl())||{};}catch(_){return{};}}
 function insanAdi(){const me=UYE.find(u=>u.id==="sen"),ad=String(profil().ad||"").trim();if(me&&ad)me.ad=ad.slice(0,40);}
@@ -266,8 +265,8 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 // one span: the desk wraps a Latin agent name in <span lang=en>; inside a flex button the gap would sit before the suffix ("Chief 'e")
 const sorDug=()=>{const ad=MASA.ad();return `<span>${esc(MASA.dil()==="en"?`Ask ${ad} about this`:`Bunu ${MASA.ek(ad,"e")} sor`)}</span>`;};
 
-/* ---------- çizge mantığı ---------- */
-function ulasir(a,b){ // a'dan b'ye yol var mı (döngü engeli)
+/* ---------- graph logic ---------- */
+function ulasir(a,b){ // is there a path from a to b (cycle guard)
   const g=[a],gor=new Set();
   while(g.length){const x=g.pop();if(x===b)return true;if(gor.has(x))continue;gor.add(x);g.push(...giden(x));}
   return false;
@@ -277,13 +276,13 @@ function baglaDene(a,b){
   if(ulasir(b,a))return "dongu";
   S.kenarlar.push([a,b]);return "tamam";
 }
-function sirali(){ // topolojik sıra
+function sirali(){ // topological order
   const derece={},sira=[];S.dugumler.forEach(d=>derece[d.id]=gelen(d.id).length);
   const q=S.dugumler.filter(d=>!derece[d.id]).map(d=>d.id);
   while(q.length){const x=q.shift();sira.push(x);giden(x).forEach(y=>{if(--derece[y]===0)q.push(y);});}
   return sira;
 }
-function zaman(){ // en erken başlangıç, kritik yol
+function zaman(){ // earliest start, critical path
   const es={},ef={},onc={};
   sirali().forEach(id=>{const d=dug(id),kalan=d.durum==="bitti"?0:d.gun;let m=+d.plan_gun||0,p=null;
     gelen(id).forEach(g=>{if(ef[g]>m||p===null&&ef[g]>=m){m=ef[g];p=g;}});es[id]=m;ef[id]=m+kalan;onc[id]=p;});
@@ -296,7 +295,7 @@ function darbogaz(){let en=null,s=0;S.dugumler.forEach(d=>{if(d.durum==="bitti")
   const bekleyen=gelen(d.id).some(g=>dug(g).durum!=="bitti");if(!bekleyen&&c>s){s=c;en=d.id;}});return s>=3?{id:en,sayi:s}:null;}
 const UYARI_AD={get Kimsesiz(){return TS("yapaniYok");},get Girdisiz(){return TS("girdisiYok");}};  // shown words (docs/SOZLUK.md); the keys stay the code names
 function uyarilar(d){
-  const u=[];const g=gelen(d.id);if(d.tur==="not"||d.durum==="atlandi")return u; // yapışkan not iş değildir; atlanan iş akışı durdurmaz
+  const u=[];const g=gelen(d.id);if(d.tur==="not"||d.durum==="atlandi")return u; // a sticky note is not work; skipped work does not stop the flow
   // every card has an owner (the person, #301 owner feedback): "no doer" is gone; an agent is optional (#300)
   if(d.asama>0&&d.tur!=="uygulama"&&!g.length&&ODA.pid!=="taslak"&&d.durum!=="bitti")u.push({t:"gri",k:"Girdisiz",m:TS("istersenOncekiBirIse")});  // 23 Eki #6: a hint, not a fault (a first or standalone job is fine)
   const bekl=g.filter(x=>dug(x).durum!=="bitti");
@@ -308,9 +307,9 @@ function uyarilar(d){
   return u;
 }
 function yuk(id){return S.dugumler.filter(d=>d.yapan===id&&d.durum!=="bitti").length;}
-// izin: yöneticinin yetki vermediği alana dokunulmaz (ürün sürümünde sunucu da reddeder)
+// permission: an area the manager gave no rights to is not touched (in the product version the server refuses too)
 function kilitli(d){const b=uye(V.bakan);return !!(b&&b.izin&&!b.izin.includes(d.asama));}
-// "Şu an buradasın": bakan kişinin önü açık ilk işi
+// "You are here": the first open work in front of the viewer
 function burada(){
   const acik=d=>d.tur!=="not"&&d.durum!=="bitti"&&d.durum!=="calisiyor"&&!kilitli(d)&&gelen(d.id).every(g=>dug(g).durum==="bitti");
   const sira=sirali().map(dug);
@@ -322,7 +321,7 @@ function esle(id,bec){if(!id||uye(id))return id||null;if(id==="deniz")return V.b
 const URL_RE=/^https?:\/\/\S+$/;
 const kayOf=d=>d?(d.kay||[]).filter(k=>KAYNAK[k]||URL_RE.test(k)):[];
 const kayBul=k=>KAYNAK[k]||(URL_RE.test(k)?{tur:"Bağlantı",ad:k.replace(/^https?:\/\//,"").slice(0,60),link:k}:null); // a source the person pasted as an address
-// "Bağlı olanlar": everything this card is tied to, both ways (sources, works before/after, board cards, drawing shapes)
+// "Linked items": everything this card is tied to, both ways (sources, works before/after, board cards, drawing shapes)
 function bagliCiz(d){const once=gelen(d.id).map(dug).filter(Boolean),sonra=giden(d.id).map(dug).filter(Boolean),kart=ns.tahtaBagli?ns.tahtaBagli(d.id):[],sekil=ns.cizimBagli?ns.cizimBagli(d.id):0;
   const bos=Object.keys(KAYNAK).filter(k=>!(d.kay||[]).includes(k)),r=(t,L)=>L.length?`<div class="bg-sat"><span class="etiket">${t}</span>${L.join("")}</div>`:"";
   return`<div class="bagli"><span class="etiket">${TS("bagliOlanlar")}</span>`+
@@ -334,7 +333,7 @@ function bagliCiz(d){const once=gelen(d.id).map(dug).filter(Boolean),sonra=giden
     r(TS("caMalzeme"),(d.malzeme||[]).filter(u=>/^\/api\/ek\?ad=[\w.-]+$/.test(u)).map(u=>`<a class="ca-mal" href="${esc(u)}" target="_blank" rel="noopener"><img src="${esc(u)}" alt="${TS("caMalzeme")}" loading="lazy"></a>`))+
     (bos.length?`<select id="fKay" aria-label="${TS("kaynakBagla2")}"><option value="">${TS("kaynakBagla")}</option>${bos.map(k=>`<option value="${esc(k)}">${esc(MASA.dil()==="en"?enCevir(KAYNAK[k].tur):KAYNAK[k].tur)} · ${esc(KAYNAK[k].ad.slice(0,50))}</option>`).join("")}</select>`:"")+`</div>`;}
 function enIyiAjan(d){return UYE.filter(u=>u.tur==="ajan").sort((a,b)=>(b.bec.includes(d.bec)-a.bec.includes(d.bec))||(yuk(a.id)-yuk(b.id)))[0];}
-/* Tuval düşünür: kurallarla öneri üretir (ürün sürümünde ajan da öneri ekler) */
+/* The canvas thinks: makes suggestions from rules (in the product version an agent adds suggestions too) */
 function oneriler(){
   const o=[];
   S.dugumler.forEach(d=>{
@@ -365,14 +364,14 @@ function oneriUygula(o){
   else if(o.tur==="kare"){const d=dug(o.a);d.kare=true;d.maliyet=.4;d.baslik="Görsel üretim · önce 1 kare";}
 }
 
-/* ---------- yerleşim (dagre benzeri: aşama şeritleri + ağırlık merkezi sırası) ---------- */
+/* ---------- layout (dagre-like: stage lanes + barycentre order) ---------- */
 let LX=[],LWS=[];const KW=128,BOSW=180;
-// biten aşama katlanır (kompaktlık): tıklayınca açılır
-const katli=i=>{const s=S.dugumler.filter(d=>d.asama===i);return s.length>0&&s.every(d=>d.durum==="bitti")&&!V.ac.has(i);}; // şerit başlangıcı ve genişliği: birleşme noktası aynı aşamada ikinci sütuna geçer
+// a finished stage folds (compactness): click to open
+const katli=i=>{const s=S.dugumler.filter(d=>d.asama===i);return s.length>0&&s.every(d=>d.durum==="bitti")&&!V.ac.has(i);}; // lane start and width: a merge point moves to a second column in the same stage
 function seritHesap(){
   const sira=sirali();S.dugumler.forEach(d=>d._r=0);
   sira.forEach(id=>{const d=dug(id);gelen(id).map(dug).forEach(p=>{if(p.asama===d.asama)d._r=Math.max(d._r,p._r+1);});});
-  let x=0;ASAMA.forEach((_,i)=>{const m=Math.max(0,...S.dugumler.filter(d=>d.asama===i).map(d=>d._c??d._r));LX[i]=x;const bos=!S.dugumler.some(d=>d.asama===i),taban=S.lw&&S.lw[i]?S.lw[i]:bos?BOSW:LW*(m+1); /* an empty column is narrow so the cards stay readable at fit */LWS[i]=katli(i)?KW:i===ASAMA.length-1?Math.max(taban,...S.dugumler.filter(d=>d.asama===i).map(d=>(d.ox??24)+NW+12)):taban; /* yalnız son şerit büyür; ortadakiler sabit kalır ki öteki şeritler kaymasın */x+=LWS[i];});
+  let x=0;ASAMA.forEach((_,i)=>{const m=Math.max(0,...S.dugumler.filter(d=>d.asama===i).map(d=>d._c??d._r));LX[i]=x;const bos=!S.dugumler.some(d=>d.asama===i),taban=S.lw&&S.lw[i]?S.lw[i]:bos?BOSW:LW*(m+1); /* an empty column is narrow so the cards stay readable at fit */LWS[i]=katli(i)?KW:i===ASAMA.length-1?Math.max(taban,...S.dugumler.filter(d=>d.asama===i).map(d=>(d.ox??24)+NW+12)):taban; /* only the last lane grows; the middle ones stay fixed so the other lanes do not shift */x+=LWS[i];});
 }
 const toplamW=()=>LX[ASAMA.length-1]+LWS[ASAMA.length-1];
 const asamaBul=cx=>{for(let i=ASAMA.length-1;i>=0;i--)if(cx>=LX[i])return i;return 0;};
@@ -385,19 +384,19 @@ function yerlestir(){S.dugumler.forEach(d=>{delete d._c;});
       const sut=S.dugumler.filter(d=>d.asama===i);
       sut.forEach((d,j)=>{const g=gelen(d.id).map(dug).filter(x=>x.asama<i||x._r<d._r);d._m=g.length?g.reduce((s,x)=>s+(x.y||0),0)/g.length:(d.y??j*999);});
       const kat={},mr=Math.max(0,...sut.map(d=>d._r));sut.sort((a,b)=>a._m-b._m).forEach(d=>{const j=kat[d._r]=(kat[d._r]??-1)+1;d._c=d._r+Math.floor(j/SAT)*(mr+1);d.x=LX[i]+d._c*LW+24;d.y=UST+(j%SAT)*(NH+BOS+18);});
-      // birleşme düğümü, beslendiği işlerin ortasına oturur
+      // a merge node sits in the middle of the work that feeds it
       sut.filter(d=>d._r>0).forEach(d=>{const g=gelen(d.id).map(dug);d.y=Math.max(UST,g.reduce((s,x)=>s+x.y,0)/g.length);});
-      sut.forEach(d=>{d.ox=d.x-LX[i];d.oy=d.y;}); // konum şeride göre saklanır: şerit genişleyince iş şeridiyle kayar
+      sut.forEach(d=>{d.ox=d.x-LX[i];d.oy=d.y;}); // the position is stored relative to the lane: when the lane widens the work moves with it
     });
   }
-  S.lw=ASAMA.map((_,i)=>LW*(Math.max(0,...S.dugumler.filter(d=>d.asama===i).map(d=>d._c??d._r))+1)); // taban genişlik sabitlenir
+  S.lw=ASAMA.map((_,i)=>LW*(Math.max(0,...S.dugumler.filter(d=>d.asama===i).map(d=>d._c??d._r))+1)); // the base width is pinned
 }
-// serbest konum: iş, şeridinin başına göre (ox) ve kendi yüksekliğinde (oy) durur; otomatik yerleşim yalnız "Düzenle" ile
+// free position: work stays relative to its lane start (ox) at its own height (oy); automatic layout only with "Arrange"
 function konumla(){S.dugumler.forEach(d=>{if(katli(d.asama)){d.x=LX[d.asama]+KW-10-NW;d.y=UST;}else{d.x=LX[d.asama]+(d.ox??24);d.y=d.oy??UST;}});}
 function bosYer(as,ox,oy){const c=S.dugumler.filter(d=>d.asama===as);let y=oy;
   while(c.some(d=>Math.abs((d.ox??24)-ox)<NW&&Math.abs((d.oy??UST)-y)<NH+12))y+=NH+30;return y;}
 
-/* ---------- çizim ---------- */
+/* ---------- drawing ---------- */
 // 23 Eki #28: removing a focused card fires its blur, whose handler drew again inside this draw ("Failed to execute
 // 'remove'"); a draw asked for during a draw now runs right after it instead
 let cizde=false,cizTekrar=false;
@@ -412,15 +411,16 @@ function basCiz(){const oz=$("#tvOzet"),is=$("#tvIskelet");if(!oz||!is)return;
   const ajan=acik.filter(d=>(uye(d.yapan)||{}).tur==="ajan").length,onay=acik.filter(d=>d.tur==="karar"||d.tur==="butce"||d.durum==="bekliyor").length;
   const en=MASA.dil()==="en",P=Object.assign({},((MASA.veri()||{}).projeler||[]).find(x=>x.id===PID),PROJE),amac=P.amac||""; /* the room's copy may lack the aim; the desk list has it */
   oz.innerHTML=(amac?`<span class="tv-amac">${esc(amac)}</span>`:"")+`<span class="tv-say"><span><i class="kare-i" aria-hidden="true"></i>${en?`${ajan} with the agent`:`${ajan} iş ajanda`}</span><span><i class="nokta-i" aria-hidden="true"></i>${en?`${onay} approval${onay===1?"":"s"} for you`:`${onay} onay sende`}</span><span class="mono">${bit}/${D.length} ${en?"done":"bitti"}</span></span>`;
-  is.innerHTML=window.iskeletSerit?window.iskeletSerit(P,{bitti:bit,toplam:D.length}):"";}
+  const vars=ASAMA.join()===VARSAYILAN_SUTUN.join(); /* a lane means a plan step only on the default columns */
+  is.innerHTML=window.iskeletSerit?window.iskeletSerit(P,{bitti:bit,toplam:D.length,kartlar:D.filter(d=>d.kart).map(d=>({sutun:vars?d.asama:null,durum:d.kart_durum}))}):"";}
 function ciz0(){
   seritHesap();konumla();
-  // hata avı O12: a link suggestion whose card sits folded in a finished phase has no place to show its chip
+  // bug hunt O12: a link suggestion whose card sits folded in a finished phase has no place to show its chip
   const z=zaman(),db=darbogaz(),hepOn=V.oneriAcik?oneriler():[],on=hepOn.filter(o=>o.tur!=="kenar"||!katli(dug(o.a).asama)&&!katli(dug(o.b).asama)).slice(0,4),bu=burada();V.oneriToplam=hepOn.length; // at most 4 on screen
   const dunya=$("#dunya");
   dunya.querySelectorAll(".dugum,.serit,.ozet,.bos-sutun,.kabul,.katli,.kenar-dug,.kenar-tik,.dugum-arac,.bos-tuval,.grup").forEach(e=>e.remove());
   const hay=hayaletKonum(),maxY=Math.max(...S.dugumler.concat(hay?hay.ds:[]).map(d=>d.y+NH+60),1600); // columns run to the bottom of the screen
-  // aşama şeritleri ve uzak görünüm özetleri; başlıklar ölçekten bağımsız üst katmanda (Tur 3 PR 7: yapışkan)
+  // stage lanes and far-view summaries; titles in a top layer independent of the zoom (Tur 3 PR 7: sticky)
   let bas="";
   ASAMA.forEach((a,i)=>{
     const sut=S.dugumler.filter(d=>d.asama===i),bit=sut.filter(d=>d.durum==="bitti").length,sor=sut.filter(d=>uyarilar(d).some(u=>u.t==="hata")).length;
@@ -436,7 +436,7 @@ function ciz0(){
     dunya.appendChild(o);
   });
   $("#seritBas").innerHTML=bas;seritBasKonum();
-  // düğümler: the work card (tuval-n8n-kullanim §4): 264×112, 3 rows = kind · column + cost / title / owner (+ helper agent) + state
+  // nodes: the work card (tuval-n8n-kullanim §4): 264x112, 3 rows = kind · column + cost / title / owner (+ helper agent) + state
   grupCiz(dunya);
   S.dugumler.forEach(d=>{
     if(katli(d.asama))return;
@@ -447,7 +447,7 @@ function ciz0(){
     el.className="dugum"+(d.yazan==="ajan"?" murekkep-ajan":"")+(d.tur==="not"?" notk":"")+(V.canli&&V.canli.id===d.id?" canli":"")+(kil?" kilitli":"")+(bu&&bu.id===d.id?" burada":"")+(aj?" ajan":"")+(hata?" sorun hata":"")+(sec?" secili":"")+(d.durum==="bitti"?" bitti":"")+(d.durum==="bitti"&&ks?" muhurlu":"")+(d.durum==="atlandi"?" atlandi":"")+(sende&&!hata?" sende":"")+(d.durum==="calisiyor"?" calisiyor":"")+(d.sabit?" sabit":"")+(V.yol&&z.yol.has(d.id)?" yol":"");
     el.dataset.id=d.id;el.style.left=d.x+"px";el.style.top=d.y+"px";el.tabIndex=0;
     if(d.tur==="not"){el.innerHTML=`<h4 title="${esc(d.baslik)}">${esc(d.baslik)}</h4>${d.not?`<small>${esc(String(d.not).slice(0,80))}</small>`:""}`;dunya.appendChild(el);return;}
-    const isK=d.tip==="is"&&!aj,turAd=d.tur==="is"?MASA.T("tv_tur_is"):TURLER[d.tur].ad; /* #359: the kind is "İş" whoever does it; the doer row names them */ // owner #359: an "İş" card stays "İş", its doer reads "Sen"
+    const isK=d.tip==="is"&&!aj,turAd=d.tur==="is"?MASA.T("tv_tur_is"):TURLER[d.tur].ad; /* #359: the kind is "Work" whoever does it; the doer row names them */ // owner #359: a "Work" card stays "Work", its doer reads "You"
     const shAd=isK&&sh.id===benUye().id?MASA.T("tv_sen"):sh.ad;
     const durumY=d.durum==="bitti"?(ks?`Bitti · ${ks} kaynak`:"Bitti"):d.durum==="atlandi"?TS("atlandi"):d.tur==="karar"&&sende?"Sende · onay bekliyor":d.durum==="devralindi"?"Sende · ajan bekliyor":d.durum==="calisiyor"?esc(d.adim_yazi||TS("calisiyor2")):u.some(x=>x.k==="Bekliyor")?"Bekliyor":DURUM[d.durum]||TS("sirada");
     let h=`<div class="tur"><span class="ikon">${TURLER[d.tur].ik}</span><span class="tur-ad">${turAd} · ${esc(ASAMA[d.asama]||"")}</span>${d.gizli?'<span class="tv-gizli" title="'+TS("gizliIsYalnizYerel")+'">· gizli</span>':""}${d.sabit?'<span class="sabit-cip" title="'+TS("sonucSabitSonrakiIsler")+'">sabit</span>':""}${d.not?'<span class="not-cip" title="'+TS("notuVarAsistanBaglam")+'">✎ Not</span>':""}<span class="mal mono">${d.tur==="uygulama"?TS("bagli"):tlv(d.maliyet)}</span></div>`;
@@ -471,7 +471,7 @@ function ciz0(){
   V.yeniMuhur=null;kenarTik(dunya);aracCiz(dunya);
   $("#tuvalKap").querySelectorAll(":scope>.bos-tuval").forEach(e=>e.remove());
   if(!S.dugumler.length){const b=document.createElement("div");b.className="bos-tuval";b.innerHTML=bosHtml();$("#tuvalKap").appendChild(b);}
-  // kenarlar
+  // edges
   const svg=$("#kenarlar");
   svg.setAttribute("width",toplamW());svg.setAttribute("height",maxY);
   const mk=(id,r,w)=>`<marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="${w}" markerHeight="${w}" orient="auto"><path d="M0,0L10,5L0,10z" style="fill:var(${r})"/></marker>`;
@@ -485,7 +485,7 @@ function ciz0(){
   if(hay)hay.ks.forEach(([i,j])=>{const A=typeof i==="string"?dug(i):i<0?dug(hay.anc):hay.ds[i],B=typeof j==="string"?dug(j):hay.ds[j];if(A&&B)p+=`<path class="hay" style="stroke:var(--oneri)" d="${yolCiz(A,B)}" fill="none" stroke-width="1.8" stroke-dasharray="3 4" marker-end="url(#okO)"/>`;});
   if(hay)hay.ops.filter(o=>o.tur==="bagla"&&o.ok&&dug(o.a)&&dug(o.b)).forEach(o=>{p+=`<path class="hay" style="stroke:var(--oneri)" d="${yolCiz(dug(o.a),dug(o.b))}" fill="none" stroke-width="1.8" stroke-dasharray="3 4" marker-end="url(#okO)"/>`;});
   S.kenarlar.forEach(([a,b])=>{if(!(katli(dug(a).asama)&&dug(a).asama===dug(b).asama))p+=`<path class="vur" data-a="${a}" data-b="${b}" d="${yolCiz(dug(a),dug(b))}"/>`;});
-  // uzak görünümde aşamalar arası oklar
+  // arrows between stages in the far view
   for(let i=0;i<ASAMA.length-1;i++)p+=`<path class="kalin" d="M${LX[i]+244},${UST+110} L${LX[i+1]+16},${UST+110}" stroke-width="3" marker-end="url(#ok)" style="stroke:var(--ok);display:${V.olcek<UZAK?"block":"none"}"/>`;
   svg.innerHTML=p+(V.gecici||"");
   if(hay)hay.ds.forEach((h,hi)=>{const el=document.createElement("div");el.className="dugum hayal";el.dataset.hay=hi;el.title=TS("hayTut");el.style.left=h.x+"px";el.style.top=h.y+"px";const y=uye(h.yapan),t=TIP[h.tip];
@@ -550,7 +550,7 @@ function panelCiz(on,z,db){
       `<p style="margin-top:12px;font-size:var(--t-3)">${TS("birIseTiklaTek")}</p>`;
     const g=$("#orayaGit");if(g)g.onclick=()=>{V.secili=bu.id;ciz();};
     sb.onclick=async e=>{const y=e.target.closest("[data-yol]");if(y&&bu)yolSec(bu,y.dataset.yol);const k=e.target.closest("[data-dersac]");if(k){V.kaynak="*";ciz();}
-      const dd=e.target.closest("[data-ddtv]");if(dd&&DD.L[0]){await istek("/api/v2/ders-devri",{proje:PID,ders:DD.L[0].ad,karar:dd.dataset.ddtv});toast(T(dd.dataset.ddtv==="al"?"dd_alindi":"dd_gecildi"));DD.L.shift();ciz();}};return;}
+      const dd=e.target.closest("[data-ddtv]");if(dd&&DD.L[0]){await istek("/api/v2/lesson-handoff",{proje:PID,ders:DD.L[0].ad,karar:dd.dataset.ddtv});toast(T(dd.dataset.ddtv==="al"?"dd_alindi":"dd_gecildi"));DD.L.shift();ciz();}};return;}
   const u=uyarilar(d);
   if(V.canli&&V.canli.id===d.id){sb.innerHTML=`<span class="etiket">${TS("seciliIsCanli")}</span><h2>${esc(d.baslik)}</h2><div class="uyarilar"><div class="uyari" style="border-color:#E8590C">${V.canli.kim} ${TS("suAnBunuDuzenliyor3")}</div></div>`;return;}
   if(kilitli(d)){sb.innerHTML=`<span class="etiket">${TS("seciliIsKilitli")}</span><h2>${esc(d.baslik)}</h2><div class="uyarilar"><div class="uyari gri">${TS("buAlanaYetkinYok3")}</div></div>`;return;}
@@ -601,7 +601,7 @@ function panelCiz(on,z,db){
   $("#fBag").onclick=()=>{S.kenarlar=S.kenarlar.filter(k=>k[0]!==d.id&&k[1]!==d.id);ciz();};
   $("#fArs").onclick=()=>{S.arsiv=(S.arsiv||[]).concat(d);S.dugumler=S.dugumler.filter(x=>x!==d);S.kenarlar=S.kenarlar.filter(k=>k[0]!==d.id&&k[1]!==d.id);V.secili=null;ciz();};
 }
-// 23 Eki #4 (karar #345): no money shown unless something really costs; ₺0,00 everywhere said nothing
+// 23 Oct #4 (decision #345): no money shown unless something really costs; a zero amount everywhere said nothing
 const tlv=v=>v?tl(v):"";
 // Tur 1 (#345): the money strip left the screen; the amounts stay in the canvas data (hesap()) for later
 function nefesCiz(){}
@@ -625,7 +625,7 @@ function listeCiz(z){
   $("#liste").innerHTML=h;
 }
 
-/* ---------- etkileşim ---------- */
+/* ---------- interaction ---------- */
 const kap=$("#tuvalKap"),dunyaEl=$("#dunya");
 function donustur(){dunyaEl.style.transform=`translate(${V.tx}px,${V.ty}px) scale(${V.olcek})`;dunyaEl.style.setProperty("--olcek",V.olcek);$("#yuzde").textContent=Math.round(V.olcek*100)+"%";seritBasKonum();
   const uz=V.olcek<UZAK;if(uz!==dunyaEl.classList.contains("uzak"))ciz();else haritaCiz();}
@@ -638,13 +638,13 @@ function hayalGor(r=kap.getBoundingClientRect(),sag=70){const hay=hayaletKonum()
   const y0=Math.min(...hay.ds.map(d=>d.y)),y1=Math.max(...hay.ds.map(d=>d.y+NH)),alt=r.height-110; // the zoom bar sits on the bottom
   if(V.ty+y1*V.olcek>alt)V.ty=Math.max(alt-y1*V.olcek,40-y0*V.olcek);}
 function sigdir(){const r=kap.getBoundingClientRect(),hay=hayaletKonum(),hep=S.dugumler.concat(hay?hay.ds:[]),w=Math.max(toplamW(),...hep.map(d=>d.x+NW+20)),h=Math.max(400,...hep.map(d=>d.y+NH))+90,sag=(($("#palet")||{}).offsetWidth||46)+24; // the palette is on the right, cards never sit under it
-  V.olcek=Math.min(1.15,Math.max(.63,Math.min((r.width-sag-30)/w,(r.height-90)/h))); /* .63 altı uzak görünümdür; sığdır işleri hep gösterir */V.tx=Math.max(10,(r.width-sag-w*V.olcek)/2);V.ty=10;
+  V.olcek=Math.min(1.15,Math.max(.63,Math.min((r.width-sag-30)/w,(r.height-90)/h))); /* below .63 is the far view; fit always shows the work */V.tx=Math.max(10,(r.width-sag-w*V.olcek)/2);V.ty=10;
   hayalGor(r,sag);
   donustur();}
-// atalet: bırakınca son hızla süzülür, sürtünmeyle durur (Excalidraw/Miro/tldraw hissi). Başka kod görünümü değiştirirse (Sığdır, haritaya tık) kendiliğinden durur.
+// inertia: on release it glides at the last speed and stops with friction (the Excalidraw/Miro/tldraw feel). When other code changes the view (Fit, a click on the map) it stops by itself.
 function atalet(iz,al,ver,t1){ // t1 = the release event's timeStamp: a busy main thread at release must not eat the glide
   if(iz.length<2||matchMedia("(prefers-reduced-motion: reduce)").matches)return null;
-  const s=iz[iz.length-1],o=iz.find(q=>s.t-q.t<=90)||iz[0],dt=s.t-o.t;if(dt<=0||(t1||performance.now())-s.t>70)return null; // durup bırakınca süzülme yok
+  const s=iz[iz.length-1],o=iz.find(q=>s.t-q.t<=90)||iz[0],dt=s.t-o.t;if(dt<=0||(t1||performance.now())-s.t>70)return null; // no glide when released after stopping
   let vx=(s.x-o.x)/dt,vy=(s.y-o.y)/dt;const h=Math.hypot(vx,vy);if(h<.15)return null;if(h>4){vx*=4/h;vy*=4/h;}
   let[x,y]=al(),onc=performance.now(),id=0;const a={canli:true,dur(){cancelAnimationFrame(id);a.canli=false;}};
   const kare=t=>{const[cx,cy]=al();if(Math.abs(cx-x)>.5||Math.abs(cy-y)>.5){a.canli=false;return;}
@@ -652,29 +652,29 @@ function atalet(iz,al,ver,t1){ // t1 = the release event's timeStamp: a busy mai
     if(Math.hypot(vx,vy)<.02){a.canli=false;return;}id=requestAnimationFrame(kare);};
   id=requestAnimationFrame(kare);return a;}
 const izEkle=(iz,e)=>{iz.push({x:e.clientX,y:e.clientY,t:e.timeStamp});if(iz.length>8)iz.shift();};
-// tekerlek: fare tekerleği adım adım yakınlaştırır; dokunmatik yüzeyde iki parmak (yatay bileşen) ya da Shift+tekerlek kaydırır; kıstırma (Ctrl+tekerlek) yumuşak yakınlaştırır
+// wheel: the mouse wheel zooms step by step; on a touchpad two fingers (horizontal part) or Shift+wheel scroll; pinch (Ctrl+wheel) zooms smoothly
 function tekerlek(e){if(!e.ctrlKey&&(e.shiftKey||e.deltaX))return{kay:e.deltaX||e.deltaY,kayY:e.shiftKey?0:e.deltaY};
   return{k:e.ctrlKey?Math.exp(-Math.max(-50,Math.min(50,e.deltaY))*.006):(e.deltaY<0?1.1:1/1.1)};}
-kap.addEventListener("wheel",e=>{if(e.target.closest(".palet"))return; /* palet kendi içinde kayar */e.preventDefault();if(V.atalet)V.atalet.dur();
+kap.addEventListener("wheel",e=>{if(e.target.closest(".palet"))return; /* the palette scrolls inside itself */e.preventDefault();if(V.atalet)V.atalet.dur();
   const t=tekerlek(e);if(t.kay!==undefined){V.tx-=t.kay;V.ty-=t.kayY;donustur();return;}yakinlas(t.k,e.clientX,e.clientY);},{passive:false});
 
-let is=null; // aktif sürükleme
-/* Sürükleme ilkeleri (21 Eki, gerçek fare dersi):
-   - tuvalde yazı seçimi ve tarayıcının kendi sürükle-bırakı kapalı: soluk "hayalet kopya" ve çift başlık bundan çıkıyordu
-   - işin üstünde basınca yalnız o iş hareket eder; tuval yalnız boş alanda, orta tuşla ya da Boşluk+sürükle ile kayar
-   - hareket requestAnimationFrame ile kare başına bir kez; düzen sürükleme sırasında hiç yeniden hesaplanmaz
-   - bırakınca iş şeridinin içinde kalır, öteki şeritler ve işler yerinden oynamaz */
+let is=null; // active drag
+/* Drag rules (21 Oct, real mouse lesson):
+   - text selection and the browser's own drag and drop are off on the canvas: the faded "ghost copy" and the double title came from them
+   - pressing on a piece of work moves only that work; the canvas pans only on empty space, with the middle button or Space+drag
+   - movement runs once per frame with requestAnimationFrame; the layout is never recomputed during a drag
+   - on release the work stays inside its lane; other lanes and work do not move */
 let bosluk=false;
 addEventListener("keydown",e=>{if(!ODA.acik||V.g!=="tuval")return;if(e.code==="Space"&&!e.repeat&&!(e.target.matches&&e.target.matches("input,select,textarea,button,.dugum"))){bosluk=true;kap.classList.add("bosluk-tus");e.preventDefault();}});
 addEventListener("keyup",e=>{if(!ODA.acik)return;if(e.code==="Space"){bosluk=false;kap.classList.remove("bosluk-tus");}});
 kap.addEventListener("dragstart",e=>e.preventDefault());
 kap.addEventListener("selectstart",e=>e.preventDefault());
 kap.addEventListener("auxclick",e=>{if(e.button===1)e.preventDefault();});
-const MIKNATIS=40; // ekran pikseli: ip ucu bir girişe bu kadar yaklaşınca yakalanır
+const MIKNATIS=40; // screen pixels: a thread end this close to an input snaps to it
 kap.addEventListener("pointerdown",e=>{
-  {const a=document.activeElement;if(a&&a!==document.body&&a.closest&&a.closest("#cizim"))a.blur();} // "Yan yana": a click on the canvas takes the keys back from the notebook
-  if(V.atalet){V.atalet.dur();V.atalet=null;} // süzülürken dokununca durur
-  if(is)surukBitir(e,true); // önceki sürükleme yarım kaldıysa temizle
+  {const a=document.activeElement;if(a&&a!==document.body&&a.closest&&a.closest("#cizim"))a.blur();} // "Side by side": a click on the canvas takes the keys back from the notebook
+  if(V.atalet){V.atalet.dur();V.atalet=null;} // a touch while gliding stops it
+  if(is)surukBitir(e,true); // clean up if the previous drag was left half done
   if(e.target.closest(".bos-tuval,.yakin-ipucu,.ekip,.menu,.palet,.harita,.dugum-arac,.grup-ad,.sablon-cip,.coklu-bar,.ayrinti"))return;
   if(e.button===1||(e.button===0&&bosluk)){e.preventDefault();is={t:"kaydir",sx:e.clientX,sy:e.clientY,tx:V.tx,ty:V.ty,oynadi:true};kap.classList.add("suruk");try{kap.setPointerCapture(e.pointerId);}catch(_){}return;}
   if(e.button!==0)return;
@@ -684,7 +684,7 @@ kap.addEventListener("pointerdown",e=>{
   if(vur){if(e.altKey){S.kenarlar=S.kenarlar.filter(k=>!(k[0]===vur.dataset.a&&k[1]===vur.dataset.b));V.kenar=null;toast(TS("baglantiKaldirildiAltTik"));ciz();return;}
     V.kenar=[vur.dataset.a,vur.dataset.b];V.secili=null;V.kaynak=null;ciz();return;}
   const cik=e.target.closest(".port.cikis"),gir=e.target.closest(".port.giris"),el=e.target.closest(".dugum:not(.hayal)");
-  // "Bağla" from the right-click menu or the multi-select bar: the next card clicked is linked after the chosen one
+  // "Link" from the right-click menu or the multi-select bar: the next card clicked is linked after the chosen one
   if(V.baglaModu&&el){const a=V.baglaModu;V.baglaModu=null;kap.classList.remove("bagla-modu");const r=baglaDene(a,el.dataset.id);toast(r==="tamam"?`Bağlandı: '${dug(el.dataset.id).baslik}' artık '${dug(a).baslik}' işini bekliyor`:r==="dongu"?TS("baglanmadiBuBaglantiDongu"):TS("buBaglantiZatenVar"));ciz();return;}
   if(V.baglaModu&&!el){V.baglaModu=null;kap.classList.remove("bagla-modu");toast(TS("baglamaBirakildi"));}
   // multi-select (tuval-n8n-kullanim §6 #7): Shift+click adds or removes a card; Shift+drag on empty space draws a box
@@ -693,17 +693,17 @@ kap.addEventListener("pointerdown",e=>{
   if(el&&kilitli(dug(el.dataset.id))){V.secili=el.dataset.id;ciz();toast("Bu alana yetkin yok: kilitli");return;}
   if(el&&V.canli&&V.canli.id===el.dataset.id){V.secili=el.dataset.id;ciz();toast(`${V.canli.kim} ${TS("suAnBunuDuzenliyor")}`);return;}
   if(cik)is={t:"bagla",a:el.dataset.id};
-  else if(gir&&gelen(el.dataset.id).length){ // var olan bağlantının ucunu tut: kopar, başka girişe taşı
+  else if(gir&&gelen(el.dataset.id).length){ // grab the end of an existing link: it comes off, move it to another input
     const a=gelen(el.dataset.id).slice(-1)[0],b=el.dataset.id;S.kenarlar=S.kenarlar.filter(k=>!(k[0]===a&&k[1]===b));
     is={t:"bagla",a,koptu:[a,b]};ciz();}
-  else if(gir)is={t:"bagla",a:null,ters:el.dataset.id}; // boş girişten geriye ip: bir çıkışa bırakılırsa bağlanır
+  else if(gir)is={t:"bagla",a:null,ters:el.dataset.id}; // a thread backwards from an empty input: dropped on an output, it connects
   else if(el){const d=dug(el.dataset.id),[wx,wy]=dunyaNokta(e.clientX,e.clientY);is={t:"tasi",d,el,dx:wx-d.x,dy:wy-d.y,sx:e.clientX,sy:e.clientY,oynadi:false,on:V.oneriAcik?oneriler():[]};}
   else{is={t:"kaydir",sx:e.clientX,sy:e.clientY,tx:V.tx,ty:V.ty,oynadi:false};kap.classList.add("suruk");}
   if(is&&is.t==="bagla"){is.on=V.oneriAcik?oneriler():[];is.sx=e.clientX;is.sy=e.clientY;is.oynadi=false;}
   try{kap.setPointerCapture(e.pointerId);}catch(_){}
 });
 function mikn(i){document.querySelectorAll(".serit").forEach(s=>s.classList.toggle("mikn",+s.dataset.i===i));}
-// ip ucuna en yakın giriş (mıknatıs) ya da imlecin altındaki iş
+// the input nearest the thread end (magnet) or the work under the pointer
 function girisBul(cx,cy,haric){
   const[wx,wy]=dunyaNokta(cx,cy);let en=null,ed=MIKNATIS/V.olcek;
   S.dugumler.forEach(d=>{if(d.id===haric||d.tur==="not"||katli(d.asama)||kilitli(d))return;const px=d.x-1,py=d.y+NH/2,u=Math.hypot(px-wx,py-wy);if(u<ed){ed=u;en=d;}});
@@ -743,7 +743,7 @@ function surukBitir(e,iptal){
       // so the browser's own dblclick never fires): detail panel, on a note = rename
       const t=performance.now(),cift=V.sonTik&&V.sonTik.id===s.d.id&&t-V.sonTik.t<450;V.sonTik=cift?null:{id:s.d.id,t};
       if(cift){if(s.d.tur==="not"){if(ns.yenidenAdlandir)ns.yenidenAdlandir(s.d.id);}else if(ns.ayrintiAc)ns.ayrintiAc(s.d.id);}}else{
-      // iş tam bırakıldığı yerde kalır (şerit kenarından taşabilir; şerit genişliği değişmez); sütuna 10px yakınsa hizalanır
+      // work stays exactly where it is dropped (it may overflow the lane edge; the lane width does not change); within 10px of a column it aligns
       const yeni=asamaBul(s.d.x+NW/2);let ox=s.d.x-LX[yeni];
       const kol=Math.round((ox-24)/LW);if(kol>=0&&Math.abs(ox-(24+kol*LW))<10)ox=24+kol*LW;
       if(yeni!==s.d.asama)toast(`'${s.d.baslik}' artık ${ASAMA[yeni]} ${TS("asamasinda")}`);
@@ -756,19 +756,19 @@ function surukBitir(e,iptal){
       toast(r==="tamam"?(s.koptu&&s.koptu[1]!==h?`Bağlantı taşındı: '${dug(h).baslik}'`:`Bağlandı: '${dug(h).baslik}' artık '${dug(s.a).baslik}' işini bekliyor`):r==="dongu"?TS("baglanmadiBuBaglantiDongu"):TS("buBaglantiZatenVar"));}
     ciz();
     if(!h&&s.koptu){toast(TS("baglantiKaldirildiCtrlZ"));return;}
-    // boşluğa bırakıldı: arama paleti tam o noktada açılır, seçilen iş oraya bağlı gelir
+    // dropped on empty space: the search palette opens right there, and the chosen work arrives linked there
     if(!h&&s.son&&s.oynadi){const[wx,wy]=dunyaNokta(s.son.x,s.son.y);menuAc(s.son.x+10,s.son.y-24,dug(s.a),{wx,wy});}}
 }
 kap.addEventListener("pointerup",e=>surukBitir(e,false));
 kap.addEventListener("pointerover",e=>{if(is)return;const el=e.target.closest(".dugum:not(.hayal):not(.notk),.dugum-arac");uzerine(el?el.dataset.id:null);});
 kap.addEventListener("pointerleave",()=>uzerine(null));
-// double-click = detail panel (girdi | iş | çıktı), on a note or a group name = rename; right-click = the card menu (n8n click language)
+// double-click = detail panel (input | work | output), on a note or a group name = rename; right-click = the card menu (n8n click language)
 kap.addEventListener("dblclick",e=>{const g=e.target.closest("[data-grupad]");if(g)return ns.grupAdlandir&&ns.grupAdlandir(g.dataset.grupad);});
 kap.addEventListener("contextmenu",e=>{if(e.target.closest(".menu,.ayrinti"))return;e.preventDefault();const el=e.target.closest(".dugum:not(.hayal)");
   if(el){if(!(V.coklu&&V.coklu.has(el.dataset.id))){V.secili=el.dataset.id;V.coklu=null;ciz();}return ns.sagMenu&&ns.sagMenu(el.dataset.id,e.clientX,e.clientY);}
   const[wx,wy]=dunyaNokta(e.clientX,e.clientY);menuAc(e.clientX,e.clientY,null,{wx:wx-NW/2,wy});});
 kap.addEventListener("pointercancel",e=>surukBitir(e,true));
-function kenarYenile(onH){ // sürüklerken yalnız çizgileri tazele (öneri listesi sürükleme başında bir kez hesaplanır)
+function kenarYenile(onH){ // while dragging only redraw the lines (the suggestion list is computed once at drag start)
   const svg=$("#kenarlar");const on=onH||(V.oneriAcik?oneriler():[]);
   const paths=svg.querySelectorAll("path.ince");let i=0;
   S.kenarlar.forEach(([a,b])=>{if(paths[i])paths[i].setAttribute("d",yolCiz(dug(a),dug(b)));i++;});
@@ -783,11 +783,11 @@ function altindaki(x,y){const el=document.elementFromPoint(x,y);const d=el&&el.c
 function hedefIsaretle(x,y,haric){temizHedef();const h=altindaki(x,y);if(h&&h!==haric)document.querySelector(`.dugum[data-id="${h}"]`).classList.add("hedef");}
 function temizHedef(){document.querySelectorAll(".dugum.hedef").forEach(e=>e.classList.remove("hedef"));}
 
-// düğüm içi düğmeler ve öneri kabulü
+// buttons inside a node and accepting a suggestion
 KOK.addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b||b.closest("#cizim,#kanban,#pano,.gorunum,.ust-daha-ic"))return;
   const el=b.closest(".dugum"),d=el&&dug(el.dataset.id);
-  if(b.dataset.k==="karar"&&ns.ayrintiAc){V.secili=d.id;ciz();return ns.ayrintiAc(d.id);} // the card's "Sende · onay bekliyor" opens the decision in the panel; a click never decides by accident
+  if(b.dataset.k==="karar"&&ns.ayrintiAc){V.secili=d.id;ciz();return ns.ayrintiAc(d.id);} // the card's "Yours · waiting for approval" opens the decision in the panel; a click never decides by accident
   if(b.dataset.k==="karar"){if((d.secenekler&&d.secenekler.length)||(d.secim&&d.secim.length)){kararMenu(b,d);return;}d.durum="bitti";d.kanit=true;V.yeniMuhur=d.id;toast(`Karar verildi: ${d.baslik}. Bekleyen işler açıldı.`);ciz();}
   else if(b.dataset.k==="devral"){d.durum=d.durum==="devralindi"?"calisiyor":"devralindi";toast(d.durum==="devralindi"?TS("ajanDurduIsSende"):TS("ajanSeninDuzeltmenleSuruyor"));ciz();}
   else if(b.dataset.k==="arti"){const r=b.getBoundingClientRect();menuAc(r.right+6,r.top,d);}
@@ -801,7 +801,7 @@ KOK.addEventListener("click",e=>{
   else if(b.dataset.g){S.gizlenen.push(b.dataset.g);(S.gecT=S.gecT||{})[b.dataset.g]=Date.now();toast(TS("gecildiBirHaftaBu"));ciz();}
   else if(b.id==="hepsi"){oneriler().forEach(oneriUygula);toast(TS("butunOnerilerUygulandi"));ciz();}
 });
-/* düğüm türleri: palet, arama paleti ve "Tuvale söyle" aynı listeyi kullanır */
+/* node kinds: the palette, the search palette and "Tell the canvas" share one list */
 const TIP={
   is:{ad:"İş",ik:"■",ac:"genel görev",ara:"is gorev task"},
   ajan:{ad:"Ajan işi",ik:"◇",ac:"ajan yapar",ara:"ajan ai yz yapay zeka bot otomatik"},
@@ -822,7 +822,7 @@ function tipVeri(k){const t=TIP[k],uyg=t.uyg?k:null;
     baslik:uyg?(k==="Instagram"?TS("instagramPlaniTaslakYayini"):t.ad+" · bağlantı"):k==="karar"?"Yeni karar":k==="kanit"?TS("kaynakEkranGoruntusu"):k==="butce"?TS("onayKapisi"):k==="ajan"?TS("yeniAjanIsi"):k==="insan"?TS("yeniInsanIsi"):TS("yeniGorev"),
     yapan:k==="ajan"?esle("yazar","yazi"):uyg?null:benUye().id, // a new card belongs to the person (owner feedback 22 Oct)
     sahip:uyg?undefined:benUye().id,durum:uyg?"bitti":"sirada",maliyet:k==="ajan"?.2:0,gun:uyg?0:1,bec:k==="kanit"?"test":k==="ajan"?"yazi":""};}
-// yeni düğüm: noktaya (wx,wy), bir işin sonrasına (kaynak) ya da bir bağlantının arasına (araya)
+// new node: at a point (wx,wy), after a piece of work (source) or in the middle of a link (between)
 function yeniDugum(k,o={}){
   const v=tipVeri(k);let as,ox,oy;
   if(o.araya){const A=dug(o.araya[0]),B=dug(o.araya[1]);o.wx=(A.x+B.x+NW)/2-NW/2;o.wy=(A.y+B.y)/2+NH/2;}
@@ -833,7 +833,7 @@ function yeniDugum(k,o={}){
   if(o.araya){S.kenarlar=S.kenarlar.filter(x=>!(x[0]===o.araya[0]&&x[1]===o.araya[1]));baglaDene(o.araya[0],yeni.id);baglaDene(yeni.id,o.araya[1]);V.kenar=null;}
   else if(o.kaynak)baglaDene(o.kaynak.id,yeni.id);
   V.secili=yeni.id;V.kaynak=null;menuKapat();ciz();
-  // hata avı O3: the new card comes into view and its title is ready to type (on the card when no panel is open)
+  // bug hunt O3: the new card comes into view and its title is ready to type (on the card when no panel is open)
   gorunurYap(yeni);if(!o.sessiz)setTimeout(()=>{const i=$("#fBas");if(i&&i.getClientRects().length){i.focus();i.select();}else if(ns.yenidenAdlandir)ns.yenidenAdlandir(yeni.id);},0);
   return yeni;
 }
@@ -854,7 +854,7 @@ function menuAc(x,y,kaynak,o={}){
     if(e.target.closest("[data-menusor]")){menuKapat();return asistanaCumle(q);}
     if(e.target.closest("[data-menuis]")){const y=yeniDugum("is",{kaynak,wx:o.wx,wy:o.wy,araya:o.araya,sessiz:true});y.baslik=q.slice(0,120);ciz();return;}
     const b=e.target.closest("[data-ekle]");if(!b)return;
-    if(b.dataset.ekle==="dal"){ // paralel dal: aynı işleri bekler, aynı yere bağlanır
+    if(b.dataset.ekle==="dal"){ // parallel branch: waits for the same work, links to the same place
       const yeni={id:"n"+(S.sayac++),asama:kaynak.asama,ox:kaynak.ox??24,oy:bosYer(kaynak.asama,kaynak.ox??24,kaynak.oy??UST),tur:"is",baslik:"Yeni dal: "+kaynak.baslik.split(" ")[0]+" alternatifi",yapan:null,durum:"sirada",maliyet:0,gun:kaynak.gun||1,bec:kaynak.bec};
       S.dugumler.push(yeni);gelen(kaynak.id).forEach(g=>baglaDene(g,yeni.id));giden(kaynak.id).forEach(g=>baglaDene(yeni.id,g));
       V.secili=yeni.id;menuKapat();ciz();toast(TS("yeniDalAcildiAyni"));return;}
@@ -863,10 +863,10 @@ function menuAc(x,y,kaynak,o={}){
 function menuKapat(){const m=$("#tvMenu");if(m)m.remove();}
 KOK.addEventListener("pointerdown",e=>{if(!e.target.closest(".menu,[data-k=arti],#ekleDug,[data-kekle],.karar-dug"))menuKapat();});
 
-// ekip rafı: rozeti sürükle, işin üstüne bırak
+// team shelf: drag a badge, drop it on a piece of work
 const ekip=$("#ekip");
 function ekipCiz(){ekip.innerHTML=`<span class="etiket">${TS("surukleAta")}</span>`;UYE.forEach(u=>{const r=document.createElement("span");r.className="rozet "+u.tur;r.dataset.uye=u.id;r.title=`${u.ad}: bir işin üstüne sürükle`;
-  r.innerHTML=`<span class="av">${esc(u.ad[0])}</span>${esc(u.ad)}${u.rol.split(" ")[0]!==u.ad?` <small>${esc(u.rol.split(" ")[0])}</small>`:""}`; /* "Sen Sen" read as a stutter */ekip.appendChild(r);});}
+  r.innerHTML=`<span class="av">${esc(u.ad[0])}</span>${esc(u.ad)}${u.rol.split(" ")[0]!==u.ad?` <small>${esc(u.rol.split(" ")[0])}</small>`:""}`; /* "You You" read as a stutter */ekip.appendChild(r);});}
 let ucan=null;
 ekip.addEventListener("pointerdown",e=>{const r=e.target.closest(".rozet");if(!r)return;e.preventDefault();
   ucan={uye:r.dataset.uye,el:r.cloneNode(true)};ucan.el.classList.add("ucan");KOK.appendChild(ucan.el);ucanTasi(e);try{ekip.setPointerCapture(e.pointerId);}catch(_){}});
@@ -875,14 +875,14 @@ ekip.addEventListener("pointerup",e=>{if(!ucan)return;const h=altindaki(e.client
   if(h){const d=dug(h);if(kilitli(d))toast(TS("atanmadiBuAlanaYetkin"));else if(d.tur==="uygulama")toast(TS("uygulamayaKisiAtanmaz"));else{d.yapan=ucan.uye;toast(`${uye(ucan.uye).ad} → '${d.baslik}'`);}ciz();}ucan=null;});
 function ucanTasi(e){ucan.el.style.left=e.clientX-20+"px";ucan.el.style.top=e.clientY-14+"px";}
 
-// üst çubuk
+// top bar
 KOK.querySelectorAll(".gorunum button[data-g], .ust-daha-ic button[data-g]").forEach(b=>b.onclick=()=>{gorunumSec(b.dataset.g);const d=$("#ustDaha");if(d&&d.contains(b))d.open=false;});
 // oto: the room picked the view itself (opening, a phone's list): it is shown, never saved as the person's choice
 function gorunumSec(g,oto){V.g=g;if(g!=="tuval"){const ip=$("#tamIpucu");if(ip)ip.remove();} // the full-screen hint belongs to the canvas view; shown again next time until closed
 KOK.querySelectorAll(".gorunum button[data-g], .ust-daha-ic button[data-g]").forEach(x=>x.classList.toggle("on",x.dataset.g===g));
   $("#govde").className="govde gorunum-"+g+(V.panelAcik?" panel-acik":"")+(V.yanyana&&g==="tuval"?" yanyana":"");if(V.yanyana&&g==="tuval")ns.cizimAc();if(!oto)try{localStorage.setItem("ellipix-tuval-gor",g);}catch(_){}ciz();if(g==="tuval")requestAnimationFrame(sigdir);if(g==="cizim")ns.cizimAc();if(g==="pano")ns.panoAc();}
 $("#liste").addEventListener("change",e=>{const s=e.target.closest("[data-ata]");if(s){dug(s.dataset.ata).yapan=s.value||null;ciz();}});
-$("#liste").addEventListener("click",e=>{const a=e.target.closest("[data-lata]");if(a&&ns.ataMenu)return ns.ataMenu([a.dataset.lata],a.getBoundingClientRect()); /* phone: a work card's Ata (Ben yaparım / an agent) */const v=e.target.closest("[data-ldevral]");if(v){const d=dug(v.dataset.ldevral);d.durum=d.durum==="devralindi"?"calisiyor":"devralindi";toast(d.durum==="devralindi"?TS("ajanDurduIsSende2"):TS("ajanSuruyor"));ciz();return;}const r=e.target.closest(".satir");if(r&&!e.target.closest("select")){V.secili=r.dataset.id;ciz();}});
+$("#liste").addEventListener("click",e=>{const a=e.target.closest("[data-lata]");if(a&&ns.ataMenu)return ns.ataMenu([a.dataset.lata],a.getBoundingClientRect()); /* phone: a work card's Assign (I will do it / an agent) */const v=e.target.closest("[data-ldevral]");if(v){const d=dug(v.dataset.ldevral);d.durum=d.durum==="devralindi"?"calisiyor":"devralindi";toast(d.durum==="devralindi"?TS("ajanDurduIsSende2"):TS("ajanSuruyor"));ciz();return;}const r=e.target.closest(".satir");if(r&&!e.target.closest("select")){V.secili=r.dataset.id;ciz();}});
 $("#alanDug").onclick=()=>{V.kaynak="*";ciz();};
 $("#bakan").onchange=e=>{V.bakan=e.target.value;V.secili=null;V.kaynak=null;const b=uye(V.bakan);toast(b&&b.izin?`${b.ad} gözünden: yalnız ${b.izin.map(i=>ASAMA[i]).join(", ")} aşaması açık`:TS("yoneticiGorunumu"));ciz();};
 $("#oneriDug").onclick=()=>{V.oneriAcik=!V.oneriAcik;$("#oneriDug").classList.toggle("on",V.oneriAcik);ciz();};
@@ -896,11 +896,11 @@ function asistanaCumle(m){m=String(m||"").trim();if(m.length<3)return;const L=(M
 [$("#tuvalKap"),$("#liste")].forEach(k=>k.addEventListener("keydown",e=>{const i=e.target.closest("[data-boscumle]");if(i&&e.key==="Enter"){e.preventDefault();asistanaCumle(i.value);}}));
 [$("#tuvalKap"),$("#liste")].forEach(k=>k.addEventListener("click",e=>{const g=e.target.closest("[data-boscumlegit]");if(g){const i=g.parentElement.querySelector("[data-boscumle]");return asistanaCumle(i&&i.value);}const b=e.target.closest("[data-bosekle]");if(!b)return;const r=b.getBoundingClientRect();menuAc(r.left,r.bottom+6,null);}));
 /* full screen (F, Esc, the exit button): one layer for the whole desk, window.tamEkran in urun.js; it works in every view */
-/* klavye: n8n'in iyi kısayolları + bizimkiler (Tab'a dokunmayız: erişilebilirlik için odak gezinmesi kalır) */
+/* keyboard: n8n's good shortcuts + ours (we leave Tab alone: focus navigation stays for accessibility) */
 addEventListener("keydown",e=>{if(!ODA.acik)return;
   const ctrl=e.ctrlKey||e.metaKey,k=e.key.toLowerCase();
   if(e.key==="/"&&V.g==="tuval"&&!(e.target.matches&&e.target.matches("input,select,textarea")))e.stopImmediatePropagation(); // the room's "/" = assistant, not the desk search
-  if(V.g==="cizim"||V.g==="pano"||e.target.closest&&e.target.closest("dialog,#cizim,.ayrinti,.tv-pen"))return; // çizimde (yan yana da) Excalidraw'ın kendi geri alması çalışır
+  if(V.g==="cizim"||V.g==="pano"||e.target.closest&&e.target.closest("dialog,#cizim,.ayrinti,.tv-pen"))return; // in the drawing (side by side too) Excalidraw's own undo works
   if(ctrl&&k==="z"&&!e.shiftKey&&!(e.target.matches&&e.target.matches("input,textarea"))){e.preventDefault();geriAl();return;}
   if(ctrl&&(k==="y"||(k==="z"&&e.shiftKey))&&!(e.target.matches&&e.target.matches("input,textarea"))){e.preventDefault();yinele();return;}
   if(e.key==="Escape"){if(!$("#kisayol").hidden){$("#kisayol").hidden=true;return;}if(ns.ayrintiKapat&&ns.ayrintiKapat())return;if(V.baglaModu){V.baglaModu=null;kap.classList.remove("bagla-modu");return;}if(V.hayalet){V.hayalet=null;ciz();return;}V.secili=null;V.coklu=null;V.kenar=null;menuKapat();ciz();return;}
@@ -928,7 +928,7 @@ addEventListener("keydown",e=>{if(!ODA.acik)return;
 $("#kisaDug").onclick=()=>{$("#kisayol").hidden=false;};$("#kisaKapat").onclick=()=>{$("#kisayol").hidden=true;};
 $("#kisayol").addEventListener("click",e=>{if(e.target.id==="kisayol")e.target.hidden=true;});
 
-/* ---------- geri al / yinele: her çizimde durum değiştiyse bir önceki hali saklanır ---------- */
+/* ---------- undo / redo: the previous state is kept on every draw where the state changed ---------- */
 let GERI=[],ILERI=[],SON=null;
 function gecmis(){const j=JSON.stringify(S);if(SON!==null&&j!==SON){GERI.push(SON);if(GERI.length>100)GERI.shift();ILERI=[];kaydetPlanla();}SON=j;
   $("#geriDug").disabled=!GERI.length;$("#ileriDug").disabled=!ILERI.length;}
@@ -938,7 +938,7 @@ function yinele(){if(!ILERI.length){toast(TS("yinelenecekBirSeyYok"));return;}GE
 function gecmisDug(){$("#geriDug").disabled=!GERI.length;$("#ileriDug").disabled=!ILERI.length;}
 $("#geriDug").onclick=geriAl;$("#ileriDug").onclick=yinele;
 
-/* ---------- palet: tıkla (seçili işin sonrasına) ya da tuvale sürükle-bırak ---------- */
+/* ---------- palette: click (after the selected work) or drag and drop onto the canvas ---------- */
 // Tur 23: labelled groups instead of bare icons (SORUNLAR #18): "Add a job" and "Connect an app", every item with its name
 $("#paletOge").innerHTML=[...Object.keys(TIP).filter(k=>!TIP[k].uyg),...Object.keys(TIP).filter(k=>TIP[k].uyg)].map((k,i,L)=>(i===0?'<div class="pal-bas">'+TS("isEkleSurukle")+'</div>':k===L.find(x=>TIP[x].uyg)?'<div class="pal-bas">Uygulama bağla</div>':"")+`<button class="pal-oge ${TIP[k].uyg?"uyg":""}" data-tip="${k}" title="${TIP[k].ad}: tuvale sürükle ya da tıkla" aria-label="${TIP[k].ad}" data-ipucu="${TIP[k].ad}"><span class="ikon">${TIP[k].ik}</span><span class="ad">${TIP[k].ad}</span></button>`).join("");
 let palS=null;
@@ -977,11 +977,11 @@ function gorunurYap(d){const r=kap.getBoundingClientRect(),sx=V.tx+d.x*V.olcek,s
   b.onclick=()=>{sab=!sab;uygula();try{localStorage.setItem("ellipix-palet",sab?"1":"0");}catch(_){}};})();
 // the mini map is closed until the person opens it; the choice is kept in the settings (ayarlar_v2.harita)
 function haritaAc(ac){const h=$("#harita"),kaydet=typeof ac!=="boolean";h.hidden=kaydet?!h.hidden:!ac;$("#haritaDug").setAttribute("aria-pressed",!h.hidden);haritaCiz();
-  if(kaydet&&typeof A!=="undefined"&&A){A.harita=!h.hidden;if(typeof post==="function")post("/api/v2/ayar",{harita:A.harita}).catch(()=>{});}}
+  if(kaydet&&typeof A!=="undefined"&&A){A.harita=!h.hidden;if(typeof post==="function")post("/api/v2/settings",{harita:A.harita}).catch(()=>{});}}
 $("#haritaDug").onclick=()=>haritaAc();haritaAc(!!(typeof A!=="undefined"&&A&&A.harita));
 
 
-/* ---------- Canlı ortak çalışma (maket): Ece'nin imleci gelir, işi düzenler, iş ona kilitlenir ---------- */
+/* ---------- Live co-working (mock-up): Ece's pointer arrives, edits the work, the work locks to her ---------- */
 V.canli=null;
 function canliBaslat(){if(!ORNEK()){const n=UYE.filter(u=>u.tur==="insan").length;toast(n>1?TS("ekiptenSuAnBaska"):TS("suAnBuTuvalde"));return;}
   if(V.canli||$("#eceImlec"))return;if(V.g!=="tuval")gorunumSec("tuval");const d=dug("n10");if(!d)return;
@@ -991,7 +991,7 @@ function canliBaslat(){if(!ORNEK()){const n=UYE.filter(u=>u.tur==="insan").lengt
   setTimeout(()=>{V.canli={id:"n10",kim:"Ece"};toast(TS("ornekEkipEceReels"));ciz();},1150);
   clearTimeout(V.canliT);V.canliT=setTimeout(canliBitir,9000);}
 function canliBitir(){V.canli=null;const im=$("#eceImlec");if(im)im.remove();toast(TS("eceBiraktiIsAcildi"));ciz();}
-/* the Live button says what it is at every width (owner did not see "Canlı" on a narrow screen): label + count,
+/* the Live button says what it is at every width (owner did not see "Live" on a narrow screen): label + count,
    hover/focus/tap opens a short note: who is looking at this canvas, who is editing which step */
 const INGL=()=>MASA.dil()==="en";
 function canliYaz(){const n=UYE.filter(u=>u.tur==="insan").length;$("#canliYazi").textContent=INGL()?`Live · ${n}`:`Canlı · ${n} kişi`;$("#odakDug .tam-yazi").textContent=INGL()?"Full screen":"Tam ekran";}
@@ -1027,7 +1027,7 @@ let tId;function toast(m,hata){ // hata: a real failure (not saved) is the one r
   t.style.cssText="position:fixed;left:50%;bottom:var(--bildirim-alt,28px);transform:translateX(-50%);border-radius:10px;background:var(--yazi);color:var(--ters);padding:9px 14px;font:500 var(--t-3)/1.3 Inter,system-ui;z-index:100;max-width:90vw";KOK.appendChild(t);}
   t.textContent=m;t.classList.toggle("hata",!!hata);t.setAttribute("role",hata?"alert":"status");t.style.background=hata?"var(--hata)":"var(--yazi)";t.style.color=hata?"#fff":"var(--ters)";if(window.tekBildirim)tekBildirim(t);t.style.display="block";clearTimeout(tId);tId=setTimeout(()=>t.style.display="none",2600);}
 
-/* ---------- öz-test: mantık bozulursa konsola hata düşer ---------- */
+/* ---------- self-test: broken logic drops an error in the console ---------- */
 function ozTest(){
   const yedek=JSON.stringify(S);
   try{
@@ -1104,16 +1104,16 @@ function devirCiz(){const yer=$("#devir");if(!yer)return;const key="ellipix-devi
   if(kapali||ORNEK()||!S.dugumler.length){yer.hidden=true;return;}yer.hidden=false;yer.innerHTML=`<span class="etiket">${TS("gunaydinDevir")}</span><p>${esc(devirCumle())}</p><button type="button" class="dug2" id="devirTamam">Tamam</button>`;
   $("#devirTamam").onclick=()=>{try{localStorage.setItem(key,"1");}catch(_){}yer.hidden=true;};}
 // the last lesson (Ders) of earlier work, carried to this one
-// #142/#383: lessons of a similar closed job, offered while this job is near its start (GET /api/v2/ders-devri)
+// #142/#383: lessons of a similar closed job, offered while this job is near its start (GET /api/v2/lesson-handoff)
 const DD={pid:"",L:[]};
-function ddAl(){if(DD.pid!==PID&&PID&&!["ornek","taslak"].includes(PID)){DD.pid=PID;DD.L=[];istek("/api/v2/ders-devri?proje="+encodeURIComponent(PID)).then(j=>{DD.L=(j&&j.dersler)||[];if(DD.L.length)ciz();});}return DD.L;}
+function ddAl(){if(DD.pid!==PID&&PID&&!["ornek","taslak"].includes(PID)){DD.pid=PID;DD.L=[];istek("/api/v2/lesson-handoff?proje="+encodeURIComponent(PID)).then(j=>{DD.L=(j&&j.dersler)||[];if(DD.L.length)ciz();});}return DD.L;}
 const sonDers=()=>Object.entries(KAYNAK).filter(([k,x])=>x.tur==="Ders").map(([k,x])=>Object.assign({k},x))[0]||null;
 
 /* ---------- uyum audit 22 Oct: node toolbar, run log + ticks on passed links, approve turns grey ink dark, take-over strip,
    "card goes to X → do Y" rules (5 ready + one written in words) ---------- */
-/* hover toolbar (tuval-n8n-kullanim §4 + §6 #2): over any card after 120 ms, 4 actions: Başlat · Devral · Durdur · ⋯ Diğer.
+/* hover toolbar (tuval-n8n-kullanim §4 + §6 #2): over any card after 120 ms, 4 actions: Start · Take over · Stop · ... More.
    Only an action that can work now is drawn (#301: no dead buttons). A work-engine card goes to its own endpoints
-   (/api/v2/kart/alma claim|release, /api/v2/kart/devral); a project step or a free card is saved at once (/api/v2/tuval/kaydet). */
+   (/api/v2/card/receive claim|release, /api/v2/card/take-over); a project step or a free card is saved at once (/api/v2/canvas/save). */
 const ARAC_IK={baslat:'<path d="M8 5v14l11-7z"/>',devral:'<path d="M7 7h11l-3-3M17 17H6l3 3"/>',durdur:'<rect x="7" y="7" width="10" height="10" rx="1.5"/>',diger:'<circle cx="5" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="19" cy="12" r="1.6" fill="currentColor"/>'};
 const ARAC_AD={baslat:["Başlat","İşi başlat: durumu Çalışıyor olur"],devral:["Devral","Ajanı durdur, iş sende: düzeltip yeniden başlatırsın"],durdur:["Durdur","İşi durdur: Sırada'ya döner"],diger:["Diğer","Diğer: aç, ata, bağla, kaynak ekle, sabitle, çoğalt… (sağ tık menüsü)"]};
 function araclar(d){if(!d||d.tur==="not")return[];const L=[];if(kilitli(d)||d.tur==="uygulama")return["diger"];
@@ -1130,12 +1130,12 @@ function uzerine(id){clearTimeout(uzT);if(V.uzerinde===id)return;uzT=setTimeout(
 async function kartIstek(yol,govde,ok){const j=await istek(yol,govde);if(j&&j.ok!==false&&!(j._kod>=400)){toast(ok);await durumAl(PID,true);return true;}return false;}
 async function eylem(d,k){if(!d)return;const kart=!!d.kart;menuKapat();
   if(k==="diger"){const el=KOK.querySelector(`#dunya .dugum[data-id="${d.id}"]`),r=el?el.getBoundingClientRect():{right:innerWidth/2,top:innerHeight/2};return ns.sagMenu&&ns.sagMenu(d.id,r.right+6,r.top);}
-  if(k==="baslat"){if(kart)return kartIstek("/api/v2/kart/alma",{work_id:d.id,action:"claim"},`Başladı: '${d.baslik}'`);
+  if(k==="baslat"){if(kart)return kartIstek("/api/v2/card/receive",{work_id:d.id,action:"claim"},`Başladı: '${d.baslik}'`);
     const bekl=gelen(d.id).filter(g=>dug(g).durum!=="bitti");d.durum="calisiyor";d.adim_yazi=ajanOf(d)?TS("ajanCalisiyor"):"";
     kuralCalistir(d,"ajanda");toast(bekl.length?`Başladı, ama önceki iş bitmedi: '${dug(bekl[0]).baslik}'`:`Başladı: '${d.baslik}'`);}
-  else if(k==="devral"){if(kart)return kartIstek("/api/v2/kart/devral",{work_id:d.id},"Devraldın: ajan durdu, iş sende");
+  else if(k==="devral"){if(kart)return kartIstek("/api/v2/card/take-over",{work_id:d.id},"Devraldın: ajan durdu, iş sende");
     d.durum="devralindi";if(!d.sahip)d.sahip=sahipOf(d).id;toast(TS("ajanDurduIsSende3"));}
-  else if(k==="durdur"){if(kart)return kartIstek("/api/v2/kart/alma",{work_id:d.id,action:"release"},"Durdu: kart sıraya döndü");
+  else if(k==="durdur"){if(kart)return kartIstek("/api/v2/card/receive",{work_id:d.id,action:"release"},"Durdu: kart sıraya döndü");
     d.durum="sirada";d.adim_yazi="";toast(`Durdu: '${d.baslik}' sıraya döndü`);}
   else if(k==="ajan"){const a=enIyiAjan(d);if(!a)return toast(TS("bagliAjanYokAyarlar"));if(!d.sahip)d.sahip=sahipOf(d).id;d.yapan=a.id;if(gelen(d.id).every(g=>dug(g).durum==="bitti")&&d.durum==="sirada"){d.durum="calisiyor";d.adim_yazi="ajana verildi";}kuralCalistir(d,"ajanda");toast(`Yardımcı: '${d.baslik}' → ${a.ad}. Sahibi yine sensin.`);}
   else if(k==="kayit")return kayitBandi(d);else if(k==="yanyana")return yanYana(d);
@@ -1143,8 +1143,8 @@ async function eylem(d,k){if(!d)return;const kart=!!d.kart;menuKapat();
   else if(k==="arsiv"){S.arsiv=(S.arsiv||[]).concat(d);S.dugumler=S.dugumler.filter(x=>x!==d);S.kenarlar=S.kenarlar.filter(x=>x[0]!==d.id&&x[1]!==d.id);if(V.secili===d.id)V.secili=null;toast(`Arşive taşındı: '${d.baslik}' · Ctrl+Z geri getirir`);}
   ciz();if(["baslat","devral","durdur","ajan"].includes(k)){clearTimeout(kayitT);kuyruk=kuyruk.then(()=>kaydet());}}
 function aracTik(b){const t=b.closest("[data-id]"),d=dug(t?t.dataset.id:V.secili);if(d)eylem(d,b.dataset.arac);}
-// a link carries what passed along it (n8n's "1 item", Make's bubble; tuval-n8n-kullanim §6 #4): "N kaynak" when the work
-// before it is done, "çalışıyor" while it runs
+// a link carries what passed along it (n8n's "1 item", Make's bubble; tuval-n8n-kullanim §6 #4): "N sources" when the work
+// before it is done, "running" while it runs
 function kenarTik(dunya){const yer=[];S.kenarlar.forEach(([a,b])=>{const A=dug(a),B=dug(b);if(!A||!B||katli(A.asama)&&katli(B.asama))return;
   let m=null,c="";if(A.durum==="bitti"){const n=kayOf(A).length+(A.kanit?1:0);m=`${n} kaynak`;c="akan";}else if(A.durum==="calisiyor"){m="çalışıyor";c="calisan";}
   if(!m)return;const o=etiketYeri(orta(A,B),m.length*6.6+24,20,yer),t=document.createElement("span");t.className="kenar-tik bag-etk "+c;t.title=c==="akan"?TS("oncekiIsBittiSonucu"):TS("oncekiIsSuruyor");t.textContent=m;t.style.left=o[0]+"px";t.style.top=o[1]+"px";dunya.appendChild(t);});}
@@ -1193,7 +1193,7 @@ function kuralBagla(sb){sb.querySelectorAll("[data-kural]").forEach(c=>c.onchang
     y.innerHTML=`<div class="kural-on"><b>Bu kural:</b> ${esc(k.ad)}. Henüz çalışmıyor.<button type="button" class="dug2 ana" id="kuralEkle">${TS("kuraliEkle")}</button></div>`;
     y.querySelector("#kuralEkle").onclick=()=>{const id="yaz-"+Date.now().toString(36);S.kuralYaz=Object.assign({},S.kuralYaz,{[id]:k});S.kurallar=[...kurallar(),id];toast("Kural eklendi: "+k.ad);ciz();};};}
 
-/* ---------- #269: which model did this step and why; three wow moments (Kuyruğa söyle, Kayıt bandı, Yan yana teslim);
+/* ---------- #269: which model did this step and why; three wow moments (Tell the queue, Record strip, Side-by-side delivery);
    #268: focus mode (F) ---------- */
 // the agent and the reason: the person's own choice for this work, the private rule, or the default for its kind of work
 function modelNeden(d){const y=uye(d.yapan);if(!y||y.tur!=="ajan")return null;const A=ns.ASISTAN||{},ad=k=>(A[k]&&A[k].ad)||k;
@@ -1203,14 +1203,14 @@ function modelNeden(d){const y=uye(d.yapan);if(!y||y.tur!=="ajan")return null;co
   const rolAd={arastirma:"araştırma",gorsel:"kurgu ve görsel",yazi:"yazı"}[rol];
   return{model:k?ad(k):y.ad,neden:k?`${rolAd} işi: Ajanlar › varsayılan`:`${y.ad} bu işin yapanı`};}
 const modelSat=d=>{const m=modelNeden(d);return m?`<div class="model-sat" title="${TS("buAdimiHangiModel")}">◆ ${esc(m.model)} · <span>${esc(m.neden)}</span></div>`:"";};
-// Kuyruğa söyle: what you type in Ctrl+K can run now, wait in the queue, or get a plan first
+// Tell the queue: what you type in Ctrl+K can run now, wait in the queue, or get a plan first
 function kuyrukDugmeleri(m,metin){const s=m.querySelector(".kuyruk");if(!s)return;s.hidden=!metin.trim();s.dataset.metin=metin.trim();}
 function kuyrukYap(ne,metin){menuKapat();if(!metin)return;
   if(ne==="simdi"){gorunumSec("tuval");ns.soyle(metin);return;}
   if(ne==="kuyruk"){const d=yeniDugum("is",{sessiz:true});d.baslik=metin.slice(0,120);d.durum="sirada";d.yazan="insan";ciz();toast(`Kuyruğa eklendi: '${d.baslik.slice(0,40)}' · ${ASAMA[d.asama]}, sırada`);return;}
   if(ne==="plan"){const d=yeniDugum("karar",{sessiz:true});d.baslik=("Plan: "+metin).slice(0,120);d.asama=2;d.ox=24;d.oy=bosYer(2,24,UST);d.yazan="insan";ciz();gorunumSec("tuval");ns.soyle("Önce plan: "+metin);toast(TS("oncePlanPlanAsamasina"));}}
-// Kayıt bandı: a proven job replayed in 20 seconds, from what really happened to it
-async function kayitBandi(d){if(!d)return;const J=await istek("/api/v2/tuval/gunluk?proje="+encodeURIComponent(PID)),anahtar=d.baslik.slice(0,24).toLocaleLowerCase("tr");
+// Record strip: a proven job replayed in 20 seconds, from what really happened to it
+async function kayitBandi(d){if(!d)return;const J=await istek("/api/v2/canvas/log?proje="+encodeURIComponent(PID)),anahtar=d.baslik.slice(0,24).toLocaleLowerCase("tr");
   const olay=[];const y=uye(d.yapan);gelen(d.id).map(dug).filter(Boolean).forEach(g=>olay.push({ne:`Önce: '${g.baslik.slice(0,40)}' ${g.durum==="bitti"?"bitti":"bekleniyor"}`}));
   olay.push({ne:`Yapan: ${y?y.ad:"kimse"}${modelNeden(d)?` · ${modelNeden(d).model}`:""}`});
   ((J&&J.gunluk)||[]).filter(r=>String(r.ayrinti||"").toLocaleLowerCase("tr").includes(anahtar)).reverse().forEach(r=>olay.push({ne:`${String(r.zaman).slice(5,16).replace("T"," ")} · ${r.kim||""} · ${r.ne||""}`}));
@@ -1221,7 +1221,7 @@ async function kayitBandi(d){if(!d)return;const J=await istek("/api/v2/tuval/gun
   const kapat=()=>{cancelAnimationFrame(b._raf);b.remove();};$("#kbKapat2").onclick=kapat;
   if(az){L.forEach(l=>l.classList.add("on"));b.querySelector(".kb-cubuk i").style.width="100%";return;}
   const adim=t=>{if(!b.isConnected)return;const u=Math.min(1,(t-t0)/sure);b.querySelector(".kb-cubuk i").style.width=u*100+"%";L.forEach((l,i)=>l.classList.toggle("on",i<=Math.floor(u*L.length)));b.dataset.ilerleme=u.toFixed(3);if(u<1)b._raf=requestAnimationFrame(adim);};b._raf=requestAnimationFrame(adim);}
-// Yan yana teslim: two cheap agents try the same work, a decision card lets the person keep the better one
+// Side-by-side delivery: two cheap agents try the same work, a decision card lets the person keep the better one
 function yanYana(d){if(!d||d.durum==="bitti")return;const aj=UYE.filter(u=>u.tur==="ajan").sort((a,b)=>yuk(a.id)-yuk(b.id));if(!aj.length)return toast(TS("bagliAjanYokOnce"));
   const a1=aj[0],a2=aj[1]||aj[0],kisa=d.baslik.slice(0,40),oy=bosYer(d.asama,d.ox??24,(d.oy??UST)+NH+40);
   const ds=[{tip:"ajan",baslik:`A: ${kisa}`,yapan:a1.id,maliyet:.2,gun:.5,bec:d.bec||"",kol:0,sat:0},{tip:"ajan",baslik:`B: ${kisa}${a2===a1?" (başka yoldan)":""}`,yapan:a2.id,maliyet:.2,gun:.5,bec:d.bec||"",kol:0,sat:1},
@@ -1229,7 +1229,7 @@ function yanYana(d){if(!d||d.durum==="bitti")return;const aj=UYE.filter(u=>u.tur
   ds[2].secim=[ds[0].baslik,ds[1].baslik]; // canvas-only options (a step's own options come from the project)
   V.hayalet={ad:"Yan yana teslim",metin:"Yan yana: "+kisa,anc:null,as:d.asama,ds,ks:[[0,2],[1,2],[2,d.id]],ops:[],asistan:V.asistan,cagri:[`Yan yana teslim · ${a1.ad} ve ${a2.ad} · en ucuz iki ajan`]};V.geriSon=null;
   V.sohbet.push({kim:"Oda",metin:`İki ajan aynı işi yapacak (${a1.ad}, ${a2.ad}); bitince iyisini sen seçersin. Uygula'ya basınca olur.`});ciz();sigdir();}
-// a canvas-only decision (Yan yana) : the chosen option stays, the other one goes to the archive
+// a canvas-only decision (Side by side): the chosen option stays, the other one goes to the archive
 function yerelKarar(d,cevap){d.cevap=cevap;d.durum="bitti";d.kanit="seçildi: "+cevap;const diger=(d.secim||[]).filter(s=>s!==cevap);
   diger.forEach(t=>{const x=S.dugumler.find(n=>n.baslik===t);if(x){S.arsiv=(S.arsiv||[]).concat(x);S.dugumler=S.dugumler.filter(n=>n!==x);S.kenarlar=S.kenarlar.filter(k=>k[0]!==x.id&&k[1]!==x.id);}});
   V.yeniMuhur=d.id;toast(`${TS("secildi")} ${cevap}. Öteki arşive kaldırıldı.`);ciz();}
@@ -1261,9 +1261,9 @@ const kayitDurumu=()=>JSON.parse(JSON.stringify(S,(k,v)=>TEMIZ.has(k)?undefined:
 // "_y": a step card's title, doer and state as the canvas loaded them; only what the person changes goes to the step
 const yuklenen=()=>S.dugumler.forEach(d=>{if(d.adim)d._y={baslik:d.baslik,yapan:d.yapan,durum:d.durum};});
 function kayitYaz(k){const e=$("#kayitDurum");if(!e)return;e.dataset.k=k;e.querySelector("span").textContent=k==="bekle"?"kaydediliyor…":k==="hata"?"kaydedilmedi":PID==="taslak"?TS("taslakOtomatikSaklaniyor"):"kaydedildi";}
-// planli/bekleyen: a save is planned or queued behind this one, so "saved" waits for the last of them
+// planned/pending: a save is planned or queued behind this one, so "saved" waits for the last of them
 function kaydetPlanla(){if(!PID||YUKLENIYOR)return;clearTimeout(kayitT);kayitYaz("bekle");planli=true;kayitT=setTimeout(()=>{planli=false;bekleyen++;kuyruk=kuyruk.then(()=>kaydet()).finally(()=>{bekleyen--;});},350);}
-async function kaydet(zorla){if(!PID)return;const pid=PID,j=await istek("/api/v2/tuval/kaydet",{proje:pid,surum:SURUM,durum:kayitDurumu()});
+async function kaydet(zorla){if(!PID)return;const pid=PID,j=await istek("/api/v2/canvas/save",{proje:pid,surum:SURUM,durum:kayitDurumu()});
   if(pid!==PID)return;
   if(!j){kayitYaz("hata");clearTimeout(kayitT);kayitT=setTimeout(()=>{kuyruk=kuyruk.then(kaydet);},3000);return;} // no server: says so and tries again until it is back
   if(j.ok){SURUM=j.surum;Object.entries(j.adimlar||{}).forEach(([n,a])=>{const d=dug(n);if(d)d.adim=a;});yuklenen();SON=JSON.stringify(S);cakismaKapat();kayitYaz(planli||bekleyen>1?"bekle":"ok");return;}
@@ -1280,7 +1280,7 @@ function cakismaGoster(j){let b=$("#cakisma");if(!b){b=document.createElement("d
   // the latest comes in; what this tab had stays one Ctrl+Z away
   $("#ckYukle").onclick=async()=>{const benim=JSON.stringify(S);cakismaKapat();if(await durumAl(PID,true)){GERI.push(benim);gecmisDug();toast(MASA.T("tv_seninki"));}};
   // the canvas' version is read again, then this tab's state is saved over it; only the fields changed here go to the steps (see "_y")
-  $("#ckBenim").onclick=()=>{cakismaKapat();kuyruk=kuyruk.then(async()=>{const r=await istek("/api/v2/tuval/durum?proje="+encodeURIComponent(PID));if(r&&r.surum!=null)SURUM=r.surum;if(r&&r._surumler)MASA.surumKoy(r._surumler);return kaydet(true);});};
+  $("#ckBenim").onclick=()=>{cakismaKapat();kuyruk=kuyruk.then(async()=>{const r=await istek("/api/v2/canvas/status?proje="+encodeURIComponent(PID));if(r&&r.surum!=null)SURUM=r.surum;if(r&&r._surumler)MASA.surumKoy(r._surumler);return kaydet(true);});};
 }
 function cakismaKapat(){const b=$("#cakisma");if(b)b.remove();}
 // "save everything now" (TV.kaydet) also sends the board's and the drawing's waiting saves: one left on its timer landed after a reset as a 409 (CI 40300800210)
@@ -1289,16 +1289,16 @@ const BEKLEYEN=[];
 // its own project with that project's version (audit Tur 12: A's drawing landed in B), never to the one open now
 async function parcaKaydet(parca,veri){const pid=PID;if(!pid)return;kuyruk=kuyruk.then(async()=>{
   let surum=pid===PID?SURUM:null;const tut=x=>{if(pid===PID)SURUM=x;surum=x;};
-  if(surum==null){const r=await istek("/api/v2/tuval/durum?proje="+encodeURIComponent(pid));if(!r||r.surum==null)return;surum=r.surum;}
-  let j=await istek("/api/v2/tuval/kaydet",{proje:pid,surum,parca,veri});
-  if(j&&j._kod===409&&j.kod==="VERSION_CONFLICT"){if(j._surumler)MASA.surumKoy(j._surumler);j=await istek("/api/v2/tuval/kaydet",{proje:pid,surum,parca,veri});}
-  if(j&&j.ok)tut(j.surum);else if(j&&j._kod===409){const r=await istek("/api/v2/tuval/durum?proje="+encodeURIComponent(pid));if(r&&r.surum!=null){tut(r.surum);const k=await istek("/api/v2/tuval/kaydet",{proje:pid,surum,parca,veri});if(k&&k.ok)tut(k.surum);}}});return kuyruk;}
+  if(surum==null){const r=await istek("/api/v2/canvas/status?proje="+encodeURIComponent(pid));if(!r||r.surum==null)return;surum=r.surum;}
+  let j=await istek("/api/v2/canvas/save",{proje:pid,surum,parca,veri});
+  if(j&&j._kod===409&&j.kod==="VERSION_CONFLICT"){if(j._surumler)MASA.surumKoy(j._surumler);j=await istek("/api/v2/canvas/save",{proje:pid,surum,parca,veri});}
+  if(j&&j.ok)tut(j.surum);else if(j&&j._kod===409){const r=await istek("/api/v2/canvas/status?proje="+encodeURIComponent(pid));if(r&&r.surum!=null){tut(r.surum);const k=await istek("/api/v2/canvas/save",{proje:pid,surum,parca,veri});if(k&&k.ok)tut(k.surum);}}});return kuyruk;}
 function bakanCiz(){const s=$("#bakan");s.innerHTML=UYE.filter(u=>u.tur==="insan").map(u=>`<option value="${esc(u.id)}" ${u.id===V.bakan?"selected":""}>${esc(u.ad)} (${esc(u.rol.split(" · ").slice(-1)[0].toLocaleLowerCase("tr"))})</option>`).join("");
   $(".bakan").hidden=UYE.filter(u=>u.tur==="insan").length<2;
   canliYaz();
   $("#kisiler").innerHTML=UYE.filter(u=>u.tur==="insan").slice(0,3).map((u,i)=>`<i style="background:${i?"#E8590C":"var(--yazi2)"};color:${i?"#fff":"var(--ters)"}">${esc(u.ad[0])}</i>`).join("");}
 function temaYaz(){const g=MASA.tema()==="gece";const b=$("#temaDug");b.textContent=g?TS("gunduz"):"◑ Gece";b.setAttribute("aria-pressed",g);}
-// opening a project is awaited by what asked for it (Projeye çevir moves the Taslak's cards in only after the project is
+// opening a project is awaited by what asked for it (Turn into a project moves the Draft's cards in only after the project is
 // on screen): ACILIS holds the waiters per project. The newest open the person asked for wins: an older read that
 // answers late (a slow connection) is dropped, never drawn over the newer one.
 const ACILIS=new Map();let ACILAN=0;
@@ -1308,7 +1308,7 @@ async function durumAl(pid,koru){
   if(pid!==PID)BEKLEYEN.forEach(f=>f());  // the board's and the drawing's waiting saves go to the project they were made in
   const no=koru?ACILAN:++ACILAN;  // a refresh keeps the current number: an open asked for after it outranks it
   if(!koru)for(const k of[...ACILIS.keys()])if(k!==pid)acildiBildir(k,false);  // the person moved on to another project
-  const j=await istek("/api/v2/tuval/durum?proje="+encodeURIComponent(pid));
+  const j=await istek("/api/v2/canvas/status?proje="+encodeURIComponent(pid));
   if(no!==ACILAN)return false;  // a newer open was asked for while this read was on its way
   if(!j||j._kod!==200){toast(MASA.T("tv_yok"));acildiBildir(pid,false);return false;}
   YUKLENIYOR=true;const ayniProje=pid===PID;PID=pid;ODA.pid=pid;SURUM=j.surum||0;PROJE=j.proje;
@@ -1342,7 +1342,7 @@ async function ac(pid){
 async function tazele(ilk){ // the desk redraws every 30 s: pull the project's latest steps when nothing is waiting to be saved
   temaYaz();if(ilk)gorunumSec(V.g,true);
   if(!PID||kayitT&&SON!==JSON.stringify(S))return;
-  const j=await istek("/api/v2/tuval/durum?proje="+encodeURIComponent(PID));
+  const j=await istek("/api/v2/canvas/status?proje="+encodeURIComponent(PID));
   // only a newer canvas is pulled: a read that left before our own save landed carries an older number, and taking it
   // back made the next save a spurious 409 (layer versions only move forward)
   if(j&&j._kod===200&&j.surum>SURUM&&!is&&!V.hayalet)await durumAl(PID,true);
@@ -1368,12 +1368,12 @@ function araAc(){menuKapat();const m=document.createElement("div");m.className="
     return o;};
   const ciz_=async()=>{const q=MASA.kucult(g.value.trim());if(q.length<2){L.innerHTML=`<div class="bos-sonuc">En az 2 harf yaz.</div>`;return;}
     const ic=yerel(q),masa=MASA.ara().filter(x=>{const f=MASA.kucult((x.baslik||"")+" "+(x.alt||""));return q.split(/\s+/).every(w=>f.includes(w));}).slice(0,12).map(x=>Object.assign({yer:"masa"},x));
-    let dis=[];try{const j=await istek("/api/v2/tuval/ara?q="+encodeURIComponent(g.value.trim()));dis=((j&&j.sonuc)||[]).filter(x=>x.proje!==PID).slice(0,10).map(x=>Object.assign({yer:"proje"},x));}catch(_){}
+    let dis=[];try{const j=await istek("/api/v2/canvas/search?q="+encodeURIComponent(g.value.trim()));dis=((j&&j.sonuc)||[]).filter(x=>x.proje!==PID).slice(0,10).map(x=>Object.assign({yer:"proje"},x));}catch(_){}
     son=[...ic.slice(0,20),...dis,...masa];
     L.innerHTML=son.map((x,i)=>`<button data-sn="${i}" class="${i?"":"ilk"}"><span class="ikon">${x.yer==="masa"?"↗":x.yer==="proje"?"⇢":"■"}</span>${esc(String(x.baslik).slice(0,60))}<small>${esc(x.tur)}${x.alt?" · "+esc(String(x.alt).slice(0,30)):""}</small></button>`).join("")||`<div class="bos-sonuc">${TS("sonucYok")}</div>`;};
   g.addEventListener("input",()=>{kuyrukDugmeleri(m,g.value);clearTimeout(araT);araT=setTimeout(ciz_,120);});
   m.querySelector(".kuyruk").addEventListener("click",e=>{const b=e.target.closest("[data-kuyruk]");if(b)kuyrukYap(b.dataset.kuyruk,g.value.trim());});
-  // Enter opens the first real result; "tell the queue" (it makes work) only on its own click (hata avı Y5)
+  // Enter opens the first real result; "tell the queue" (it makes work) only on its own click (bug hunt Y5)
   g.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();const b=[...L.querySelectorAll("[data-sn]")].find(b=>!String(son[+b.dataset.sn].git||"").startsWith("__eylem:ky_"));if(b)b.click();}if(e.key==="Escape")menuKapat();});
   L.addEventListener("click",e=>{const b=e.target.closest("[data-sn]");if(!b)return;const x=son[+b.dataset.sn];menuKapat();araGit(x);});
   setTimeout(()=>g.focus(),0);}
@@ -1384,7 +1384,7 @@ function araGit(x){if(x.yer==="masa")return MASA.ac(x);
   if(x.yer==="pano"||x.gor==="pano"){gorunumSec("pano");setTimeout(()=>ns.tahtaSec&&ns.tahtaSec(x.id),80);return;}
   if(x.yer==="cizim"||x.gor==="cizim")gorunumSec("cizim");}
 addEventListener("keydown",e=>{if(!ODA.acik)return;if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();e.stopImmediatePropagation();araAc();}},true);
-window.TUVAL_ARAMA=q=>istek("/api/v2/tuval/ara?q="+encodeURIComponent(q)).then(j=>((j&&j.sonuc)||[]).map(x=>({tur:"Tuval · "+x.tur,baslik:x.baslik,alt:x.alt,git:"tuval",altgit:x.proje})));
+window.TUVAL_ARAMA=q=>istek("/api/v2/canvas/search?q="+encodeURIComponent(q)).then(j=>((j&&j.sonuc)||[]).map(x=>({tur:"Tuval · "+x.tur,baslik:x.baslik,alt:x.alt,git:"tuval",altgit:x.proje})));
 /* ================================================================ English: the room's own words (the person's cards, notes and the sample's content stay as written)
    The words live in bolumler/tuval-sozluk.js (TR/EN) and the code reads them with TS("key"). The same pairs still translate
    what the room draws from a sentence the code builds around a value (text, title, placeholder, aria-label).

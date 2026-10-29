@@ -101,6 +101,31 @@ def set_autostart(enabled: bool, command: list[str], system: str | None = None, 
     return f
 
 
+def scheduled_tasks_csv() -> str:
+    """Windows Task Scheduler's verbose CSV list, read only (a query; nothing is changed), for "bring my computer's
+    routines" (yerel/routines.py). '' on other systems or when it cannot be read."""
+    tool = shutil.which("schtasks") if sys.platform == "win32" else None
+    if not tool:
+        return ""
+    try:
+        return (
+            subprocess.run(  # noqa: S603 - a resolved program, fixed argv
+                [tool, "/query", "/fo", "csv", "/v"],
+                capture_output=True,
+                text=True,
+                encoding="oem",  # the console code page it writes in
+                errors="replace",
+                timeout=60,
+                creationflags=0x0800_0000,  # no console window
+                check=False,
+                env=ortam.temiz(),
+            ).stdout
+            or ""
+        )
+    except (OSError, subprocess.SubprocessError):
+        return ""
+
+
 def gpu_name() -> str | None:
     """GPU name when an NVIDIA tool is present; silently None otherwise (no GPU is a normal case)."""
     tool = shutil.which("nvidia-smi")

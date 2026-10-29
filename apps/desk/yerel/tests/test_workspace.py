@@ -83,11 +83,15 @@ def test_workspace_folder_index_private(tmp_path: Path, monkeypatch) -> None:
     heavy: list[str] = []
     real = conv.convert
     monkeypatch.setattr(conv, "convert", lambda path, *a, **k: heavy.append(Path(path).name) or real(path, *a, **k))
-    started = time.monotonic()
+    started, wall = (
+        time.thread_time(),
+        time.perf_counter(),
+    )  # CPU time: wall was 14 s on the loaded runner (CI 40756460176)
     index = ws.build_index(folder, data)
     # #419: only the one Word file goes to the converter; 199 notes, sheets and media are read or named directly
     assert heavy == ["rapor.docx"]
-    assert time.monotonic() - started < 10  # about 0.3 s measured for the 200 files once the converter is in memory
+    assert time.thread_time() - started < 10  # about 0.3 s measured for the 200 files once the converter is in memory
+    assert time.perf_counter() - wall < 60  # loose wall ceiling: a real hang (a stuck converter) still fails
     paths = {e["path"]: e for e in index["files"]}
     assert len(paths) == 200 and "node_modules/skip.js" not in paths
     assert paths["notlar/dosya-001.md"]["kind"] == "text" and paths["dosya-002.csv"]["kind"] == "sheet"

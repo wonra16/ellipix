@@ -1,4 +1,4 @@
-/* Ellipix desk · #338 OneDrive / two computers. The person's own install only (/api/v2/esitleme answers nothing
+/* Ellipix desk · #338 OneDrive / two computers. The person's own install only (/api/v2/sync answers nothing
    elsewhere). Three things, each said once and plainly:
    - the data folder is in OneDrive / Google Drive / Dropbox / iCloud: that app syncs, Ellipix does not; one computer
      at a time (a note with "Anladım", remembered in this browser);
@@ -73,7 +73,7 @@
     if(s.parentNode !== sahne) sahne.insertBefore(s, sahne.firstChild);
     s.innerHTML = parca.join('');
   }
-  async function yukle(){ try{ const r = await fetch('/api/v2/esitleme'); const j = r.ok ? await r.json() : null; D = j && j.ok !== false ? j : null;  /* a read: GET, never a write */ }catch(_){ D = null; }
+  async function yukle(){ try{ const r = await fetch('/api/v2/sync'); const j = r.ok ? await r.json() : null; D = j && j.ok !== false ? j : null;  /* a read: GET, never a write */ }catch(_){ D = null; }
     const sag = (D && D.saglayici) || '', yeni = sag !== (window.esitlemeSaglayici || '');
     window.esitlemeSaglayici = sag; ciz();
     if(yeni && sag && typeof tazele === 'function') tazele(true); }  /* the projects screen draws the #441 switch */
@@ -85,7 +85,7 @@
     b.disabled = true;
     try{
       const govde = k === 'kal' ? {islem:'salt_okunur'} : k === 'devral' ? {islem:'devral'} : k === 'geri_koy' ? {islem:'geri_koy', id:b.dataset.id} : k === 'kopya_tamam' ? {islem:'kopya_tamam'} : {islem:'sec', ad:b.dataset.ad, kopya:b.dataset.kopya, kazanan:k};
-      const j = await post('/api/v2/esitleme', govde);
+      const j = await post('/api/v2/sync', govde);
       if(j && j.ok !== false){ D = j; ciz(); if(k === 'bizim' || k === 'kopya' || k === 'geri_koy'){ if(typeof tost === 'function') tost(k === 'geri_koy' ? t.geriTamam : t.tamam); if(typeof tazele === 'function') tazele(true); } }
       else b.disabled = false;
     }catch(err){ b.disabled = false; if(typeof tost === 'function') tost(err.message || T('hata')); }

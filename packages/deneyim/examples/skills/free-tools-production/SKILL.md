@@ -1,9 +1,9 @@
 ---
 name: free-tools-production
 description: Example skill (adapt it). Use for a short film, character video or ad made by hand with free tools. Story first, then design kit, character card, shot list from the voice track and prompts per tool; the person generates, we cut, sound and finish.
-license: Proprietary (Ellipix)
+license: PolyForm-Noncommercial-1.0.0
 metadata:
-  rota-version: "1.0.1"
+  rota-version: "1.0.2"
   rota-tier: "example"
   rota-trust: "markdown_only"
 ---

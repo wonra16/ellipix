@@ -76,7 +76,16 @@ def open_desk(sec: dict) -> dict:
             stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
             creationflags=flags, start_new_session=True,
         )  # fmt: skip
-    return {"url": url, "sahip": not info["already"] or restarted}
+    return {"url": url, "sahip": not info["already"] or restarted, "dil": language(data)}
+
+
+def language(data: Path) -> str:
+    """The desk's language (Settings, ayarlar_v2 "dil"): the tray menu speaks it. Turkish when it cannot be read."""
+    try:
+        saved = json.loads((data / "veri" / "ayarlar_v2.json").read_text(encoding="utf-8"))
+        return "en" if saved.get("dil") == "en" else "tr"
+    except (OSError, ValueError, AttributeError):
+        return "tr"
 
 
 def open_or_explain(sec: dict) -> dict:

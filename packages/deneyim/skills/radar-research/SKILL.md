@@ -1,9 +1,9 @@
 ---
 name: radar-research
 description: Research with Ellipix Radar and present it so a person can act. Use when the user asks what is new, about a market, tool, trend, rival, reviews or demand, or says "araştır", "ne yeni", "fırsat var mı", "research this". Plan, grade sources A-D, verify apart, refute, name gaps. Not for a single fact.
-license: Proprietary (Ellipix)
+license: PolyForm-Noncommercial-1.0.0
 metadata:
-  rota-version: "2.1.2"
+  rota-version: "2.1.3"
   rota-tier: "core"
   rota-trust: "scripts"
 ---

@@ -1,7 +1,7 @@
-/* PANO 2.0 ortak stil · Opus · Claude · wonra
-   Renk/yazı Valorant'tan ölçüldü (19 Eki, getComputedStyle): #0F1923 / #ECE8E1 / #FF4655; başlık Inter Tight 650, gövde Inter (defter #283; eski başlık yazı tipleri fonts/arsiv içinde).
-   ÜST ÜSTE BİNME KURALI (sahibi 19 Eki): sıkı satır aralığı yalnız TEK satırlık dev başlıkta; çok satırlı her başlık ≥1.05,
-   Türkçe büyük harf noktaları (İ Ş Ç Ğ) için üstte boşluk; esnek kutularda min-width:0 + overflow-wrap. */
+/* DESK 2.0 shared style · Opus · Claude · wonra
+   Colour/type measured from Valorant (19 Oct, getComputedStyle): #0F1923 / #ECE8E1 / #FF4655; titles Inter Tight 650, body Inter (ledger #283; the old title fonts are in fonts/arsiv).
+   NO-OVERLAP RULE (owner 19 Oct): tight line height only on a ONE-line giant title; every multi-line title >= 1.05,
+   room on top for the dots of Turkish capitals; min-width:0 + overflow-wrap on flex boxes. */
 :root{
   --lac:#0F1923; --lac2:#16232E; --lac3:#1F2D39; --lac4:#283846;
   --kemik:#ECE8E1; --kemik2:#DCD7CE; --gri:#7E8A8F; --gri2:#A7A39B;
@@ -22,7 +22,7 @@ button{cursor:pointer;background:none;border:0}
 button[disabled]{opacity:.35;cursor:default}
 a{color:inherit}
 ::selection{background:var(--kir);color:var(--lac)}
-h1,h2,h3,.panel,.kart,.satir,.not-kutu,.uyari-kutu,.sol-cizgi,.balon,.acil-kart,.md{overflow-wrap:anywhere}  /* uzun link/kelime kutudan taşmaz (sahibi 19 Eki: yazılar üst üste) */
+h1,h2,h3,.panel,.kart,.satir,.not-kutu,.uyari-kutu,.sol-cizgi,.balon,.acil-kart,.md{overflow-wrap:anywhere}  /* a long link/word never overflows its box (owner 19 Oct: texts overlapping) */
 .etiket{font:500 var(--t-2)/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gri)}
 .b-dev{font:700 var(--t-8)/1.1 var(--baslik);text-transform:uppercase;letter-spacing:.005em;padding-top:.12em;text-wrap:balance}
 .b-orta{font:650 var(--t-7)/1.08 var(--baslik);text-transform:uppercase;padding-top:.08em;text-wrap:balance}
@@ -32,7 +32,7 @@ h1,h2,h3,.panel,.kart,.satir,.not-kutu,.uyari-kutu,.sol-cizgi,.balon,.acil-kart,
 .an{color:var(--an)}
 .gizli{display:none!important}
 
-/* ---- düğmeler (Valorant: köşeli; ana = kırmızı dolgu, ikinci = çerçeve) ---- */
+/* ---- buttons (Valorant: square corners; main = red fill, second = outline) ---- */
 .dug{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 22px;font:600 var(--t-3)/1.1 var(--govde);letter-spacing:.12em;text-transform:uppercase;background:var(--kir);color:var(--kir-ustu);transition:background .15s;text-decoration:none;white-space:nowrap}
 .dug:hover{background:var(--kir2)}
 .dug.ikinci{background:transparent;outline:1px solid var(--cizgi2);outline-offset:-1px;color:var(--kemik)}
@@ -51,7 +51,7 @@ h1,h2,h3,.panel,.kart,.satir,.not-kutu,.uyari-kutu,.sol-cizgi,.balon,.acil-kart,
 .kim.sen{background:var(--kir);color:var(--kir-ustu)}
 .kim.ajan{border:1px solid var(--cizgi2);color:var(--gri2)}
 
-/* ---- iskelet ---- */
+/* ---- skeleton ---- */
 .iskelet{display:grid;grid-template-columns:var(--ray) minmax(0,1fr);min-height:100vh}
 .ray{position:sticky;top:0;height:100vh;border-right:1px solid var(--cizgi);display:flex;flex-direction:column;padding:22px 0;background:var(--lac);overflow-y:auto}
 .marka{display:flex;align-items:center;gap:10px;padding:0 22px 26px}
@@ -81,7 +81,7 @@ h1,h2,h3,.panel,.kart,.satir,.not-kutu,.uyari-kutu,.sol-cizgi,.balon,.acil-kart,
 .ust .bosluk{flex:1}
 .icerik{padding:40px 36px 120px}  /* width: sade.css (Tur 3 page types) */
 
-/* ---- acil şeridi ---- */
+/* ---- urgent strip ---- */
 #acil{border-bottom:1px solid var(--kir);background:rgba(255,70,85,.08)}
 .acil-serit{display:flex;align-items:center;gap:10px;width:100%;padding:10px 36px;text-align:left;font:600 var(--t-3)/1.3 var(--govde);letter-spacing:.06em;text-transform:uppercase;color:var(--kemik)}
 .acil-serit .nokta{width:8px;height:8px;background:var(--kir);flex:none;animation:nabiz 1.4s infinite}
@@ -90,7 +90,7 @@ h1,h2,h3,.panel,.kart,.satir,.not-kutu,.uyari-kutu,.sol-cizgi,.balon,.acil-kart,
 .acil-govde{padding:0 36px 16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
 .acil-kart{background:var(--lac2);border-left:3px solid var(--kir);padding:14px 16px;min-width:0}
 
-/* ---- bölüm başı: Obsidian açıklığı (ne işe yarar) ---- */
+/* ---- section head: Obsidian clarity (what it is for) ---- */
 .bolum-bas{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;padding-bottom:24px;margin-bottom:0}
 .bolum-bas h1{margin-top:10px}
 .bolum-bas .neden{max-width:680px;margin-top:14px;font-size:var(--t-5);line-height:1.55;color:var(--kemik2)}
@@ -104,7 +104,7 @@ h1,h2,h3,.panel,.kart,.satir,.not-kutu,.uyari-kutu,.sol-cizgi,.balon,.acil-kart,
 .alt-sekmeler .rz{margin-left:2px}
 .bolum-bas + .blok, .bolum-bas + div:not(.alt-sekmeler){margin-top:4px;border-top:1px solid var(--cizgi);padding-top:28px}
 
-/* ---- ana sayfa kahraman (Vercel: tek obje sahnede) ---- */
+/* ---- home page hero (Vercel: one object on stage) ---- */
 .kahraman{position:relative;display:grid;grid-template-columns:1.1fr .9fr;min-height:400px;border:1px solid var(--cizgi);background:radial-gradient(ellipse at 70% 40%,rgba(255,70,85,.10),transparent 60%),var(--lac);overflow:hidden;margin-bottom:28px}
 .kahraman .sol{padding:40px;display:flex;flex-direction:column;gap:18px;justify-content:center;z-index:2;min-width:0}
 .kahraman .sol p{max-width:460px;font-size:var(--t-5);color:var(--kemik2)}
@@ -112,7 +112,7 @@ h1,h2,h3,.panel,.kart,.satir,.not-kutu,.uyari-kutu,.sol-cizgi,.balon,.acil-kart,
 .kahraman .kose{position:absolute;width:14px;height:14px;border:1px solid var(--kir)}
 .kose.k1{top:10px;left:10px;border-right:0;border-bottom:0}.kose.k2{bottom:10px;right:10px;border-left:0;border-top:0}
 
-/* ---- sistem haritası ---- */
+/* ---- system map ---- */
 .harita{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--cizgi);margin-bottom:36px}
 .harita>div{padding:22px;border-right:1px solid var(--cizgi);position:relative;min-width:0}
 .harita>div:last-child{border-right:0}
@@ -183,7 +183,7 @@ select{width:auto;padding:8px 10px;cursor:pointer}
 label.secim{display:flex;gap:12px;align-items:flex-start;cursor:pointer;padding:12px 0;border-bottom:1px solid var(--cizgi)}
 label.secim input{width:18px;height:18px;margin-top:3px;accent-color:var(--kir);flex:none}
 
-/* ---- okuyucu (rapor/karar/belge: solda liste, sağda metin) ---- */
+/* ---- reader (report/decision/document: list on the left, text on the right) ---- */
 .okuyucu{display:grid;grid-template-columns:minmax(240px,320px) minmax(0,1fr);border:1px solid var(--cizgi);min-height:60vh}
 .okuyucu .ok-liste{border-right:1px solid var(--cizgi);max-height:78vh;overflow:auto}
 .okuyucu .ok-liste button{display:block;width:100%;text-align:left;padding:12px 16px;border-bottom:1px solid var(--cizgi);border-left:3px solid transparent}
@@ -210,7 +210,7 @@ label.secim input{width:18px;height:18px;margin-top:3px;accent-color:var(--kir);
 .tablo th,.tablo td,table.tablo-t th,table.tablo-t td{border-bottom:1px solid var(--cizgi);padding:7px 10px;text-align:left;vertical-align:top}
 .tablo th,table.tablo-t th{font:500 var(--t-2)/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--gri)}
 
-/* ---- ajan çekmecesi ---- */
+/* ---- agent drawer ---- */
 .cekmece{position:fixed;top:0;right:0;height:100vh;width:min(460px,100vw);background:var(--lac2);border-left:1px solid var(--cizgi2);z-index:40;transform:translateX(100%);transition:transform .25s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
 .cekmece.acik{transform:none}
 .cekmece header{padding:20px 22px;border-bottom:1px solid var(--cizgi);display:flex;align-items:center;gap:14px}
@@ -230,13 +230,13 @@ label.secim input{width:18px;height:18px;margin-top:3px;accent-color:var(--kir);
 .resim-buyuk{position:fixed;inset:0;z-index:95;background:rgba(5,10,15,.9);display:flex;align-items:center;justify-content:center;cursor:zoom-out;padding:24px}
 .resim-buyuk img{max-width:100%;max-height:100%}
 
-/* ---- pencere (fikir, katkı) ---- */
+/* ---- window (idea, contribution) ---- */
 .pencere{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:rgba(5,10,15,.7);padding:16px}
 .pencere.acik{display:flex}
 .pencere .kutu{width:min(560px,100%);background:var(--lac2);border:1px solid var(--cizgi2);padding:28px;display:flex;flex-direction:column;gap:16px;position:relative;max-height:90vh;overflow:auto}
 .pencere .kutu::before{content:"";position:absolute;top:-1px;left:-1px;width:40px;height:3px;background:var(--kir)}
 
-/* ---- kurulum sihirbazı ---- */
+/* ---- setup wizard ---- */
 .sihirbaz{position:fixed;inset:0;z-index:80;background:var(--lac);display:none;grid-template-columns:1fr 1fr;overflow-x:hidden}
 .sihirbaz.acik{display:grid}
 .sih-sol{padding:48px 56px;display:flex;flex-direction:column;gap:22px;overflow:auto}
@@ -312,9 +312,9 @@ iframe.gomulu{display:block;width:100%;height:calc(100vh - 220px);min-height:520
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
-/* ================= GÜNDÜZ MODU (sahibi 19 Eki: "01 Stripe gibi") =================
-   Renkler docs.stripe.com'dan ölçüldü (getComputedStyle): başlık #1A1F36, gövde #414552, ikincil #50617A, çizgi #E3E8EE, açık zemin #F6F9FC.
-   Marka kırmızısı kalır; beyaz zeminde okunurluk için bir ton koyu (#E0263F). */
+/* ================= DAY MODE (owner 19 Oct: "01 like Stripe") =================
+   Colours measured from docs.stripe.com (getComputedStyle): title #1A1F36, body #414552, secondary #50617A, line #E3E8EE, light ground #F6F9FC.
+   The brand red stays; one shade darker on white for legibility (#E0263F). */
 :root[data-tema="gunduz"]{
   --lac:#FFFFFF; --lac2:#F6F9FC; --lac3:#E3E8EE; --lac4:#D4DEE9;
   --kemik:#1A1F36; --kemik2:#414552; --gri:#687385; --gri2:#50617A;
@@ -331,9 +331,9 @@ iframe.gomulu{display:block;width:100%;height:calc(100vh - 220px);min-height:520
 :root[data-tema="gunduz"] .md pre{background:#F6F9FC}
 .tema-dug{display:inline-flex;align-items:center;gap:8px}
 
-/* ================= OKUMA DÜZENİ (rapor/karar/belge · "10 Josh Comeau gibi"; gece metni "Linear gibi") =================
-   Ölçüler joshwcomeau.com'dan: metin sütunu 704 px, gövde 18 px / 1.5, paragraf arası 22.5 px, ara başlık 24 px / 1.5 kalın normal yazım,
-   sağda "İÇİNDEKİLER" (16 px büyük harf 2 px aralık; bağlantılar 16 / 14 px). Gece renkleri linear.app/changelog: gövde #D0D6E0, başlık #F7F8F8, Inter. */
+/* ================= READING LAYOUT (report/decision/document · "10 like Josh Comeau"; night text "like Linear") =================
+   Measures from joshwcomeau.com: text column 704 px, body 18 px / 1.5, paragraph gap 22.5 px, subheading 24 px / 1.5 bold normal case,
+   "CONTENTS" on the right (16 px capitals, 2 px tracking; links 16 / 14 px). Night colours from linear.app/changelog: body #D0D6E0, title #F7F8F8, Inter. */
 .okuyucu.uc{grid-template-columns:minmax(220px,280px) minmax(0,1fr) 220px;height:calc(100vh - 210px);min-height:520px}
 .okuyucu.uc .ok-liste{max-height:none;overflow:auto}
 .okuyucu .md{position:relative;max-height:none;height:100%;overflow:auto;padding:36px 44px 80px;font:400 var(--t-6)/1.6 var(--okuma);color:var(--okuma-yazi);scroll-behavior:smooth}
@@ -357,7 +357,7 @@ iframe.gomulu{display:block;width:100%;height:calc(100vh - 220px);min-height:520
 .toc a:hover{color:var(--kemik)}
 .toc a.on{color:var(--okuma-bag);border-left-color:var(--okuma-bag)}
 .toc .toc-sure{margin-top:18px;font:500 var(--t-2)/1.4 var(--mono);color:var(--gri)}
-/* rapor kimlik kartı: ne · kim yazdı · ne zaman · ne oldu */
+/* report identity card: what · who wrote it · when · what happened */
 .rapor-kart{max-width:704px;border:1px solid var(--cizgi2);background:var(--lac2);padding:18px 20px;margin:0 0 30px;font:400 var(--t-4)/1.55 var(--okuma);color:var(--kemik2)}
 .rapor-kart .rk-ust{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
 .rapor-kart dl{display:grid;grid-template-columns:110px minmax(0,1fr);gap:8px 14px;margin:0}
@@ -373,28 +373,28 @@ iframe.gomulu{display:block;width:100%;height:calc(100vh - 220px);min-height:520
   .rapor-kart dl{grid-template-columns:minmax(0,1fr)}
 }
 
-/* GENİŞ TABLOLAR (sahibi 19 Eki: "yazılar sığmıyor, sağda boş alan var"): düz yazı 704 px sütunda kalır, tablo metin alanının tamamını kullanır;
-   hücre harf harf kırılmaz (en az ~9 harf), başlıklar tek satır; yine sığmazsa tablo kendi içinde yana kayar (sağ kenarda gölge ipucu). */
+/* WIDE TABLES (owner 19 Oct: "texts do not fit, empty space on the right"): plain text stays in the 704 px column, a table uses the whole text area;
+   a cell never breaks letter by letter (at least ~9 letters), headers on one line; if it still does not fit the table scrolls sideways inside itself (a shadow hint on the right edge). */
 .md > .tablo{max-width:none;margin-right:-8px;background:linear-gradient(to right,var(--lac) 30%,transparent),linear-gradient(to left,var(--lac) 30%,transparent) 100% 0,radial-gradient(farthest-side at 100% 50%,rgba(0,0,0,.18),transparent);background-repeat:no-repeat;background-size:40px 100%,40px 100%,14px 100%;background-position:0 0,100% 0,100% 0;background-attachment:local,local,scroll}
 .md .tablo table{width:100%;max-width:none}
 .md td,.md th{overflow-wrap:break-word;word-break:normal;hyphens:auto}
-.md td.kisa{white-space:nowrap}   /* okuma.js: 16 harfe kadar olan hücre (sayı, tarih, kısa etiket) kırılmaz */
+.md td.kisa{white-space:nowrap}   /* okuma.js: a cell of up to 16 letters (number, date, short label) never breaks */
 .md th{position:sticky;top:0;background:var(--lac2)}
 .md th.kisa{white-space:nowrap}
-.md td.uzun,.md th.uzun{overflow-wrap:anywhere}   /* okuma.js: boşluksuz 20+ harflik ifade (adres, dosya adı) gerekirse bölünür */
+.md td.uzun,.md th.uzun{overflow-wrap:anywhere}   /* okuma.js: a 20+ letter run without spaces (address, file name) breaks when needed */
 .md td:first-child,.md th:first-child{min-width:3ch}
-/* okuma sayfası (Dosyalar) geniş ekranı kullanır (sahibi 19 Eki): Tur 3'te .icerik[data-tip=calisma] (sade.css) */
+/* the reading page (Files) uses the wide screen (owner 19 Oct): in Tur 3 .icerik[data-tip=calisma] (sade.css) */
 .okuyucu.uc{grid-template-columns:minmax(220px,300px) minmax(0,1fr) 240px}
 .md .tablo{font-size:var(--t-4)}
 .md .tablo th,.md .tablo td{padding:7px 9px}
-/* 2. tur (sahibi 19 Eki ekran görüntüleri: son sütun kesik, yana kaydırınca baş sütunlar kayboluyor, başlıksız raporda boş içindekiler):
-   uzun link ve kod hücrede bölünür → tablo alana sığar; yana kaydırma yalnız son çare. */
+/* 2nd round (owner's 19 Oct screenshots: last column cut, the first columns vanish when scrolling sideways, an empty contents list in a report without headings):
+   long links and code break inside the cell -> the table fits the area; scrolling sideways only as a last resort. */
 .md td a,.md td code{overflow-wrap:anywhere;word-break:break-all}
 .md td{min-width:0}
-/* başlıksız raporda içindekiler sütunu kalkar, alan metne geçer */
+/* a report without headings drops the contents column, the space goes to the text */
 .okuyucu.uc.toc-yok{grid-template-columns:minmax(220px,300px) minmax(0,1fr)}
 .okuyucu.uc.toc-yok .toc{display:none}
-/* Odak: soldaki listeyi katla, okuma alanı genişlesin */
+/* Focus: fold the list on the left so the reading area widens */
 .odak-dug{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:8px;width:100%;padding:9px 16px;background:var(--lac2);border-bottom:1px solid var(--cizgi);font:600 var(--t-2)/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--gri2)}
 .odak-dug:hover{color:var(--kemik)}
 .okuyucu.uc.odak{grid-template-columns:40px minmax(0,1fr) 240px}
@@ -405,7 +405,7 @@ iframe.gomulu{display:block;width:100%;height:calc(100vh - 220px);min-height:520
 
 .tablo-not{display:flex;gap:10px;align-items:center;flex-wrap:wrap;max-width:none;margin:0 0 8px;font:500 var(--t-3)/1.4 var(--mono);color:var(--gri2)}
 
-/* 20 Eki · ders kartı tablosu (Bilgi > Bölümler): telefonda 5 sütun harf harf kırılıyordu → her satır alt alta kart */
+/* 20 Oct · lesson card table (Knowledge > Sections): on a phone 5 columns broke letter by letter -> every row becomes a stacked card */
 @media (max-width:700px){
   .ders-tablo thead{display:none}
   .ders-tablo table,.ders-tablo tbody,.ders-tablo tr,.ders-tablo td{display:block;width:auto}
@@ -414,14 +414,14 @@ iframe.gomulu{display:block;width:100%;height:calc(100vh - 220px);min-height:520
   .ders-tablo td[data-b]::before{content:attr(data-b);display:block;font:500 var(--t-2)/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--gri);margin-bottom:2px}
 }
 
-/* 20 Eki · telefonda üst çubuk: boşluk arama kutusuyla yer paylaşıyordu (arama 26 px kalıyordu) */
+/* 20 Oct · top bar on a phone: the spacer shared room with the search box (search was left with 26 px) */
 @media (max-width:700px){ .ust .bosluk{display:none} .ust .ara kbd{display:none} }
 
-/* 21 Eki tasarım gözü: klavye odak halkası (WCAG 2.4.7) */
+/* 21 Oct design eye: keyboard focus ring (WCAG 2.4.7) */
 :focus-visible{outline:2px solid var(--an);outline-offset:2px}
 
-/* ================= 21 Eki · TASARIM GÖZÜ (TASARIM-GOZU.md §1, §3.2, §4.2) =================
-   Kırmızı yalnız "senin kararın": ekran başına bir dolu düğme + karar bekleyen rozet. Etiket, sayaç, gezinme, ilerleme nötr ya da §3.2 anlam rengi. */
+/* ================= 21 Oct · DESIGN EYE (TASARIM-GOZU.md §1, §3.2, §4.2) =================
+   Red only for "your decision": one filled button per screen + the waiting-decision badge. Labels, counters, navigation and progress are neutral or a §3.2 meaning colour. */
 .rz{background:transparent;color:var(--kemik2);box-shadow:inset 0 0 0 1px var(--cizgi2)}
 .rz.karar{background:var(--kir);color:var(--kir-ustu);box-shadow:none}
 .yeni{background:transparent;color:var(--kemik2);box-shadow:inset 0 0 0 1px var(--cizgi2)}
@@ -434,7 +434,7 @@ details summary::marker{color:var(--gri)}
 .ray nav button.on{border-left-color:var(--kemik);background:var(--lac2)}
 :root[data-tema="gunduz"] .ray nav button.on{background:var(--lac2)}
 .alt-sekmeler button.on{border-bottom-color:var(--kemik)}
-/* sayfa adı küçük; dev yazı yalnız senden bekleneni söyler (92 px sorunu) */
+/* the page name is small; giant text only says what is expected of you (the 92 px problem) */
 .b-sayfa{font:700 var(--t-7)/1.2 var(--baslik);text-transform:uppercase;letter-spacing:.01em;padding-top:.08em}
 .bolum-bas h1{margin-top:0}
 .bolum-bas .neden{margin-top:8px;font-size:var(--t-5)}
@@ -448,14 +448,14 @@ details summary::marker{color:var(--gri)}
 .sakin-liste{margin-top:18px}
 .sakin-liste > summary{padding:10px 0;text-transform:none;letter-spacing:.02em;font-size:var(--t-3)}
 .harita.uc-kolon{grid-template-columns:repeat(3,minmax(0,1fr))}
-/* menü: en çok 7 ana bölüm, kalanı "Daha" altında; numara yok */
+/* menu: at most 7 main sections, the rest under "More"; no numbers */
 .menu-daha > summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px}
 .menu-daha > summary::-webkit-details-marker{display:none}
 .menu-daha > summary::after{content:"▾";font-size:var(--t-2);transition:transform .15s}
 .menu-daha:not([open]) > summary::after{transform:rotate(-90deg)}
 .menu-daha > summary:hover{color:var(--kemik)}
 .menu-daha button{width:100%;font-size:var(--t-4);padding:9px 22px}
-/* kurucu ↔ kullanıcı gözüyle (yalnız görünürlük; korumalar iki modda aynı) */
+/* founder <-> user view (visibility only; the guards are the same in both modes) */
 .gorunum button{font:600 var(--t-2)/1 var(--govde);padding:7px 9px;letter-spacing:.01em}
 .gorunum-not{font:400 var(--t-2)/1.4 var(--govde);color:var(--gri2);max-width:188px}
 :root[data-gorunum="kullanici"] .ic{display:none!important}
@@ -468,34 +468,34 @@ details summary::marker{color:var(--gri)}
 @media (max-width:700px){
   .bolum-bas .neden{font-size:var(--t-4)}
 }
-/* başlıktaki sayı da etikettir: nötr (kırmızı yalnız karar) */
+/* a number in a title is a label too: neutral (red only for decisions) */
 .b-orta .kir,.b-kucuk .kir{color:var(--gri2)}
 
-/* ================= 21 Eki gece · TASARIM DENETİMİ düzeltmeleri (cekirdek.js denetle(); araç: STUDYO/araclar/pano_tasarim_denetim.mjs) ================= */
-/* geniş ekran ölü şeridi: Tur 3'te liste sayfaları ortalanır (sade.css .icerik) */
-/* tablo hücresi kelime ortasından kırılmaz: sütun en uzun kelime kadar daralır (anywhere min-content'i 1 harfe indiriyordu) */
+/* ================= 21 Oct night · DESIGN AUDIT fixes (cekirdek.js denetle(); tool: STUDYO/araclar/pano_tasarim_denetim.mjs) ================= */
+/* dead strip on a wide screen: in Tur 3 list pages are centred (sade.css .icerik) */
+/* a table cell never breaks mid-word: the column narrows down to its longest word (anywhere brought min-content down to 1 letter) */
 .tablo th,.tablo td,table.tablo-t th,table.tablo-t td{overflow-wrap:break-word;word-break:normal}
 .tablo th,table.tablo-t th{white-space:nowrap}
 .md td a,.md td code{word-break:normal;overflow-wrap:anywhere}
 .olay-hucre{min-width:180px}
 .olay-hucre b{display:block;overflow-wrap:normal}
 .olay-kimlik{display:block;font:500 var(--t-2)/1.4 var(--mono);color:var(--gri);white-space:nowrap;margin-top:2px;background:none!important;padding:0!important}
-/* dengeli sütunlar: kısa sütunun altı boş kalmasın */
+/* balanced columns: no empty space under the short column */
 .sutunlar{columns:2 380px;column-gap:16px}
 .sutunlar>.panel{break-inside:avoid;display:block;margin:0 0 16px}
 .sutunlar>.panel + .panel{margin-top:0}
-/* okuyucu telefonda/tablette: geç gelen 3 sütun kuralı mobil kuralı eziyordu (metin 32 px'e iniyordu) */
+/* reader on phone/tablet: the 3-column rule that came later overrode the mobile rule (the text shrank to 32 px) */
 @media (max-width:1180px){ .okuyucu.uc,.okuyucu.uc.toc-yok{grid-template-columns:minmax(200px,260px) minmax(0,1fr)} .okuyucu.uc .toc{display:none} .okuyucu.uc.odak{grid-template-columns:40px minmax(0,1fr)} }
 @media (max-width:900px){ .okuyucu.uc,.okuyucu.uc.toc-yok,.okuyucu.uc.odak{grid-template-columns:minmax(0,1fr)} }
-/* en küçük yazı 12 px */
+/* the smallest text is 12 px */
 .etiket,.cip.kucuk,.dug.kucuk,.rz,.kim,.yeni,#canli,.dil button,.ara kbd,.marka i,.tablo th,table.tablo-t th,.ozet dt,.rapor-kart dt,.balon .t,.odak-dug,.ders-tablo td[data-b]::before,.toc .toc-sure,.gorunum button{font-size:var(--t-2)}
 .etiket{letter-spacing:.1em}
-/* kurucu modu notu: küçük, ikincil, taşmaz */
+/* founder mode note: small, secondary, never overflows */
 .gorunum-not{font-size:var(--t-2);line-height:1.35;color:var(--gri);max-width:100%;overflow-wrap:break-word}
 .ray .alt{padding-bottom:14px}
-/* md tablolarında bağlantı metni de kelime sınırında sarar; uzun adres yine bölünür (break-word sütunu daraltmaz) */
+/* link text in md tables wraps at word boundaries too; a long address still breaks (break-word does not narrow the column) */
 .md td a,.md td code{overflow-wrap:break-word}
-/* uzun seçenekli açılır liste kartın dışına taşmaz */
+/* a drop-down list with long options never overflows the card */
 select{max-width:100%;text-overflow:ellipsis}
 .akan{columns:2 360px;column-gap:28px;margin-top:6px}
 .akan>*{break-inside:avoid}
@@ -527,7 +527,7 @@ select{max-width:100%;text-overflow:ellipsis}
   .alt-sekme button.on{color:var(--kemik);border-top-color:var(--kir)}
   html[data-oda="tuval"] .alt-sekme,html.ilk-acik .alt-sekme{display:none}
 }
-/* question context box (Akış › Sende): which project, why asked, what changes, last note */
+/* question context box (Flow › Yours): which project, why asked, what changes, last note */
 .soru-baglam{margin-top:8px;padding:8px 12px;background:var(--lac2);border-left:2px solid var(--cizgi2);font-size:var(--t-3);line-height:1.5;display:flex;flex-direction:column;gap:3px}
 /* first run, plan screen: the dream's plan (stages, items with who / TL / time) and a flow preview on the right */
 .ilk-plan .ilk-asama{margin-top:12px}
@@ -545,7 +545,7 @@ select{max-width:100%;text-overflow:ellipsis}
 /* My rules: read-back card and the 4-part protection message (what happened, why, what you can do, safe way) */
 .kr-onizleme,.kr-koruma{margin-top:12px}
 .kr-koruma .kr-dort{display:flex;flex-direction:column;gap:4px;font-size:var(--t-4);margin:8px 0 10px}
-/* uyum #1: an open "Derin incele" / "Bununla içerik yap" panel goes under the text; the title column keeps its width */
+/* fit #1: an open "Look deeper" / "Make content with this" panel goes under the text; the title column keeps its width */
 @media (min-width:901px){.satir .sag{max-width:min(340px,42vw);min-width:0}}
 .satir:has(.dr-form,.ic-form)>.sag{grid-column:1/-1;max-width:none;align-items:flex-start}
 .satir .dr-form,.satir .ic-form{min-width:0!important}
@@ -604,10 +604,10 @@ select{max-width:100%;text-overflow:ellipsis}
 .soz-liste{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:10px;font-size:var(--t-4);line-height:1.5}
 .bag-kart .dugmeler{flex-wrap:wrap}
 /* network strips: working, offline queue, failed write with "Try again" */
-.ag-serit{position:fixed;left:16px;bottom:16px;z-index:92;display:flex;gap:10px;align-items:center;max-width:min(520px,calc(100vw - 32px));padding:10px 12px;background:var(--lac2);border:1px solid var(--cizgi2);font-size:var(--t-3)}
+.ag-serit{position:fixed;left:calc(var(--ray-g) + 16px);bottom:16px;z-index:92;display:flex;gap:10px;align-items:center;max-width:min(520px,calc(100vw - 32px));padding:10px 12px;background:var(--lac2);border:1px solid var(--cizgi2);font-size:var(--t-3)}
 #ag-yok{bottom:64px;border-left:3px solid var(--nefes)}
 #ag-hata{bottom:112px;border-left:3px solid var(--kir)}
-@media (max-width:900px){.ag-serit{bottom:64px}#ag-yok{bottom:112px}#ag-hata{bottom:160px}}
+@media (max-width:900px){.ag-serit{left:16px;bottom:64px}#ag-yok{bottom:112px}#ag-hata{bottom:160px}}
 .kaynak-no a{text-decoration:none;font-size:var(--t-2);margin-left:2px} .kaynaklar-son{margin-top:24px;font-size:var(--t-3);overflow-wrap:anywhere}
 .sablon-serit{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 14px}
 
@@ -662,7 +662,7 @@ html.odak .calisma-tuval{height:100vh;border:0}
 .mesgul{opacity:.6;cursor:progress;pointer-events:none}
 .cihaz-alan{display:flex;gap:10px;flex-wrap:wrap}.cihaz-alan label{display:flex;flex-direction:column;gap:4px;font-size:var(--t-3);min-width:140px;flex:1}
 .tablo-kap{overflow-x:auto;max-width:100%}
-/* hata avı #7 (22 Eki): the rules above win over the 1180 px query, and the 250 px side rail was never counted, so at
+/* bug hunt #7 (22 Oct): the rules above win over the 1180 px query, and the 250 px side rail was never counted, so at
    1024-1440 the text column fell to 278-438 px. Contents hide at 1440, the list goes on top under 1100; text >= 480 px. */
 @media (max-width:1440px){
   .okuyucu.uc,.okuyucu.uc.toc-yok{grid-template-columns:minmax(200px,260px) minmax(480px,1fr)}
@@ -675,9 +675,9 @@ html.odak .calisma-tuval{height:100vh;border:0}
 }
 .rapor-kart dl{grid-template-columns:96px minmax(0,1fr)}
 .rapor-kart dd{overflow-wrap:normal}
-@media (max-width:1460px){ .iki{grid-template-columns:minmax(0,1fr)} }  /* hata avı #30: two columns only when each keeps 480 px */
-/* hata avı #8: the rail opens over the canvas instead of leaving it */
-.satir.karar-kart:has(.tik-yuvarlak){grid-template-columns:auto auto minmax(0,1fr) auto}  /* hata avı #10: own step card on one row */
+@media (max-width:1460px){ .iki{grid-template-columns:minmax(0,1fr)} }  /* bug hunt #30: two columns only when each keeps 480 px */
+/* bug hunt #8: the rail opens over the canvas instead of leaving it */
+.satir.karar-kart:has(.tik-yuvarlak){grid-template-columns:auto auto minmax(0,1fr) auto}  /* bug hunt #10: own step card on one row */
 .sihirbaz .sih-x{position:absolute;top:14px;right:18px;z-index:2;font-size:var(--t-6)}  /* hata avi #15 */
 /* a closed control looks closed (owner 26 Oct: the scan pickers were disabled yet looked open) */
 select:disabled,input:disabled,textarea:disabled{cursor:not-allowed;background:var(--lac2);color:var(--gri);opacity:1}

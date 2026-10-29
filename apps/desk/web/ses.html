@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ses Kütüphanesi</title>
-<link href="/v2/fonts.css" rel="stylesheet"><!-- hata avı #26: no outside font request; system serif + bundled Inter Tight -->
+<link href="/v2/fonts.css" rel="stylesheet"><!-- bug hunt #26: no outside font request; system serif + bundled Inter Tight -->
 <style>
 :root{
   --zemin:#f1ece2; --kart:#f8f4ec; --kart2:#ebe5d8; --murekkep:#141414; --gri:#6b665d; --cizgi:rgba(20,20,20,.14);
@@ -65,7 +65,7 @@ input[type=search]{flex:1;min-width:180px;border:1px solid var(--cizgi);backgrou
 const safe = f => { try { return f(); } catch (e) { return null; } };
 safe(() => { const t = localStorage.getItem('pano-tema'); if (t) document.documentElement.dataset.tema = t; });
 const KAT_AD = {gecis:'Geçiş (whoosh)', yukselen:'Yükselen', patlama:'Patlama / bum', gerilim:'Gerilim / doku', vurus:'Vuruş / dövüş', buyu:'Büyü / enerji', arayuz:'Arayüz', yazi:'Yazı / dijital', ortam:'Ortam', 'ses-insan':'İnsan sesi / spiker', muzik:'Müzik', arac:'Araç', canavar:'Hayvan / canavar', nesne:'Nesne / foley', diger:'Diğer'};
-// Turkce arama: her Turkce kelime Ingilizce karsiliklarina genisler (dosya adlari Ingilizce)
+// Turkish search: every Turkish word widens to its English equivalents (the file names are English)
 const SOZLUK = {
   patlama:'explo boom blast bomb detonat', bum:'boom bass drop braam', 'büyük':'colossal huge big massive epic', kapı:'door', 'çarpma':'impact slam hit crash', 'çarpması':'impact slam hit crash',
   'kılıç':'sword blade metal slash', 'çekme':'draw unsheath', 'yumruk':'punch fist', tekme:'kick', 'vuruş':'impact hit punch', 'dövüş':'fight punch kick', kan:'gore blood',
@@ -81,7 +81,7 @@ const kucuk = s => s.toLocaleLowerCase('tr');
 function aramaKelimeleri(q){
   return kucuk(q).split(/\s+/).filter(Boolean).map(k => [k, ...(SOZLUK[k] || '').split(' ').filter(Boolean)]);
 }
-let akilli = null; // Gemini'den gelen Ingilizce kelimeler
+let akilli = null; // English words that came from Gemini
 let sesler = [], yildiz = {}, kat = 'hepsi', sira = 'yildiz', sadeceYeni = false, secili = -1, gorunen = [];
 const $ = s => document.querySelector(s), calar = $('#calar');
 const gad = s => (/^[\d_ ]*$|preview|^kenney/i.test(s.ad) ? (s.klasor.split(/[\\/]/).filter(x => x && x.toLowerCase()!=='audio').pop() || s.kaynak) + ' · ' : '') + s.ad;
@@ -104,7 +104,7 @@ function ciz(){
   const puan = s => {
     const m = metin(s);
     if (akilli) return akilli.filter(k => m.includes(k)).length;
-    return gruplar.every(g => g.some(k => m.includes(k))) ? 1 : 0;   // her Turkce kelime (ya da karsiligi) gecmeli
+    return gruplar.every(g => g.some(k => m.includes(k))) ? 1 : 0;   // every Turkish word (or its equivalent) must appear
   };
   const araniyor = akilli || gruplar.length;
   gorunen = sesler.filter(s => (kat==='hepsi'||s.kategori===kat) && (!sadeceYeni || !yildiz[s.id]) && (!araniyor || (s._p = puan(s)) > 0));

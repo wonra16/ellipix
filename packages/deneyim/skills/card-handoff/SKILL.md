@@ -1,9 +1,9 @@
 ---
 name: card-handoff
 description: Take an Ellipix card as a work package, or hand it on. Use when you claim a work item, get one from the canvas, when the package names a skill, or when you are stuck and must pass the work ("devret", "hand off", "kartı al"). Goal, feeling, acceptance, context, permissions, lease. Not for chat.
-license: Proprietary (Ellipix)
+license: PolyForm-Noncommercial-1.0.0
 metadata:
-  rota-version: "1.0.3"
+  rota-version: "1.0.4"
   rota-tier: "core"
   rota-trust: "markdown_only"
 ---

@@ -1,34 +1,10 @@
-/* Ellipix · Bağlantılar › Ajan masası (d1, d7, d10): the one executor gate on screen (pano_core.dispatch).
+/* Ellipix · Connections › Agent desk (d1, d7, d10): the one executor gate on screen (pano_core.dispatch).
    Who runs the work (your own agent app, your API key, a model on this computer), the care setting, the sign-in way
    of each agent app with the honest line about plans, the verified version, the quota bar when the app reports it,
    a live session (chat, tool calls, approval cards with Allow / Deny, Stop) and the agent cards waiting to run.
-   Ends: /api/v2/yurutucu*, approvals through /api/v2/onay (the same cards as Today). */
+   Ends: /api/v2/executor*, approvals through /api/v2/approval (the same cards as Today). */
 sozlukEkle({
-tr:{ y_bas:'Ajan masası', y_ne:'İşi kim yapsın? Seçtiğin ajan çalışma klasöründe çalışır. Yazma, komut ve dışarı gönderme, o bağlantının izin ayarına göre çalışır; "önce sor" olanlar burada ve Bugün\'de onay kartı olarak çıkar.',
-  y_ozen:'Özen', y_oz_hizli:'Hızlı', y_oz_dengeli:'Dengeli', y_oz_en_iyisi:'En iyisi',
-  y_ozNe:{hizli:'En hızlı ve ucuz yol: önce model çağrısı, en ucuz sınıf. Cevap kısa tutulur.', dengeli:'Önce kendi tam ajanın (bilgisayarındaki uygulama), yoksa anahtarın. Cevap orta boy.', en_iyisi:'Önce en güçlü yol: kendi ajanın, sonra en güçlü modelin. Cevap uzun olabilir, daha çok harcayabilir.'},
-  y_takilar:'Kim çalıştırabilir', y_t_cli:'Bilgisayarındaki ajan', y_t_api:'Kendi API anahtarın', y_t_yerel:'Bu bilgisayardaki model',
-  y_hazir:'hazır', y_kullan:'Bunu kullan', y_secili:'seçili', y_otomatik:'Otomatik seçim',
-  y_neden:{bagla:'Önce Ajanlar sekmesinden bağla: izin ayarları ve Ellipix araçları o bağlantıyla gelir.', kimlik:'Nasıl giriş yapacağını seç: API anahtarın ya da kendi girişin.', dis_ag:'Dış ağ bu kopyada kapalı. Ayarlar\'dan açınca çalışır.', izin_kapali:'Bu bağlantıya iş vermek kapalı.', test_hata:'Son bağlantı testi başarısız.', yok:'Bulunamadı.'},
-  y_surum:v=>`sürüm ${v}`, y_dogru:'doğrulanmış sürüm', y_dogruDegil:v=>v?`doğrulanmadı (doğrulanan ${v})`:'henüz gerçek denemesi yapılmadı',
-  y_kimlik:'Giriş', y_k_oturum:'Kendi girişim (uygulamanın kendi oturumu)', y_k_anahtar:ad=>`API anahtarı: ${ad}`, y_k_sec:'Seç',
-  y_uyariAbonelik:'Bu oturum aboneliğinden ya da Anthropic\'in ek kullanımından (extra usage) düşebilir. Kesin izinli yol API anahtarıdır.',
-  y_uyariYarim:'Cevap yarım kaldı: özen ayarının cevap sınırına geldi. Daha uzun cevap için Ayarlar › Özen bölümünden "En iyisi"ni seç.',
-  y_uyariFiyat:'Bu modelin fiyatını bilmiyoruz; günlük harcama sınırın bu çağrıyı sayamadı. Ajanın fiyatını Bağlantılar bölümünde yazarsan sınır onu da sayar.',
-  y_uyariSaltOkur:'Bu uygulama çalışırken soru soramıyor: bağlantının "iş yap" izni "izin ver" değilse yalnız okur, dosya yazmaz.',
-  y_simdi:(ad,n)=>`Şu an işi ${ad} yapar · ${n}`,
-  y_nd:{istek:'senin seçimin', secim:'senin seçimin', ilk_deneyim:'ilk açılıştaki cevabın', ozen_hizli:'özen: Hızlı', ozen_dengeli:'özen: Dengeli', ozen_en_iyisi:'özen: En iyisi', yedek:'özen seviyesinin seçtiği bağlantı hazır değil, hazır olan kullanılıyor', gizli:'gizli iş: yalnız bu bilgisayar'},
-  y_tarifBas:'Henüz işi yapacak kimse yok', y_tarifNe:'Üç yoldan biri yeter:',
-  y_tarif:{anahtar:'API anahtarını ekle (OpenRouter, Anthropic, OpenAI ya da uyumlu bir adres). Kesin izinli ve en kolay yol.', yerel:'Ollama ya da LM Studio kur, modeli ekle. Ücretsiz; verin bilgisayardan çıkmaz.', cli:'Claude Code, Codex ya da OpenCode kuruluysa Ajanlar sekmesinden bağla.', dis_ag:'Anahtarın var ama dış ağ kapalı. Ayarlar\'dan aç.', klasor:'Önce çalışma klasörünü seç (Dosyalar sekmesi).'},
-  y_git:'Oraya git',
-  y_kota:'Kullanım', y_kotaPencere:{five_hour:'5 saat', seven_day:'7 gün'}, y_kotaKul:y=>`%${y} kullanıldı`, y_kotaYok:'Bu uygulama kullanım oranını bildirmiyor.', y_kotaIlk:'İlk oturumdan sonra görünür.',
-  y_sohbet:'Oturum', y_istem:'Ajana ne yaptıralım?', y_istemYer:'ör. Çalışma klasöründeki notlardan bir sayfalık özet yaz', y_baslat:'Başlat', y_gonder:'Gönder', y_durdur:'Durdur', y_yeni:'Yeni oturum',
-  y_herkese:'Bu iş gizli değil (dışarıya gidebilir)', y_gizliNot:'İşaretlemezsen iş gizli sayılır ve yalnız bu bilgisayardaki modelde çalışır.',
-  y_d:{basliyor:'Başlıyor…', calisiyor:'Çalışıyor…', onay_bekliyor:'Senin onayını bekliyor', hazir:'Cevap verdi, devam edebilirsin', bitti:'Bitti', durdu:'Durduruldu', hata:'Hata'},
-  y_sen:'Sen', y_arac:'Araç', y_onayBas:a=>`${a} için izin istiyor`, y_onayla:'İzin ver', y_reddet:'Reddet', y_redNot:'Masada reddedildi.',
-  y_izinKapali:a=>`${a}: bu bağlantıda kapalı, çalışmadı.`, y_onayEvet:'İzin verildi.', y_onayRed:'Reddedildi.',
-  y_sonuc:'Bitti', y_teslim:d=>d==='birakildi'?'Kart sıraya geri döndü.':d==='yarim'?'Cevap yarım kaldığı için kart teslim edilmedi, sıraya döndü. Özen ayarını yükseltip yeniden yürüt.':'Kart teslim edildi; kabul senin.', y_basla:(m,v)=>`Başladı${m?' · '+m:''}${v?' · sürüm '+v:''}`,
-  y_kartlar:'Sırada bekleyen ajan işleri', y_kartYok:'Sırada ajan işi yok.', y_yurut:'Masada yürüt', y_hata:'Olmadı', y_proje:ad=>`Proje: ${ad}`, y_projeKapat:'Bütün projeler', y_projeIsYok:'Bu projede sırada ajan işi yok.' },
+tr:{},
 en:{ y_bas:'Agent desk', y_ne:'Who does the work? The agent you choose works in your work folder. Writing, commands and sending outside follow that connection\'s permission settings; anything set to "ask first" shows up here and on Today as an approval card.',
   y_ozen:'Care', y_oz_hizli:'Fast', y_oz_dengeli:'Balanced', y_oz_en_iyisi:'Best',
   y_ozNe:{hizli:'The fastest, cheapest way: a model call first, the cheapest class. Answers stay short.', dengeli:'Your own full agent first (the app on this computer), else your key. Medium-length answers.', en_iyisi:'The strongest way first: your own agent, then your strongest model. Answers can be long and may cost more.'},
@@ -41,6 +17,7 @@ en:{ y_bas:'Agent desk', y_ne:'Who does the work? The agent you choose works in 
   y_uyariYarim:'The answer is unfinished: it reached the answer limit of your care setting. For longer answers pick "Best" in Settings › Care.',
   y_uyariFiyat:'We do not know this model\'s price, so your daily spending limit could not count this call. Enter the agent\'s price in Connections and the limit counts it too.',
   y_uyariSaltOkur:'This app cannot ask questions while it runs: unless the connection\'s "do work" is "allow", it only reads and writes no file.',
+  y_skillWarning:'This agent has no Ellipix skills, or old ones; it works from the card\'s instructions alone.',
   y_simdi:(ad,n)=>`${ad} does the work now · ${n}`,
   y_nd:{istek:'your choice', secim:'your choice', ilk_deneyim:'your first-run answer', ozen_hizli:'care: Fast', ozen_dengeli:'care: Balanced', ozen_en_iyisi:'care: Best', yedek:'the connection your care level picks is not ready, so a ready one runs it', gizli:'private work: this computer only'},
   y_tarifBas:'Nobody can do the work yet', y_tarifNe:'Any one of three ways is enough:',
@@ -63,13 +40,13 @@ const yenile = () => { if(sekme === 'baglantilar' && altSecili('baglantilar') ==
 async function zarf(yol, govde){
   const r = await fetch(yol, govde ? {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(govde)} : {});
   const j = await r.json().catch(() => ({}));
-  if(!j.ok){ const e = new Error((j.error || {}).message || Y('y_hata')); e.veri = (j.error || {}).data || {}; throw e; }
+  if(!j.ok){ const w = ((j.error || {}).data || {}).words, e = new Error((w && w[A.dil]) || (j.error || {}).message || Y('y_hata')); e.veri = (j.error || {}).data || {}; throw e; }
   return j.data;
 }
-async function yukle(){ try{ v = await zarf('/api/v2/yurutucu'); }catch(e){ v = null; mesaj = e.message; } yenile(); }
+async function yukle(){ try{ v = await zarf('/api/v2/executor'); }catch(e){ v = null; mesaj = e.message; } yenile(); }
 async function izle(){
   if(!oturum) return;
-  try{ ot = await zarf('/api/v2/yurutucu/olaylar?oturum=' + encodeURIComponent(oturum) + '&sonra=0'); }catch(_){ clearInterval(tik); tik = null; }
+  try{ ot = await zarf('/api/v2/executor/events?oturum=' + encodeURIComponent(oturum) + '&sonra=0'); }catch(_){ clearInterval(tik); tik = null; }
   if(ot && ['bitti','durdu','hata','hazir'].includes(ot.durum) && tik){ clearInterval(tik); tik = null; yukle(); }
   yenile();
   const log = document.getElementById('y-log'); if(log) log.scrollTop = log.scrollHeight;
@@ -107,7 +84,8 @@ function olay(e){
     case 'onay': return m(`<span class="cip kucuk durgun sari-c">${esc(Y('y_onayBas', e.arac))}</span> <span class="soluk">${esc(e.ozet)}</span>`);
     case 'onay_sonuc': return m(`<span class="soluk">${Y(e.karar === 'evet' ? 'y_onayEvet' : 'y_onayRed')}</span>`);
     case 'izin': return e.karar === 'kapali' ? m(`<span class="soluk">${esc(Y('y_izinKapali', e.arac))}</span>`) : '';
-    case 'uyari': return m(`<span class="soluk">${Y(e.kod === 'abonelik' ? 'y_uyariAbonelik' : e.kod === 'yarim' ? 'y_uyariYarim' : e.kod === 'fiyat_bilinmiyor' ? 'y_uyariFiyat' : 'y_uyariSaltOkur')}</span>`);
+    case 'uyari': if(e.kod === 'beceri_yok') return m(`<span class="soluk">${Y('y_skillWarning')}</span> <span data-bkyer="${esc(e.ajan)}"><button class="dug ikinci kucuk" data-bkkur="${esc(e.ajan)}">${T('sk_install')}</button></span>`);  // K8: offered once per agent app
+      return m(`<span class="soluk">${Y(e.kod === 'abonelik' ? 'y_uyariAbonelik' : e.kod === 'yarim' ? 'y_uyariYarim' : e.kod === 'fiyat_bilinmiyor' ? 'y_uyariFiyat' : 'y_uyariSaltOkur')}</span>`);
     case 'sonuc': return m(`<span class="cip kucuk durgun ${e.hata?'kir-c':'an-c'}">${Y(e.hata?'y_hata':'y_sonuc')}</span>${e.hata && e.metin ? ' ' + esc(e.metin) : ''}`);
     case 'hata': return m(`<span class="cip kucuk durgun kir-c">${Y('y_hata')}</span> ${esc(e.metin)}`);
     case 'teslim': return m(`<b>${esc(Y('y_teslim', e.durum))}</b>`);
@@ -141,24 +119,24 @@ window.yurutucuCiz = () => {
 window.yurutucuYukle = () => { if(!v && !mesaj) yukle(); };  // sonra() runs after every draw: load once, actions refresh
 window.yurutucuTikla = async (e, t) => {
   const d = t.dataset || {};
-  const ayar = async b => { try{ v = await zarf('/api/v2/yurutucu/ayar', b); mesaj = ''; }catch(err){ mesaj = err.message; } yenile(); return true; };
+  const ayar = async b => { try{ v = await zarf('/api/v2/executor/settings', b); mesaj = ''; }catch(err){ mesaj = err.message; } yenile(); return true; };
   if(d.yrprojekapat !== undefined){ window.masaProje = ''; yenile(); return true; }
   if(d.yrozen) return ayar({ozen: d.yrozen});
   if(d.yrsec !== undefined) return ayar({secim: d.yrsec});
   const baslat = async (yol, govde) => { t.disabled = true; mesaj = '';
     try{ const r = await zarf(yol, govde); oturum = r.oturum; ot = null; izlemeyeBasla(); }
     catch(err){ mesaj = err.message; if((err.veri || {}).tarif && v) v.secilen = {id:'', tarif: err.veri.tarif}; yenile(); } return true; };
-  if(d.yrbaslat !== undefined){ const i = $('#y-istem'), s = i ? i.value.trim() : ''; if(!s){ if(i) i.focus(); return true; } gizliDegil = !!($('#y-herkese') || {}).checked; return baslat('/api/v2/yurutucu/baslat', {istem: s, etiket: gizliDegil ? 'public' : 'private'}); }
-  if(d.yrkart) return baslat('/api/v2/yurutucu/kart', {work_id: d.yrkart});
-  if(d.yrgonder !== undefined){ const i = $('#y-istem'), s = i ? i.value.trim() : ''; if(!s) return true; t.disabled = true; try{ await zarf('/api/v2/yurutucu/gonder', {oturum, metin: s}); izlemeyeBasla(); }catch(err){ mesaj = err.message; yenile(); } return true; }
-  if(d.yrdurdur !== undefined){ t.disabled = true; try{ await zarf('/api/v2/yurutucu/durdur', {oturum}); }catch(err){ mesaj = err.message; } izlemeyeBasla(); return true; }
-  if(d.yryeni !== undefined){ if(ot && ot.durum === 'hazir'){ try{ await zarf('/api/v2/yurutucu/durdur', {oturum}); }catch(_){} } oturum = ''; ot = null; yenile(); return true; }
-  if(d.yrkarar){ t.disabled = true; try{ await post('/api/v2/onay', d.yrkarar === 'onayla' ? {id: d.id, karar: 'onayla'} : {id: d.id, karar: 'reddet', not: Y('y_redNot')}); }catch(err){ mesaj = err.message; } izle(); return true; }
+  if(d.yrbaslat !== undefined){ const i = $('#y-istem'), s = i ? i.value.trim() : ''; if(!s){ if(i) i.focus(); return true; } gizliDegil = !!($('#y-herkese') || {}).checked; return baslat('/api/v2/executor/start', {istem: s, etiket: gizliDegil ? 'public' : 'private'}); }
+  if(d.yrkart) return baslat('/api/v2/executor/card', {work_id: d.yrkart});
+  if(d.yrgonder !== undefined){ const i = $('#y-istem'), s = i ? i.value.trim() : ''; if(!s) return true; t.disabled = true; try{ await zarf('/api/v2/executor/send', {oturum, metin: s}); izlemeyeBasla(); }catch(err){ mesaj = err.message; yenile(); } return true; }
+  if(d.yrdurdur !== undefined){ t.disabled = true; try{ await zarf('/api/v2/executor/stop', {oturum}); }catch(err){ mesaj = err.message; } izlemeyeBasla(); return true; }
+  if(d.yryeni !== undefined){ if(ot && ot.durum === 'hazir'){ try{ await zarf('/api/v2/executor/stop', {oturum}); }catch(_){} } oturum = ''; ot = null; yenile(); return true; }
+  if(d.yrkarar){ t.disabled = true; try{ await post('/api/v2/approval', d.yrkarar === 'onayla' ? {id: d.id, karar: 'onayla'} : {id: d.id, karar: 'reddet', not: Y('y_redNot')}); }catch(err){ mesaj = err.message; } izle(); return true; }
   return false;
 };
 window.yurutucuDegisti = async e => {
   const t = e.target; if(!t || !t.dataset || !t.dataset.yrkimlik) return false;
-  try{ v = await zarf('/api/v2/yurutucu/ayar', {kimlik: {[t.dataset.yrkimlik]: t.value}}); mesaj = ''; }catch(err){ mesaj = err.message; }
+  try{ v = await zarf('/api/v2/executor/settings', {kimlik: {[t.dataset.yrkimlik]: t.value}}); mesaj = ''; }catch(err){ mesaj = err.message; }
   yenile(); return true;
 };
 })();

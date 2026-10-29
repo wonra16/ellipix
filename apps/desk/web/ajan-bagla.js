@@ -1,4 +1,4 @@
-/* Ellipix · AJANINI BAĞLA (#295): first run's "who runs your plan" step and Settings › Setup › Connections use this one box.
+/* Ellipix · CONNECT YOUR AGENT (#295): first run's "who runs your plan" step and Settings › Setup › Connections use this one box.
    Which agent apps are on this computer, exactly what connecting writes (shown first), connect only after a yes, undo any
    time (only our "rota" entry goes; a backup of every changed file is kept). Bundled skills are optional, with our own
    check badge; unverified ones start unticked with a warning. Works only in an install on the person's own computer:
@@ -21,7 +21,7 @@ en:{ ab_bas:'Connect your agent', ab_alt:'Your agent works with your own subscri
   ab_k4:n=>`Everything is set, but ${n} has not reached us yet. Close ${n} and open it again, then say "check my Ellipix work".`, ab_kZaman:'No answer (10 s).',
   ab_oRehber:'How do I install it?', ab_rehber:n=>`Install ${n} from its own website, open it once, then come back here and press "Test the connection".`, ab_oOnar:'Repair', ab_oYeniden:'Restart', ab_oTekrar:'Try again',
   ab_yesil:n=>`${n} is connected.`, ab_sari:'Ready, waiting for the agent.',
-  ab_git:'Go to Connections', ab_bakiyor:'Looking at the tools on your computer…', ab_kapali:'Ellipix\'s agent connection is off, so I can\'t test.', ab_yeniden:'Restart',
+  ab_git:'Go to Connections', ab_bakiyor:'Looking at the tools on your computer…', ab_kapali:'Ellipix can\'t be reached right now; your connections are kept and show again when it answers.', ab_yeniden:'Restart',
   ab_bos:'Connect a helper and let it do the work for you.', ab_bagla1:n=>`Connect ${n}`, ab_bulunamadi:'We couldn\'t find a helper on your computer. We can connect a free model instead.', ab_ucretsiz:'Add a free model',
   ab_ccNe:'Writes code, edits your files and does the work for you.', ab_onar:'Repair', ab_eski:'Needs one repair: Ellipix now gives its agents a private local key.', ab_simdi:'just now', ab_dk:n=>`${n} min ago`, ab_sa:n=>`${n} h ago`, ab_gun:n=>`${n} days ago`,
   ab_ne:'What it may do', ab_s_oku:'Read', ab_s_yaz:'Do work', ab_s_dis:'Send outside', ab_l_izin:'Allow', ab_l_sor:'Ask first', ab_l_kapali:'Off',
@@ -31,7 +31,11 @@ en:{ ab_bas:'Connect your agent', ab_alt:'Your agent works with your own subscri
   ab_bugun:'today', ab_dun:'yesterday',
   ab_cd_hata:'Error', ab_cd_kapali:'Off: you turned off what it may do', ab_hataAsama:n=>`stopped at stage ${n}; press "Test the connection"`,
   ab_dogrulanmadiB:'Not checked yet: press "Test the connection"', ab_kTest:'Connection test', ab_kTestA:'all 4 stages passed',
-  ab_claudeAcik:'Claude Code is open, so I wrote nothing (it would write over my change). Close Claude Code, then press Connect again.' },
+  ab_claudeAcik:'Claude Code is open, so I wrote nothing (it would write over my change). Close Claude Code, then press Connect again.',
+  bk_teklif:n=>`Install Ellipix's skills in this agent (${n} skills, text only)`, sk_install:'Install', sk_update:'Update', bk_kuruyor:'Installing…',
+  sk_installed:v=>`Skills: installed ${v}`, sk_old:v=>`Skills: old (${v})`, sk_none:'Skills: none', sk_receipt:(k,a)=>`Installed: ${k} · Skipped: ${a}`, sk_agents:n=>`Sub-agents: ${n}`, ab_now:'Now:', ab_c2:{looked:b=>b ? `looked at '${b}'` : 'looked at your work', changed:b=>b ? `changed something in '${b}'` : 'changed something', outside:b=>b ? `reached outside for '${b}'` : 'reached outside'}, mcp_title:n=>`MCP servers: ${n}`, mcp_command:'program', mcp_url:'address', mcp_inCatalog:'in the Ellipix catalog', mcp_note:'Read from the settings of this agent app. Only names are shown, never keys.', sk_kept:n=>`Old ones kept (the new pack has no twin): ${n}`,
+  sk_why:{same:'already the same', 'seen-elsewhere':'already in another folder this agent reads', equivalent:'one of your own skills does this job', changed:'you changed it, so I left it'},
+  sk_plugin:'Installed as a Claude Code plugin.', sk_error:'Could not install; nothing was left half done.' },
 tr:{ ab_bas:'Ajanını bağla', ab_alt:'Ajanın senin aboneliğinle ya da kendi anahtarınla çalışır. Bulut yalnız hesabın, telefonun ve ekibin içindir. Bizden yapay zekâ ücreti yok.',
   ab_bulundu:'Bu bilgisayarda var', ab_yok:'Bu bilgisayarda bulunamadı', ab_bagli:'Bağlı', ab_kuruldu:'Kuruldu · henüz doğrulanmadı', ab_saglik:'Sağlık', ab_bagla:'Bağla', ab_geriAl:'Geri al',
   ab_yazilacak:'Yalnız şu yazılacak:', ab_evet:'Evet, yaz', ab_vazgec:'Vazgeç', ab_digerleri:'Burada bulunamayanlar (yine de bağla)',
@@ -49,7 +53,7 @@ tr:{ ab_bas:'Ajanını bağla', ab_alt:'Ajanın senin aboneliğinle ya da kendi 
   ab_k4:n=>`Ayar doğru ama ${n} henüz bize ulaşmadı. ${ek(n,'i')} kapatıp yeniden aç, sonra ona "Ellipix'teki işime bak" de.`, ab_kZaman:'Cevap gelmedi (10 sn).',
   ab_oRehber:'Nasıl kurulur?', ab_rehber:n=>`${ek(n,'i')} kendi sitesinden kur, bir kez aç, sonra buraya dönüp "Bağlantıyı dene"ye bas.`, ab_oOnar:'Onar', ab_oYeniden:'Yeniden başlat', ab_oTekrar:'Tekrar dene',
   ab_yesil:n=>`${n} bağlı.`, ab_sari:'Hazır, ajan bekleniyor.',
-  ab_git:'Bağlantılar\'a git', ab_bakiyor:'Bilgisayarındaki araçlara bakıyorum…', ab_kapali:'Ellipix\'in ajan bağlantısı şu an kapalı, o yüzden deneyemiyorum.', ab_yeniden:'Yeniden başlat',
+  ab_git:'Bağlantılar\'a git', ab_bakiyor:'Bilgisayarındaki araçlara bakıyorum…', ab_kapali:'Ellipix\'e şu an ulaşılamıyor; bağlantıların yerinde, cevap verince yeniden görünür.', ab_yeniden:'Yeniden başlat',
   ab_bos:'Bir yardımcı bağla, işlerini senin yerine yapsın.', ab_bagla1:n=>`${ek(n,'i')} bağla`, ab_bulunamadi:'Bilgisayarında bir yardımcı bulamadık. İstersen ücretsiz bir model bağlayalım.', ab_ucretsiz:'Ücretsiz model ekle',
   ab_ccNe:'Kod yazar, dosyalarını düzenler, işleri senin yerine yapar.', ab_onar:'Onar', ab_eski:'Bir kez onarılmalı: Ellipix artık ajanlarına özel bir yerel anahtar veriyor.', ab_simdi:'az önce', ab_dk:n=>`${n} dk önce`, ab_sa:n=>`${n} sa önce`, ab_gun:n=>`${n} gün önce`,
   ab_ne:'Ne yapabilir', ab_s_oku:'Okusun', ab_s_yaz:'İş yapsın', ab_s_dis:'Dışarı göndersin', ab_l_izin:'İzin ver', ab_l_sor:'Önce sor', ab_l_kapali:'Kapalı',
@@ -59,16 +63,19 @@ tr:{ ab_bas:'Ajanını bağla', ab_alt:'Ajanın senin aboneliğinle ya da kendi 
   ab_bugun:'bugün', ab_dun:'dün',
   ab_cd_hata:'Hata', ab_cd_kapali:'Kapalı: ne yapabileceğini kapattın', ab_hataAsama:n=>`${n}. aşamada kaldı; "Bağlantıyı dene"ye bas`,
   ab_dogrulanmadiB:'Henüz doğrulanmadı: "Bağlantıyı dene"ye bas', ab_kTest:'Bağlantı testi', ab_kTestA:'4 aşamanın hepsi geçti',
-  ab_claudeAcik:'Claude Code açık, o yüzden hiçbir şey yazmadım (yazdığımın üstüne yazardı). Claude Code\'u kapat, sonra yeniden Bağla\'ya bas.' }
+  ab_claudeAcik:'Claude Code açık, o yüzden hiçbir şey yazmadım (yazdığımın üstüne yazardı). Claude Code\'u kapat, sonra yeniden Bağla\'ya bas.',
+  sk_install:'Kur', bk_kuruyor:'Kuruyorum…',
+  sk_installed:v=>`Beceriler: kurulu ${v}`, sk_old:v=>`Beceriler: eski (${v})`, sk_none:'Beceriler: yok', 
+  sk_plugin:'Claude Code eklentisi olarak kuruldu.'}
 });
 (() => {
 let veri = null, acik = '', beceri = {}, kutu = null, onar = false, dene = {}, deniyor = '', rehber = '';
-let son = {}, degisti = {};  // Tur 2b step 11: recent work per connection, and which card just changed its permissions
+let son = {}, degisti = {}, makbuz = {}, mcp = [];  // mcp: the MCP servers the agent apps here list (names only)  // Tur 2b step 11: recent work per connection, and which card just changed its permissions
 let sayfa = false, yukleniyor = false, gec = false, hata = false, kapaliMetin = '';  // page mode (#baglantilar/ajanlar): 4 states
 const esc_ = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 // the desk's own post() (version header, retry on a busy lock); an error comes back as {ok:false, hata}
 // a copy that does not connect agents (web beta, sample desk) answers with its own sentence: kapali, no Restart button
-const istek = async body => { try { return {ok:true, ...(await post('/api/v2/ajan-bagla', body))}; } catch(e){ return {ok:false, hata:e.message, kapali:/yalnız kendi bilgisayarındaki|only in an install on your own|Örnek alanda kapalı|Off in the sample workspace/.test(e.message)}; } };
+const istek = async body => { try { return {ok:true, ...(await post('/api/v2/agent-connect', body))}; } catch(e){ return {ok:false, hata:e.message, kapali:/yalnız kendi bilgisayarındaki|only in an install on your own|Örnek alanda kapalı|Off in the sample workspace/.test(e.message)}; } };
 
 function rozet(){
   const d = (veri && veri.dogrulama) || {}, k = d.kontroller || {};
@@ -80,13 +87,15 @@ function rozet(){
 
 // Tur 7 item 9 / #292: one live state per connection (connected / last seen / error / off) and the badge that lists
 // only the checks that really ran (the connection test with its date, then the package's own checks)
-const canliMetin = a => { const c = a.canli; if(!c) return a.eski ? T('ab_eski') : a.temas ? T('ab_temas', once(a.temas)) : veri && veri.temas_bilinir ? T('ab_temasYok') : '';
+const testPassed = a => !!(dene[a.id] && dene[a.id].sonuc === 'yesil');  // the 4 checks just passed on this screen
+const canliMetin = a => { const c = a.canli; if(testPassed(a) && !(c && c.son_gorulme)) return T('ab_temas', T('ab_simdi'));
+  if(!c) return a.eski ? T('ab_eski') : a.temas ? T('ab_temas', once(a.temas)) : veri && veri.temas_bilinir ? T('ab_temasYok') : '';
   if(c.durum === 'kapali') return T('ab_cd_kapali');
   if(c.durum === 'hata') return a.eski ? T('ab_eski') : T('ab_cd_hata') + (c.hata_asama ? ' · ' + T('ab_hataAsama', c.hata_asama) : '');
   return c.son_gorulme ? T('ab_temas', once(c.son_gorulme)) : T('ab_temasYok'); };
 function rozetBag(a){
   const d = a.dogrulama; if(!d) return '';
-  if(!d.dogrulandi) return ` <span class="cip kucuk sari-c" data-abrozet="0">${T('ab_dogrulanmadiB')}</span>`;
+  if(!d.dogrulandi) return testPassed(a) ? '' : ` <span class="cip kucuk sari-c" data-abrozet="0">${T('ab_dogrulanmadiB')}</span>`;
   const k = d.kontroller || {}, t = k.baglanti_testi || {};
   const sat = `<li><b>${T('ab_kTest')}</b>: ${T('ab_kTestA')}${t.tarih ? ' · ' + esc_(String(t.tarih).replace('T', ' ').slice(0, 16)) : ''}</li>`
     + Object.entries(k).filter(([n]) => n !== 'baglanti_testi').map(([ad, c]) => `<li><b>${esc_(ad)}</b>: ${esc_(c.ayrinti)}${c.tarih ? ` · ${esc_(c.tarih)}` : ''}${c.sha256 ? ` · <code>${esc_(c.sha256.slice(0, 12))}…</code>` : ''}</li>`).join('');
@@ -115,12 +124,13 @@ function izinBlok(a){
   const gor = `<label style="display:grid;gap:2px;margin-top:8px"><span class="etiket">${T('ab_gordugu')}</span><select style="width:100%;min-width:0;box-sizing:border-box" data-aberisim="${esc_(a.baglanti)}"><option value="">${T('ab_hepsi')}</option>${P.map(p => `<option value="${esc_(p.id)}" ${tek === p.id ? 'selected' : ''}>${esc_(p.ad || p.id)}</option>`).join('')}</select></label>`;
   const zaman = t => { const d = new Date(t), g = new Date(), saat = d.toTimeString().slice(0, 5), gun = Math.round((new Date(g.toDateString()) - new Date(d.toDateString())) / 864e5);
     return `${gun === 0 ? T('ab_bugun') : gun === 1 ? T('ab_dun') : d.toLocaleDateString(A.dil === 'en' ? 'en-GB' : 'tr-TR')} ${saat}`; };
-  const L = son[a.baglanti] || [], C = T('ab_c');
+  const L = son[a.baglanti] || [], C = {...T('ab_c'), ...T('ab_c2')};
+  const simdi = L[0] && (Date.now() - new Date(L[0].tarih)) < 120000 ? `<p style="margin:4px 0 0;font-size:var(--t-3)" data-absimdi><b>${T('ab_now')}</b> ${esc_((C[L[0].cumle] || (() => ''))(L[0].baslik))}</p>` : '';
   const isler = L.length ? `<ul style="margin:4px 0 0;padding-left:18px;font-size:var(--t-3)">${L.map(r => `<li>${esc_(zaman(r.tarih))} · ${esc_((C[r.cumle] || (() => ''))(r.baslik))}</li>`).join('')}</ul>` : `<div class="soluk" style="font-size:var(--t-3)">${T('ab_sonYok')}</div>`;
   return `<div data-abizinblok="${esc_(a.baglanti)}" style="grid-column:1/-1;min-width:0;padding-top:10px;border-top:1px solid var(--cizgi)"><div class="etiket" style="margin-bottom:4px">${T('ab_ne')}</div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px">${['oku','yaz','dis'].map(sec).join('')}</div>${gor}
     ${degisti[a.baglanti] ? `<p class="soluk" role="status" style="font-size:var(--t-3);margin:6px 0 0">${esc_(T('ab_sonraki', a.ad))}</p>` : ''}
-    <div class="etiket" style="margin-top:10px">${T('ab_sonIs')}</div>${isler}</div>`;
+    <div class="etiket" style="margin-top:10px">${T('ab_sonIs')}</div>${simdi}${isler}</div>`;
 }
 
 const once = s => { const m = Math.round((Date.now() - new Date(s)) / 60000); return m < 1 ? T('ab_simdi') : m < 60 ? T('ab_dk', m) : m < 1440 ? T('ab_sa', Math.round(m / 60)) : T('ab_gun', Math.round(m / 1440)); };
@@ -132,7 +142,7 @@ const yanKartlar = () => { if(!sayfa || !veri) return []; const B = veri.ajanlar
   const saglik = bas('ab_saglik') + '<dl class="kunye">' + B.map(a => satir_(a.ad, durum(a))).join('') + '</dl>';
   const izin = bas('ab_ne') + B.filter(a => a.baglanti).map(a => { const iz = a.izin || {oku:'izin', yaz:'izin', dis:'sor'};
     return (B.length > 1 ? '<div class="etiket">' + esc_(a.ad) + '</div>' : '') + '<dl class="kunye">' + ['oku','yaz','dis'].map(s => satir_(T('ab_s_' + s), T('ab_l_' + iz[s]))).join('') + '</dl>'; }).join('');
-  const C = T('ab_c'), S = B.flatMap(a => (son[a.baglanti] || []).map(r => [a.ad, r])).sort((x, y) => String(y[1].tarih).localeCompare(String(x[1].tarih))).slice(0, 3);
+  const C = {...T('ab_c'), ...T('ab_c2')}, S = B.flatMap(a => (son[a.baglanti] || []).map(r => [a.ad, r])).sort((x, y) => String(y[1].tarih).localeCompare(String(x[1].tarih))).slice(0, 3);
   const isler = S.length ? bas('ab_sonIs') + '<ul class="yan-liste">' + S.map(([ad, r]) => '<li>' + esc_(ad + ' · ' + (C[r.cumle] || (() => ''))(r.baslik)) + '</li>').join('') + '</ul>' : '';
   return [saglik, izin, isler]; };
 const yanTazele = () => { if(!sayfa || !kutu || !kutu.isConnected || typeof yanYenile !== 'function') return;
@@ -140,7 +150,26 @@ const yanTazele = () => { if(!sayfa || !kutu || !kutu.isConnected || typeof yanY
   if(s !== yanSon || var_ !== !!s){ yanSon = s; yanYenile(k); } };
 window.ajanBaglaYan = () => { const k = yanKartlar(); yanSon = k.join(''); return k; };
 
+// K8: the skills chip on a row that has them or is connected, one consent line when they are missing, the receipt
+const skReceipt = r => !r ? '' : !r.ok ? `<div class="soluk" role="status" style="font-size:var(--t-3);margin-top:4px" data-bkmakbuz="hata">${T('sk_error')}</div>`
+  : `<div style="font-size:var(--t-3);margin-top:4px" role="status" data-bkmakbuz="tamam">${esc_(T('sk_receipt', r.kuruldu.length, r.atlandi.length))}${(r.agents||[]).length ? ` · <span data-bkajanlar>${esc_(T('sk_agents', r.agents.length))}</span> (${esc_(r.agents.join(', '))})` : ''}${(r.kept||[]).length ? ` · ${esc_(T('sk_kept', r.kept.join(', ')))}` : ''}${r.plugin ? ' · ' + T('sk_plugin') : ''}
+    ${r.atlandi.length ? `<details><summary class="etiket">${T('ab_ayrinti')}</summary><ul style="margin:4px 0 0 18px">${r.atlandi.map(x => `<li>${esc_(x.id.replace(/^skill-/, ''))}: ${esc_((T('sk_why') || {})[x.neden.split(':')[0]] || x.neden)}</li>`).join('')}</ul></details>` : ''}</div>`;
+function skillsBlock(a){
+  const b = a.beceri || {};
+  if(!b.durum || !(a.bagli || a.kurulu || b.durum !== 'yok')) return '';
+  const cip = b.durum === 'kurulu' ? `<span class="cip kucuk an-c" data-bkcip="kurulu">${esc_(T('sk_installed', b.surum))}</span>`
+    : b.durum === 'eski' ? `<span class="cip kucuk sari-c" data-bkcip="eski">${esc_(T('sk_old', b.surum))}</span> <button class="dug ikinci kucuk" data-bkkur="${esc_(a.id)}">${T('sk_update')}</button>`
+    : `<span class="cip kucuk durgun" data-bkcip="yok">${T('sk_none')}</span>`;
+  const teklif = b.durum === 'yok' && a.bagli ? `<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px" data-bkteklif><span>${esc_(T('bk_teklif', b.sayi))}</span><button class="dug ikinci kucuk" data-bkkur="${esc_(a.id)}">${T('sk_install')}</button></div>` : '';
+  return `<div style="margin-top:6px" data-bkyer="${esc_(a.id)}">${cip}${teklif}${skReceipt(makbuz[a.id])}</div>`;
+}
 const dogruBagli = a => !!(a.bagli && ((a.canli && a.canli.durum === 'bagli') || (a.dogrulama && a.dogrulama.dogrulandi) || (dene[a.id] && dene[a.id].sonuc === 'yesil')));
+// owner 29 Oct: the MCP servers each agent app already has, read from its own files (name, kind, where; never a value)
+function mcpBlock(a){
+  const L = mcp.filter(r => r.agent === a.id); if(!sayfa || !L.length) return '';
+  const li = r => `<li data-abmcpad="${esc_(r.name)}"><b>${esc_(r.name)}</b> <span class="cip kucuk durgun">${T(r.kind === 'url' ? 'mcp_url' : 'mcp_command')}</span>${r.where ? ` <span class="soluk">· ${esc_(r.where)}</span>` : ''}${r.catalog_id ? ` · <a href="#" data-git="bilgi" data-altgit="kaynaklar" data-depoara="${esc_(r.catalog_name || r.name)}">${T('mcp_inCatalog')}</a>` : ''}</li>`;
+  return `<details style="margin-top:6px" data-abmcp="${esc_(a.id)}"><summary class="etiket">${esc_(T('mcp_title', L.length))}</summary><ul style="margin:4px 0 0 18px;font-size:var(--t-3);display:grid;gap:2px">${L.map(li).join('')}</ul><div class="soluk" style="font-size:var(--t-2)">${T('mcp_note')}</div></details>`;
+}
 function satir(a){
   // finding 8: "Connected" only after a verified round trip; before that the badge says what is missing
   const durum = dogruBagli(a) ? `<span class="cip kucuk an-c" data-abrozetbag="bagli">${T('ab_bagli')}</span>` : a.bagli ? `<span class="cip kucuk sari-c" data-abrozetbag="kuruldu">${T('ab_kuruldu')}</span>` : `<span class="cip kucuk durgun">${T(a.kurulu ? 'ab_bulundu' : 'ab_yok')}</span>`;
@@ -166,7 +195,8 @@ function satir(a){
       <div class="dugmeler"><button class="dug kucuk" data-abgerievet="${esc_(a.id)}">${T('ab_geriAl')}</button><button class="dug ikinci kucuk" data-abvazgec="1">${T('ab_vazgec')}</button></div></div>`;
   }
   const ne = a.id === 'claude' && sayfa ? `<div class="soluk" style="font-size:var(--t-3)">${T('ab_ccNe')}</div>` : '';
-  return `<div class="satir" data-abajan="${esc_(a.id)}" style="grid-template-columns:minmax(0,1fr) auto;display:grid;gap:10px"><div><div class="baslik">${esc_(a.ad)} ${durum}${saglik}</div>${ne}${ic}${acik === a.id ? '' : asamalar(a)}</div><div class="sag" style="display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end">${acik === a.id ? '' : dug}</div>${sayfa && a.bagli && a.baglanti && !a.eski && acik !== a.id ? izinBlok(a) : ''}</div>`;
+  const bk = acik === a.id ? '' : skillsBlock(a);
+  return `<div class="satir" data-abajan="${esc_(a.id)}" style="grid-template-columns:minmax(0,1fr) auto;display:grid;gap:10px"><div><div class="baslik">${esc_(a.ad)} ${durum}${saglik}</div>${ne}${ic}${acik === a.id ? '' : asamalar(a)}${bk}${acik === a.id ? '' : mcpBlock(a)}</div><div class="sag" style="display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end">${acik === a.id ? '' : dug}</div>${sayfa && a.bagli && a.baglanti && !a.eski && acik !== a.id ? izinBlok(a) : ''}</div>`;
 }
 
 function ciz(){
@@ -176,17 +206,15 @@ function ciz(){
     kutu.innerHTML = `<div class="liste" aria-busy="true">${[1,2,3].map(() => '<div class="satir iskelet" style="height:52px;opacity:.35;background:var(--cizgi)"></div>').join('')}</div>${gec ? `<p class="soluk" role="status" style="font-size:var(--t-3)">${T('ab_bakiyor')}</p>` : ''}`;
     return;
   }
-  if(sayfa && hata){
-    kutu.innerHTML = `<div class="serit" role="alert" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between"><span>${kapaliMetin ? esc_(kapaliMetin) : T('ab_kapali')}</span>${kapaliMetin ? '' : `<button class="dug kucuk" data-abyeniden="1">${T('ab_yeniden')}</button>`}</div>`;
-    return;
-  }
+  const serit = sayfa && hata ? `<div class="serit" role="alert" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:10px"><span>${kapaliMetin ? esc_(kapaliMetin) : T('ab_kapali')}</span>${kapaliMetin ? '' : `<button class="dug kucuk" data-abyeniden="1">${T('ab_yeniden')}</button>`}</div>` : '';
+  if(serit && (kapaliMetin || !veri)){ kutu.innerHTML = serit; return; }
   if(!veri){ kutu.innerHTML = ''; return; }
   const var_ = veri.ajanlar.filter(a => a.kurulu || a.bagli), yok = veri.ajanlar.filter(a => !a.kurulu && !a.bagli);
   // empty (nothing connected yet): one big card, one main button for the first tool found here (§b.1)
   const ilk = var_.find(a => a.id === 'claude') || var_[0];
   const bos = sayfa && !veri.ajanlar.some(a => a.bagli) && !acik ? `<div class="panel" data-bos style="margin-bottom:12px"><div class="b-orta">${T('ab_bos')}</div>
     ${ilk ? `<button class="dug" style="margin-top:10px" data-abac="${esc_(ilk.id)}">${esc_(T('ab_bagla1', ilk.ad))}</button>` : `<p class="soluk" style="margin:8px 0">${T('ab_bulunamadi')}</p><button class="dug" data-git="ajanlar">${T('ab_ucretsiz')}</button>`}</div>` : '';
-  kutu.innerHTML = `${sayfa ? '' : `<div class="b-kucuk">${T('ab_bas')}</div>`}<p class="soluk" style="font-size:var(--t-3);margin:4px 0 10px">${T('ab_alt')}</p>${bos}
+  kutu.innerHTML = `${serit}${sayfa ? '' : `<div class="b-kucuk">${T('ab_bas')}</div>`}<p class="soluk" style="font-size:var(--t-3);margin:4px 0 10px">${T('ab_alt')}</p>${bos}
     <div class="liste">${var_.map(satir).join('')}</div>
     ${yok.length ? `<details style="margin-top:8px" ${yok.some(a => a.id === acik) ? 'open' : ''}><summary class="etiket">${T('ab_digerleri')}</summary><div class="liste">${yok.map(satir).join('')}</div></details>` : ''}
     <div class="soluk" id="ab-durum" role="status" style="font-size:var(--t-3);margin-top:8px"></div>`;
@@ -201,7 +229,7 @@ async function yukle(el){
   if(sayfa){ el.hidden = false; ciz(); setTimeout(() => { gec = true; if(yukleniyor) ciz(); }, 1500); }
   const r = await istek({islem:'liste'});
   yukleniyor = false;
-  veri = r.ok ? r : null;  // refused (web beta, a sample copy): the box stays empty, no promise it cannot keep
+  veri = r.ok ? r : r.kapali ? null : veri;  // refused (web beta, a sample copy): empty; a desk out of reach keeps the last list in sight (28 Oct)
   hata = !r.ok;  // the page says so with one button; a small box elsewhere just stays hidden
   kapaliMetin = r.kapali ? r.hata : '';
   if(r.kapali){ const n = document.getElementById('kapali-not'); if(n) n.classList.remove('on'); }  // loading the list is not an action: the box already says it, no second notice
@@ -209,8 +237,9 @@ async function yukle(el){
   if(el) el.hidden = !veri && !sayfa;
   ciz();
   if(sayfa && veri){
+    try { mcp = ((await (await fetch('/api/v2/agents/mcp-servers')).json()) || {}).data || []; } catch(_) { mcp = []; }
     await Promise.all(veri.ajanlar.filter(a => a.bagli && a.baglanti).map(async a => {
-      try { const j = await (await fetch('/api/v2/baglantilar/son?id=' + encodeURIComponent(a.baglanti))).json(); son[a.baglanti] = ((j && j.data) || {}).isler || []; } catch(_) { son[a.baglanti] = []; }
+      try { const j = await (await fetch('/api/v2/connections/last?id=' + encodeURIComponent(a.baglanti))).json(); son[a.baglanti] = ((j && j.data) || {}).isler || []; } catch(_) { son[a.baglanti] = []; }
     }));
     ciz();
   }
@@ -221,7 +250,7 @@ document.addEventListener('change', async e => {
   const z = e.target.closest('[data-abizin],[data-aberisim]'); if(!z || !kutuBagla(z)) return;
   const id = z.dataset.abizin || z.dataset.aberisim, a = (veri && veri.ajanlar || []).find(x => x.baglanti === id);
   const govde = z.dataset.abizin ? {id, izin:{[z.dataset.sinif]: z.value}} : {id, erisim:{projeler: z.value ? [z.value] : 'hepsi'}};
-  try { const r = await post('/api/v2/baglantilar/ayar', govde); const d = (r && r.data) || {}; if(a){ a.izin = d.izin || a.izin; a.erisim = d.erisim || a.erisim; } degisti[id] = 1; }
+  try { const r = await post('/api/v2/connections/settings', govde); const d = (r && r.data) || {}; if(a){ a.izin = d.izin || a.izin; a.erisim = d.erisim || a.erisim; } degisti[id] = 1; }
   catch(err){ durumYaz(err.message); }
   ciz();
 });
@@ -256,6 +285,19 @@ document.addEventListener('click', async e => {
     if(r.ok && d.abevet) await deneYap(d.abevet);  // screen 3: the test runs right after connecting
     if(d.abgerievet) delete dene[d.abgerievet];
   } catch(_) { t.disabled = false; durumYaz(T('ab_hata')); }
+});
+
+// K8 [Install] / [Update]: here and on an agent session's screen (yurutucu.js); nothing installs without this click
+document.addEventListener('click', async e => {
+  const t = e.target.closest('[data-bkkur]'); if(!t) return;
+  const id = t.dataset.bkkur, yer = t.closest('[data-bkyer]');
+  t.disabled = true; t.setAttribute('aria-busy', 'true'); t.textContent = T('bk_kuruyor');
+  let r;
+  try { r = await post('/api/v2/agent-connect', {islem:'beceri_kur', ajan:id}); } catch(_) { r = {ok:false}; }
+  makbuz[id] = r;
+  const a = veri && veri.ajanlar.find(x => x.id === id); if(a && r.durum) a.beceri = r.durum;
+  if(kutu && kutu.isConnected && kutu.contains(t)) return ciz();
+  if(yer) yer.innerHTML = skReceipt(r);
 });
 
 window.ajanBaglaKutu = kip => kip === 'sayfa' ? '<div data-ajanbagla data-sayfa></div>' : '<div class="panel" data-ajanbagla hidden></div>';

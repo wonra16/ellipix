@@ -1,9 +1,9 @@
 ---
 name: ai-voice
 description: Example skill (adapt it). Use when making an AI voice-over with feeling (narrator, character, whisper, letter, ad voice) in any language. Model choice by blind test, the right direction format per model, text written for the ear, sentence-by-sentence takes. Uses the person's own keys.
-license: Proprietary (Ellipix)
+license: PolyForm-Noncommercial-1.0.0
 metadata:
-  rota-version: "1.0.1"
+  rota-version: "1.0.2"
   rota-tier: "example"
   rota-trust: "markdown_only"
 ---

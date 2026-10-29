@@ -1,9 +1,9 @@
-/* Ellipix · HAFİF UYARI katmanı (ILK-DENEYIM §3): 3 seviye (bilgi / dikkat / dur), 27 durum.
-   - Bilgi: tek satır, "anladım" sonrası 30 gün sessiz. Dikkat: doğru yol + "yine de devam". Dur: kapatılamaz, yalnız doğru yol / vazgeç.
-   - Bir ekranda en çok 1 uyarı; oturumda en çok 3 bilgi; aynı uyarı 24 saatte bir (Dur bu sayılara girmez).
-   - Öğrenme: 3 kez doğru yol → bilgiye iner; 3 kez "yine de" → "kapatayım mı?" diye bir kez sorar (Dur hariç).
-   - Tetikler: metinden anlaşılanlar burada (modelsiz); motor verisi isteyenler (kota, döngü, harcama) `kaynak:'motor'` ile
-     sunucudan gelir (WS-1/WS-2 talebi) ve aynı kartla gösterilir. Saf mantık + küçük kart; testte node ile çalışır. */
+/* Ellipix · LIGHT WARNING layer (ILK-DENEYIM §3): 3 levels (info / heads up / stop), 27 states.
+   - Info: one line, silent for 30 days after "got it". Heads up: the right way + "continue anyway". Stop: cannot be closed, only the right way / cancel.
+   - At most 1 warning per screen; at most 3 infos per session; the same warning once in 24 hours (Stop is not counted).
+   - Learning: the right way 3 times -> it drops to info; "anyway" 3 times -> asks once "shall I turn it off?" (not Stop).
+   - Triggers: what can be read from the text lives here (model-free); those needing engine data (quota, loop, spend) come from the server with
+     `kaynak:'motor'` (WS-1/WS-2 request) and show with the same card. Pure logic + a small card; runs with node in tests. */
 (function(kok){
   const D = (seviye, tr, en, yolTr, yolEn, ek) => ({seviye, tr, en, yolTr, yolEn, ...(ek||{})});
   // T17: cases written since the word audit keep their words in a TR/EN dictionary

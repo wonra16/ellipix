@@ -393,6 +393,12 @@ def kapi(store: Any, actor: dict[str, Any], req: dict[str, Any]) -> dict[str, An
     args = args if isinstance(args, dict) else {}
     pid = _kart_projesi(store, args)
     wid = str(args.get("work_id") or "")
+    _activity(
+        store,
+        me,
+        s,
+        wid or str(args.get("id") or "") or str(args.get("project_id") or args.get("project") or pid or ""),
+    )
 
     def iz(durum: str) -> None:  # the card's trace ("Bu is nasil yapildi", #386): every gated call naming a card
         if not wid:
@@ -700,6 +706,30 @@ def saglik_yaz(store: Any, ident: str, sonuc: str, asamalar: list[dict[str, Any]
     degistir(store, KAYIT, _bos(), fn)
 
 
+ACTIVITY = "baglanti_hareket"  # owner 29 Oct: every gated tool call of a connection, so "Recent work" is never empty
+ACTIVITY_KEEP = 20
+ACTIVITY_SENTENCE = {"oku": "looked", "yaz": "changed", "dis": "outside"}
+
+
+def _activity(store: Any, me: str, cls: str, ref: str) -> None:
+    """One line per call (the same kind on the same thing within a minute is one line): when, what kind, on what."""
+    now = zaman()
+
+    def fn(D: dict[str, Any]) -> None:
+        L = D.setdefault(me, [])
+        last = L[-1] if L else {}
+        if last.get("sinif") == cls and last.get("ref") == ref and str(last.get("tarih", ""))[:16] == now[:16]:
+            last["tarih"] = now
+            return
+        L.append({"tarih": now, "sinif": cls, "ref": ref[:80]})
+        del L[:-ACTIVITY_KEEP]
+
+    try:
+        degistir(store, ACTIVITY, {}, fn)
+    except (OSError, ValueError):
+        pass  # the gate answers anyway: a lost activity line never blocks a call
+
+
 def son_isler(store: Any, actor: dict[str, Any], req: dict[str, Any]) -> dict[str, Any]:
     """GET /api/v2/baglantilar/son?id=bag_x&n=5: what this connection did, as sentence codes + the card title (the
     screen writes the sentence; no tool name, no argument, no key ever shows)."""
@@ -707,16 +737,28 @@ def son_isler(store: Any, actor: dict[str, Any], req: dict[str, Any]) -> dict[st
     ident = metin(req, "id", 3, 40)
     n = max(1, min(50, int(req.get("n") or 5)))
     basliklar = {str(x.get("id")): str(x.get("baslik", ""))[:120] for x in oku(store, "kartlar", [])}
-    rows = []
+    basliklar.update({str(p.get("id")): str(p.get("ad", ""))[:120] for p in oku(store, "projeler", []) or []})
+    rows = [
+        {"tarih": a.get("tarih"), "cumle": ACTIVITY_SENTENCE.get(str(a.get("sinif")), "looked"),
+         "baslik": basliklar.get(str(a.get("ref")), "")}
+        for a in reversed((oku(store, ACTIVITY, {}) or {}).get(ident) or [])
+    ][:n]  # fmt: skip
     for e in reversed(oku(store, "calisma_gunlugu", [])):
         if (e.get("kim") or {}).get("id") != ident or e.get("tur") not in OLAY_CUMLE:
             continue
         rows.append(
             {"tarih": e.get("tarih"), "cumle": OLAY_CUMLE[e["tur"]], "baslik": basliklar.get(str(e.get("ref")), "")}
         )
-        if len(rows) >= n:
+        if len(rows) >= 2 * n:
             break
-    return zarf({"id": ident, "isler": rows})
+    named = {(str(r.get("tarih"))[:16], r["baslik"]) for r in rows if r["cumle"] not in ACTIVITY_SENTENCE.values()}
+    rows = [
+        r
+        for r in rows
+        if r["cumle"] not in ACTIVITY_SENTENCE.values() or (str(r.get("tarih"))[:16], r["baslik"]) not in named
+    ]
+    rows.sort(key=lambda r: str(r.get("tarih") or ""), reverse=True)  # the event says it better than the call
+    return zarf({"id": ident, "isler": rows[:n]})
 
 
 ROUTES = {

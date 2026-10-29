@@ -1,8 +1,8 @@
-/* Ellipix · AYARLAR › TARAMA VE AJANLAR (#296): hangi taramayı kim yapar, API anahtarları, ücretsiz modeller.
-   Tek yer: Radar'daki "Hangi taramayı kim yapar" buraya taşındı. Her tarama için seçenek: bu bilgisayardaki ajan
-   (Ajanını bağla'nın bulduğu), yerel model (yalnız cevap veriyorsa), bulut API (kendi anahtarınla). Seçim yoksa
-   önerilen çalışır (sunucu: apps/radar/session.py scan_agents). Anahtar sayfada tutulmaz: bir kez sunucuya gider,
-   işletim sisteminin anahtar kasasına yazılır (pano_core/ajanlar.py), kutu hemen boşalır. */
+/* Ellipix · SETTINGS › SCANS AND AGENTS (#296): who runs which scan, API keys, free models.
+   One place: Radar's "Who runs which scan" moved here. For every scan a choice: the agent on this computer
+   (the one Connect your agent found), a local model (only when it answers), a cloud API (with your own key). With no choice
+   the suggested one runs (server: apps/radar/session.py scan_agents). The key is never kept on the page: it goes to the server once,
+   is written to the operating system's key vault (pano_core/ajanlar.py), and the box empties at once. */
 sozlukEkle({
 en:{ sd_ayTarama:'Scans and agents', ta_kimBas:'Who does which scan?', ta_kimAlt:'Your agent or model works with your own subscription or key; no AI cost from us. If a choice is missing, the recommended one runs.',
   ta_is:{gece:'Night scan of public sources', hizli:'Quick scan (a topic or link you leave)', oturum:'Reading with your own session (X)', derin:'Deep research', icerik:'Content idea card'},
@@ -128,7 +128,7 @@ function oturumPanel(){  // #410: the session-copy switch; apps/radar/erisim.py 
 }
 
 async function erisimYaz(degisen){
-  try{ const r = await post('/api/v2/radar/erisim', degisen); V.radar_erisim = r.erisim; tost(T('ta_kaydedildi')); }
+  try{ const r = await post('/api/v2/radar/access', degisen); V.radar_erisim = r.erisim; tost(T('ta_kaydedildi')); }
   catch(err){ tost(err.message || T('hata')); }
   ciz();
 }
@@ -157,7 +157,7 @@ function ciz(){
 
 async function yukle(el){
   kutu = el; ciz();
-  const [a, b, y] = await Promise.allSettled([api('/api/v2/ajanlar'), typeof post === 'function' ? post('/api/v2/ajan-bagla', {islem:'liste'}) : Promise.reject(), api('/api/v2/ajanlar/yerel')]);
+  const [a, b, y] = await Promise.allSettled([api('/api/v2/agents'), typeof post === 'function' ? post('/api/v2/agent-connect', {islem:'liste'}) : Promise.reject(), api('/api/v2/agents/local')]);
   ajanlar = a.status === 'fulfilled' ? a.value.agents || [] : [];
   burada = b.status === 'fulfilled' ? b.value.ajanlar : null;  // not a local install: every agent name is offered
   ucRozet = b.status === 'fulfilled' ? b.value.freellmapi || {} : {};  // no manifest entry -> "not checked"
@@ -166,13 +166,13 @@ async function yukle(el){
 }
 
 async function secimYaz(degisen){
-  try{ const r = await post('/api/v2/radar/tarama-ajan', degisen); V.radar_tarama_ajanlari = r.tarama_ajanlari; tost(T('ta_kaydedildi')); }
+  try{ const r = await post('/api/v2/radar/scan-agent', degisen); V.radar_tarama_ajanlari = r.tarama_ajanlari; tost(T('ta_kaydedildi')); }
   catch(err){ tost(err.message || T('hata')); }
   ciz();
 }
 
 async function dene(id, k){
-  try{ const d = await api('/api/v2/ajanlar/test', {id, dene:true}); sonuc[k] = hataYaz(d); }catch(err){ sonuc[k] = err.message; }
+  try{ const d = await api('/api/v2/agents/test', {id, dene:true}); sonuc[k] = hataYaz(d); }catch(err){ sonuc[k] = err.message; }
 }
 
 document.addEventListener('change', e => {
@@ -190,7 +190,7 @@ document.addEventListener('click', async e => {
   const u = e.target.closest('[data-tauckur],[data-tauckesif]');
   if(u && kutu && kutu.contains(u)){ const kur = !!u.dataset.tauckur; u.disabled = true;
     if(kur){ ucKur = {state:'kuruluyor'}; ciz(); }
-    try{ const r = await post('/api/v2/ajan-bagla', {islem:'ucretsiz', alt: kur ? 'kur' : 'kesif'}); if(kur) ucKur = r; else ucKesif = r; }
+    try{ const r = await post('/api/v2/agent-connect', {islem:'ucretsiz', alt: kur ? 'kur' : 'kesif'}); if(kur) ucKur = r; else ucKesif = r; }
     catch(err){ if(kur) ucKur = {state:'failed', hata: err.message}; else tost(err.message || T('hata')); }
     return ciz(); }
   const b = e.target.closest('[data-takaydet],[data-tadene],[data-tayerel],[data-taucbaglan]'); if(!b || !kutu || !kutu.contains(b)) return;
@@ -199,16 +199,16 @@ document.addEventListener('click', async e => {
     const g = {id:'agt_key_' + k, saglayici:k, ad:SAG.find(s => s[0] === k)[1], uc:adr ? adr.value.trim() : ''};
     if(kut.value) g.anahtar = kut.value;
     kut.value = '';  // the key leaves the page right away
-    try{ await api('/api/v2/ajanlar', g); await dene(g.id, k); }catch(err){ sonuc[k] = err.message; }
+    try{ await api('/api/v2/agents', g); await dene(g.id, k); }catch(err){ sonuc[k] = err.message; }
   }
   if(d.tadene) await dene('agt_key_' + d.tadene, d.tadene);
   if(d.tayerel){ const y = yerel.find(x => x.uc === d.tayerel) || {};
-    try{ await api('/api/v2/ajanlar', {id:'agt_yerel_' + String(y.ad || 'yerel').toLowerCase().replace(/[^a-z0-9]/g, ''), saglayici:'yerel', ad:y.ad, uc:y.uc, model:sohbet(y)[0] || ''}); }catch(err){ tost(err.message); }
+    try{ await api('/api/v2/agents', {id:'agt_yerel_' + String(y.ad || 'yerel').toLowerCase().replace(/[^a-z0-9]/g, ''), saglayici:'yerel', ad:y.ad, uc:y.uc, model:sohbet(y)[0] || ''}); }catch(err){ tost(err.message); }
   }
   if(d.taucbaglan){ const kut = kutu.querySelector('[data-taucanahtar]'), g = {id:UC, saglayici:'uyumlu', ad:'FreeLLMAPI', uc:UC_ADRES};
     if(kut && kut.value) g.anahtar = kut.value;
     if(kut) kut.value = '';
-    try{ await api('/api/v2/ajanlar', g); await dene(UC, 'uc'); }catch(err){ sonuc.uc = err.message; }
+    try{ await api('/api/v2/agents', g); await dene(UC, 'uc'); }catch(err){ sonuc.uc = err.message; }
   }
   await yukle(kutu);
 });

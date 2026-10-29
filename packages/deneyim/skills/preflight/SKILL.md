@@ -1,9 +1,9 @@
 ---
 name: preflight
 description: Start gate before trying something new. Use BEFORE installing or testing a new tool, model, skill, MCP server or repo, and before production on an approved job ("try", "install", "start", "dene", "kur", "başla"). First write the promise, right use, who did it well, pre-mortem, quality bar.
-license: Proprietary (Ellipix)
+license: PolyForm-Noncommercial-1.0.0
 metadata:
-  rota-version: "1.0.1"
+  rota-version: "1.0.2"
   rota-tier: "core"
   rota-trust: "markdown_only"
 ---

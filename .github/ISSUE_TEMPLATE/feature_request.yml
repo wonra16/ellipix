@@ -1,0 +1,28 @@
+name: Feature request
+description: Something is missing, or a job could not be finished.
+labels: [idea]
+body:
+  - type: textarea
+    id: job
+    attributes:
+      label: What job were you trying to finish?
+      description: The real work, in your own words. This matters more than the feature itself.
+      placeholder: I wanted to make a menu poster for a small café with my agent...
+    validations:
+      required: true
+  - type: textarea
+    id: stuck
+    attributes:
+      label: Where did you get stuck?
+      placeholder: The agent could not make the picture and I did not know what to do next.
+    validations:
+      required: true
+  - type: textarea
+    id: wish
+    attributes:
+      label: What would have helped?
+  - type: textarea
+    id: elsewhere
+    attributes:
+      label: Do you know a tool that does this well?
+      description: A link is welcome.

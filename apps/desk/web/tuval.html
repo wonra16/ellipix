@@ -6,7 +6,7 @@
 <title>Ellipix Tuval</title>
 <script>/* what this browser saved before the rename (rotahq-*) moves once to the new names (ellipix-*) */try{for(const s of [localStorage,sessionStorage])for(const k of Object.keys(s))if(k.startsWith('rotahq-')){const n='ellipix-'+k.slice(7);if(s.getItem(n)===null)s.setItem(n,s.getItem(k));s.removeItem(k);}}catch(_){}</script>
 <link rel="stylesheet" href="/v2/fonts.css"><!-- Inter Tight, Inter, Geist Mono embedded: no request leaves the computer -->
-<!-- Ellipix work-flow canvas (copied from the 21 Oct mock-up). Tuval saf JS + SVG; Tahta sekmesi saf JS (yapıştır, bırak, kanıt ipi, dedektif); Çizim sekmesi açılınca Excalidraw 0.17.6 (MIT) kendi sunucumuzdan (vendor/excalidraw) yüklenir. Ürün sürümü React Flow (MIT) + elkjs ile yazılır (IS-AKISI-TUVALI.md). -->
+<!-- Ellipix work-flow canvas (copied from the 21 Oct mock-up). The canvas is plain JS + SVG; the Board tab is plain JS (paste, drop, evidence thread, detective); when the Drawing tab opens, Excalidraw 0.17.6 (MIT) loads from our own server (vendor/excalidraw). The product version is written with React Flow (MIT) + elkjs (IS-AKISI-TUVALI.md). -->
 <style>
 :root{
   --zemin:#FFFFFF; --zemin2:#F6F9FC; --zemin3:#E3E8EE; --zemin4:#D4DEE9;
@@ -18,7 +18,7 @@
   --uyk:#FDF3F4; --uys:#FBF7EC; --oneri-ince:#C9C2FE; --kenar:#8A97A8; --ok:#50617A; --mikn:rgba(11,115,102,.06);
   color-scheme:light;
 }
-/* gece: Pano'nun gece renkleri (pano/v2/ortak.css :root) */
+/* night: the night colours of the desk (pano/v2/ortak.css :root) */
 :root[data-theme="gece"]{
   --zemin:#16232E; --zemin2:#0F1923; --zemin3:#1F2D39; --zemin4:#283846;
   --yazi:#ECE8E1; --yazi2:#DCD7CE; --gri:#7E8A8F; --gri2:#A7A39B;
@@ -35,7 +35,7 @@ button{cursor:pointer;background:none;border:0}
 .etiket{font:600 10.5px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--gri)}
 .mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
 
-/* üst çubuk */
+/* top bar */
 .ust{height:60px;display:flex;align-items:center;gap:8px;padding:0 18px;border-bottom:1px solid var(--zemin3);background:var(--zemin)}
 .marka{font:650 24px/1 var(--baslik);letter-spacing:.02em}
 .proje{display:flex;flex-direction:column;min-width:0}
@@ -57,7 +57,7 @@ button{cursor:pointer;background:none;border:0}
 .dug2.on{border-color:var(--oneri);color:var(--oneri);background:rgba(83,58,253,.06)}
 .dug2 .say{font:600 10px/1 var(--mono);background:var(--oneri);color:var(--ters);padding:3px 5px}
 
-/* gövde */
+/* body */
 .govde{display:grid;grid-template-columns:minmax(0,1fr) 330px;height:calc(100% - 60px)}
 #tuvalKap{position:relative;overflow:hidden;user-select:none;-webkit-user-select:none;background:var(--zemin2);background-image:radial-gradient(circle,var(--nokta) 1px,transparent 1.2px);background-size:22px 22px;cursor:grab;touch-action:none}
 #tuvalKap.suruk{cursor:grabbing}#tuvalKap.bosluk-tus{cursor:grab}#tuvalKap.bosluk-tus .dugum{cursor:grab}
@@ -67,7 +67,7 @@ button{cursor:pointer;background:none;border:0}
 .serit h3{position:absolute;top:18px;left:16px;font:650 16px/1 var(--baslik);text-transform:uppercase;letter-spacing:.02em;color:var(--gri2)}
 .serit h3 small{display:block;font:500 10.5px/1.4 var(--mono);letter-spacing:.06em;color:var(--gri);margin-top:4px;text-transform:none}
 
-/* düğüm */
+/* node */
 .dugum{position:absolute;width:var(--W);min-height:var(--H);background:var(--kart);border:1px solid var(--zemin4);box-shadow:0 1px 2px rgba(26,31,54,.06);padding:9px 11px 10px;cursor:pointer;user-select:none;transition:box-shadow .15s,border-color .15s}
 .dugum:hover{box-shadow:0 4px 14px rgba(26,31,54,.1)}
 .dugum.secili{border-color:var(--yazi);box-shadow:0 0 0 1px var(--yazi),0 6px 18px rgba(26,31,54,.12)}
@@ -134,7 +134,7 @@ button.cip.kay:hover{background:var(--oneri);color:var(--ters)}
 .darbogaz{position:absolute;left:10px;top:-11px;font:700 9.5px/1 var(--mono);letter-spacing:.08em;background:var(--nefes);color:var(--ters);padding:4px 6px;text-transform:uppercase}
 .kabul{position:absolute;transform:translate(-50%,-50%);font:600 11px/1 var(--govde);padding:5px 8px;background:var(--kart);border:1px dashed var(--oneri);color:var(--oneri);white-space:nowrap;z-index:3}
 .kabul:hover{background:var(--oneri);color:var(--ters)}
-/* uzak görünüm: yalnız aşamalar */
+/* far view: stages only */
 .ozet{position:absolute;display:none;width:220px;padding:18px;background:var(--kart);border:1px solid var(--zemin4)}
 .ozet b{display:block;font:650 34px/1 var(--baslik);text-transform:uppercase}
 .ozet .sayi{font:600 13px/1.4 var(--mono);color:var(--gri2);margin-top:8px}
@@ -144,7 +144,7 @@ button.cip.kay:hover{background:var(--oneri);color:var(--ters)}
 .yakin-ipucu button{width:32px;height:32px;background:var(--kart);border:1px solid var(--zemin4);font:600 15px/1 var(--govde)}
 .yakin-ipucu button.genis{width:auto;padding:0 10px;font-size:12px}
 .yakin-ipucu .yuzde{font:500 11px/1 var(--mono);color:var(--gri);margin-left:4px;background:var(--kart);padding:9px 8px;border:1px solid var(--zemin4)}
-/* ekip rafı */
+/* team shelf */
 .ekip{position:absolute;right:236px;bottom:16px;display:flex;align-items:center;gap:8px;background:var(--kart);border:1px solid var(--zemin4);padding:8px 10px;box-shadow:0 4px 16px rgba(26,31,54,.08)}
 .ekip .rozet{cursor:grab;padding:5px 9px 5px 5px;font-size:12px}
 .ekip .rozet .av{width:20px;height:20px}
@@ -156,7 +156,7 @@ button.cip.kay:hover{background:var(--oneri);color:var(--ters)}
 .menu button small{margin-left:auto;font:500 10px/1 var(--mono);color:var(--gri)}
 .menu .ayrac{height:1px;background:var(--zemin3);margin:5px 0}
 
-/* sağ panel */
+/* right panel */
 .panel{border-left:1px solid var(--zemin3);overflow-y:auto;background:var(--kart)}
 .blok{padding:18px;border-bottom:1px solid var(--zemin3)}
 .blok h2{font:650 20px/1.05 var(--baslik);text-transform:uppercase;letter-spacing:.02em;margin:6px 0 4px;padding-top:.08em}
@@ -182,7 +182,7 @@ button.cip.kay:hover{background:var(--oneri);color:var(--ters)}
 .lejant i{width:22px;height:0;border-top:2px solid var(--gri2);display:inline-block}
 .lejant i.k{border-color:var(--hata)} .lejant i.o{border-top:2px dashed var(--oneri)} .lejant i.y{border-top-width:4px;border-color:var(--yazi)}
 
-/* liste ve takvim */
+/* list and calendar */
 #liste,#takvim{display:none;overflow:auto;padding:22px 26px 120px;background:var(--zemin2)}
 .gorunum-liste #tuvalKap,.gorunum-takvim #tuvalKap{display:none}
 .gorunum-liste #liste{display:block}.gorunum-takvim #takvim{display:block}
@@ -204,7 +204,7 @@ button.cip.kay:hover{background:var(--oneri);color:var(--ters)}
 .tk-kart{padding:7px 10px;border:1px solid var(--zemin4);background:var(--zemin2);font-size:12.5px;display:flex;gap:8px;align-items:center}
 .tk-kart.yol{border-color:var(--yazi);box-shadow:inset 3px 0 0 var(--yazi)}
 
-/* telefon: dikey akış */
+/* phone: vertical flow */
 @media (max-width:760px){
   .ust{height:auto;flex-wrap:wrap;padding:10px 16px;gap:10px}
   .nefes{width:100%;order:9}
@@ -218,18 +218,18 @@ button.cip.kay:hover{background:var(--oneri);color:var(--ters)}
   .asama-grup{position:relative;padding-left:14px;border-left:2px solid var(--zemin4)}
   .asama-grup::before{content:"";position:absolute;left:-6px;top:4px;width:10px;height:10px;background:var(--yazi)}
 }
-/* serbest sürükleme: şerit mıknatıs gibi hafifçe yanar */
-.serit{transition:background .15s;pointer-events:none} /* şerit, bağlantı katmanının üstünde; tıklamayı yutmasın */
+/* free drag: the lane glows faintly, like a magnet */
+.serit{transition:background .15s;pointer-events:none} /* the lane sits above the link layer; it must not swallow clicks */
 .serit.mikn{background:var(--mikn)}
-/* bağlantı: tıklanır (n8n'deki gibi üstünde ekle/kaldır) */
+/* link: clickable (add/remove on it, as in n8n) */
 #kenarlar .vur{pointer-events:stroke;stroke:transparent;stroke-width:16;fill:none;cursor:pointer}
 .kenar-dug{position:absolute;transform:translate(-50%,-50%);display:flex;gap:4px;z-index:4}
 .kenar-dug button{width:26px;height:26px;display:grid;place-items:center;background:var(--kart);border:1px solid var(--zemin4);font:600 14px/1 var(--govde);box-shadow:0 2px 8px rgba(0,0,0,.12)}
 .kenar-dug button:hover{border-color:var(--yazi)} .kenar-dug button.sil:hover{border-color:var(--hata);color:var(--hata)}
-/* sağ palet: sürükle-bırak */
+/* right palette: drag and drop */
 .palet{position:absolute;right:12px;top:12px;width:46px;overflow:hidden;transition:width .15s;background:var(--kart);border:1px solid var(--zemin4);box-shadow:0 4px 16px rgba(0,0,0,.08);padding:8px;display:flex;flex-direction:column;gap:2px;z-index:5}
 .palet .etiket{padding:2px 4px 6px;white-space:nowrap;text-align:right}
-.palet:hover,.palet:has(:focus-visible),.palet.sabit{width:150px} /* dar dururken tuvali kapatmaz, üstüne gelince adlar açılır */
+.palet:hover,.palet:has(:focus-visible),.palet.sabit{width:150px} /* narrow, it does not cover the canvas; names open on hover */
 .pal-oge{white-space:nowrap}
 .pal-oge{display:flex;flex-direction:row-reverse;justify-content:flex-start;align-items:center;gap:8px;padding:6px;font:500 12.5px/1.1 var(--govde);color:var(--yazi2);cursor:grab;user-select:none;touch-action:none;text-align:left;width:100%}
 .pal-oge:hover{background:var(--zemin2);color:var(--yazi)}
@@ -244,7 +244,7 @@ button.cip.kay:hover{background:var(--oneri);color:var(--ters)}
 .palet-alt button:hover{border-color:var(--yazi);color:var(--yazi)}
 .palet-alt button:disabled{opacity:.35;cursor:default}
 .ucan.pal{background:var(--kart);border:1px solid var(--yazi);padding:6px 10px;font:600 12px/1 var(--govde);color:var(--yazi)}
-/* arama paleti (çıkıştan boşluğa bırakınca da açılır) */
+/* search palette (also opens when dropped from an output onto empty space) */
 .menu input{width:100%;padding:8px 10px;border:1px solid var(--zemin4);background:var(--zemin2);margin-bottom:4px}
 .menu .liste{max-height:320px;overflow:auto}
 .menu button.ilk{background:var(--zemin2)}
@@ -256,7 +256,7 @@ button.cip.kay:hover{background:var(--oneri);color:var(--ters)}
 .harita .h-d{fill:var(--gri)} .harita .h-d.b{fill:var(--an)} .harita .h-d.s{fill:var(--hata)} .harita .h-d.h{fill:var(--oneri)}
 .harita .h-v{fill:none;stroke:var(--yazi);stroke-width:2.5;vector-effect:non-scaling-stroke}
 .harita[hidden]{display:none}
-/* Tuvale söyle: hayalet düğümler */
+/* Tell the canvas: ghost nodes */
 .dugum.hayal{border:1.5px dashed var(--oneri);background:var(--kart);opacity:.92;cursor:default;box-shadow:0 0 0 4px rgba(83,58,253,.07)}
 .dugum.hayal .tur{color:var(--oneri)}
 .soyle form{display:flex;gap:6px;margin-top:10px}
@@ -271,7 +271,7 @@ button.cip.kay:hover{background:var(--oneri);color:var(--ters)}
 .hay-sat small{grid-column:2/-1;font:500 10.5px/1.2 var(--mono);color:var(--gri2)}
 .hay-sat .im{font:700 12px/1.3 var(--mono);color:var(--an)}.hay-sat .im.s{color:var(--hata)}.hay-sat .im.o{color:var(--oneri)}.hay-sat .im.r{color:var(--gri)}
 .hay-sat.red span:nth-child(2){text-decoration:line-through;color:var(--gri)}
-/* Tuval asistanı: kim yardım eder, hayalet değişiklik, Asistan'a sor */
+/* Canvas assistant: who helps, ghost change, Ask the assistant */
 .asistan-sec{display:grid;gap:5px;margin-top:10px}
 .as-kart{display:grid;grid-template-columns:1fr auto;gap:3px 8px;align-items:center;text-align:left;padding:7px 9px;border:1px solid var(--zemin4)}
 .as-kart:hover{background:var(--zemin2)}
@@ -299,16 +299,16 @@ button.cip.kay:hover{background:var(--oneri);color:var(--ters)}
 .dugum.hay-eski{opacity:.45;outline:2px dashed var(--oneri);outline-offset:3px}
 .dugum .tur .gizli{color:var(--nefes)}
 .hay-ozet{margin-top:8px;padding:8px 10px;background:var(--zemin2);font:500 11.5px/1.45 var(--mono);color:var(--yazi2)}
-/* kısayol penceresi */
+/* shortcut window */
 .kisayol{position:fixed;inset:0;background:rgba(0,0,0,.35);display:grid;place-items:center;z-index:120}
 .kisayol[hidden]{display:none}
 .kisayol>div{background:var(--kart);border:1px solid var(--zemin4);padding:20px 22px;width:min(440px,92vw);box-shadow:0 20px 50px rgba(0,0,0,.3)}
 .kisayol h2{font:650 22px/1.05 var(--baslik);text-transform:uppercase;margin-bottom:12px;padding-top:.08em}
 .kisayol dl{display:grid;grid-template-columns:auto 1fr;gap:7px 14px;font-size:13px;color:var(--yazi2)}
 .kisayol kbd{font:600 11px/1 var(--mono);padding:4px 6px;border:1px solid var(--zemin4);background:var(--zemin2);color:var(--yazi);white-space:nowrap}
-/* palet: pencere kısa olunca kendi içinde kayar, mini haritanın altında kalmaz (800 px dersi) */
+/* palette: scrolls inside itself when the window is short, never under the mini map (800 px lesson) */
 .palet{max-height:calc(100% - 200px);overflow-y:auto;overflow-x:hidden;scrollbar-width:thin}
-/* asistan seçici: açılır liste, gruplar, etiketler, gizli işte bulut kilidi */
+/* assistant picker: drop-down list, groups, labels, cloud lock on private work */
 .secici{position:relative;margin-top:10px}
 .sec-dug{display:grid;grid-template-columns:1fr auto;gap:4px 8px;width:100%;text-align:left;padding:8px 10px;border:1px solid var(--oneri);box-shadow:inset 3px 0 0 var(--oneri)}
 .sec-dug b{font:600 13px/1.2 var(--govde)}.sec-dug b small{font:500 10.5px/1 var(--mono);color:var(--gri2);margin-left:6px}
@@ -323,7 +323,7 @@ button.cip.kay:hover{background:var(--oneri);color:var(--ters)}
 .sec-sat b{font:600 12.5px/1.2 var(--govde)}.sec-sat b small{font:500 10.5px/1 var(--mono);color:var(--gri2);margin-left:6px}
 .sec-sat .neden{grid-column:1/-1;font:500 10.5px/1.3 var(--mono);color:var(--nefes)}
 .nk{width:7px;height:7px;background:var(--an);display:inline-block;margin-right:4px}
-/* Ajanlar ayarı (maket) */
+/* Agents setting (mock-up) */
 dialog.pencere{margin:auto;border:1px solid var(--zemin4);background:var(--kart);color:var(--yazi);width:min(620px,94vw);max-height:88vh;padding:0;box-shadow:0 20px 60px rgba(0,0,0,.35)}
 dialog.pencere::backdrop{background:rgba(0,0,0,.35)}
 .pen-ic{padding:20px 22px;overflow:auto;max-height:88vh}
@@ -338,7 +338,7 @@ dialog.pencere::backdrop{background:rgba(0,0,0,.35)}
 .ae-ok{color:var(--an);font:600 12px/1.4 var(--mono);margin-top:6px}
 .pen-ic input,.pen-ic select{padding:8px 10px;border:1px solid var(--zemin4);background:var(--zemin2);width:100%}
 .varsay{display:grid;grid-template-columns:140px 1fr;gap:6px 10px;align-items:center;font-size:12.5px}
-/* çizim alanı (Excalidraw, MIT) */
+/* drawing area (Excalidraw, MIT) */
 #cizim,#kanban{display:none;background:var(--zemin2);min-height:0}
 .gorunum-cizim #tuvalKap,.gorunum-kanban #tuvalKap{display:none}
 .gorunum-cizim #cizim{display:flex;flex-direction:column}.gorunum-kanban #kanban{display:block;overflow:auto;padding:18px 22px 60px}
@@ -347,7 +347,7 @@ dialog.pencere::backdrop{background:rgba(0,0,0,.35)}
 #czAlan{flex:1;min-height:0;position:relative}
 .cz-yuk{padding:30px}
 .cz-davet{padding:10px 14px;background:var(--zemin2);border-bottom:1px solid var(--zemin3);font-size:12.5px}
-/* kanban: aynı veri, durum sütunları */
+/* kanban: the same data, status columns */
 .kb{display:grid;grid-template-columns:repeat(5,minmax(180px,1fr));gap:12px;align-items:start}
 .kb-kol{background:var(--kart);border:1px solid var(--zemin3);padding:10px;min-height:300px}
 .kb-kol.ust{outline:2px dashed var(--an);outline-offset:-2px}
@@ -358,18 +358,18 @@ dialog.pencere::backdrop{background:rgba(0,0,0,.35)}
 .kb-kart.canli{outline:2px solid #E8590C}
 .kb-sor{margin-bottom:12px;padding:10px 12px;border-left:3px solid var(--nefes);background:var(--uys);font-size:13px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .ucan.kb{background:var(--kart);border:1px solid var(--yazi);padding:8px 10px;font:600 12px/1.2 var(--govde);width:200px}
-/* canlı ortak çalışma (maket: Ece canlandırması) */
+/* live co-working (mock-up: Ece animation) */
 .imlec{position:absolute;z-index:6;pointer-events:none;transition:left 1.1s ease,top 1.1s ease;display:flex;align-items:flex-start;gap:2px}
 .imlec span{background:#E8590C;color:#fff;font:600 11px/1 var(--govde);padding:4px 6px;margin-top:14px}
 .dugum.canli{outline:2px solid #E8590C;outline-offset:3px}
 .canli-rozet{position:absolute;right:-1px;bottom:100%;margin-bottom:4px;background:#E8590C;color:#fff;font:700 10px/1 var(--mono);padding:5px 7px;letter-spacing:.04em;white-space:nowrap}
 .kisiler{display:inline-flex}.kisiler i{width:20px;height:20px;display:grid;place-items:center;font:700 10px/1 var(--mono);color:#fff;font-style:normal;margin-left:-4px;border:2px solid var(--zemin)}
-/* notlar: iş ve projede Markdown not, tuvalde yapışkan not; asistan okur */
+/* notes: Markdown notes on work and project, sticky notes on the canvas; the assistant reads them */
 .alan textarea{padding:8px 10px;border:1px solid var(--zemin4);background:var(--kart);width:100%;font:13px/1.4 var(--mono);resize:vertical}
 .not-gor{font:500 10.5px/1.3 var(--mono);color:var(--an);min-height:14px}
 .dugum.notk{background:var(--notz);border-color:var(--notk)}
 :root{--notz:#FFF4BF;--notk:#E0C24A}:root[data-theme="gece"]{--notz:#2E2A14;--notk:#8A7A2A}
-/* sonsuz pano: yapıştır, bırak, kanıt ipi, küme, zaman şeridi, asistan dedektif (21 Eki) */
+/* endless board: paste, drop, evidence thread, cluster, time strip, assistant detective (21 Oct) */
 :root{--pn-zemin:#EFE9DD;--pn-nokta:#D9CFBD;--pn-ip:#C8102E;--pn-golge:0 1px 2px rgba(26,31,54,.14),0 2px 6px rgba(26,31,54,.08);--pn-kalk:0 18px 34px rgba(26,31,54,.28),0 4px 10px rgba(26,31,54,.14)}
 :root[data-theme="gece"]{--pn-zemin:#0E161D;--pn-nokta:#1E2B36;--pn-ip:#FF4655;--pn-golge:0 1px 2px rgba(0,0,0,.5),0 2px 8px rgba(0,0,0,.35);--pn-kalk:0 20px 40px rgba(0,0,0,.6),0 4px 12px rgba(0,0,0,.4)}
 #pano{display:none;min-height:0;flex-direction:column;background:var(--pn-zemin)}
@@ -530,7 +530,7 @@ const UYE=[
   {id:"yazar",ad:"Yazar",tur:"ajan",rol:"G1 · gözetimli",bec:["yazi","plan"]},
   {id:"kurgucu",ad:"Kurgucu",tur:"ajan",rol:"G1 · gözetimli",bec:["kurgu","gorsel","ses"]},
 ];
-/* Proje alanı: bu işle ilgili her şey tek yerde (Radar, araştırma, kaynak görsel) */
+/* Project space: everything about this work in one place (Radar, research, source image) */
 const KAYNAK={
   r1:{tur:"Radar raporu",ad:"Reels kanca eğilimleri · 21 Eki",ozet:"Son 30 günde en çok kaydedilen ürün Reels'lerinin 7/10'u ilk 2 saniyede soru soruyor. Ortalama süre 14 sn. 4 kaynak, tarihli."},
   r2:{tur:"Radar raporu",ad:"Rakip reklamları · 20 Eki",ozet:"3 rakip hesap aynı müziği kullanıyor; yorumlarda 'yine bu şarkı' şikâyeti var. Fırsat: özgün ses."},
@@ -583,8 +583,8 @@ const gelen=id=>S.kenarlar.filter(k=>k[1]===id).map(k=>k[0]);
 const giden=id=>S.kenarlar.filter(k=>k[0]===id).map(k=>k[1]);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
-/* ---------- çizge mantığı ---------- */
-function ulasir(a,b){ // a'dan b'ye yol var mı (döngü engeli)
+/* ---------- graph logic ---------- */
+function ulasir(a,b){ // is there a path from a to b (cycle guard)
   const g=[a],gor=new Set();
   while(g.length){const x=g.pop();if(x===b)return true;if(gor.has(x))continue;gor.add(x);g.push(...giden(x));}
   return false;
@@ -594,13 +594,13 @@ function baglaDene(a,b){
   if(ulasir(b,a))return "dongu";
   S.kenarlar.push([a,b]);return "tamam";
 }
-function sirali(){ // topolojik sıra
+function sirali(){ // topological order
   const derece={},sira=[];S.dugumler.forEach(d=>derece[d.id]=gelen(d.id).length);
   const q=S.dugumler.filter(d=>!derece[d.id]).map(d=>d.id);
   while(q.length){const x=q.shift();sira.push(x);giden(x).forEach(y=>{if(--derece[y]===0)q.push(y);});}
   return sira;
 }
-function zaman(){ // en erken başlangıç, kritik yol
+function zaman(){ // earliest start, critical path
   const es={},ef={},onc={};
   sirali().forEach(id=>{const d=dug(id),kalan=d.durum==="bitti"?0:d.gun;let m=0,p=null;
     gelen(id).forEach(g=>{if(ef[g]>m||p===null&&ef[g]>=m){m=ef[g];p=g;}});es[id]=m;ef[id]=m+kalan;onc[id]=p;});
@@ -612,7 +612,7 @@ function asagi(id,gor=new Set()){giden(id).forEach(y=>{if(!gor.has(y)){gor.add(y
 function darbogaz(){let en=null,s=0;S.dugumler.forEach(d=>{if(d.durum==="bitti")return;const c=[...asagi(d.id)].filter(x=>dug(x).durum!=="bitti").length;
   const bekleyen=gelen(d.id).some(g=>dug(g).durum!=="bitti");if(!bekleyen&&c>s){s=c;en=d.id;}});return s>=3?{id:en,sayi:s}:null;}
 function uyarilar(d){
-  const u=[];const g=gelen(d.id);if(d.tur==="not")return u; // yapışkan not iş değildir: uyarı almaz
+  const u=[];const g=gelen(d.id);if(d.tur==="not")return u; // a sticky note is not work: it gets no warning
   if(d.tur!=="uygulama"&&!d.yapan)u.push({t:"hata",k:"Kimsesiz",m:"Bu işi yapan kimse yok."});
   if(d.asama>0&&d.tur!=="uygulama"&&!g.length)u.push({t:"hata",k:"Girdisiz",m:"Neyi beklediği belli değil; bir bağımlılık eksik olabilir."});
   const bekl=g.filter(x=>dug(x).durum!=="bitti");
@@ -624,16 +624,16 @@ function uyarilar(d){
   return u;
 }
 function yuk(id){return S.dugumler.filter(d=>d.yapan===id&&d.durum!=="bitti").length;}
-// izin: yöneticinin yetki vermediği alana dokunulmaz (ürün sürümünde sunucu da reddeder)
+// permission: an area the manager gave no rights to is not touched (in the product version the server refuses too)
 function kilitli(d){const b=uye(V.bakan);return !!(b&&b.izin&&!b.izin.includes(d.asama));}
-// "Şu an buradasın": bakan kişinin önü açık ilk işi
+// "You are here": the first open work in front of the viewer
 function burada(){
   const acik=d=>d.tur!=="not"&&d.durum!=="bitti"&&d.durum!=="calisiyor"&&!kilitli(d)&&gelen(d.id).every(g=>dug(g).durum==="bitti");
   const sira=sirali().map(dug);
   return sira.find(d=>acik(d)&&d.yapan===V.bakan)||sira.find(d=>acik(d)&&!d.yapan)||null;
 }
 function enIyiAjan(d){return UYE.filter(u=>u.tur==="ajan").sort((a,b)=>(b.bec.includes(d.bec)-a.bec.includes(d.bec))||(yuk(a.id)-yuk(b.id)))[0];}
-/* Tuval düşünür: kurallarla öneri üretir (ürün sürümünde ajan da öneri ekler) */
+/* The canvas thinks: makes suggestions from rules (in the product version an agent adds suggestions too) */
 function oneriler(){
   const o=[];
   S.dugumler.forEach(d=>{
@@ -662,14 +662,14 @@ function oneriUygula(o){
   else if(o.tur==="kare"){const d=dug(o.a);d.kare=true;d.maliyet=.4;d.baslik="Görsel üretim · önce 1 kare";}
 }
 
-/* ---------- yerleşim (dagre benzeri: aşama şeritleri + ağırlık merkezi sırası) ---------- */
+/* ---------- layout (dagre-like: stage lanes + barycentre order) ---------- */
 let LX=[],LWS=[];const KW=150;
-// biten aşama katlanır (kompaktlık): tıklayınca açılır
-const katli=i=>{const s=S.dugumler.filter(d=>d.asama===i);return s.length>0&&s.every(d=>d.durum==="bitti")&&!V.ac.has(i);}; // şerit başlangıcı ve genişliği: birleşme noktası aynı aşamada ikinci sütuna geçer
+// a finished stage folds (compactness): click to open
+const katli=i=>{const s=S.dugumler.filter(d=>d.asama===i);return s.length>0&&s.every(d=>d.durum==="bitti")&&!V.ac.has(i);}; // lane start and width: a merge point moves to a second column in the same stage
 function seritHesap(){
   const sira=sirali();S.dugumler.forEach(d=>d._r=0);
   sira.forEach(id=>{const d=dug(id);gelen(id).map(dug).forEach(p=>{if(p.asama===d.asama)d._r=Math.max(d._r,p._r+1);});});
-  let x=0;ASAMA.forEach((_,i)=>{const m=Math.max(0,...S.dugumler.filter(d=>d.asama===i).map(d=>d._r));LX[i]=x;const taban=S.lw&&S.lw[i]?S.lw[i]:LW*(m+1);LWS[i]=katli(i)?KW:i===ASAMA.length-1?Math.max(taban,...S.dugumler.filter(d=>d.asama===i).map(d=>(d.ox??24)+NW+12)):taban; /* yalnız son şerit büyür; ortadakiler sabit kalır ki öteki şeritler kaymasın */x+=LWS[i];});
+  let x=0;ASAMA.forEach((_,i)=>{const m=Math.max(0,...S.dugumler.filter(d=>d.asama===i).map(d=>d._r));LX[i]=x;const taban=S.lw&&S.lw[i]?S.lw[i]:LW*(m+1);LWS[i]=katli(i)?KW:i===ASAMA.length-1?Math.max(taban,...S.dugumler.filter(d=>d.asama===i).map(d=>(d.ox??24)+NW+12)):taban; /* only the last lane grows; the middle ones stay fixed so the other lanes do not shift */x+=LWS[i];});
 }
 const toplamW=()=>LX[ASAMA.length-1]+LWS[ASAMA.length-1];
 const asamaBul=cx=>{for(let i=ASAMA.length-1;i>=0;i--)if(cx>=LX[i])return i;return 0;};
@@ -681,26 +681,26 @@ function yerlestir(){
       const sut=S.dugumler.filter(d=>d.asama===i);
       sut.forEach((d,j)=>{const g=gelen(d.id).map(dug).filter(x=>x.asama<i||x._r<d._r);d._m=g.length?g.reduce((s,x)=>s+(x.y||0),0)/g.length:(d.y??j*999);});
       const kat={};sut.sort((a,b)=>a._m-b._m).forEach(d=>{const j=kat[d._r]=(kat[d._r]??-1)+1;d.x=LX[i]+d._r*LW+24;d.y=UST+j*(NH+BOS+18);});
-      // birleşme düğümü, beslendiği işlerin ortasına oturur
+      // a merge node sits in the middle of the work that feeds it
       sut.filter(d=>d._r>0).forEach(d=>{const g=gelen(d.id).map(dug);d.y=Math.max(UST,g.reduce((s,x)=>s+x.y,0)/g.length);});
-      sut.forEach(d=>{d.ox=d.x-LX[i];d.oy=d.y;}); // konum şeride göre saklanır: şerit genişleyince iş şeridiyle kayar
+      sut.forEach(d=>{d.ox=d.x-LX[i];d.oy=d.y;}); // the position is stored relative to the lane: when the lane widens the work moves with it
     });
   }
-  S.lw=ASAMA.map((_,i)=>LW*(Math.max(0,...S.dugumler.filter(d=>d.asama===i).map(d=>d._r))+1)); // taban genişlik sabitlenir
+  S.lw=ASAMA.map((_,i)=>LW*(Math.max(0,...S.dugumler.filter(d=>d.asama===i).map(d=>d._r))+1)); // the base width is pinned
 }
-// serbest konum: iş, şeridinin başına göre (ox) ve kendi yüksekliğinde (oy) durur; otomatik yerleşim yalnız "Düzenle" ile
+// free position: work stays relative to its lane start (ox) at its own height (oy); automatic layout only with "Arrange"
 function konumla(){S.dugumler.forEach(d=>{if(katli(d.asama)){d.x=LX[d.asama]+KW-10-NW;d.y=UST;}else{d.x=LX[d.asama]+(d.ox??24);d.y=d.oy??UST;}});}
 function bosYer(as,ox,oy){const c=S.dugumler.filter(d=>d.asama===as);let y=oy;
   while(c.some(d=>Math.abs((d.ox??24)-ox)<NW&&Math.abs((d.oy??UST)-y)<NH+12))y+=NH+30;return y;}
 
-/* ---------- çizim ---------- */
+/* ---------- drawing ---------- */
 function ciz(){
   seritHesap();konumla();
   const z=zaman(),db=darbogaz(),on=V.oneriAcik?oneriler():[],bu=burada();
   const dunya=$("#dunya");
   dunya.querySelectorAll(".dugum,.serit,.ozet,.kabul,.katli,.kenar-dug").forEach(e=>e.remove());
   const hay=hayaletKonum(),maxY=Math.max(...S.dugumler.concat(hay?hay.ds:[]).map(d=>d.y+NH+60),620);
-  // aşama şeritleri ve uzak görünüm özetleri
+  // stage lanes and far-view summaries
   ASAMA.forEach((a,i)=>{
     const sut=S.dugumler.filter(d=>d.asama===i),bit=sut.filter(d=>d.durum==="bitti").length,sor=sut.filter(d=>uyarilar(d).some(u=>u.t==="hata")).length;
     const s=document.createElement("div");s.className="serit";s.dataset.i=i;s.style.cssText=`left:${LX[i]}px;width:${LWS[i]}px;height:${maxY}px`;
@@ -711,7 +711,7 @@ function ciz(){
     o.innerHTML=`<span class="etiket">Aşama ${i+1}</span><b>${a}</b><div class="sayi">${bit}/${sut.length} bitti${sor?` · <span style="color:var(--hata)">${sor} sorun</span>`:""}</div><div class="cubuk"><i style="width:${sut.length?bit/sut.length*100:0}%"></i></div>`;
     dunya.appendChild(o);
   });
-  // düğümler
+  // nodes
   S.dugumler.forEach(d=>{
     if(katli(d.asama))return;
     const u=uyarilar(d),y=uye(d.yapan),el=document.createElement("div");
@@ -744,7 +744,7 @@ function ciz(){
     el.style.minHeight=NH+"px";
   });
   V.yeniMuhur=null;
-  // kenarlar
+  // edges
   const svg=$("#kenarlar");
   svg.setAttribute("width",toplamW());svg.setAttribute("height",maxY);
   const mk=(id,r,w)=>`<marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="${w}" markerHeight="${w}" orient="auto"><path d="M0,0L10,5L0,10z" style="fill:var(${r})"/></marker>`;
@@ -758,7 +758,7 @@ function ciz(){
   if(hay)hay.ks.forEach(([i,j])=>{const A=i<0?dug(hay.anc):hay.ds[i],B=hay.ds[j];if(A&&B)p+=`<path class="hay" style="stroke:var(--oneri)" d="${yolCiz(A,B)}" fill="none" stroke-width="1.8" stroke-dasharray="3 4" marker-end="url(#okO)"/>`;});
   if(hay)hay.ops.filter(o=>o.tur==="bagla"&&o.ok&&dug(o.a)&&dug(o.b)).forEach(o=>{p+=`<path class="hay" style="stroke:var(--oneri)" d="${yolCiz(dug(o.a),dug(o.b))}" fill="none" stroke-width="1.8" stroke-dasharray="3 4" marker-end="url(#okO)"/>`;});
   S.kenarlar.forEach(([a,b])=>{if(!(katli(dug(a).asama)&&dug(a).asama===dug(b).asama))p+=`<path class="vur" data-a="${a}" data-b="${b}" d="${yolCiz(dug(a),dug(b))}"/>`;});
-  // uzak görünümde aşamalar arası oklar
+  // arrows between stages in the far view
   for(let i=0;i<ASAMA.length-1;i++)p+=`<path class="kalin" d="M${LX[i]+244},${UST+110} L${LX[i+1]+16},${UST+110}" stroke-width="3" marker-end="url(#ok)" style="stroke:var(--ok);display:${V.olcek<.62?"block":"none"}"/>`;
   svg.innerHTML=p+(V.gecici||"");
   if(hay)hay.ds.forEach(h=>{const el=document.createElement("div");el.className="dugum hayal";el.style.left=h.x+"px";el.style.top=h.y+"px";const y=uye(h.yapan),t=TIP[h.tip];
@@ -866,19 +866,19 @@ function takvimCiz(z){
   $("#takvim").innerHTML=h+`</div><p class="etiket" style="margin-top:14px">Günler bağımlılıklardan hesaplanır. Takvim bağlantısı açıkken yalnız dolu/boş bilgisi okunur.</p>`;
 }
 
-/* ---------- etkileşim ---------- */
+/* ---------- interaction ---------- */
 const kap=$("#tuvalKap"),dunyaEl=$("#dunya");
 function donustur(){dunyaEl.style.transform=`translate(${V.tx}px,${V.ty}px) scale(${V.olcek})`;$("#yuzde").textContent=Math.round(V.olcek*100)+"%";
   const uz=V.olcek<.62;if(uz!==dunyaEl.classList.contains("uzak"))ciz();else haritaCiz();}
 function dunyaNokta(cx,cy){const r=kap.getBoundingClientRect();return[(cx-r.left-V.tx)/V.olcek,(cy-r.top-V.ty)/V.olcek];}
 function yakinlas(k,cx,cy){const r=kap.getBoundingClientRect();cx??=r.left+r.width/2;cy??=r.top+r.height/2;
   const[wx,wy]=dunyaNokta(cx,cy);V.olcek=Math.min(1.8,Math.max(.3,V.olcek*k));V.tx=cx-r.left-wx*V.olcek;V.ty=cy-r.top-wy*V.olcek;donustur();}
-function sigdir(){const r=kap.getBoundingClientRect(),hay=hayaletKonum(),hep=S.dugumler.concat(hay?hay.ds:[]),w=Math.max(toplamW(),...hep.map(d=>d.x+NW+20)),h=Math.max(...hep.map(d=>d.y+NH))+90,sag=70; // sağda dar palet var
-  V.olcek=Math.min(1.15,Math.max(.63,Math.min((r.width-sag-30)/w,(r.height-90)/h))); /* .63 altı uzak görünümdür; sığdır işleri hep gösterir */V.tx=Math.max(10,(r.width-sag-w*V.olcek)/2);V.ty=10;donustur();}
-// atalet: bırakınca son hızla süzülür, sürtünmeyle durur (Excalidraw/Miro/tldraw hissi). Başka kod görünümü değiştirirse (Sığdır, haritaya tık) kendiliğinden durur.
+function sigdir(){const r=kap.getBoundingClientRect(),hay=hayaletKonum(),hep=S.dugumler.concat(hay?hay.ds:[]),w=Math.max(toplamW(),...hep.map(d=>d.x+NW+20)),h=Math.max(...hep.map(d=>d.y+NH))+90,sag=70; // narrow palette on the right
+  V.olcek=Math.min(1.15,Math.max(.63,Math.min((r.width-sag-30)/w,(r.height-90)/h))); /* below .63 is the far view; fit always shows the work */V.tx=Math.max(10,(r.width-sag-w*V.olcek)/2);V.ty=10;donustur();}
+// inertia: on release it glides at the last speed and stops with friction (the Excalidraw/Miro/tldraw feel). When other code changes the view (Fit, a click on the map) it stops by itself.
 function atalet(iz,al,ver,t1){ // t1 = the release event's timeStamp: a busy main thread at release must not eat the glide
   if(iz.length<2||matchMedia("(prefers-reduced-motion: reduce)").matches)return null;
-  const s=iz[iz.length-1],o=iz.find(q=>s.t-q.t<=90)||iz[0],dt=s.t-o.t;if(dt<=0||(t1||performance.now())-s.t>70)return null; // durup bırakınca süzülme yok
+  const s=iz[iz.length-1],o=iz.find(q=>s.t-q.t<=90)||iz[0],dt=s.t-o.t;if(dt<=0||(t1||performance.now())-s.t>70)return null; // no glide when released after stopping
   let vx=(s.x-o.x)/dt,vy=(s.y-o.y)/dt;const h=Math.hypot(vx,vy);if(h<.15)return null;if(h>4){vx*=4/h;vy*=4/h;}
   let[x,y]=al(),onc=performance.now(),id=0;const a={canli:true,dur(){cancelAnimationFrame(id);a.canli=false;}};
   const kare=t=>{const[cx,cy]=al();if(Math.abs(cx-x)>.5||Math.abs(cy-y)>.5){a.canli=false;return;}
@@ -886,28 +886,28 @@ function atalet(iz,al,ver,t1){ // t1 = the release event's timeStamp: a busy mai
     if(Math.hypot(vx,vy)<.02){a.canli=false;return;}id=requestAnimationFrame(kare);};
   id=requestAnimationFrame(kare);return a;}
 const izEkle=(iz,e)=>{iz.push({x:e.clientX,y:e.clientY,t:e.timeStamp});if(iz.length>8)iz.shift();};
-// tekerlek: fare tekerleği adım adım yakınlaştırır; dokunmatik yüzeyde iki parmak (yatay bileşen) ya da Shift+tekerlek kaydırır; kıstırma (Ctrl+tekerlek) yumuşak yakınlaştırır
+// wheel: the mouse wheel zooms step by step; on a touchpad two fingers (horizontal part) or Shift+wheel scroll; pinch (Ctrl+wheel) zooms smoothly
 function tekerlek(e){if(!e.ctrlKey&&(e.shiftKey||e.deltaX))return{kay:e.deltaX||e.deltaY,kayY:e.shiftKey?0:e.deltaY};
   return{k:e.ctrlKey?Math.exp(-Math.max(-50,Math.min(50,e.deltaY))*.006):(e.deltaY<0?1.1:1/1.1)};}
-kap.addEventListener("wheel",e=>{if(e.target.closest(".palet"))return; /* palet kendi içinde kayar */e.preventDefault();if(V.atalet)V.atalet.dur();
+kap.addEventListener("wheel",e=>{if(e.target.closest(".palet"))return; /* the palette scrolls inside itself */e.preventDefault();if(V.atalet)V.atalet.dur();
   const t=tekerlek(e);if(t.kay!==undefined){V.tx-=t.kay;V.ty-=t.kayY;donustur();return;}yakinlas(t.k,e.clientX,e.clientY);},{passive:false});
 
-let is=null; // aktif sürükleme
-/* Sürükleme ilkeleri (21 Eki, gerçek fare dersi):
-   - tuvalde yazı seçimi ve tarayıcının kendi sürükle-bırakı kapalı: soluk "hayalet kopya" ve çift başlık bundan çıkıyordu
-   - işin üstünde basınca yalnız o iş hareket eder; tuval yalnız boş alanda, orta tuşla ya da Boşluk+sürükle ile kayar
-   - hareket requestAnimationFrame ile kare başına bir kez; düzen sürükleme sırasında hiç yeniden hesaplanmaz
-   - bırakınca iş şeridinin içinde kalır, öteki şeritler ve işler yerinden oynamaz */
+let is=null; // active drag
+/* Drag rules (21 Oct, real mouse lesson):
+   - text selection and the browser's own drag and drop are off on the canvas: the faded "ghost copy" and the double title came from them
+   - pressing on a piece of work moves only that work; the canvas pans only on empty space, with the middle button or Space+drag
+   - movement runs once per frame with requestAnimationFrame; the layout is never recomputed during a drag
+   - on release the work stays inside its lane; other lanes and work do not move */
 let bosluk=false;
 addEventListener("keydown",e=>{if(e.code==="Space"&&!e.repeat&&!(e.target.matches&&e.target.matches("input,select,textarea,button,.dugum"))){bosluk=true;kap.classList.add("bosluk-tus");e.preventDefault();}});
 addEventListener("keyup",e=>{if(e.code==="Space"){bosluk=false;kap.classList.remove("bosluk-tus");}});
 kap.addEventListener("dragstart",e=>e.preventDefault());
 kap.addEventListener("selectstart",e=>e.preventDefault());
 kap.addEventListener("auxclick",e=>{if(e.button===1)e.preventDefault();});
-const MIKNATIS=40; // ekran pikseli: ip ucu bir girişe bu kadar yaklaşınca yakalanır
+const MIKNATIS=40; // screen pixels: a thread end this close to an input snaps to it
 kap.addEventListener("pointerdown",e=>{
-  if(V.atalet){V.atalet.dur();V.atalet=null;} // süzülürken dokununca durur
-  if(is)surukBitir(e,true); // önceki sürükleme yarım kaldıysa temizle
+  if(V.atalet){V.atalet.dur();V.atalet=null;} // a touch while gliding stops it
+  if(is)surukBitir(e,true); // clean up if the previous drag was left half done
   if(e.target.closest(".yakin-ipucu,.ekip,.menu,.palet,.harita"))return;
   if(e.button===1||(e.button===0&&bosluk)){e.preventDefault();is={t:"kaydir",sx:e.clientX,sy:e.clientY,tx:V.tx,ty:V.ty,oynadi:true};kap.classList.add("suruk");try{kap.setPointerCapture(e.pointerId);}catch(_){}return;}
   if(e.button!==0)return;
@@ -920,17 +920,17 @@ kap.addEventListener("pointerdown",e=>{
   if(el&&kilitli(dug(el.dataset.id))){V.secili=el.dataset.id;ciz();toast("Bu alana yetkin yok: kilitli");return;}
   if(el&&V.canli&&V.canli.id===el.dataset.id){V.secili=el.dataset.id;ciz();toast(`${V.canli.kim} şu an bunu düzenliyor: o bitirince açılır`);return;}
   if(cik)is={t:"bagla",a:el.dataset.id};
-  else if(gir&&gelen(el.dataset.id).length){ // var olan bağlantının ucunu tut: kopar, başka girişe taşı
+  else if(gir&&gelen(el.dataset.id).length){ // grab the end of an existing link: it comes off, move it to another input
     const a=gelen(el.dataset.id).slice(-1)[0],b=el.dataset.id;S.kenarlar=S.kenarlar.filter(k=>!(k[0]===a&&k[1]===b));
     is={t:"bagla",a,koptu:[a,b]};ciz();}
-  else if(gir)is={t:"bagla",a:null,ters:el.dataset.id}; // boş girişten geriye ip: bir çıkışa bırakılırsa bağlanır
+  else if(gir)is={t:"bagla",a:null,ters:el.dataset.id}; // a thread backwards from an empty input: dropped on an output, it connects
   else if(el){const d=dug(el.dataset.id),[wx,wy]=dunyaNokta(e.clientX,e.clientY);is={t:"tasi",d,el,dx:wx-d.x,dy:wy-d.y,sx:e.clientX,sy:e.clientY,oynadi:false,on:V.oneriAcik?oneriler():[]};}
   else{is={t:"kaydir",sx:e.clientX,sy:e.clientY,tx:V.tx,ty:V.ty,oynadi:false};kap.classList.add("suruk");}
   if(is&&is.t==="bagla"){is.on=V.oneriAcik?oneriler():[];is.sx=e.clientX;is.sy=e.clientY;is.oynadi=false;}
   try{kap.setPointerCapture(e.pointerId);}catch(_){}
 });
 function mikn(i){document.querySelectorAll(".serit").forEach(s=>s.classList.toggle("mikn",+s.dataset.i===i));}
-// ip ucuna en yakın giriş (mıknatıs) ya da imlecin altındaki iş
+// the input nearest the thread end (magnet) or the work under the pointer
 function girisBul(cx,cy,haric){
   const[wx,wy]=dunyaNokta(cx,cy);let en=null,ed=MIKNATIS/V.olcek;
   S.dugumler.forEach(d=>{if(d.id===haric||d.asama===0||d.tur==="not"||katli(d.asama)||kilitli(d))return;const px=d.x-1,py=d.y+NH/2,u=Math.hypot(px-wx,py-wy);if(u<ed){ed=u;en=d;}});
@@ -962,7 +962,7 @@ function surukBitir(e,iptal){
   if(s.t==="kaydir"&&!s.oynadi&&(V.kenar||V.secili)){V.kenar=null;V.secili=null;ciz();}
   if(s.t==="kaydir"&&s.oynadi&&s.iz)V.atalet=atalet(s.iz,()=>[V.tx,V.ty],(x,y)=>{V.tx=x;V.ty=y;donustur();},e.timeStamp);
   if(s.t==="tasi"){if(!s.oynadi){V.secili=s.d.id;V.kenar=null;V.kaynak=null;ciz();}else{
-      // iş tam bırakıldığı yerde kalır (şerit kenarından taşabilir; şerit genişliği değişmez); sütuna 10px yakınsa hizalanır
+      // work stays exactly where it is dropped (it may overflow the lane edge; the lane width does not change); within 10px of a column it aligns
       const yeni=asamaBul(s.d.x+NW/2);let ox=s.d.x-LX[yeni];
       const kol=Math.round((ox-24)/LW);if(kol>=0&&Math.abs(ox-(24+kol*LW))<10)ox=24+kol*LW;
       if(yeni!==s.d.asama)toast(`'${s.d.baslik}' artık ${ASAMA[yeni]} aşamasında`);
@@ -975,12 +975,12 @@ function surukBitir(e,iptal){
       toast(r==="tamam"?(s.koptu&&s.koptu[1]!==h?`Bağlantı taşındı: '${dug(h).baslik}'`:`Bağlandı: '${dug(h).baslik}' artık '${dug(s.a).baslik}' işini bekliyor`):r==="dongu"?"Bağlanmadı: bu bağlantı döngü oluşturur":"Bu bağlantı zaten var");}
     ciz();
     if(!h&&s.koptu){toast("Bağlantı kaldırıldı · Ctrl+Z geri getirir");return;}
-    // boşluğa bırakıldı: arama paleti tam o noktada açılır, seçilen iş oraya bağlı gelir
+    // dropped on empty space: the search palette opens right there, and the chosen work arrives linked there
     if(!h&&s.son&&s.oynadi){const[wx,wy]=dunyaNokta(s.son.x,s.son.y);menuAc(s.son.x+10,s.son.y-24,dug(s.a),{wx,wy});}}
 }
 kap.addEventListener("pointerup",e=>surukBitir(e,false));
 kap.addEventListener("pointercancel",e=>surukBitir(e,true));
-function kenarYenile(onH){ // sürüklerken yalnız çizgileri tazele (öneri listesi sürükleme başında bir kez hesaplanır)
+function kenarYenile(onH){ // while dragging only redraw the lines (the suggestion list is computed once at drag start)
   const svg=$("#kenarlar");const on=onH||(V.oneriAcik?oneriler():[]);
   const paths=svg.querySelectorAll("path.ince");let i=0;
   S.kenarlar.forEach(([a,b])=>{if(paths[i])paths[i].setAttribute("d",yolCiz(dug(a),dug(b)));i++;});
@@ -995,7 +995,7 @@ function altindaki(x,y){const el=document.elementFromPoint(x,y);const d=el&&el.c
 function hedefIsaretle(x,y,haric){temizHedef();const h=altindaki(x,y);if(h&&h!==haric)document.querySelector(`.dugum[data-id="${h}"]`).classList.add("hedef");}
 function temizHedef(){document.querySelectorAll(".dugum.hedef").forEach(e=>e.classList.remove("hedef"));}
 
-// düğüm içi düğmeler ve öneri kabulü
+// buttons inside a node and accepting a suggestion
 document.addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b||b.closest("#cizim,#kanban,#pano,.gorunum"))return;
   const el=b.closest(".dugum"),d=el&&dug(el.dataset.id);
@@ -1010,7 +1010,7 @@ document.addEventListener("click",e=>{
   else if(b.dataset.g){S.gizlenen.push(b.dataset.g);ciz();}
   else if(b.id==="hepsi"){oneriler().forEach(oneriUygula);toast("Bütün öneriler uygulandı");ciz();}
 });
-/* düğüm türleri: palet, arama paleti ve "Tuvale söyle" aynı listeyi kullanır */
+/* node kinds: the palette, the search palette and "Tell the canvas" share one list */
 const TIP={
   is:{ad:"İş",ik:"■",ac:"genel görev",ara:"is gorev task"},
   ajan:{ad:"Ajan işi",ik:"◇",ac:"ajan yapar",ara:"ajan ai yz yapay zeka bot otomatik"},
@@ -1030,7 +1030,7 @@ function tipVeri(k){const t=TIP[k],uyg=t.uyg?k:null;
   return{tur:uyg?"uygulama":k==="ajan"||k==="insan"?"is":k,uyg,
     baslik:uyg?(k==="Instagram"?"Instagram planı · taslak (yayını sen yaparsın)":t.ad+" · bağlantı"):k==="karar"?"Yeni karar":k==="kanit"?"Kanıt: ekran görüntüsü":k==="butce"?"Onay kapısı":k==="ajan"?"Yeni ajan işi":k==="insan"?"Yeni insan işi":"Yeni görev",
     yapan:k==="karar"?"deniz":k==="insan"?V.bakan:k==="ajan"?"yazar":null,durum:uyg?"bitti":"sirada",maliyet:k==="ajan"?.2:0,tavan:k==="butce"?5:undefined,gun:uyg?0:1,bec:k==="kanit"?"test":k==="ajan"?"yazi":""};}
-// yeni düğüm: noktaya (wx,wy), bir işin sonrasına (kaynak) ya da bir bağlantının arasına (araya)
+// new node: at a point (wx,wy), after a piece of work (source) or in the middle of a link (between)
 function yeniDugum(k,o={}){
   const v=tipVeri(k);let as,ox,oy;
   if(o.araya){const A=dug(o.araya[0]),B=dug(o.araya[1]);o.wx=(A.x+B.x+NW)/2-NW/2;o.wy=(A.y+B.y)/2+NH/2;}
@@ -1058,7 +1058,7 @@ function menuAc(x,y,kaynak,o={}){
   document.body.appendChild(m);const r=m.getBoundingClientRect();m.style.left=Math.max(8,Math.min(x,innerWidth-r.width-10))+"px";m.style.top=Math.max(8,Math.min(y,innerHeight-r.height-10))+"px";
   setTimeout(()=>ara.focus(),0);
   m.addEventListener("click",e=>{const b=e.target.closest("[data-ekle]");if(!b)return;
-    if(b.dataset.ekle==="dal"){ // paralel dal: aynı işleri bekler, aynı yere bağlanır
+    if(b.dataset.ekle==="dal"){ // parallel branch: waits for the same work, links to the same place
       const yeni={id:"n"+(S.sayac++),asama:kaynak.asama,ox:kaynak.ox??24,oy:bosYer(kaynak.asama,kaynak.ox??24,kaynak.oy??UST),tur:"is",baslik:"Yeni dal: "+kaynak.baslik.split(" ")[0]+" alternatifi",yapan:null,durum:"sirada",maliyet:0,gun:kaynak.gun||1,bec:kaynak.bec};
       S.dugumler.push(yeni);gelen(kaynak.id).forEach(g=>baglaDene(g,yeni.id));giden(kaynak.id).forEach(g=>baglaDene(yeni.id,g));
       V.secili=yeni.id;menuKapat();ciz();toast("Yeni dal açıldı: aynı işi bekliyor, aynı yerde birleşiyor");return;}
@@ -1067,7 +1067,7 @@ function menuAc(x,y,kaynak,o={}){
 function menuKapat(){const m=$("#menu");if(m)m.remove();}
 document.addEventListener("pointerdown",e=>{if(!e.target.closest(".menu,[data-k=arti],#ekleDug,[data-kekle]"))menuKapat();});
 
-// ekip rafı: rozeti sürükle, işin üstüne bırak
+// team shelf: drag a badge, drop it on a piece of work
 const ekip=$("#ekip");
 UYE.forEach(u=>{const r=document.createElement("span");r.className="rozet "+u.tur;r.dataset.uye=u.id;r.title=`${u.ad}: bir işin üstüne sürükle`;
   r.innerHTML=`<span class="av">${u.ad[0]}</span>${u.ad} <small>${u.rol.split(" ")[0]}</small>`;ekip.appendChild(r);});
@@ -1079,7 +1079,7 @@ ekip.addEventListener("pointerup",e=>{if(!ucan)return;const h=altindaki(e.client
   if(h){const d=dug(h);if(kilitli(d))toast("Atanmadı: bu alana yetkin yok");else if(d.tur==="uygulama")toast("Uygulamaya kişi atanmaz");else{d.yapan=ucan.uye;toast(`${uye(ucan.uye).ad} → '${d.baslik}'`);}ciz();}ucan=null;});
 function ucanTasi(e){ucan.el.style.left=e.clientX-20+"px";ucan.el.style.top=e.clientY-14+"px";}
 
-// üst çubuk
+// top bar
 document.querySelectorAll(".gorunum button").forEach(b=>b.onclick=()=>gorunumSec(b.dataset.g));
 function gorunumSec(g){V.g=g;document.querySelectorAll(".gorunum button").forEach(x=>x.classList.toggle("on",x.dataset.g===g));
   $("#govde").className="govde gorunum-"+g;ciz();if(g==="tuval")requestAnimationFrame(sigdir);if(g==="cizim")cizimAc();if(g==="pano"&&window.panoAc)panoAc();}
@@ -1092,7 +1092,7 @@ $("#yolDug").onclick=()=>{V.yol=!V.yol;$("#yolDug").classList.toggle("on",V.yol)
 $("#yakinDug").onclick=()=>yakinlas(1.2);$("#uzakDug").onclick=()=>yakinlas(1/1.2);$("#sigdir").onclick=sigdir;
 $("#duzenle").onclick=()=>{yerlestir();ciz();sigdir();toast("Otomatik yerleşim: çizgiler kesişmeyecek biçimde dizildi");};
 $("#ekleDug").onclick=e=>{const r=e.target.getBoundingClientRect();menuAc(r.left,r.top-300,dug(V.secili));};
-/* klavye: n8n'in iyi kısayolları + bizimkiler (Tab'a dokunmayız: erişilebilirlik için odak gezinmesi kalır) */
+/* keyboard: n8n's good shortcuts + ours (we leave Tab alone: focus navigation stays for accessibility) */
 /* full screen lives in the desk page around this frame (html.odak): a key pressed in here never reaches it, so F and
    Esc are passed up. Capture phase on window: runs before Excalidraw, the board and the canvas handlers, in every view. */
 if(window.parent!==window)addEventListener("keydown",e=>{const t=e.target,yaz=t&&(t.isContentEditable||(t.closest&&t.closest("input,textarea,select,[contenteditable],dialog")));
@@ -1101,7 +1101,7 @@ if(window.parent!==window)addEventListener("keydown",e=>{const t=e.target,yaz=t&
   else if(!yaz&&e.key.toLowerCase()==="f"){e.preventDefault();e.stopImmediatePropagation();parent.postMessage({rota:"odak"},location.origin);}},true);
 document.addEventListener("keydown",e=>{
   const ctrl=e.ctrlKey||e.metaKey,k=e.key.toLowerCase();
-  if(V.g==="cizim"||V.g==="pano"||e.target.closest&&e.target.closest("dialog"))return; // çizimde Excalidraw'ın kendi geri alması çalışır
+  if(V.g==="cizim"||V.g==="pano"||e.target.closest&&e.target.closest("dialog"))return; // in the drawing, Excalidraw's own undo works
   if(ctrl&&k==="z"&&!e.shiftKey&&!(e.target.matches&&e.target.matches("input,textarea"))){e.preventDefault();geriAl();return;}
   if(ctrl&&(k==="y"||(k==="z"&&e.shiftKey))&&!(e.target.matches&&e.target.matches("input,textarea"))){e.preventDefault();yinele();return;}
   if(e.key==="Escape"){if(!$("#kisayol").hidden){$("#kisayol").hidden=true;return;}if(V.hayalet){V.hayalet=null;ciz();return;}V.secili=null;V.kenar=null;menuKapat();ciz();return;}
@@ -1125,7 +1125,7 @@ document.addEventListener("keydown",e=>{
 $("#kisaDug").onclick=()=>{$("#kisayol").hidden=false;};$("#kisaKapat").onclick=()=>{$("#kisayol").hidden=true;};
 $("#kisayol").addEventListener("click",e=>{if(e.target.id==="kisayol")e.target.hidden=true;});
 
-/* ---------- geri al / yinele: her çizimde durum değiştiyse bir önceki hali saklanır ---------- */
+/* ---------- undo / redo: the previous state is kept on every draw where the state changed ---------- */
 let GERI=[],ILERI=[],SON=null;
 function gecmis(){const j=JSON.stringify(S);if(SON!==null&&j!==SON){GERI.push(SON);if(GERI.length>100)GERI.shift();ILERI=[];}SON=j;
   $("#geriDug").disabled=!GERI.length;$("#ileriDug").disabled=!ILERI.length;}
@@ -1135,7 +1135,7 @@ function yinele(){if(!ILERI.length){toast("Yinelenecek bir şey yok");return;}GE
 function gecmisDug(){$("#geriDug").disabled=!GERI.length;$("#ileriDug").disabled=!ILERI.length;}
 $("#geriDug").onclick=geriAl;$("#ileriDug").onclick=yinele;
 
-/* ---------- palet: tıkla (seçili işin sonrasına) ya da tuvale sürükle-bırak ---------- */
+/* ---------- palette: click (after the selected work) or drag and drop onto the canvas ---------- */
 $("#paletOge").innerHTML=Object.keys(TIP).map((k,i)=>(k==="Drive"?'<div class="ayrac"></div>':"")+`<button class="pal-oge ${TIP[k].uyg?"uyg":""}" data-tip="${k}" title="${TIP[k].ad}: tuvale sürükle ya da tıkla"><span class="ikon">${TIP[k].ik}</span><span class="ad">${TIP[k].ad}</span></button>`).join("");
 let palS=null;
 $("#paletOge").addEventListener("pointerdown",e=>{const b=e.target.closest(".pal-oge");if(!b||e.button!==0)return;e.preventDefault();
@@ -1174,17 +1174,17 @@ function gorunurYap(d){const r=kap.getBoundingClientRect(),sx=V.tx+d.x*V.olcek,s
 function haritaAc(){$("#harita").hidden=!$("#harita").hidden;haritaCiz();}
 $("#haritaDug").onclick=haritaAc;
 
-/* ---------- tema: gündüz / gece, tercih tarayıcıda (yoksa sistem) ---------- */
+/* ---------- theme: day / night, the choice lives in the browser (else the system's) ---------- */
 function temaUygula(t){document.documentElement.dataset.theme=t;const b=$("#temaDug");b.textContent=t==="gece"?"◐ Gündüz":"◑ Gece";b.setAttribute("aria-pressed",t==="gece");}
 $("#temaDug").onclick=()=>{const t=document.documentElement.dataset.theme==="gece"?"gunduz":"gece";temaUygula(t);try{localStorage.setItem("ellipix-tema",t);}catch(_){}};
 (()=>{let t=new URLSearchParams(location.search).get("tema");
   if(!t)try{t=localStorage.getItem("ellipix-tema");}catch(_){}
   if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"gece":"gunduz";temaUygula(t);})();
 
-/* ---------- Tuval asistanı (maket): kim yardım eder, hayalet değişiklik, doğrulama, Uygula / Düzelt / Vazgeç, tek tıkla geri al, Asistan'a sor ----------
-   Asistan tuvale serbest yazamaz: yalnız 5 tuval eylemi önerir (ekle, bağla, ata, taşı, kaldır). Her eylem doğrulanır; uygulamak insanın işidir.
-   Ürün sürümünde eylemler MCP v2 adlarıyla gider: canvas_propose{ops} → call_validate → (insan) canvas_apply. */
-const ASISTAN={ // grup: bagli = kullanıcının bağladığı ajan/anahtar · yerel = bu bilgisayar · bulut = Ellipix
+/* ---------- Canvas assistant (mock-up): who helps, ghost change, validation, Apply / Fix / Cancel, one-click undo, Ask the assistant ----------
+   The assistant cannot write the canvas freely: it only proposes 5 canvas actions (add, link, assign, move, remove). Each action is validated; applying is the human's job.
+   In the product version the actions go with the MCP v2 names: canvas_propose{ops} -> call_validate -> (human) canvas_apply. */
+const ASISTAN={ // group: linked = an agent/key the user connected · local = this computer · cloud = Ellipix
   sef:{ad:"Asistan",alt:"Claude Code · MCP ile bağlı",grup:"bagli",mal:"senin aboneliğin",giz:"model bulutta, dosyalar sende",hiz:"hızlı",yerel:false,istek:0},
   codex:{ad:"Codex",alt:"OpenAI · MCP ile bağlı",grup:"bagli",mal:"senin aboneliğin",giz:"model bulutta",hiz:"orta",yerel:false,istek:0},
   yerel:{ad:"Yerel model",alt:"Qwen 3 8B · Ollama",grup:"yerel",mal:"ücretsiz",giz:"gizli · dışarı çıkmaz",hiz:"yavaş",yerel:true,istek:0},
@@ -1197,7 +1197,7 @@ const ORNEK=["Reels için kapak ve metni ajan yapsın, ben onaylayayım","Müzik
 $("#ornekler").innerHTML=ORNEK.map(o=>`<button type="button" data-ornek="${esc(o)}">${esc(o)}</button>`).join("");
 $("#ornekler").addEventListener("click",e=>{const b=e.target.closest("[data-ornek]");if(b){$("#soyleGir").value=b.dataset.ornek;soyle(b.dataset.ornek);}});
 $("#soyleForm").addEventListener("submit",e=>{e.preventDefault();const m=$("#soyleGir").value.trim();if(m)soyle(m);});
-// gizli bağlam: seçili iş, sohbet bağlamı ya da durdurulan istek gizliyse bulut seçenekleri kilitlenir (üründe sunucu da eler)
+// private context: when the selected work, the chat context or the paused request is private, cloud options lock (in the product the server filters too)
 function gizliBag(){const h=V.hayalet;return [dug(V.baglam),dug(V.secili),h&&h.engel?dug(h.gizli):null].find(d=>d&&d.gizli)||null;}
 const etk=a=>`<span class="etk"><span class="cip ${a.istek?"sari":"an"}">${a.mal}</span><span class="cip ${a.yerel?"an":""}">${a.giz}</span><span class="cip">${a.hiz}</span></span>`;
 function asistanCiz(){const a=ASISTAN[V.asistan],g=gizliBag();
@@ -1207,7 +1207,7 @@ function asistanCiz(){const a=ASISTAN[V.asistan],g=gizliBag();
       ks.forEach(k=>{const x=ASISTAN[k],kil=g&&!x.yerel;h+=`<button type="button" class="sec-sat" role="option" data-as="${k}" aria-selected="${V.asistan===k}" ${kil?"disabled":""}><b>${esc(x.ad)}<small>${esc(x.alt)}</small></b><span>${V.asistan===k?"✓":""}</span>${etk(x)}${kil?`<span class="neden">⊘ Kilitli: '${esc(g.baslik)}' gizli iş, yalnız yerel modele gider</span>`:""}</button>`;});});
     h+=`<button type="button" class="dug2" id="secAjanEkle" style="margin:8px 6px 4px">+ Ajan ekle (Ayarlar › Ajanlar)</button></div>`;}
   $("#asistanSec").innerHTML=h+`</div>`;}
-// iş kartında aynı seçicinin yerli hali: gruplu liste, gizli işte bulut kapalı
+// the same picker inside the work card: grouped list, cloud off on private work
 function modelSelect(d){const v=d.model||(d.gizli?"yerel":V.asistan);return`<select id="fModel">${Object.keys(GRUP).map(gr=>`<optgroup label="${GRUP[gr]}">${Object.keys(ASISTAN).filter(k=>ASISTAN[k].grup===gr).map(k=>{const x=ASISTAN[k],kil=d.gizli&&!x.yerel;return`<option value="${k}" ${k===v?"selected":""} ${kil?"disabled":""}>${esc(x.ad)} · ${x.mal} · ${x.hiz}${kil?" · kilitli (gizli iş)":""}</option>`;}).join("")}</optgroup>`).join("")}</select>`;}
 $("#asistanSec").addEventListener("click",e=>{
   if(e.target.closest("#asSecDug")){V.secAcik=!V.secAcik;asistanCiz();return;}
@@ -1223,14 +1223,14 @@ function dogrula(o){const d=dug(o.id||o.b);if(!d)return"İş bulunamadı";
   if(o.tur==="tasi"&&(o.asama<0||o.asama>=ASAMA.length||o.asama===d.asama))return"Geçersiz aşama";
   if(o.tur==="bagla"&&(!dug(o.a)||ulasir(o.b,o.a)||S.kenarlar.some(k=>k[0]===o.a&&k[1]===o.b)))return"Bağlantı döngü kurar ya da zaten var";
   return null;}
-function sefCevap(d){ // Asistan'a sor: iş bağlamından kurallı cevap; cevap bir eylemse hayalet olur
+function sefCevap(d){ // Ask the assistant: a rule-based answer from the work context; an answer that is an action becomes a ghost
   const u=uyarilar(d),ops=[];let ad,ds=[],ks=[],anc=null;
   if(u.some(x=>x.k==="Kimsesiz")){const a=enIyiAjan(d);ops.push({tur:"ata",id:d.id,yapan:a.id});ad=`Bu işi yapan yok. ${a.ad} ajanı bu beceride iyi; ona vermeyi öneriyorum`;}
   const ke=oneriler().find(o=>o.tur==="kenar"&&o.b===d.id);
   if(u.some(x=>x.k==="Girdisiz")&&ke){ops.push({tur:"bagla",a:ke.a,b:d.id});ad=(ad?ad+". Ayrıca":"Bu iş neyi beklediğini bilmiyor;")+` '${dug(ke.a).baslik}' sonrasına bağlamayı öneriyorum`;}
   if(!ops.length&&d.durum!=="bitti"&&d.tur!=="kanit"&&!giden(d.id).some(x=>dug(x).tur==="kanit")){ds=[{tip:"kanit",baslik:"Kanıt: "+d.baslik.slice(0,30),yapan:"deniz",maliyet:0,gun:.5,bec:"test",kol:0,sat:0}];ks=[[-1,0]];anc=d.id;ad="Sorun görmüyorum. Bitince ne gördüğümüzü kanıtlayan bir adım ekleyelim";}
   if(!ad)ad="Bu iş yolunda; yapılacak bir değişiklik görmüyorum";
-  if(d.not)ad=`Notunu okudum ("${d.not.replace(/\*/g,"").slice(0,48)}…"). `+ad; // not, asistana bağlam olarak gider
+  if(d.not)ad=`Notunu okudum ("${d.not.replace(/\*/g,"").slice(0,48)}…"). `+ad; // the note goes to the assistant as context
   return{ad,ds,ks,ops,anc};}
 function soyle(metin,tekrar,sef){
   const m=trk(metin),onay=/onay|sec|bak|kontrol|ben/.test(m),bag=dug(V.baglam);
@@ -1262,7 +1262,7 @@ function soyle(metin,tekrar,sef){
   ds.forEach(d=>{const v=tipVeri(d.tip);Object.assign(d,{tur:v.tur,uyg:v.uyg,durum:v.durum,yapan:d.yapan??null,ox:24+d.kol*LW,oy:by+d.sat*(NH+40)});});
   ops.forEach(o=>{o.neden=dogrula(o);o.ok=!o.neden;});
   const a=ASISTAN[V.asistan],ancId=anc&&ks.some(k=>k[0]<0)?anc.id:null;
-  // gizli işaretli iş yerel olmayan asistana gitmez: bağlam, çapa ya da dokunulan iş gizliyse dur
+  // private-marked work never goes to a non-local assistant: stop when the context, anchor or touched work is private
   const gizli=[V.baglam,ancId,...ops.map(o=>o.id||o.b)].map(dug).find(d=>d&&d.gizli);
   if(!tekrar)V.sohbet.push({kim:"sen",metin});
   if(gizli&&!a.yerel){V.hayalet={engel:true,sef,gizli:gizli.id,ad,metin,ds:[],ks:[],ops:[],as};V.sohbet.push({kim:a.ad,metin:`'${gizli.baslik}' gizli işaretli. Bu istek ${a.ad}'e gönderilmedi.`});V.geriSon=null;ciz();return;}
@@ -1303,21 +1303,21 @@ function soyleCiz(){const el=$("#soyleSonuc"),h=V.hayalet,a=ASISTAN[V.asistan];a
 function hayaletKabul(){const h=V.hayalet;if(!h||h.engel)return;const ids=h.ds.map(()=>"n"+(S.sayac++));
   h.ds.forEach((d,i)=>{S.dugumler.push({id:ids[i],asama:h.as,ox:d.ox,oy:d.oy,tur:d.tur,uyg:d.uyg,baslik:d.baslik,yapan:d.yapan,durum:d.durum,maliyet:d.maliyet,tavan:d.tavan,gun:d.gun,bec:d.bec||""});});
   h.ks.forEach(([i,j])=>baglaDene(i<0?h.anc:ids[i],ids[j]));
-  let n=ids.length;h.ops.forEach(o=>{if(!o.ok||dogrula(o))return;const d=dug(o.id||o.b);n++; // uygularken yeniden doğrula: arada tuval değişmiş olabilir
+  let n=ids.length;h.ops.forEach(o=>{if(!o.ok||dogrula(o))return;const d=dug(o.id||o.b);n++; // validate again on apply: the canvas may have changed in between
     if(o.tur==="ata")d.yapan=o.yapan;
     else if(o.tur==="tasi"){d.asama=o.asama;d.ox=24;d.oy=bosYer(o.asama,24,UST);}
     else if(o.tur==="bagla")baglaDene(o.a,o.b);
     else if(o.tur==="kaldir"){S.arsiv=(S.arsiv||[]).concat(d);S.dugumler=S.dugumler.filter(x=>x!==d);S.kenarlar=S.kenarlar.filter(k=>k[0]!==d.id&&k[1]!==d.id);}});
   V.hayalet=null;V.secili=null;V.geriSon=`${n} değişiklik uygulandı`;toast(`${n} değişiklik uygulandı · Geri al tek tık`);ciz();}
 if(new URLSearchParams(location.search).get("demo")==="sef")setTimeout(()=>{V.secili="n8";sefeSor("n8");},0);
-/* ---------- notlar: iş ve proje notu (Markdown), asistan bağlam olarak okur; gizli işin notu yalnız yerel modele gider ---------- */
+/* ---------- notes: work and project notes (Markdown), the assistant reads them as context; the note of a private work goes only to a local model ---------- */
 V.notGor={};
 function notBagla(o,alan,gizli,anahtar){const t=$("#fNot"),g=$("#notGor");if(!t)return;
   const yaz=()=>{g.textContent=V.notGor[anahtar]?(gizli?"✓ Yerel model bu notu gördü · gizli: buluta gitmez":`✓ ${ASISTAN[V.asistan].yerel?ASISTAN[V.asistan].ad:"Asistan"} bu notu gördü · bağlam olarak gider`):(o[alan]?"Not kayıtlı · asistan bir sonraki istekte okur":"");};yaz();
   let zt;t.addEventListener("input",()=>{o[alan]=t.value;g.textContent="kaydediliyor…";clearTimeout(zt);zt=setTimeout(()=>{V.notGor[anahtar]=true;yaz();},500);});
   t.addEventListener("change",()=>{if(o.id&&document.querySelector(`.dugum[data-id="${o.id}"]`))ciz();});}
 
-/* ---------- Ajanlar ve modeller ayarı (maket): anahtar istenir gibi yapılır ama SAKLANMAZ ---------- */
+/* ---------- Agents and models setting (mock-up): it acts as if asking for a key but does NOT STORE it ---------- */
 const SAGLAYICI={
   anthropic:{ad:"Anthropic",alt:"Claude · API anahtarı",tip:"anahtar",ornek:"Claude Sonnet"},openai:{ad:"OpenAI",alt:"GPT · API anahtarı",tip:"anahtar",ornek:"GPT"},
   google:{ad:"Google",alt:"Gemini · API anahtarı",tip:"anahtar",ornek:"Gemini"},openrouter:{ad:"OpenRouter",alt:"çok model · tek anahtar",tip:"anahtar",ornek:"OpenRouter · Llama"},
@@ -1349,7 +1349,7 @@ $("#ajanIc").addEventListener("change",e=>{const v=e.target.closest("[data-vars]
 $("#ajanIc").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const ae=V.ae;
   if(b.dataset.sag){ae.sag=b.dataset.sag;ae.adim=2;ae.test=null;}
   else if(b.id==="aeTest"){const i=$("#aeAnahtar");if(!i.value.trim()){$("#aeTestSonuc").textContent="Önce anahtarı ya da adresi yaz.";return;}
-    $("#aeTestSonuc").textContent="Deneniyor…";setTimeout(()=>{if(i.type==="password")i.value=""; // maket: anahtar tutulmaz
+    $("#aeTestSonuc").textContent="Deneniyor…";setTimeout(()=>{if(i.type==="password")i.value=""; // mock-up: no key is kept
       ae.test=`✓ Bağlantı çalışıyor · 3 model bulundu · 0,4 sn (maket: gerçek çağrı yok, anahtar kaydedilmedi)`;ajanCiz();},400);return;}
   else if(b.id==="aeIleri")ae.adim=3;
   else if(b.id==="aeGeri")ae.adim=Math.max(1,ae.adim-1);
@@ -1360,7 +1360,7 @@ $("#ajanIc").addEventListener("click",e=>{const b=e.target.closest("button");if(
   ajanCiz();});
 $("#ajanDug").onclick=ajanAc;
 
-/* ---------- Çizim alanı: Excalidraw (MIT) CDN'den, yalnız sekme açılınca yüklenir ---------- */
+/* ---------- Drawing area: Excalidraw (MIT) from the CDN, loaded only when the tab opens ---------- */
 const EXC="/v2/vendor/excalidraw/";
 let EX=null;
 const yukle=src=>new Promise((ok,no)=>{const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s);});
@@ -1369,15 +1369,15 @@ function ornekCizim(){const K=(id,x,y,t,tip,bg)=>({type:tip||"rectangle",id,x,y,
   ks=[K("k1",40,120,"Kanca seç","diamond","#ffd8a8"),K("k2",320,40,"Kapak çek"),K("k3",320,200,"Metin yaz"),K("k4",590,120,"Kurgu 15 sn"),K("k5",850,120,"Yayın paketi")],kb=id=>ks.find(k=>k.id===id);
   return[...ks,okSk(kb("k1"),kb("k2")),okSk(kb("k1"),kb("k3")),okSk(kb("k2"),kb("k4")),okSk(kb("k3"),kb("k4")),okSk(kb("k4"),kb("k5")),
     {type:"rectangle",id:"y1",x:590,y:300,width:190,height:80,backgroundColor:NOTRENK,fillStyle:"solid",label:{text:"Not: müzik lisansı\nunutulmasın"}}];}
-// ok iskeleti: bir kutunun sağ ortasından ötekinin sol ortasına; uçlar kutulara bağlı (taşınınca ok da gelir)
+// arrow skeleton: from one box's right middle to the other's left middle; the ends are bound to the boxes (move one and the arrow follows)
 function okSk(A,B){const x=A.x+A.width,y=A.y+A.height/2,ex=B.x,ey=B.y+B.height/2;return{type:"arrow",x,y,width:ex-x,height:ey-y,start:{id:A.id},end:{id:B.id}};}
 function czTema(){return document.documentElement.dataset.theme==="gece"?"dark":"light";}
-// şekil düzeltme: kalemle çizilen kapalı çizgi dikdörtgen / elips / karoya benziyorsa düzgün şekle döner (tldraw/Miro "smart drawing" hissi; yerel, model yok)
+// shape cleanup: a closed pen line that looks like a rectangle / ellipse / diamond becomes a clean shape (the tldraw/Miro "smart drawing" feel; local, no model)
 function sekilTani(ham){if(!ham||ham.length<8)return null;
   const L=[0];for(let i=1;i<ham.length;i++)L.push(L[i-1]+Math.hypot(ham[i][0]-ham[i-1][0],ham[i][1]-ham[i-1][1]));
-  const T=L[L.length-1],pts=[];let j=0;for(let k=0;k<64;k++){const u=T*k/63;while(j<L.length-2&&L[j+1]<u)j++;const f=(u-L[j])/((L[j+1]-L[j])||1);pts.push([ham[j][0]+(ham[j+1][0]-ham[j][0])*f,ham[j][1]+(ham[j+1][1]-ham[j][1])*f]);} // yay boyunca eşit aralık: yavaş çizilen köşe ağır basmasın
+  const T=L[L.length-1],pts=[];let j=0;for(let k=0;k<64;k++){const u=T*k/63;while(j<L.length-2&&L[j+1]<u)j++;const f=(u-L[j])/((L[j+1]-L[j])||1);pts.push([ham[j][0]+(ham[j+1][0]-ham[j][0])*f,ham[j][1]+(ham[j+1][1]-ham[j][1])*f]);} // equal spacing along the arc: a slowly drawn corner must not outweigh the rest
   const xs=pts.map(q=>q[0]),ys=pts.map(q=>q[1]),x0=Math.min(...xs),y0=Math.min(...ys),w=Math.max(...xs)-x0,h=Math.max(...ys)-y0;if(w<24||h<24)return null;
-  const a=ham[0],b=ham[ham.length-1];if(Math.hypot(a[0]-b[0],a[1]-b[1])>.25*Math.hypot(w,h))return null; // kapalı değilse dokunma
+  const a=ham[0],b=ham[ham.length-1];if(Math.hypot(a[0]-b[0],a[1]-b[1])>.25*Math.hypot(w,h))return null; // leave it alone if it is not closed
   const cx=x0+w/2,cy=y0+h/2,p={rectangle:0,ellipse:0,diamond:0};
   for(const[x,y]of pts){const nx=Math.abs(x-cx)/(w/2),ny=Math.abs(y-cy)/(h/2);p.rectangle+=Math.min(Math.abs(nx-1),Math.abs(ny-1));p.ellipse+=Math.abs(Math.hypot(nx,ny)-1);p.diamond+=Math.abs(nx+ny-1);}
   const tur=Object.keys(p).sort((m,n)=>p[m]-p[n])[0];return p[tur]/64<.12?{type:tur,x:x0,y:y0,width:w,height:h}:null;}
@@ -1394,7 +1394,7 @@ async function cizimAc(){if(EX)return;EX={};$("#czAlan").innerHTML=`<p class="et
   catch(_){$("#czAlan").innerHTML=`<p class="cz-yuk">Çizim aracı açılamadı (vendor/excalidraw dosyaları eksik). Sayfayı yenile; sürerse kurulumu onar.</p>`;EX=null;return;}
   $("#czAlan").innerHTML="";EX.sekil=$("#czSekil").getAttribute("aria-pressed")==="true";EX.kok=ReactDOM.createRoot($("#czAlan"));czCiz();}
 const czHazir=()=>{if(EX&&EX.api)return true;toast("Çizim aracı daha yükleniyor");return false;};
-// kural tabanlı okuma: kutu = iş (eşkenar dörtgen = karar), ok = bağımlılık (bağlı uç ya da kutunun içine düşen uç), sarı = not
+// rule-based reading: box = work (diamond = decision), arrow = dependency (a bound end or an end that falls inside a box), yellow = note
 function cizimOku(els){els=els.filter(e=>!e.isDeleted);const yazi=id=>{const t=els.find(e=>e.type==="text"&&e.containerId===id);return t?t.text.replace(/\s+/g," ").trim():"";};
   const kutu=els.filter(e=>["rectangle","diamond","ellipse"].includes(e.type)),notlar=kutu.filter(e=>e.backgroundColor===NOTRENK),isler=kutu.filter(e=>e.backgroundColor!==NOTRENK);
   const icinde=p=>isler.find(k=>p[0]>=k.x-12&&p[0]<=k.x+k.width+12&&p[1]>=k.y-12&&p[1]<=k.y+k.height+12);
@@ -1422,7 +1422,7 @@ $("#czNot").onclick=()=>{if(!czHazir())return;const st=EX.api.getAppState(),x=-s
 $("#czDavet").onclick=()=>{const k=$("#czDavetKut");k.innerHTML=k.innerHTML?"":`<div class="cz-davet"><b>Davet (maket, hiçbir şey gönderilmedi).</b> Çizim senin cihazında kalır. Davetli, uçtan uca şifreli eşten eşe bağlantıyla katılır; anahtar bağlantının # kısmında durur, sunucu yalnız şifreli baytı ve "kim kimi buluyor" bilgisini görür (Excalidraw ve Yjs + WebRTC deseni). Üründe: davet e-postayla ve süreli, sen çıkarınca bağlantı kapanır.</div>`;};
 new MutationObserver(()=>{if(EX&&EX.kok)czCiz();}).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
 
-/* ---------- Kanban: aynı veri, durum sütunları; kartı sürükle = durumu değiştir ---------- */
+/* ---------- Kanban: the same data, status columns; dragging a card = changing its status ---------- */
 const KOL=[["sirada","Sırada"],["ajanda","Ajanda"],["sende","Sende · karar"],["takilan","Takılan"],["bitti","Bitti · kanıtlı"]];
 function kolOf(d){if(d.durum==="bitti")return"bitti";if(uyarilar(d).some(u=>u.t==="hata"))return"takilan";if(d.durum==="bekliyor")return"sende";if(d.durum==="calisiyor"||d.durum==="devralindi")return"ajanda";return"sirada";}
 function kanbanCiz(){const ks=S.dugumler.filter(d=>d.tur!=="not"),sor=dug(V.kanitSor);
@@ -1446,7 +1446,7 @@ $("#kanban").addEventListener("pointermove",e=>{if(!kbS)return;if(!kbS.el&&Math.
 $("#kanban").addEventListener("pointerup",e=>{if(!kbS)return;const s=kbS;kbS=null;if(!s.el){V.secili=s.id;V.kaynak=null;ciz();return;}s.el.remove();
   const k=document.elementFromPoint(e.clientX,e.clientY),kol=k&&k.closest(".kb-kol");document.querySelectorAll(".kb-kol.ust").forEach(x=>x.classList.remove("ust"));if(kol)kbBirak(dug(s.id),kol.dataset.kol);});
 
-/* ---------- Canlı ortak çalışma (maket): Ece'nin imleci gelir, işi düzenler, iş ona kilitlenir ---------- */
+/* ---------- Live co-working (mock-up): Ece's pointer arrives, edits the work, the work locks to her ---------- */
 V.canli=null;
 function canliBaslat(){if(V.canli||$("#eceImlec"))return;if(V.g!=="tuval")gorunumSec("tuval");const d=dug("n10");if(!d)return;
   const im=document.createElement("div");im.className="imlec";im.id="eceImlec";im.innerHTML=`<svg width="16" height="20" viewBox="0 0 16 20"><path d="M1 1l13 11-6 1-3 6z" fill="#E8590C" stroke="#fff" stroke-width="1.2"/></svg><span>Ece</span>`;
@@ -1460,7 +1460,7 @@ let tId;function toast(m){let t=$("#toast");if(!t){t=document.createElement("div
   t.style.cssText="position:fixed;left:50%;top:72px;transform:translateX(-50%);background:var(--yazi);color:var(--ters);padding:9px 14px;font:500 13px/1.3 Inter,system-ui;z-index:100;max-width:90vw";document.body.appendChild(t);}
   t.textContent=m;t.style.display="block";clearTimeout(tId);tId=setTimeout(()=>t.style.display="none",2600);}
 
-/* ---------- öz-test: mantık bozulursa konsola hata düşer ---------- */
+/* ---------- self-test: broken logic drops an error in the console ---------- */
 function ozTest(){
   const yedek=JSON.stringify(S);
   try{
@@ -1481,7 +1481,7 @@ function ozTest(){
 yerlestir();if(!ROTA_P)ozTest();yerlestir();if(ROTA_P){const e=document.getElementById("projeAd");if(e){e.textContent=ROTA_P.ad;e.previousElementSibling.textContent="Proje";}}
 {const q=new URLSearchParams(location.search);gorunumSec(q.get("gor")||(innerWidth<760?"liste":"tuval"));if(q.get("demo")==="canli")setTimeout(canliBaslat,300);if(q.has("secici"))setTimeout(()=>{V.secAcik=true;asistanCiz();},60);}
 
-/* ---------- etkileşim testi (yalnız ?test=1): olay benzetimiyle sürükle, palet, tema, söyle, geri al ---------- */
+/* ---------- interaction test (only ?test=1): drag, palette, theme, tell, undo by event simulation ---------- */
 if(new URLSearchParams(location.search).has("test"))setTimeout(()=>{
   const sonuc=[],ok=(k,m)=>sonuc.push((k?"OK ":"HATA ")+m),hatalar=[];
   addEventListener("error",e=>hatalar.push(e.message));
@@ -1490,18 +1490,18 @@ if(new URLSearchParams(location.search).has("test"))setTimeout(()=>{
   const ekran=(wx,wy)=>{const r=kap.getBoundingClientRect();return[r.left+V.tx+wx*V.olcek,r.top+V.ty+wy*V.olcek];};
   const elOf=id=>document.querySelector(`.dugum[data-id="${id}"]`);
   try{
-    // 1) sahibinin denediği: Teslim'deki işi sütunun altındaki boşluğa bırak
+    // 1) what the owner tried: drop the work in Delivery onto the empty space below the column
     let d=dug("n12"),[x,y]=merkez(elOf("n12"));const oy0=d.oy;
     pe(elOf("n12"),"pointerdown",x,y);pe(kap,"pointermove",x+5,y+5);pe(kap,"pointermove",x+30,y+260);pe(kap,"pointerup",x+30,y+260);
     d=dug("n12");ok(d.asama===4&&Math.abs(d.oy-(oy0+260/V.olcek))<2,`Teslim altına bırakma: aşama ${d.asama}, y ${Math.round(oy0)}→${Math.round(d.oy)}`);
     const [ex,ey]=merkez(elOf("n12"));ok(Math.abs(ey-(y+260))<3,`Bırakılan yerde kaldı (ey ${Math.round(ey)} beklenen ${Math.round(y+260)} olcek ${V.olcek.toFixed(2)} ty ${Math.round(V.ty)} kapTop ${Math.round(kap.getBoundingClientRect().top)} st ${kap.scrollTop})`);
-    // 2) İşler'deki işi Teslim şeridinin boş alanına taşı: aşama değişir, konum korunur
+    // 2) move the work in Work onto the empty area of the Delivery lane: the stage changes, the position is kept
     d=dug("n10");[x,y]=merkez(elOf("n10"));const [tx,ty]=ekran(LX[4]+60+NW/2,640);
     pe(elOf("n10"),"pointerdown",x,y);pe(kap,"pointermove",x+10,y);pe(kap,"pointermove",tx,ty);pe(kap,"pointerup",tx,ty);
     d=dug("n10");ok(d.asama===4&&Math.abs(d.y+NH/2-640)<3,`Boş şeride bırakma: aşama ${d.asama}, y ${Math.round(d.y)}`);
-    // 3) geri al / yinele
+    // 3) undo / redo
     geriAl();ok(dug("n10").asama===3,"Ctrl+Z: iş eski aşamasına döndü");yinele();ok(dug("n10").asama===4,"Ctrl+Y: yinelendi");
-    // 4) çıkıştan boşluğa sürükle: arama paleti açılır, 'git' yaz, Enter: GitHub bağlı gelir
+    // 4) drag from an output to empty space: the search palette opens, type 'git', Enter: GitHub arrives linked
     const say=S.dugumler.length,port=elOf("n7").querySelector(".port.cikis");[x,y]=merkez(port);const[bx,by]=ekran(LX[4]+60,760);
     pe(port,"pointerdown",x,y);pe(kap,"pointermove",bx,by);pe(kap,"pointerup",bx,by);
     const ara=$("#menuAra");ok(!!ara,"Boşluğa bırakınca arama paleti açıldı");
@@ -1509,26 +1509,26 @@ if(new URLSearchParams(location.search).has("test"))setTimeout(()=>{
     ara.dispatchEvent(new KeyboardEvent("keydown",{key:"Enter",bubbles:true}));
     const g=S.dugumler[S.dugumler.length-1];ok(S.dugumler.length===say+1&&g.uyg==="GitHub"&&S.kenarlar.some(k=>k[0]==="n7"&&k[1]===g.id),"GitHub düğümü n7'ye bağlı eklendi");
     const[gx,gy]=merkez(elOf(g.id));ok(Math.abs(gy-by)<NH*V.olcek&&gx>x,"Düğüm bırakılan noktaya geldi");
-    // 5) paletten tuvale sürükle-bırak
+    // 5) drag and drop from the palette onto the canvas
     const pal=document.querySelector('.pal-oge[data-tip="karar"]');[x,y]=merkez(pal);const[px,py]=ekran(LX[2]+40,700);
     pe(pal,"pointerdown",x,y);pe(pal,"pointermove",x-40,y+10);pe(pal,"pointermove",px,py);pe(pal,"pointerup",px,py);
     const k=S.dugumler[S.dugumler.length-1];ok(k.tur==="karar"&&k.asama===2,`Paletten bırakılan karar Plan şeridinde (aşama ${k.asama})`);
-    // 6) bağlantıya tıkla, kaldır, geri al
+    // 6) click a link, remove it, undo
     V.secili=null;ciz();const vur=document.querySelector('.vur[data-a="n11"][data-b="n12"]');const kv=S.kenarlar.length;
     vur.dispatchEvent(new PointerEvent("pointerdown",{bubbles:true,button:0}));ok(!!document.querySelector("[data-ksil]"),"Bağlantı seçildi, ekle/kaldır düğmeleri çıktı");
     document.querySelector("[data-ksil]").click();ok(S.kenarlar.length===kv-1,"Bağlantı kaldırıldı");geriAl();ok(S.kenarlar.length===kv,"Geri alındı");
-    // 7) tema geçişi
+    // 7) theme switch
     const bg0=getComputedStyle(document.body).backgroundColor;$("#temaDug").click();const bg1=getComputedStyle(document.body).backgroundColor;
     ok(bg0!==bg1,`Tema değişti (${bg0} → ${bg1})`);$("#temaDug").click();
-    // 8) Tuvale söyle: hayalet, kabul
+    // 8) Tell the canvas: ghost, accept
     const n0=S.dugumler.length;$("#soyleGir").value=ORNEK[0];$("#soyleForm").dispatchEvent(new Event("submit",{cancelable:true}));
     ok(document.querySelectorAll(".dugum.hayal").length===3,"Söyle: 3 hayalet düğüm");ok(S.dugumler.length===n0,"Hayalet kabul edilmeden eklenmez");
     $("#hayKabul").click();ok(S.dugumler.length===n0+3&&!document.querySelector(".dugum.hayal"),"Kabul: 3 iş eklendi");
-    // 9) kısayollar: N paleti açar, Esc kapatır, 1 sığdırır
+    // 9) shortcuts: N opens the palette, Esc closes it, 1 fits
     document.dispatchEvent(new KeyboardEvent("keydown",{key:"n",bubbles:true}));ok(!!$("#menu"),"N: arama paleti");
     document.dispatchEvent(new KeyboardEvent("keydown",{key:"Escape",bubbles:true}));
     V.olcek=1.5;donustur();document.dispatchEvent(new KeyboardEvent("keydown",{key:"1",bubbles:true}));ok(V.olcek<1.2,"1: sığdır");
-    // 10) eski özellikler: öneri kabulü, atama, görünümler
+    // 10) older features: accepting a suggestion, assignment, views
     const o=oneriler();ok(o.length>0,"Tuval önerileri sürüyor ("+o.length+")");
     gorunumSec("liste");ok(document.querySelectorAll("#liste .satir").length===S.dugumler.length,"Liste görünümü");gorunumSec("takvim");ok(!!document.querySelector("#takvim .tk-gun"),"Takvim görünümü");gorunumSec("tuval");
     ok(!!document.querySelector("#haritaSvg rect.h-v"),"Mini harita çizildi");
@@ -1541,8 +1541,8 @@ if(new URLSearchParams(location.search).has("test"))setTimeout(()=>{
 </script>
 <script>
 "use strict";
-/* ---------- Sonsuz pano: yapıştır (Ctrl+V), bırak (dosya), kanıt ipi, küme, zaman şeridi, asistan dedektif, panodan iş ---------- */
-/* Her şey bu sekmede yerel: görseller data URL olarak bellekte, sunucuya ya da buluta gitmez. Asistana yalnız göz (izinli) kartlar okunur. */
+/* ---------- Endless board: paste (Ctrl+V), drop (file), evidence thread, cluster, time strip, assistant detective, work from the board ---------- */
+/* Everything in this tab is local: images live in memory as data URLs and never go to the server or the cloud. The assistant reads only the cards with an eye (allowed). */
 const PNK={not:"Not",metin:"Alıntı",gorsel:"Görsel",link:"Bağlantı",video:"Video",x:"X gönderisi",pdf:"PDF",kisi:"Kişi"};
 const PNETK=["şüpheli","kaynak","çelişiyor","destekliyor","aynı kişi","zaman"];
 const PNRENK=["#C8102E","#0B7366","#533AFD","#B7791F","#50617A"];
@@ -1555,7 +1555,7 @@ const pnDak=t=>{const m=/(\d{1,2})[:.](\d{2})/.exec(t||"");return m?+m[1]*60+ +m
 const pnHash=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return Math.abs(h);};
 const svgUri=s=>"data:image/svg+xml;charset=utf-8,"+encodeURIComponent(s);
 
-// --- örnek panolar (kurgu; gerçek kişi ya da dava yok) ---
+// --- sample boards (fiction; no real person or case) ---
 const KAVANOZ=svgUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 160"><rect width="220" height="160" fill="#F6E7C8"/><rect x="0" y="118" width="220" height="42" fill="#C9A26B"/><rect x="72" y="28" width="76" height="98" rx="14" fill="#DDEFF5" stroke="#7FA8B8" stroke-width="3"/><rect x="66" y="18" width="88" height="16" rx="4" fill="#A0522D"/><circle cx="96" cy="112" r="4" fill="#8B5A2B"/><circle cx="118" cy="116" r="3" fill="#8B5A2B"/><text x="110" y="78" font-family="sans-serif" font-size="13" font-weight="700" fill="#7FA8B8" text-anchor="middle">BOŞ</text></svg>`);
 const KIRINTI=svgUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 150"><rect width="220" height="150" fill="#E9E1D2"/><rect x="0" y="0" width="110" height="150" fill="#D8CBB5"/><rect x="110" y="0" width="110" height="150" fill="#9CC28A"/><text x="12" y="18" font-family="sans-serif" font-size="11" font-weight="700" fill="#6b5a40">MUTFAK</text><text x="150" y="18" font-family="sans-serif" font-size="11" font-weight="700" fill="#3f6b2e">BAHÇE</text>${[20,42,66,88,108,128,150,172,196].map((x,i)=>`<circle cx="${x}" cy="${110-i*7+(i%2)*6}" r="${3+(i%3)}" fill="#8B5A2B"/>`).join("")}<path d="M150 50 l8 6 l8 -6 l-2 10 l-6 4 l-6 -4z" fill="#6b4a2a" opacity=".7"/></svg>`);
 const ILHAM=(c1,c2,y)=>svgUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 140"><defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><rect width="220" height="140" fill="url(#g)"/><text x="16" y="124" font-family="sans-serif" font-size="15" font-weight="800" fill="#fff">${y}</text></svg>`);
@@ -1590,10 +1590,10 @@ function pnYukle(ad){const o=PNORNEK[ad];PB.kartlar=[];PB.ipler=[];PB.cer=[];PB.
   o.ipler.forEach(([a,b,e])=>PB.ipler.push({id:"i"+(PB.say++),a,b,etk:e}));
   PB.cer=o.cer.map(c=>Object.assign({id:"c"+(PB.say++)},c));pnCiz();pnSigdir();}
 function pnEkle(k,sessiz){k.id=k.id||pnYeniId();k.w=k.w||(k.tur==="not"?200:k.tur==="kisi"?180:220);
-  if(k.izin===undefined)k.izin=!(k.tur==="gorsel"||k.tur==="pdf"); // görsel ve dosya varsayılan olarak asistana gitmez
+  if(k.izin===undefined)k.izin=!(k.tur==="gorsel"||k.tur==="pdf"); // images and files do not go to the assistant by default
   k.r=((pnHash(k.id)%5)-2)*.6;k.dx=k.x;k.dy=k.y;PB.kartlar.push(k);if(!sessiz){pnCiz();pnSes("tik");}return k;}
 
-// --- çizim ---
+// --- drawing ---
 const pnPin=k=>[k.dx+k.w/2,k.dy+1];
 function pnYol(A,B,o){const L=Math.hypot(B[0]-A[0],B[1]-A[1]),sag=Math.min(90,L*.16)+o,cx=(A[0]+B[0])/2,cy=(A[1]+B[1])/2+sag;return{d:`M${A[0]},${A[1]} Q${cx},${cy} ${B[0]},${B[1]}`,m:[(A[0]+2*cx+B[0])/4,(A[1]+2*cy+B[1])/4]};}
 function pnKartHtml(k){const tar=k.tarih?`<span class="tar">${esc(k.tarih)}</span>`:"",goz=`<button class="pn-goz" data-goz="${k.id}" title="${k.izin?"Asistan bu kartı okur: tıkla, gizle":"Yalnız bu cihazda; asistan okumaz: tıkla, izin ver"}" aria-label="Asistan izni">${k.izin?"👁":"🔒"}</button>`;
@@ -1623,7 +1623,7 @@ function pnIpCiz(){const svg=$("#pnIp");if(!svg)return;let p="";const d=$("#pnDu
     if(i.etk||hay)et+=`<button class="pn-etk${hay?" hay":""}${i.etk==="çelişiyor"&&!hay?" cel":""}" data-etk="${i.id}" style="left:${r.m[0]}px;top:${r.m[1]}px">${esc(i.etk||"?")}</button>`;});
   if(PB.gec)p+=`<path class="gec" d="${pnYol(PB.gec.a,PB.gec.b,0).d}"/>`;
   svg.innerHTML=p;d.insertAdjacentHTML("beforeend",et);}
-// sürüklerken yalnız ilgili kartlar ve ipler güncellenir (200 kartta akıcı)
+// while dragging only the related cards and threads update (smooth with 200 cards)
 function pnHizli(ids){const d=$("#pnDunya");ids.forEach(id=>{const k=pk(id),el=d.querySelector(`[data-k="${id}"]`);if(el)el.style.transform=`translate(${k.dx}px,${k.dy}px) rotate(${k.r}deg)`;});
   const set=new Set(ids);PB.ipler.forEach(i=>{if(!set.has(i.a)&&!set.has(i.b))return;const el=d.querySelector(`#pnIp path[data-i="${i.id}"]`),y=PB.yay.get(i.id),r=pnYol(pnPin(pk(i.a)),pnPin(pk(i.b)),y?y.o:0);
     if(el)el.setAttribute("d",r.d);const e=d.querySelector(`[data-etk="${i.id}"]`);if(e){e.style.left=r.m[0]+"px";e.style.top=r.m[1]+"px";}});}
@@ -1634,7 +1634,7 @@ function pnSigdir(){const a=$("#pnAlan");if(!a||!PB.kartlar.length)return;const 
   PB.v.s=Math.max(.2,Math.min(1.1,(r.width-sagBos-60)/w,(r.height-90)/h));PB.v.tx=30-x0*PB.v.s;PB.v.ty=40-y0*PB.v.s;pnDunyaUygula();}
 const pnDunyaNokta=(cx,cy)=>{const r=$("#pnAlan").getBoundingClientRect();return[(cx-r.left-PB.v.tx)/PB.v.s,(cy-r.top-PB.v.ty)/PB.v.s];};
 
-// --- ip yayı: sönümlü yay, yalnız hareket varken çalışır ---
+// --- thread spring: a damped spring, runs only while something moves ---
 let pnYayRaf=0;
 function pnDurt(id,g){if(pnAz)return;const y=PB.yay.get(id)||{o:0,v:0};y.v+=g;PB.yay.set(id,y);if(!pnYayRaf)pnYayRaf=requestAnimationFrame(pnYayAdim);}
 let pnYaySon=0;
@@ -1644,13 +1644,13 @@ function pnYayAdim(t){const dt=Math.min(.033,pnYaySon?(t-pnYaySon)/1000:.016);pn
     const e=d&&d.querySelector(`[data-etk="${id}"]`);if(e){e.style.left=r.m[0]+"px";e.style.top=r.m[1]+"px";}});
   pnYayRaf=canli?requestAnimationFrame(pnYayAdim):0;if(!canli)pnYaySon=0;}
 
-// --- ses: isteğe bağlı, varsayılan kapalı, çok kısık ---
+// --- sound: optional, off by default, very quiet ---
 let pnAC=null;
 function pnSes(tip){if(!PB.ses)return;try{pnAC=pnAC||new AudioContext();const t=pnAC.currentTime,o=pnAC.createOscillator(),g=pnAC.createGain();o.connect(g);g.connect(pnAC.destination);
   const f={tik:[520,560,.05],ip:[330,180,.18],kabul:[660,880,.12],cozuldu:[523,1046,.5],hata:[220,180,.2]}[tip]||[440,440,.05];o.type=tip==="ip"?"triangle":"sine";
   o.frequency.setValueAtTime(f[0],t);o.frequency.exponentialRampToValueAtTime(f[1],t+f[2]);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.06,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+f[2]+.05);o.start(t);o.stop(t+f[2]+.08);}catch(_){}}
 
-// --- yapıştır ve bırak ---
+// --- paste and drop ---
 function pnKonum(){const a=$("#pnAlan").getBoundingClientRect(),p=PB.fare||pnDunyaNokta(a.left+a.width/2-110,a.top+a.height/2-80);const n=PB.kartlar.length%6;return[p[0]+n*18,p[1]+n*18];}
 function pnMetin(t,xy){t=t.trim();if(!t)return null;const [x,y]=xy||pnKonum();
   if(/^https?:\/\/\S+$/i.test(t)){let u;try{u=new URL(t);}catch(_){return pnEkle({tur:"metin",baslik:"Alıntı",metin:t,x,y});}
@@ -1665,13 +1665,13 @@ function pnDosya(f,xy){const [x,y]=xy||pnKonum();
   if(f.type==="application/pdf"||/\.pdf$/i.test(f.name))return pnEkle({tur:"pdf",baslik:f.name,metin:"yerelde · yüklenmedi",boyut:Math.max(1,Math.round(f.size/1024))+" KB",x,y});
   if(f.type.startsWith("text/")){f.text().then(t=>pnMetin(t,[x,y]));return;}
   pnEkle({tur:"metin",baslik:f.name,metin:"Dosya · "+Math.round(f.size/1024)+" KB · bu cihazda",x,y});}
-// büyük görseli küçült: 200 kartta bellek ve kaydırma akıcı kalsın
+// shrink a large image: memory and scrolling stay smooth with 200 cards
 function pnGorselKucult(src,cb){const im=new Image();im.onload=()=>{const m=Math.max(im.width,im.height);if(m<=900)return cb(src);const s=900/m,c=document.createElement("canvas");c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext("2d").drawImage(im,0,0,c.width,c.height);cb(c.toDataURL("image/jpeg",.86));};im.onerror=()=>cb(src);im.src=src;}
 document.addEventListener("paste",e=>{if(V.g!=="pano"||(e.target.closest&&e.target.closest("input,textarea,[contenteditable=true]")))return;const cd=e.clipboardData;if(!cd)return;e.preventDefault();
   const fs=[...cd.files];if(fs.length){fs.forEach(f=>pnDosya(f));toast(fs.length+" dosya panoya yapıştırıldı · yerelde kalır");return;}
   const k=pnMetin(cd.getData("text/plain")||cd.getData("text/uri-list"));if(k)toast(PNK[k.tur]+" kartı oluşturuldu");});
 
-// --- olaylar ---
+// --- events ---
 let PS=null;
 function pnOlaylar(){const a=$("#pnAlan");
   a.addEventListener("dragover",e=>{e.preventDefault();e.dataTransfer.dropEffect="copy";});
@@ -1735,7 +1735,7 @@ function pnBirak(s,e){const a=$("#pnAlan");
     PB.kartlar.forEach(k=>{if(k.dx+k.w>x0&&k.dx<x1&&k.dy+60>y0&&k.dy<y1)PB.sec.add(k.id);});pnCiz();}}
 function pnIpEkle(a,b,etk){let i=PB.ipler.find(x=>(x.a===a&&x.b===b)||(x.a===b&&x.b===a));if(i){if(etk)i.etk=etk;pnIpCiz();return i;}
   i={id:"i"+(PB.say++),a,b,etk:etk||"?"};PB.ipler.push(i);pnIpCiz();pnSes("ip");
-  if(!pnAz){PB.yay.set(i.id,{o:-Math.min(90,Math.hypot(pk(b).dx-pk(a).dx,pk(b).dy-pk(a).dy)*.16)*.95,v:0});if(!pnYayRaf)pnYayRaf=requestAnimationFrame(pnYayAdim);} // gergin başlar, yaylanıp sarkar
+  if(!pnAz){PB.yay.set(i.id,{o:-Math.min(90,Math.hypot(pk(b).dx-pk(a).dx,pk(b).dy-pk(a).dy)*.16)*.95,v:0});if(!pnYayRaf)pnYayRaf=requestAnimationFrame(pnYayAdim);} // starts taut, springs and sags
   return i;}
 function pnEtkMenu(id,x,y){pnMenuKapat();const a=$("#pnAlan"),R=a.getBoundingClientRect(),m=document.createElement("div");m.className="pn-mnu";m.id="pnMnu";
   m.innerHTML=`<span class="etiket">İpin anlamı</span>`+PNETK.map(t=>`<button data-et="${t}">${t}</button>`).join("")+`<button data-et="">etiketsiz</button><button data-et="-" style="color:var(--hata)">İpi kaldır</button>`;
@@ -1744,7 +1744,7 @@ function pnEtkMenu(id,x,y){pnMenuKapat();const a=$("#pnAlan"),R=a.getBoundingCli
 function pnMenuKapat(){const m=$("#pnMnu");if(m)m.remove();}
 function pnArsiv(){const n=PB.sec.size;PB.arsiv.push(...PB.kartlar.filter(k=>PB.sec.has(k.id)));PB.kartlar=PB.kartlar.filter(k=>!PB.sec.has(k.id));PB.ipler=PB.ipler.filter(i=>pk(i.a)&&pk(i.b));PB.sec.clear();pnCiz();toast(n+" kart arşive kaldırıldı (silinmedi)");}
 
-// --- seçim çubuğu: küme, iş aç, izin, fail ---
+// --- selection bar: cluster, open work, permission, fail ---
 function pnSecBar(){const a=$("#pnAlan");let b=a.querySelector(".pn-secbar");if(!PB.sec.size){if(b)b.remove();return;}if(!b){b=document.createElement("div");b.className="pn-secbar";a.appendChild(b);}
   const ks=[...PB.sec].map(pk).filter(Boolean),kisi=ks.length===1&&ks[0].tur==="kisi"&&PB.cevap;
   b.innerHTML=`<span class="etiket">${ks.length} kart</span><button class="dug2" id="pnCer">▢ Çerçeveye al</button><button class="dug2 ana" id="pnIs">→ Tuvale iş aç</button><button class="dug2" id="pnArastir">→ Araştırma görevi</button><button class="dug2" id="pnIzin">${ks.every(k=>k.izin)?"🔒 Asistandan gizle":"👁 Asistana göster"}</button>${kisi?`<button class="dug2" id="pnFail" style="border-color:var(--pn-ip);color:var(--pn-ip)">Faili bu!</button>`:""}<button class="dug2" id="pnArs">Arşive kaldır</button>`;
@@ -1766,7 +1766,7 @@ function pnFail(k){const a=$("#pnAlan");if(k.id!==PB.cevap){a.classList.remove("
   if(!pnAz)for(let i=0;i<34;i++){const c=document.createElement("span");c.className="pn-kirinti";c.textContent=i%3?"•":"🍪";c.style.left=Math.random()*100+"%";c.style.setProperty("--dy",a.clientHeight*(.6+Math.random()*.5)+"px");c.style.setProperty("--r",(Math.random()*720-360)+"deg");c.style.animationDelay=Math.random()*.4+"s";if(i%3)c.style.color="#8B5A2B";a.appendChild(c);setTimeout(()=>c.remove(),2400);}
   setTimeout(()=>{const x=$("#pnMuhur");if(x)x.remove();},5200);}
 
-// --- zaman şeridi: tarihli kartlar sıraya dizilir, yumuşak geçiş ---
+// --- time strip: dated cards line up, smooth transition ---
 function pnZamanSira(){const ks=PB.kartlar.filter(k=>pnDak(k.tarih)!==null).sort((a,b)=>pnDak(a.tarih)-pnDak(b.tarih));if(!ks.length)return[];
   const x0=Math.min(...PB.kartlar.map(k=>k.x)),y0=Math.max(...PB.kartlar.map(k=>k.y))+320;return ks.map((k,i)=>({k,tx:x0+i*250,ty:y0}));}
 function pnZaman(){PB.zaman=!PB.zaman;$("#pnZamanDug").classList.toggle("on",PB.zaman);const zs=PB.zaman?pnZamanSira():[],hedef=new Map(zs.map(z=>[z.k.id,[z.tx,z.ty]]));
@@ -1775,30 +1775,30 @@ function pnZaman(){PB.zaman=!PB.zaman;$("#pnZamanDug").classList.toggle("on",PB.
   const adim=t=>{const u=sure?Math.min(1,(t-t0)/sure):1,e=1-Math.pow(1-u,3);PB.kartlar.forEach((k,i)=>{k.dx=bas[i][0]+(son[i][0]-bas[i][0])*e;k.dy=bas[i][1]+(son[i][1]-bas[i][1])*e;});pnHizli(ids);if(u<1)requestAnimationFrame(adim);else{pnCiz();pnSigdir();}};
   requestAnimationFrame(adim);if(PB.zaman)toast(zs.length?`Zaman şeridi: ${zs.length} tarihli kart sıraya dizildi; tarihsizler soluk`:"Tarihli kart yok: karta saat yaz (ör. 22:10)");}
 
-// --- asistan dedektif: kural tabanlı, yalnız izinli kartları okur; önce hayalet, sonra onay ---
+// --- assistant detective: rule-based, reads only allowed cards; ghost first, then approval ---
 function pnDedektif(){const ok=PB.kartlar.filter(k=>k.izin),atla=PB.kartlar.length-ok.length,a=ASISTAN[V.asistan];
   const metin=k=>trk((k.baslik||"")+" "+(k.metin||"")),kisiler=PB.kartlar.filter(k=>k.tur==="kisi");
   const bilgi=ok.map(k=>{const m=metin(k),saat=[...((k.baslik||"")+" "+(k.metin||"")).matchAll(/\b([01]?\d|2[0-3])[:.]([0-5]\d)\b/g)].map(x=>+x[1]*60+ +x[2]);if(!saat.length&&pnDak(k.tarih)!==null)saat.push(pnDak(k.tarih));
     return{k,saat,kisi:kisiler.filter(p=>p!==k&&m.includes(trk(p.baslik))).map(p=>p.baslik),yer:[...new Set(PNYER.map(trk).filter(y=>m.includes(y)))]};});
   const H={ipler:[],kartlar:[],rozet:[],liste:[]},var_=(x,y,e)=>PB.ipler.some(i=>((i.a===x&&i.b===y)||(i.a===y&&i.b===x))&&(!e||i.etk===e));
-  // 1) çelişki: aynı kişi, 20 dk içinde, farklı yerde
+  // 1) contradiction: the same person, within 20 min, in a different place
   for(let i=0;i<bilgi.length;i++)for(let j=i+1;j<bilgi.length;j++){const A=bilgi[i],B=bilgi[j];const ad=A.kisi.find(n=>B.kisi.includes(n));if(!ad||!A.saat.length||!B.saat.length||!A.yer.length||!B.yer.length)continue;
     if(Math.abs(A.saat[0]-B.saat[0])>20||A.yer.some(y=>B.yer.includes(y))||var_(A.k.id,B.k.id,"çelişiyor"))continue;
     const id="h"+(PB.say++),buyuk=s=>({bahce:"Bahçe"}[s]||s[0].toLocaleUpperCase("tr")+s.slice(1));H.ipler.push({id,a:A.k.id,b:B.k.id,etk:"çelişiyor"});
     H.liste.push({id,tur:"Çelişki",metin:`${ad} aynı anda iki yerde: '${A.k.baslik}' ${buyuk(A.yer[0])} diyor, '${B.k.baslik}' ${buyuk(B.yer[0])} diyor (${Math.abs(A.saat[0]-B.saat[0])} dk arayla).`,ipler:[id]});}
-  // 2) ilk kaynak: aynı etiketi (#…) taşıyan bağlantı kartlarının en erkeni (Radar'ın ilk kaynak kuralı)
+  // 2) first source: the earliest of the link cards carrying the same tag (#...) (Radar's first-source rule)
   const etk={};ok.filter(k=>k.url&&pnDak(k.tarih)!==null).forEach(k=>((k.baslik+" "+(k.metin||"")).match(/#[\wçğıöşü]+/gi)||[]).forEach(t=>{t=trk(t);(etk[t]=etk[t]||[]).push(k);}));
   Object.entries(etk).forEach(([t,ks])=>{ks=[...new Set(ks)];if(ks.length<2)return;ks.sort((x,y)=>pnDak(x.tarih)-pnDak(y.tarih));const ilk=ks[0];if(ilk.ilk)return;const ids=[];
     ks.slice(1).forEach(k=>{if(var_(ilk.id,k.id,"kaynak"))return;const id="h"+(PB.say++);H.ipler.push({id,a:ilk.id,b:k.id,etk:"kaynak"});ids.push(id);});H.rozet.push(ilk.id);
     let host="";try{host=new URL(ilk.url).hostname;}catch(_){}
     H.liste.push({id:"r"+ilk.id,tur:"İlk kaynak",metin:`${t} ilk kez ${host} üzerinde ${ilk.tarih}'te çıktı; ${ks.slice(1).map(k=>PNK[k.tur]+" "+k.tarih).join(", ")} ondan sonra geldi.`,ipler:ids,rozet:ilk.id});});
-  // 3) eksik halka: tarihli kanıtlar arasında 40 dk'dan uzun boşluk
+  // 3) missing link: a gap longer than 40 min between dated evidence
   const zs=ok.filter(k=>pnDak(k.tarih)!==null).sort((x,y)=>pnDak(x.tarih)-pnDak(y.tarih));let enb=null;
   for(let i=1;i<zs.length;i++){const g=pnDak(zs[i].tarih)-pnDak(zs[i-1].tarih);if(g>=40&&(!enb||g>enb.g)&&!PB.kartlar.some(k=>k.halka===zs[i-1].tarih))enb={g,a:zs[i-1],b:zs[i]};}
   if(enb&&H.liste.length<8){const id="hk"+(PB.say++),x=(enb.a.dx+enb.b.dx)/2,y=Math.max(...PB.kartlar.map(k=>k.dy))+300;
     H.kartlar.push({id,x,y,baslik:`Eksik halka · ${enb.a.tarih} → ${enb.b.tarih}`,metin:`${enb.g} dakika boş. Bu arada ne oldu? Kim gördü, hangi kayıt var?`,halka:enb.a.tarih});
     const i1="h"+(PB.say++);H.ipler.push({id:i1,a:enb.a.id,b:id,etk:"zaman"});H.liste.push({id,tur:"Eksik halka",metin:`${enb.a.tarih} ile ${enb.b.tarih} arası ${enb.g} dk kanıt yok. Bu boşluğa bir soru kartı koyalım mı?`,ipler:[i1],kart:id});}
-  // 4) bağsız kişi
+  // 4) unlinked person
   const bag=kisiler.filter(p=>p.izin&&!PB.ipler.some(i=>i.a===p.id||i.b===p.id));if(bag.length)H.liste.push({id:"bag",tur:"Bağsız",metin:`${bag.map(p=>p.baslik).join(", ")} hiçbir kanıta bağlı değil. Ya ele, ya iğneden bir kanıta ip çek.`,ipler:[],bilgi:bag.map(p=>p.id).join(",")});
   H.liste=H.liste.slice(0,8);H.oz=`${a.ad} okudu: ${ok.length} kart · ${atla} kart izinsiz, okunmadı${a.yerel?" · bu bilgisayardan çıkmadı":` · ${ok.length} izinli kart ${a.ad}'e gitti`}`;
   PB.hay=H;PB.dedAcik=true;pnCiz();pnSes("tik");return H;}
@@ -1817,7 +1817,7 @@ function pnKabul(oid,toplu){const H=PB.hay;const o=H&&H.liste.find(x=>x.id===oid
   H.liste=H.liste.filter(x=>x!==o);H.ipler=H.ipler.filter(i=>!o.ipler.includes(i.id));if(o.kart)H.kartlar=H.kartlar.filter(k=>k.id!==o.kart);if(o.rozet)H.rozet=H.rozet.filter(r=>r!==o.rozet);
   pnSes("kabul");if(!toplu){pnCiz();toast(o.tur+" kabul edildi · panoya işlendi");}}
 
-// --- kurulum ---
+// --- setup ---
 function panoAc(){const s=$("#pano");if(!s.dataset.hazir){s.dataset.hazir="1";
   s.innerHTML=`<div class="pn-bar"><span class="etiket">Tahta · sonsuz</span>
     <select id="pnOrnek" aria-label="Örnek pano"><option value="kurabiye">Kayıp kurabiye vakası · dedektif</option><option value="ilham">İlham panosu · içerik üreticisi</option><option value="kaynak">Kaynak haritası · araştırmacı</option><option value="firtina">Beyin fırtınası · ekip</option><option value="bos">Boş pano</option></select>
@@ -1830,7 +1830,7 @@ function panoAc(){const s=$("#pano");if(!s.dataset.hazir){s.dataset.hazir="1";
   $("#pnNot").onclick=()=>{const [x,y]=pnKonum();pnEkle({tur:"not",baslik:"Yeni not",metin:"Çift tıkla, yaz",x,y});};
   $("#pnZamanDug").onclick=pnZaman;$("#pnDedDug").onclick=()=>{pnDedektif();};$("#pnSigdir").onclick=pnSigdir;
   $("#pnSesDug").onclick=()=>{PB.ses=!PB.ses;const b=$("#pnSesDug");b.textContent=PB.ses?"🔈 Ses açık":"🔇 Ses kapalı";b.setAttribute("aria-pressed",PB.ses);b.classList.toggle("on",PB.ses);pnSes("kabul");};
-  pnOlaylar();if(ROTA_P)pnCiz();else pnYukle("kurabiye"); // a real project gets its own empty board; the detective sample only without one (olcum.md hata 2)
+  pnOlaylar();if(ROTA_P)pnCiz();else pnYukle("kurabiye"); // a real project gets its own empty board; the detective sample only without one (olcum.md, finding 2)
   const q=new URLSearchParams(location.search);if(q.get("demo")==="dedektif")setTimeout(()=>{pnDedektif();pnSigdir();},50);}
   else requestAnimationFrame(()=>{pnCiz();});}
 if(V.g==="pano")panoAc();

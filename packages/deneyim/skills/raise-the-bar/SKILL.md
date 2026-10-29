@@ -1,9 +1,9 @@
 ---
 name: raise-the-bar
 description: Make a job, prompt or plan better than its first size. Use when the user says "raise the bar", "be more ambitious", "what would a master do", "premium version", "çıtayı yükselt", before an important sub-agent brief and before a kickoff plan. Light mode for small quick jobs.
-license: Proprietary (Ellipix)
+license: PolyForm-Noncommercial-1.0.0
 metadata:
-  rota-version: "1.0.1"
+  rota-version: "1.0.2"
   rota-tier: "core"
   rota-trust: "markdown_only"
 ---

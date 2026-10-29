@@ -511,7 +511,7 @@ FunctionEnd
   !include "{{this}}"
 {{/each}}
 
-; Ellipix: the product says "oluşturmak" for "create" (owner's word rule); NSIS's Turkish file uses another verb
+; Ellipix: the product's Turkish says the owner's chosen verb for "create"; NSIS's Turkish file uses another verb
 ; on the Start menu page.
 ; The page is skipped, but the string is overridden too so it can never show.
 LangString ellipixKuruluyor ${LANG_TURKISH} "Ellipix kuruluyor…"

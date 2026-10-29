@@ -1,9 +1,9 @@
 ---
 name: visual-critique
 description: Example skill (adapt it to your field). Use when a video, edit, motion graphics or coded animation must feel crafted, not generic. Feeling brief, two-pass style plan, beat table, then blind critique rounds on frame grids until a fresh reviewer finds no must-fix problem.
-license: Proprietary (Ellipix)
+license: PolyForm-Noncommercial-1.0.0
 metadata:
-  rota-version: "1.0.2"
+  rota-version: "1.0.3"
   rota-tier: "example"
   rota-trust: "markdown_only"
 ---

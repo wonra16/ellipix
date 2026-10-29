@@ -1,7 +1,7 @@
-/* Ellipix · İLK DENEYİM (WS-4, V-3.20): yalnız YENİ ve BOŞ çalışma alanında açılır (canlı proje yok + ilk deneyim bitmemiş).
-   Sahibinin ve örnek alanın düzeni değişmez: sunucu /api/v2/ilk-deneyim "yeni: false" der, bu dosya hiçbir şey çizmez.
-   Akış: karşılama (ürün cümlesi) → ne yapmak istiyorsun (8 çip, en çok 3) → hayalini yaz → kural profili → Radar kaynakları
-   → planını kim yürütsün → ilk plan + ilk hafta. Başlangıç paketi WS-8'in (packages/deneyim/starter), iskelet plan WS-2'nin. */
+/* Ellipix · FIRST RUN (WS-4, V-3.20): opens only on a NEW and EMPTY workspace (no live project + first run not finished).
+   The owner's and the sample space's layout do not change: the server's /api/v2/first-run says "yeni: false", and this file draws nothing.
+   Flow: welcome (product sentence) -> what do you want to do (8 chips, at most 3) -> write your dream -> rule profile -> Radar sources
+   -> who runs your plan -> first plan + first week. The starter pack is WS-8's (packages/deneyim/starter), the skeleton plan WS-2's. */
 sozlukEkle({
 en:{ i_t1:'Your project in one place: canvas, notebook, tasks.', i_t2:'Connect your AI if you like and let it run the work too; the decisions stay yours.', i_t3:'Every step is recorded with its source.', i_t1a:'Plans, notes, files and dates sit together; nothing gets scattered.', i_t2a:'Nothing changes without asking you, and you can stop it any time.', i_t3a:'Next to each step: where it came from and what was done.', i_devam:'Continue', i_avatar:'Make your avatar (optional)',
   i_hangi:'Which agent?', i_adimlar:a=>`Connect ${a}, step by step`, i_kanit:'What we saw using it ourselves',
@@ -111,7 +111,7 @@ const dil = o => (o||{})[A.dil] || (o||{}).tr || {};
 const TANIT = ['hos','tanit2','tanit3'];
 // #295: in an install on this computer the person picks sample or own space after the intro; own space adds the work folder
 const yerel = () => !!(window.ornekVar && window.ornekVar());
-let klasor = null;  // {klasor, oneri, dosya} from /api/v2/calisma-klasoru
+let klasor = null;  // {klasor, oneri, dosya} from /api/v2/work-folder
 // own space on this computer: ONE question, then a filled project on the canvas; the rest waits in "Kurulumu tamamla"
 const ADIMLAR = () => yerel() ? [...TANIT, 'yolsec', 'hedef'] : [...TANIT, 'hedef', ...(Object.keys(P.paket.kartlar||{}).length?['kartlar','fikirler']:[]), 'hayal', ...(P.paket.profiles.length?['profil']:[]), ...(P.paket.sources.length?['kaynak']:[]), 'kim', ...(yerel() ? ['tarama'] : [])];
 const ikili = (k, i) => (T(k)||[])[i] || '';
@@ -180,7 +180,7 @@ function ciz(){
       <label>${T('i_gpu')}<input data-cihaz="gpu" maxlength="80" value="${esc(c.gpu)}" placeholder="${esc(T('i_gpuYok'))}"></label></div>
       <div class="etiket" style="margin-top:10px">${T('i_ihtiyac')}</div><div class="secenekler">${['yerel','karma','bulut'].map(k=>`<button class="secenek ${c.ihtiyac===k?'on':''}" aria-pressed="${c.ihtiyac===k}" data-ihtiyac="${k}"><b>${esc((T('i_ih')||{})[k])}</b><span>${k===on?esc(T('i_oneri', (T('i_ih')||{})[on])):''}</span></button>`).join('')}</div></div>`; })()}`;
   if(k==='son'){ const dl = sonuc.plan==='engine' ? ' lang="tr"' : '';  // the engine writes Turkish; keep Turkish capitals in an English page
-    const K = sonuc.kart || {asamalar:[]}, A_ = K.asamalar||[], hafta = P.paket.first_week, tp = K.toplam, para = x => x==null ? '' : paraTL(x).replace(/^₺/, '');  // ₺ is in the words
+    const K = sonuc.kart || {asamalar:[]}, A_ = K.asamalar||[], hafta = P.paket.first_week, tp = K.toplam, para = x => x==null ? '' : paraTL(x).replace(/^₺/, '');  // the lira sign is in the words
     const kalem = x => `<li><span>${esc(x.ne)}</span><span class="ilk-kalem-sag">${x.kim==='sen'?T('i_senin'):T('i_ajanin')}${x.tl!=null?` · ${para(x.tl)} ₺`:''}${x.sure?` · ${esc(x.sure)}`:''}</span></li>`;
     g = `<h1 class="b-dev" id="ilk-bas">${T('i_sonBas')}</h1><p class="soluk" style="font-size:var(--t-5);max-width:600px">${T('i_sonP', A_.reduce((n,a)=>n+a.kalemler.length,0))}</p>
     <div class="ilk-para"><span class="cip durgun an-c">${T('i_harcanmadi')}</span></div>
@@ -203,7 +203,7 @@ function ciz(){
   // plan screen: the right half previews the plan as a flow (the canvas it will open on) instead of an empty gradient
   sagCiz(k);
   if(k==='kim' && window.ajanBaglaYukle) ajanBaglaYukle();
-  if(k==='klasor' && !klasor) post('/api/v2/calisma-klasoru', {islem:'bilgi'}).then(r => { klasor = r; if(ADIMLAR()[adim]==='klasor') ciz(); }).catch(() => { klasor = {}; });
+  if(k==='klasor' && !klasor) post('/api/v2/work-folder', {islem:'bilgi'}).then(r => { klasor = r; if(ADIMLAR()[adim]==='klasor') ciz(); }).catch(() => { klasor = {}; });
   const odak = $('#ilk-hayal') || kok.querySelector('h1'); if(odak){ if(odak.tagName==='H1') odak.setAttribute('tabindex','-1'); odak.focus({preventScroll:true}); }
 }
 function yolculuk(k){
@@ -238,7 +238,7 @@ async function bitir(atla){
     const sablon = (hazir || T('i_sablon') || []).map(x => Array.isArray(x) ? {asama:x[0], ne:x[1]} : x);
     const hizli = !atla && yerel() && !t.hayal.trim();
     if(hizli) t.hayal = T('i_hizliHayal', ikili('h_'+hedef, 0) || T('i_hizliGenel'));
-    const r = await post('/api/v2/ilk-deneyim', atla ? {atla:true} : {...t, sablon, sablon_id: hazir ? (window.ilkSablon.id || '') : '', dil: A.dil, ...(hizli ? {yurutucu:'later'} : {})});
+    const r = await post('/api/v2/first-run', atla ? {atla:true} : {...t, sablon, sablon_id: hazir ? (window.ilkSablon.id || '') : '', dil: A.dil, ...(hizli ? {yurutucu:'later'} : {})});
     if(atla) return kapat();
     if(hizli){ await tazele(true); kapat(); kurulumKarti(true); if(window.tuvalAc && r.ilk_deneyim.proje) window.tuvalAc(r.ilk_deneyim.proje); return; }
     await tazele(true);
@@ -262,14 +262,14 @@ function tikla(e){
   if(d.ihtiyac){ t.cihaz.ihtiyac = d.ihtiyac; return ciz(); }
   if(d.ajan){ t.ajan = d.ajan; return ciz(); }
   if(d.klasorgozat){ b.disabled = true;  // the same native picker as Settings › Your data (yerel/veri_klasoru.py)
-    post('/api/v2/veri-klasoru', {islem:'gozat', baslangic:($('#ilk-klasor')||{}).value || ''}).then(r => { const i = $('#ilk-klasor'); if(r.klasor && i) i.value = r.klasor; })
+    post('/api/v2/data-folder', {islem:'gozat', baslangic:($('#ilk-klasor')||{}).value || ''}).then(r => { const i = $('#ilk-klasor'); if(r.klasor && i) i.value = r.klasor; })
       .catch(() => {}).finally(() => { b.disabled = false; });
     return; }
   if(d.klasoroneri){ const i = $('#ilk-klasor'); if(i) i.value = d.klasoroneri; return; }
   if(d.klasorsec){ const yol = ($('#ilk-klasor')||{}).value || '', durum = $('#ilk-klasor-durum'); b.disabled = true;
-    const sec = onay => post('/api/v2/calisma-klasoru', {islem:'sec', klasor:yol, ...(onay ? {onay:true} : {})});
+    const sec = onay => post('/api/v2/work-folder', {islem:'sec', klasor:yol, ...(onay ? {onay:true} : {})});
     sec(false).catch(err => (err.veri||{}).klasor_uyari === 'dolu' && confirm((T('i_klasorUyari')||{}).dolu) ? sec(true) : Promise.reject(err)).then(r => { klasor = {...(klasor||{}), ...r}; ciz(); })
-      .catch(err => { b.disabled = false; const u = (err.veri||{}).klasor_uyari;  // Ü6: Downloads or the whole home folder
+      .catch(err => { b.disabled = false; const u = (err.veri||{}).klasor_uyari;  // U6: Downloads or the whole home folder
         if(u){ klasor = {...(klasor||{}), oneri: err.veri.oneri, dosya: null}; ciz(); const d2 = $('#ilk-klasor-durum'); if(d2) d2.textContent = (T('i_klasorUyari')||{})[u] || ''; return; }
         if(durum) durum.textContent = T('i_klasorHata') + (err.message||''); });
     return; }
@@ -282,7 +282,7 @@ function tikla(e){
     if(ADIMLAR()[adim]==='hayal' && t.hayal.trim().length < 8){ $('#ilk-uyari').textContent = T('i_hayalKisa'); return $('#ilk-hayal').focus(); }
     if(ADIMLAR()[adim]==='tarama' && t.tarama==='oneri'){  // the agent picked one step earlier does the agent scans
       const a = t.yurutucu==='agent' ? t.ajan : 'claude';
-      post('/api/v2/radar/tarama-ajan', {gece:'ellipix', hizli:'ellipix', oturum:a, derin:a, icerik:a}).then(r => { if(typeof V !== 'undefined' && V) V.radar_tarama_ajanlari = r.tarama_ajanlari; }).catch(() => {});
+      post('/api/v2/radar/scan-agent', {gece:'ellipix', hizli:'ellipix', oturum:a, derin:a, icerik:a}).then(r => { if(typeof V !== 'undefined' && V) V.radar_tarama_ajanlari = r.tarama_ajanlari; }).catch(() => {});
     }
     if(adim === ADIMLAR().length-1) return bitir(false);
     adim++; return ciz();
@@ -296,7 +296,7 @@ function kurulumKarti(yeni){
   const d = document.createElement('aside'); d.id = 'kurulum-karti'; d.className = 'panel'; d.setAttribute('role', 'complementary'); d.setAttribute('aria-label', T('kk_bas'));
   d.style.cssText = 'position:fixed;right:16px;bottom:16px;z-index:60;max-width:min(360px,calc(100vw - 32px));padding:6px 10px;box-shadow:0 12px 40px rgba(0,0,0,.35)';
   const sat = (k, ad, alt) => `<button class="secenek" data-kk="${k}" style="width:100%;text-align:left"><b>${esc(ad)}</b><span>${esc(alt)}</span></button>`;
-  // hata avı #11: a small chip until asked; the list opens above it, never covering the page (outside click / Esc folds it)
+  // bug hunt #11: a small chip until asked; the list opens above it, never covering the page (outside click / Esc folds it)
   d.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><button class="metin-dug b-kucuk" data-kk="ac" aria-expanded="false">${T('kk_bas')} · 4 ▴</button><button class="metin-dug" data-kk="kapat" aria-label="${esc(T('kk_kapat'))}">✕</button></div>
     <div class="kk-govde" hidden><p class="soluk" style="font-size:var(--t-3);margin:4px 0 10px">${T('kk_alt')}</p>
     <div class="secenekler" style="grid-template-columns:1fr">${sat('klasor', T('kk_klasor')[0], T('kk_klasor')[1])}${sat('ajan', T('kk_ajan')[0], T('kk_ajan')[1])}${sat('radar', T('kk_radar')[0], T('kk_radar')[1])}${sat('tarama', T('kk_tarama')[0], T('kk_tarama')[1])}</div></div>`;
@@ -314,7 +314,7 @@ function kurulumKarti(yeni){
 }
 async function ac(){
   setTimeout(() => kurulumKarti(false), 800);  // still open from an earlier visit until dismissed
-  try{ const r = await fetch('/api/v2/ilk-deneyim'); if(!r.ok) return; P = await r.json(); }catch(_){ return; }
+  try{ const r = await fetch('/api/v2/first-run'); if(!r.ok) return; P = await r.json(); }catch(_){ return; }
   if(!P.yeni) return;  // owner / sample / finished: nothing changes
   t.profil = (P.paket.profiles[0]||{}).id || ''; t.kaynaklar = P.paket.sources.map(s=>s.id);
   document.documentElement.classList.add('ilk-acik'); kur(); ciz();

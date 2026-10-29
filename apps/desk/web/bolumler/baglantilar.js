@@ -1,9 +1,9 @@
-/* Ellipix · BAĞLANTILAR (Tur 2a step 6, Tur 2b step 13, BAGLANTI-MIMARISI §b.1-§b.9): one page for everything Ellipix
+/* Ellipix · CONNECTIONS (Tur 2a step 6, Tur 2b step 13, BAGLANTI-MIMARISI §b.1-§b.9): one page for everything Ellipix
    works with. Agents: the agent apps on this computer (ajan-bagla.js in page mode: four states, connect, test, undo,
    what it may do, recent work), the free models on this computer and the cloud models with your own key (DeepSeek
    with where its data is processed). Files: the folder on this computer and Google Drive (Tur 4) work; OneDrive, Dropbox are "Coming soon".
    Apps: Telegram opens its own settings; Google Calendar (#99) connects; Instagram and LinkedIn are connection
-   cards (#286, LinkedIn never scanned); the rest are "Coming soon" (no Slack, karar #352). No dead button: a card
+   cards (#286, LinkedIn never scanned); the rest are "Coming soon" (no Slack, decision #352). No dead button: a card
    that cannot do anything yet says so in one sentence and has no button. */
 sozlukEkle({
 tr:{ b_baglantilar:'Bağlantılar', n_baglantilar:'Ellipix\'in birlikte çalıştığı her şey burada. Büyük ya da geri dönüşü olmayan bir şeyi sana sormadan yapmaz.',
@@ -71,6 +71,9 @@ en:{ b_baglantilar:'Connections', n_baglantilar:'Everything Ellipix works with l
   bl_y_kasa:'Address in keychain', bl_y_kasaYok:'No keychain on this computer: the address was not saved.',
   bl_bulutNe:'Your key stays only in this computer\'s password store and never comes back to the screen. The test is free: it only reads the model list.',
   bl_m:{deepseek:'A cheap, strong model. Works in the Assistant, Radar and plan work.', google:'Google\'s models (Gemini). Good with long text and images.', openrouter:'Many companies\' models with one key, DeepSeek included.', openai:'OpenAI\'s models (GPT).', anthropic:'Anthropic\'s models (Claude).'},
+  bl_zenName:'OpenCode (one key, many models)', bl_zenWhat:'OpenCode\'s gateway: one key for many companies\' models, some of them free.', bl_zenModel:'Model', bl_zenPick:'Pick a model', bl_zenFreeTag:'Free',
+  bl_zenFreeNote:'Free models work only inside the OpenCode app.', bl_zenData:{zero_retention:'OpenCode says this one keeps nothing.', may_train:'OpenCode says what you send may be used for training.', trial:'A trial: do not send personal data.'},
+  bl_zenFree:'Free models work only inside the OpenCode app; connect the OpenCode agent or pick a paid model.', bl_zenHint:'If you got this key from OpenCode, pick the "OpenCode (one key)" card.',
   bl_dsYer:'Where your data is processed: DeepSeek\'s own service processes data on servers in China. Not used for private work or sensitive projects. You can also pick the same model via OpenRouter.',
   bl_anahtarEkle:'Add your key', bl_anahtar:'Key', bl_kayitli:'Key: saved', bl_degistir:'Change', bl_dene:'Test', bl_vazgec:'Cancel', bl_deniyor:'Testing…', bl_calisiyor:'Works ✓',
   bl_nasil:'How do I get a key?', bl_nasilMetin:'Sign in on the provider\'s website, create a new key under "API keys", copy it and paste it here.',
@@ -109,6 +112,7 @@ en:{ b_baglantilar:'Connections', n_baglantilar:'Everything Ellipix works with l
   bl_a_yeni:'New tool', bl_a_eski:'Old description', bl_a_simdi:'New description', bl_a_onayla:'Approve', bl_a_reddet:'Reject', bl_a_tamam:'Saved. The agent sees it the next time it connects.',
   bl_g_bas:'Bring your own tool', bl_g_ne:'Add your own MCP server, API, model or an "awesome" list. Ellipix checks it first: what it can do, where it connects and its licence. Tools that write start off; if you turn one on, every use asks you on Today.',
   bl_g_tur:'What are you bringing?', bl_g_turler:{mcp:'MCP server (address)', api:'API (OpenAPI address)', model:'Model (OpenAI-compatible address)', liste:'Awesome list (GitHub)'},
+  bl_g_queue:'Tools to connect · each goes through the security check first, then you add it', bl_g_yourself:n=>`You need to start this one yourself first. ${n}`,
   bl_g_uc:'Address', bl_g_anahtar:'Key (if any)', bl_g_incele:'Check it', bl_g_inceliyor:'Checking…',
   bl_g_nasil:'How do I do it?', bl_g_adim:['Pick what you bring: an MCP server, an API, a model or an awesome list.', 'Paste the address, e.g. http://127.0.0.1:3000/mcp for MCP, or the openapi.json address for an API.', 'Add a key if it needs one: it stays only in this computer\'s password store.', 'Press "Check it". Green rows are fine, yellow ones are your call, red ones stay off for safety.', 'Read and tick the yellow rows, then press "Add". Then choose which tools are on.'],
   bl_g_renk:{yesil:'OK', sari:'Careful', kirmizi:'Off'}, bl_g_sinif:{oku:'reads', yaz:'writes', insan:'your own work (publish, pay, message)', kisisel:'other people\'s personal data'},
@@ -118,7 +122,9 @@ en:{ b_baglantilar:'Connections', n_baglantilar:'Everything Ellipix works with l
   bl_g_listeSonuc:(y,b)=>`${y} new candidates, ${b} already known.`, bl_g_listeOkunamadi:'I couldn\'t read the list. Check the address.', bl_g_tamam:'Saved.', bl_g_kabulEksik:'Read and tick the yellow rows first.', bl_g_hata:'I could not check this. Check the address and the kind you picked.' }
 });
 (() => {
-const BULUT = [['deepseek','DeepSeek'], ['google','Gemini'], ['openrouter','OpenRouter'], ['openai','OpenAI'], ['anthropic','Anthropic']];
+const BULUT = [['deepseek','DeepSeek'], ['google','Gemini'], ['openrouter','OpenRouter'], ['opencode_zen','OpenCode'], ['openai','OpenAI'], ['anthropic','Anthropic']];
+let zenModels = null;  // owner 29 Oct: OpenCode's gateway, its model list (no key needed), free ones marked
+const ZEN_HINT = ['deepseek', 'openai', 'openrouter'];  // a key refused here may be an OpenCode key
 const bid = s => 'agt_bulut_' + s;  // one record per provider: adding the key again updates it
 let dis = null, disMesaj = {}, disProfil = {};  // disProfil: a choice not saved yet survives a redraw  // #386 outside services: catalog + the person's records (no secret)
 let modeller = null, acikM = '', sonucM = {}, deniyorM = '', klasor = null, klasorMesaj = '';
@@ -139,7 +145,8 @@ async function zarfAl(yol, govde){
 
 function hataMetni(d, ad){
   const k = Number(d.status || 0);
-  return k === 401 || k === 403 ? T('bl_h_yanlis') : k === 402 || k === 429 ? T('bl_h_kota', ad) : k === 0 ? T('bl_h_ag', ad) : T('bl_h_diger');
+  if(d.free_only_in_app) return T('bl_zenFree');
+  return k === 401 || k === 403 ? T('bl_h_yanlis') + (ZEN_HINT.includes(d.sag) ? ' ' + T('bl_zenHint') : '') : k === 402 || k === 429 ? T('bl_h_kota', ad) : k === 0 ? T('bl_h_ag', ad) : T('bl_h_diger');
 }
 
 function bulutKart([s, ad]){
@@ -152,8 +159,15 @@ function bulutKart([s, ad]){
       <details style="margin-top:6px"><summary class="etiket">${T('bl_nasil')}</summary><p class="soluk" style="font-size:var(--t-3);margin:4px 0 0">${T('bl_nasilMetin')}</p></details></div>`
     : `<div class="dugmeler" style="margin-top:6px">${a && a.anahtar_var ? `<span class="cip kucuk durgun">${T('bl_kayitli')}</span> <button class="dug ikinci kucuk" data-blac="${id}">${T('bl_degistir')}</button> <button class="dug ikinci kucuk" data-bltest="${id}">${T('bl_dene')}</button>`
       : `<button class="dug ikinci kucuk" data-blac="${id}">${T('bl_anahtarEkle')}</button>`}</div>`;
-  const not = s === 'deepseek' ? `<p style="font-size:var(--t-3);margin:6px 0 0" data-veriyeri>${T('bl_dsYer')}</p>` : '';
-  return kart(esc(ad), esc(T('bl_m')[s]), not + form + durum, `data-blmodel="${id}"`);
+  const not = s === 'deepseek' ? `<p style="font-size:var(--t-3);margin:6px 0 0" data-veriyeri>${T('bl_dsYer')}</p>` : s === 'opencode_zen' ? zenPicker(a) : '';
+  return kart(esc(s === 'opencode_zen' ? T('bl_zenName') : ad), esc(s === 'opencode_zen' ? T('bl_zenWhat') : T('bl_m')[s]), not + form + durum, `data-blmodel="${id}"`);
+}
+function zenPicker(a){
+  if(!zenModels || !zenModels.length) return '';
+  const cur = (a && a.model) || '', m = zenModels.find(x => x.id === cur), data = m && m.data ? T('bl_zenData')[m.data] : '';
+  return `<label class="etiket" for="bl-zen-model" style="display:block;margin:8px 0 4px">${T('bl_zenModel')}</label>
+    <select id="bl-zen-model" data-blzenmodel="1" style="width:100%;box-sizing:border-box"><option value="">${T('bl_zenPick')}</option>${zenModels.map(x => `<option value="${esc(x.id)}" ${x.id === cur ? 'selected' : ''}>${esc(x.id)}${x.free ? ' · ' + T('bl_zenFreeTag') : ''}</option>`).join('')}</select>
+    ${m && m.free ? `<p class="soluk" style="font-size:var(--t-3);margin:4px 0 0" data-blzennot>${esc(T('bl_zenFreeNote'))}${data ? ' ' + esc(data) : ''}</p>` : ''}`;
 }
 
 /* Tur 7 item 9: the monthly token cap the server enforces (tokens only, no money: #391) */
@@ -168,7 +182,7 @@ function tavanKart(){
     <div class="dugmeler"><button class="dug ikinci kucuk" data-bltavan="kaydet">${T('bl_d_kaydet')}</button>${h.tavan ? `<button class="dug ikinci kucuk" data-bltavan="kaldir">${T('bl_t_kaldir')}</button>` : ''}</div>
     <div class="soluk" role="status" style="font-size:var(--t-3)">${esc(tavanMesaj)}</div></div>`;
 }
-async function harcamaYukle(){ try{ harcama = await zarfAl('/api/v2/harcama'); }catch(_){ harcama = null; } }
+async function harcamaYukle(){ try{ harcama = await zarfAl('/api/v2/spend'); }catch(_){ harcama = null; } }
 
 /* #402: the person brings their own model (Ollama, LM Studio, any OpenAI-compatible address). The test only asks for
    the model list; on Save the address goes to the OS keychain, never into a file. */
@@ -196,8 +210,8 @@ async function yerelKaydet(){
   const asistan = ($('#bl-y-asistan') || {}).checked, radar = ($('#bl-y-radar') || {}).checked, burada = !!($('#bl-y-burada') || {}).checked;
   const id = 'agt_yerel_' + (ad.toLowerCase().replace(/[^a-z0-9]/g, '') || 'model').slice(0, 30);
   try{
-    await zarfAl('/api/v2/ajanlar', {id, saglayici: yf.local ? 'yerel' : 'uyumlu', ad, uc: yf.uc, model, rol: asistan ? 'ana' : '', bu_bilgisayarda: burada});
-    if(radar) await post('/api/v2/radar/tarama-ajan', {gece: 'model:' + id});
+    await zarfAl('/api/v2/agents', {id, saglayici: yf.local ? 'yerel' : 'uyumlu', ad, uc: yf.uc, model, rol: asistan ? 'ana' : '', bu_bilgisayarda: burada});
+    if(radar) await post('/api/v2/radar/scan-agent', {gece: 'model:' + id});
     yf = {...yf, modeller:null, mesaj:T('bl_y_kayitli')};
   }catch(e){ yf.mesaj = /keychain|credential/i.test(e.message) ? T('bl_y_kasaYok') : (e.message || T('bl_d_olmadi')); }
   await modelYukle(); yenile();
@@ -216,7 +230,7 @@ function bekleyenKart(){
     <p class="soluk" style="font-size:var(--t-3);margin:0 0 8px">${T('bl_a_ne')}</p><div class="liste">${l.map(tek).join('')}</div>
     <div class="soluk" role="status" style="font-size:var(--t-3)">${esc(bekleyenMesaj)}</div></div>`;
 }
-async function bekleyenYukle(){ try{ bekleyen = await zarfAl('/api/v2/arac-bekleyen'); }catch(_){ bekleyen = {araclar:[]}; } }
+async function bekleyenYukle(){ try{ bekleyen = await zarfAl('/api/v2/tool-pending'); }catch(_){ bekleyen = {araclar:[]}; } }
 const tl = k => k == null ? '' : `${(k / 100).toLocaleString(A.dil === 'en' ? 'en-GB' : 'tr-TR', {minimumFractionDigits:2, maximumFractionDigits:2})} \u20ba`;
 const kurus = v => { const x = String(v || '').trim().replace(/\./g, '').replace(',', '.'); return x === '' ? null : Math.round(parseFloat(x) * 100); };
 function disKart(c){
@@ -240,22 +254,36 @@ function disPanel(){
 // the cap and unit price (money) show only once the person lets this service spend
 document.addEventListener('change', e => { if(window.yurutucuDegisti) yurutucuDegisti(e); });
 document.addEventListener('change', e => { const s = e.target, id = s && s.dataset && s.dataset.blxprofil; if(!id) return; disProfil[id] = s.value; const p = document.querySelector(`[data-blxpara="${id}"]`); if(p) p.hidden = s.value !== 'harca'; });
-async function disYukle(){ try{ dis = await zarfAl('/api/v2/dis-baglanti'); }catch(_){ dis = {katalog:[], baglantilar:[]}; } }
+async function disYukle(){ try{ dis = await zarfAl('/api/v2/external-connection'); }catch(_){ dis = {katalog:[], baglantilar:[]}; } }
 async function disKaydet(id){
   const c = ((dis || {}).katalog || []).find(x => x.id === id) || {}, v = s => ($('#bl-x-' + id + '-' + s) || {}).value || '';
   const body = {katalog:id, profil:v('p')};
   if(c.ucretli){ body.tavan_kurus = kurus(v('t')); body.birim_kurus = kurus(v('b')); const k = v('k').trim(); if(k) body.anahtar = k; const ki = $('#bl-x-' + id + '-k'); if(ki) ki.value = ''; }
   if(c.yerel && v('u').trim()) body.uc = v('u').trim();
   if([body.tavan_kurus, body.birim_kurus].some(n => n !== undefined && n !== null && !(n >= 0))){ disMesaj[id] = T('bl_d_olmadi'); return yenile(); }
-  try{ await zarfAl('/api/v2/dis-baglanti', body); disMesaj[id] = T('bl_x_tamam'); delete disProfil[id]; }
+  try{ await zarfAl('/api/v2/external-connection', body); disMesaj[id] = T('bl_x_tamam'); delete disProfil[id]; }
   catch(e){ disMesaj[id] = /keychain|credential/i.test(e.message) ? T('bl_h_kasa') : (e.message || T('bl_d_olmadi')); }
   await disYukle(); yenile();
 }
 
 // #444 pillar 3: bring your own MCP server, API, model or awesome list; the desk's gate decides, the person adds
 let getirV = null, gf = {tur:'mcp', uc:'', mesaj:'', deniyor:false, red:null, liste:null, acik:false};
+/* Knowledge > Sources "Connect" on a catalog MCP card: this same gate, opened and filled (nothing is added before the check) */
+/* owner 28 Oct: a tool the agent proposed (inbox) or the plan needs (approval) arrives here as a row; "Check it" runs the
+   same gate with the card's own start (npx / uvx command or remote address), nothing is added before the person's Add */
+window.proposalConnect = L => { gf = {...gf, kuyruk:(L || []).map(x => ({kart:x.kart || x.id || '', ad:x.ad || '', uc:(x.calistir || {}).uc || '', komut:(x.calistir || {}).komut || null, nasil:x.nasil || ''})), red:null, liste:null, mesaj:'', acik:true};
+  window.git('baglantilar', 'ajanlar'); setTimeout(() => { const p = document.querySelector('[data-blgetir]'); if(p) p.scrollIntoView({block:'start'}); }, 400); };
+async function importCheck(i){
+  const x = (gf.kuyruk || [])[i]; if(!x || !(x.komut || x.uc)) return;
+  gf = {...gf, deniyor:true, mesaj:'', red:null}; yenile();
+  try{ const r = await zarfAl('/api/v2/bring/review', {tur:'mcp', ad:x.ad.slice(0, 60), catalog_card:x.kart, ...(x.komut ? {komut:x.komut, calistir:true} : {uc:x.uc})});
+    if(r.kaydedilmedi) gf.red = r; else gf.kuyruk = gf.kuyruk.filter((_, j) => j !== +i); }
+  catch(e){ gf.mesaj = T('bl_g_hata'); }
+  gf.deniyor = false; await getirYukle(); yenile();
+}
+window.importPrepare = o => { gf = {...gf, tur:o.tur || 'mcp', uc:o.uc || '', mesaj:o.mesaj || '', red:null, liste:null, acik:true}; setTimeout(() => { const p = document.querySelector('[data-blgetir]'); if(p) p.scrollIntoView({block:'start'}); }, 400); };
 document.addEventListener('toggle', e => { const d = e.target; if(d && d.matches && d.matches('[data-blgetirac]')) gf.acik = d.open; }, true);
-async function getirYukle(){ try{ getirV = await zarfAl('/api/v2/getir'); }catch(_){ getirV = {getirilenler:[], adaylar:[]}; } }
+async function getirYukle(){ try{ getirV = await zarfAl('/api/v2/bring'); }catch(_){ getirV = {getirilenler:[], adaylar:[]}; } }
 const renkCip = r => `<span class="cip kucuk ${r === 'kirmizi' ? 'kir-c' : r === 'sari' ? 'sari-c' : 'an-c'}">${esc((T('bl_g_renk') || {})[r] || r)}</span>`;
 function getirSatirlar(rows, aday, id){
   if(!rows.length) return `<p class="soluk" style="font-size:var(--t-3);margin:4px 0 0">${T('bl_g_temiz')}</p>`;
@@ -290,6 +318,7 @@ function getirPanel(){
   // closed until opened: the plain Agents screen shows no technical words (baglantilar.spec YASAK)
   return `<section class="panel" style="margin-top:16px" data-blgetir><details data-blgetirac ${gf.acik ? 'open' : ''}><summary class="etiket" style="margin-bottom:4px">${T('bl_g_bas')}</summary>
     <p class="soluk" style="font-size:var(--t-3);margin:0 0 8px">${T('bl_g_ne')}</p>
+    ${(gf.kuyruk || []).length ? `<div class="etiket" style="margin:6px 0 2px">${T('bl_g_queue')}</div><div class="liste" data-blgkuyruk>${gf.kuyruk.map((x, i) => `<div class="satir iki"><div><div class="baslik">${esc(x.ad)}</div><div class="alt">${x.komut || x.uc ? `<span class="mono">${esc(x.komut ? x.komut.join(' ') : x.uc)}</span>` : esc(T('bl_g_yourself', x.nasil))}</div></div><div class="sag">${x.komut || x.uc ? `<button class="dug kucuk" data-blgkontrol="${i}" ${gf.deniyor ? 'disabled' : ''}>${T(gf.deniyor ? 'bl_g_inceliyor' : 'bl_g_incele')}</button>` : ''}</div></div>`).join('')}</div>` : ''}
     <label class="etiket" for="bl-g-tur" style="display:block;margin:6px 0 2px">${T('bl_g_tur')}</label>
     <select id="bl-g-tur">${['mcp', 'api', 'model', 'liste'].map(t => `<option value="${t}" ${gf.tur === t ? 'selected' : ''}>${esc(Tr[t] || t)}</option>`).join('')}</select>
     <label class="etiket" for="bl-g-uc" style="display:block;margin:6px 0 2px">${T('bl_g_uc')}</label>
@@ -306,8 +335,8 @@ async function getirIncele(){
   if(ai) ai.value = '';
   gf = {...gf, tur, uc, deniyor:true, mesaj:'', red:null, liste:null}; yenile();
   try{
-    if(tur === 'liste') gf.liste = await zarfAl('/api/v2/getir/liste', {url:uc});
-    else{ const body = {tur, uc}; if(anahtar) body.anahtar = anahtar; const r = await zarfAl('/api/v2/getir/incele', body); if(r.kaydedilmedi) gf.red = r; }
+    if(tur === 'liste') gf.liste = await zarfAl('/api/v2/bring/list', {url:uc});
+    else{ const body = {tur, uc}; if(anahtar) body.anahtar = anahtar; const r = await zarfAl('/api/v2/bring/review', body); if(r.kaydedilmedi) gf.red = r; }
   }catch(e){ gf.mesaj = /keychain|credential/i.test(e.message) ? T('bl_h_kasa') : T('bl_g_hata'); }
   gf.deniyor = false; await getirYukle(); yenile();
 }
@@ -361,7 +390,7 @@ function driveKart(){
     + `<div class="soluk" role="status" id="bl-drive-durum" style="font-size:var(--t-3)">${esc(driveMesaj)}</div>`;
   return kart(esc(T('bl_drive')) + cip, T('bl_bulutDosya'), ic + not, `data-bldrive="${esc(h || '')}"`);
 }
-async function driveYukle(){ try{ drive = await zarfAl('/api/v2/drive/durum'); }catch(_){ drive = {durum:'kapali'}; } }
+async function driveYukle(){ try{ drive = await zarfAl('/api/v2/drive/status'); }catch(_){ drive = {durum:'kapali'}; } }
 function driveBekle(){  // after "Connect": ask every 2 s until Google's answer has come (5 min at most, like the listener)
   clearInterval(driveIzle); let n = 0;
   driveIzle = setInterval(async () => { await driveYukle(); if(drive.durum !== 'bekliyor' || ++n > 150) clearInterval(driveIzle); yenile(); }, 2000);
@@ -369,7 +398,7 @@ function driveBekle(){  // after "Connect": ask every 2 s until Google's answer 
 window.addEventListener('message', async e => {  // the picker page hands back the picked ids; only from its own address
   if(!driveKoken || e.origin !== driveKoken || !e.data || !Array.isArray(e.data.rotaDrive)) return;
   driveKoken = '';
-  try{ const r = await zarfAl('/api/v2/drive/ekle', {proje: drive.proje, dosyalar: e.data.rotaDrive}); driveMesaj = T('bl_d_eklendi', r.eklenen.length); }
+  try{ const r = await zarfAl('/api/v2/drive/add', {proje: drive.proje, dosyalar: e.data.rotaDrive}); driveMesaj = T('bl_d_eklendi', r.eklenen.length); }
   catch(_){ driveMesaj = T('bl_d_olmadi'); }
   await driveYukle(); yenile();
 });
@@ -393,7 +422,7 @@ function takvimKart(){
   const cip = h === 'kurulum' ? ` <span class="cip kucuk durgun">${T('bl_kurulumGerek')}</span>` : h === 'bagli' ? ` <span class="cip kucuk">${T('bl_bagli')}</span>` : '';
   return kart(esc(T('bl_gtakvim')) + cip, T('bl_gtakvimNe'), ic + `<div class="soluk" role="status" style="font-size:var(--t-3)">${esc(gtMesaj)}</div>`, `data-blgtakvim="${esc(h || '')}"`);
 }
-async function takvimYukle(){ try{ gtakvim = await zarfAl('/api/v2/takvim-google/durum'); }catch(_){ gtakvim = {durum:'kapali'}; } }
+async function takvimYukle(){ try{ gtakvim = await zarfAl('/api/v2/calendar-google/status'); }catch(_){ gtakvim = {durum:'kapali'}; } }
 /* #286: Instagram and LinkedIn are connection cards. LinkedIn is never scanned (TARAMA-MUTABAKAT); Instagram's
    official account link waits for the owner's Meta app, the data download works today. */
 function instagramKart(){
@@ -404,9 +433,9 @@ function linkedinKart(){
   return kart(esc(T('bl_linkedin')), T('bl_linkedinNe'), `<div class="dugmeler" style="margin-top:6px"><a class="dug ikinci kucuk" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">${T('bl_li_ac')} ↗</a></div>`, 'data-bllinkedin');
 }
 
-async function modelYukle(){ try{ modeller = await zarfAl('/api/v2/ajanlar'); }catch(_){ modeller = {agents:[]}; } }
+async function modelYukle(){ try{ modeller = await zarfAl('/api/v2/agents'); }catch(_){ modeller = {agents:[]}; } }
 async function klasorYukle(){
-  try{ klasor = await post('/api/v2/calisma-klasoru', {islem:'bilgi'}); }catch(e){ klasor = {kapali:true}; }
+  try{ klasor = await post('/api/v2/work-folder', {islem:'bilgi'}); }catch(e){ klasor = {kapali:true}; }
 }
 const yenile = () => { if(sekme === 'baglantilar') ciz(); };
 
@@ -414,9 +443,9 @@ async function dene(s, anahtar){
   const ad = (BULUT.find(x => x[0] === s) || [s, s])[1];
   deniyorM = s; delete sonucM[s]; yenile();
   try{
-    if(anahtar) await zarfAl('/api/v2/ajanlar', {id:bid(s), saglayici:s, ad, anahtar});
-    const d = await zarfAl('/api/v2/ajanlar/test', {id:bid(s), dene:true});
-    sonucM[s] = {ok:!!d.ok, metin: d.ok ? '' : hataMetni(d, ad)};
+    if(anahtar) await zarfAl('/api/v2/agents', {id:bid(s), saglayici:s, ad, anahtar});
+    const d = await zarfAl('/api/v2/agents/test', {id:bid(s), dene:true});
+    sonucM[s] = {ok:!!d.ok, metin: d.ok ? '' : hataMetni({...d, sag:s}, ad)};
     if(anahtar && d.ok) acikM = '';
   }catch(e){ sonucM[s] = {ok:false, metin: /keychain|credential/i.test(e.message) ? T('bl_h_kasa') : T('bl_h_diger')}; }
   deniyorM = '';
@@ -438,6 +467,7 @@ BOLUM.baglantilar = {
     if(alt_ === 'ajanlar'){
       if(window.ajanBaglaYukle) ajanBaglaYukle();
       if(!modeller){ await modelYukle(); yenile(); }
+      if(!zenModels){ try{ zenModels = ((await zarfAl('/api/v2/agents/opencode-models?dene=1')) || {}).models || []; }catch(_){ zenModels = []; } yenile(); }
       if(!harcama){ await harcamaYukle(); yenile(); }
       if(!bekleyen){ await bekleyenYukle(); yenile(); }
       if(!dis){ await disYukle(); yenile(); }
@@ -446,6 +476,11 @@ BOLUM.baglantilar = {
     if(alt_ === 'dosyalar' && !klasor){ await klasorYukle(); yenile(); }
     if(alt_ === 'dosyalar' && !drive){ await driveYukle(); yenile(); }
     if(alt_ === 'uygulamalar' && !gtakvim){ await takvimYukle(); yenile(); }
+  },
+  async degisti(e){
+    const z = e.target.closest('[data-blzenmodel]'); if(!z) return;
+    try{ await zarfAl('/api/v2/agents', {id:bid('opencode_zen'), saglayici:'opencode_zen', ad:'OpenCode', model:z.value}); }catch(_){ tost(T('hata')); }
+    await modelYukle(); yenile();
   },
   async tikla(e, t){
     if(window.xMasaTikla && await xMasaTikla(e, t)) return;
@@ -456,36 +491,37 @@ BOLUM.baglantilar = {
     if(d.bltest) return dene(d.bltest, '');
     if(d.blarac){
       t.disabled = true;
-      try{ await post('/api/v2/arac-onay', d.blarac === 'onayla' ? {iz:[d.bliz]} : {ret:[d.bliz]}); bekleyenMesaj = T('bl_a_tamam'); }
+      try{ await post('/api/v2/tool-approval', d.blarac === 'onayla' ? {iz:[d.bliz]} : {ret:[d.bliz]}); bekleyenMesaj = T('bl_a_tamam'); }
       catch(err){ bekleyenMesaj = err.message || T('bl_d_olmadi'); }
       await bekleyenYukle(); return yenile();
     }
     if(d.blyereluc){ yf = {...yf, uc:d.blyereluc, modeller:null, mesaj:''}; return yenile(); }
     if(d.blyereldene){
       yf = {...yf, uc:(($('#bl-y-uc') || {}).value || '').trim(), deniyor:true, modeller:null, mesaj:''}; yenile();
-      try{ const r = await zarfAl('/api/v2/ajanlar/yerel/dene', {uc:yf.uc}); yf = {...yf, local:r.local, modeller:r.models, mesaj: r.ok && r.models.length ? '' : T('bl_y_yok')}; }
+      try{ const r = await zarfAl('/api/v2/agents/local/try', {uc:yf.uc}); yf = {...yf, local:r.local, modeller:r.models, mesaj: r.ok && r.models.length ? '' : T('bl_y_yok')}; }
       catch(e){ yf.mesaj = e.message || T('bl_y_yok'); }
       yf.deniyor = false; return yenile();
     }
     if(d.blyerelkaydet) return yerelKaydet();
     if(d.blxkaydet){ t.disabled = true; return disKaydet(d.blxkaydet); }
     if(d.blgincele) return getirIncele();
+    if(d.blgkontrol !== undefined) return importCheck(d.blgkontrol);
     if(d.blgekle){
       const kabul = [...new Set([...document.querySelectorAll(`[data-blgkabul="${d.blgekle}"]:checked`)].map(x => x.value))];
       t.disabled = true;
-      try{ await zarfAl('/api/v2/getir/ekle', {id:d.blgekle, kabul}); gf.mesaj = T('bl_g_tamam'); }catch(err){ gf.mesaj = T('bl_g_kabulEksik'); }
+      try{ await zarfAl('/api/v2/bring/add', {id:d.blgekle, kabul}); gf.mesaj = T('bl_g_tamam'); }catch(err){ gf.mesaj = T('bl_g_kabulEksik'); }
       await getirYukle(); return yenile();
     }
     if(d.blgarac){
       t.disabled = true;
-      try{ await zarfAl('/api/v2/getir/arac', {id:d.blgarac, arac:d.blgad, acik:d.blgacik === '1'}); gf.mesaj = T('bl_g_tamam'); }catch(err){ gf.mesaj = T('bl_d_olmadi'); }
+      try{ await zarfAl('/api/v2/bring/tool', {id:d.blgarac, arac:d.blgad, acik:d.blgacik === '1'}); gf.mesaj = T('bl_g_tamam'); }catch(err){ gf.mesaj = T('bl_d_olmadi'); }
       await getirYukle(); return yenile();
     }
     if(d.bltavan === 'kaydet' || d.bltavan === 'kaldir'){
       const v = d.bltavan === 'kaldir' ? null : parseInt((($('#bl-tavan') || {}).value || '').replace(/\D/g, ''), 10);
       if(v !== null && !(v > 0)) return ($('#bl-tavan') || {focus(){}}).focus();
       t.disabled = true;
-      try{ const r = await post('/api/v2/harcama', {aylik_jeton: v}); harcama = (r && r.data) || harcama; tavanMesaj = T('bl_t_tamam'); }
+      try{ const r = await post('/api/v2/spend', {aylik_jeton: v}); harcama = (r && r.data) || harcama; tavanMesaj = T('bl_t_tamam'); }
       catch(err){ tavanMesaj = err.message || T('bl_d_olmadi'); }
       return yenile();
     }
@@ -493,50 +529,50 @@ BOLUM.baglantilar = {
     if(d.bloneri){ const i = document.getElementById('bl-klasor'); if(i) i.value = d.bloneri; return; }
     if(d.bldkaydet){
       const v = id => { const i = document.getElementById(id), x = i ? i.value.trim() : ''; if(i && i.type === 'password') i.value = ''; return x; };
-      try{ drive = await zarfAl('/api/v2/drive/ayar', {istemci_kimligi:v('bl-d-kimlik'), istemci_sirri:v('bl-d-sir'), api_anahtari:v('bl-d-api'), uygulama_no:v('bl-d-no')}); driveMesaj = T('bl_d_kayitli'); }
+      try{ drive = await zarfAl('/api/v2/drive/settings', {istemci_kimligi:v('bl-d-kimlik'), istemci_sirri:v('bl-d-sir'), api_anahtari:v('bl-d-api'), uygulama_no:v('bl-d-no')}); driveMesaj = T('bl_d_kayitli'); }
       catch(err){ driveMesaj = err.message || T('bl_d_olmadi'); }
       return yenile();
     }
     if(d.bldkendi){
-      try{ drive = await zarfAl('/api/v2/drive/ayar', {kendi: d.bldkendi === '1'}); driveMesaj = ''; }
+      try{ drive = await zarfAl('/api/v2/drive/settings', {kendi: d.bldkendi === '1'}); driveMesaj = ''; }
       catch(err){ driveMesaj = T('bl_d_olmadi'); }
       return yenile();
     }
     if(d.bldbagla){
       const w = window.open('about:blank', '_blank');  // opened inside the click, so no pop-up blocker; Google's page goes into it
-      try{ const r = await zarfAl('/api/v2/drive/bagla', {dil:A.dil}); if(w) w.location = r.url; driveMesaj = ''; drive = {...drive, durum:'bekliyor', hata:''}; driveBekle(); }
+      try{ const r = await zarfAl('/api/v2/drive/connect', {dil:A.dil}); if(w) w.location = r.url; driveMesaj = ''; drive = {...drive, durum:'bekliyor', hata:''}; driveBekle(); }
       catch(_){ if(w) w.close(); driveMesaj = T('bl_d_olmadi'); }
       return yenile();
     }
     if(d.bldsec){
       const w = window.open('about:blank', '_blank'), proje = ($('#bl-d-proje') || {}).value || '';
-      try{ const r = await zarfAl('/api/v2/drive/secici', {dil:A.dil}); drive = {...drive, proje}; driveKoken = r.koken; if(w) w.location = r.url; driveMesaj = ''; }
+      try{ const r = await zarfAl('/api/v2/drive/picker', {dil:A.dil}); drive = {...drive, proje}; driveKoken = r.koken; if(w) w.location = r.url; driveMesaj = ''; }
       catch(_){ if(w) w.close(); driveMesaj = T('bl_d_olmadi'); }
       return yenile();
     }
     if(d.bldkaldir){
       t.disabled = true;
-      try{ const r = await zarfAl('/api/v2/drive/kaldir', {}); driveMesaj = T(r.iptal === 'yapilamadi' ? 'bl_d_kalktiYarim' : 'bl_d_kalkti'); }
+      try{ const r = await zarfAl('/api/v2/drive/remove', {}); driveMesaj = T(r.iptal === 'yapilamadi' ? 'bl_d_kalktiYarim' : 'bl_d_kalkti'); }
       catch(_){ driveMesaj = T('bl_d_olmadi'); }
       await driveYukle(); return yenile();
     }
     if(d.blgtbagla){
       const w = window.open('about:blank', '_blank');  // opened inside the click, so no pop-up blocker
-      try{ const r = await zarfAl('/api/v2/takvim-google/bagla', {dil:A.dil}); if(w) w.location = r.url; gtMesaj = ''; gtakvim = {...gtakvim, durum:'bekliyor'};
+      try{ const r = await zarfAl('/api/v2/calendar-google/connect', {dil:A.dil}); if(w) w.location = r.url; gtMesaj = ''; gtakvim = {...gtakvim, durum:'bekliyor'};
         let n = 0; const iz = setInterval(async () => { await takvimYukle(); if(gtakvim.durum !== 'bekliyor' || ++n > 150) clearInterval(iz); yenile(); }, 2000); }
       catch(_){ if(w) w.close(); gtMesaj = T('bl_d_olmadi'); }
       return yenile();
     }
     if(d.blgtkaldir){
       t.disabled = true;
-      try{ await zarfAl('/api/v2/takvim-google/kaldir', {}); gtMesaj = T('bl_gt_kalkti'); }
+      try{ await zarfAl('/api/v2/calendar-google/remove', {}); gtMesaj = T('bl_gt_kalkti'); }
       catch(_){ gtMesaj = T('bl_d_olmadi'); }
       await takvimYukle(); return yenile();
     }
     if(d.blklasor){
       const v = ($('#bl-klasor') || {}).value || '';
       t.disabled = true;
-      try{ const sec = onay => post('/api/v2/calisma-klasoru', {islem:'sec', klasor:v, ...(onay ? {onay:true} : {})});
+      try{ const sec = onay => post('/api/v2/work-folder', {islem:'sec', klasor:v, ...(onay ? {onay:true} : {})});
         // Tur 22 fix 8: a folder with other work in it is used only after the person says so
         const r = await sec(false).catch(err => (err.veri || {}).klasor_uyari === 'dolu' && confirm((T('bl_klasorUyari') || {}).dolu) ? sec(true) : Promise.reject(err)); klasorMesaj = T('bl_klasorTamam', r.dosya); klasor = {...klasor, klasor:r.klasor}; }
       catch(err){ const u = (err.veri || {}).klasor_uyari; klasorMesaj = u ? (T('bl_klasorUyari') || {})[u] + ' ' + T('bl_klasorYeni') + ' ' + (err.veri.oneri || [])[0] : err.message; if(u) klasor = {...(klasor || {}), oneri: err.veri.oneri}; }

@@ -26,7 +26,6 @@ from __future__ import annotations
 import json
 import os
 import re
-import secrets
 import time
 from datetime import date, timedelta
 from functools import lru_cache
@@ -57,6 +56,15 @@ from pano_core.kart import (
 )
 
 KINDS = ("video", "yazilim", "genel")
+PACK_ROOT_KIND = {"medya": "video"}  # a shut pack whose root is media still fits the video template
+QUESTION_FIELDS = ("amac", "kitle", "cikti", "his", "bitti", "malzeme")  # what a question settles on the plan sheet
+# the plan talk (owner 28 Oct): an agent writes a short "who did this, how" note before it plans
+RESEARCH_FIRST = (
+    "An agent is connected: first a short research note, who did this and how, with 3-5 sources you opened, "
+    'sent as card.research = {"note": "...", "sources": [{"title": "", "link": "", "what": ""}]}. '
+    "Then for each step of the skeleton, capability_search the tool that does it and send your pick as card.tools = "
+    '{"<item id>": ["<card id>", ...]} (1-3 each); the person connects the missing ones at approval.'
+)
 # d11 (after CCGS /start): where the person starts; the intent step asks that start's questions first
 BASLANGIC = ("fikir_yok", "belirsiz", "net", "mevcut")
 SIFIRDAN = ("fikir_yok", "belirsiz")  # starts that say there is no work yet
@@ -169,7 +177,7 @@ def _kalem(k: dict[str, Any], ctx: dict[str, Any]) -> dict[str, Any]:
     out["olcut"] = _doldur(k["olcut"], ctx)
     if k.get("onizleme"):  # U3: a cheap draft route first; the paid finish waits for the person's yes on the draft
         out["kiyas"] = fiyat.kiyas(k["onizleme"], {"ad": t["arac"], "fiyat": k["fiyat"]}, miktar)
-    for f in ("rehber", "kilit"):
+    for f in ("rehber", "kilit", "cikti"):
         if k.get(f):
             out[f] = _doldur(k[f], ctx)
     if k.get("uretim"):  # a making item: ready assets are matched on the dream too ("3D nesne" in the dream)
@@ -251,6 +259,65 @@ def _maliyet(k: dict[str, Any], secilen: list[dict[str, Any]], harita: list[dict
             k["kiyas"] = fiyat.kiyas(c["onizleme_yolu"], c["bitis_yolu"], fiyat.DENEME_SN) | {"kart": c["id"]}
 
 
+def pick_tools(store: Any, kart: dict[str, Any], dream_: str, secim: dict[str, Any] | None = None) -> int:
+    """Research/plan phase (owner 28 Oct: "the agent chooses the tools, the person does not have to remember"). Each
+    step gets at most 2 real cards (``araclar``: kind, free / paid / not checked, connected, why) only when it makes
+    something (source_catalog.step_categories: video, image, voice, music, cut, research...) and a card is in that
+    category with a confident score (connected, learned, evidence A/B); a thinking, brief, plan or check step gets no
+    tool line. ``secim`` {item id: [card ids]} is the agent's own pick from plan_create and wins ("ajan secti").
+    ``arac_durumu`` says which: ajan / katalog / arastirmada (a making step nothing confident fits: the research
+    card picks) / yok. dream_ is kept for the callers (the dream no longer picks tools by its words). Returns how
+    many steps got tools."""
+    from pano_core import source_catalog as kk  # noqa: PLC0415 - source_catalog reads the map through this module
+
+    read = lambda n, e: oku(store, n, e)  # noqa: E731
+    pool = kk.benimkiler(read) + kk.katalog(read)
+    by_id, bag, n = {c["id"]: c for c in pool}, kk.bagli(read), 0
+    ogr = kosu.ogrenme(store, str(kart.get("proje") or "") or None)
+    for a in kart.get("asamalar") or []:
+        for k in a.get("kalemler") or []:
+            k.pop("araclar", None)
+            if k.get("kod"):  # the desk runs it itself (T16): no tool to connect
+                k["arac_durumu"] = "yok"
+                continue
+            kat = kk.step_categories(k, str(a.get("asama") or ""))
+            ids = [str(i) for i in (secim or {}).get(k["id"]) or [] if str(i) in by_id][: kk.EN_COK_ARAC]
+            neden, durum = [m("tool_reason_agent")] * len(ids), "ajan"
+            if not ids and kat:
+                durum = "katalog"
+                # a pack's picker cards stay only when they are in the step's category
+                ids = [i for i in k.get("yetenekler") or [] if i in by_id and kk.card_categories(by_id[i]) & kat]
+                ids = ids[: kk.EN_COK_ARAC] or [c["id"] for c in kk.step_tools(pool, kat, bag, ogr)]
+                neden = []
+            if not ids:
+                k["arac_durumu"] = "arastirmada" if kat else "yok"
+                continue
+            k["arac_durumu"] = durum
+            k["araclar"] = [
+                kk.plan_card(by_id[i], bag, neden[j] if j < len(neden) else by_id[i]["what_for"][:120])
+                for j, i in enumerate(ids)
+            ]
+            adlar = m("kalem_onlem_sep").join(x["ad"].split(" (")[0][:40] for x in k["araclar"])
+            k.setdefault("satirlar", {})["nasil"] = m("satir_nasil", araclar=adlar)
+            n += 1
+    return n
+
+
+def refresh_connected(store: Any, kart: dict[str, Any]) -> list[dict[str, Any]]:
+    """The plan's tools with "connected" read now (a tool may have been connected since the draft): updates the
+    flags in place and returns the ones still not connected, each once."""
+    from pano_core import source_catalog as kk  # noqa: PLC0415
+
+    bag, eksik = kk.bagli(lambda n, e: oku(store, n, e)), {}
+    for a in kart.get("asamalar") or []:
+        for k in a.get("kalemler") or []:
+            for x in k.get("araclar") or []:
+                x["bagli"] = bool(x.get("bagli")) or x["id"] in bag
+                if x.get("baglanir") and not x["bagli"]:
+                    eksik.setdefault(x["id"], x)
+    return list(eksik.values())
+
+
 def _sablon(tur: str, hayal: str) -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]]]:
     sn = sure_bul(hayal)
     ctx = {"sn": sn, "sahne": max(3, round(sn / 5)), "ses_bin_karakter": max(1, sn * 15 / 1000), "hayal": hayal}
@@ -317,19 +384,40 @@ def _paket_asamalar(
 def paket_bul(store: Any, hayal: str, sektor: str = "") -> dict[str, Any] | None:
     """The opened pack the dream names: most trigger words found (at a word start), a named sector breaks ties.
     The licence gate is unchanged: a pack whose mastery is not opened is never picked (ayarlar.opened_masteries)."""
-    h = yetenek.anahtar(hayal)
     hepsi = paket_kaynagi()
-    puanli = []
-    for ad, pk in hepsi.items():
-        n = sum(1 for t in pk["tetik"] if re.search(r"(?<![a-z0-9])" + re.escape(yetenek.anahtar(t)), h))
-        if n:
-            puanli.append((-n, sektor not in pk["sektorler"], ad))
-    if not puanli:
+    adaylar = pack_candidates(hayal, sektor, best_only=True)
+    if not adaylar:
         return None  # no pack named: the licence is not even asked, the skeleton stays model- and network-free
     from pano_core import ayarlar  # noqa: PLC0415 - ayarlar imports the first-run module, which imports this one
 
     acik = ayarlar.opened_masteries(lambda k, d: oku(store, k, d))
-    return next((hepsi[ad] for *_, ad in sorted(puanli) if ad in acik), None)
+    # owner 28 Oct (Nosferatu): only the packs the words name best compete; a shut best pack never hands the job to
+    # a weaker open one (a production-file sentence became a 30 s ad plan)
+    return next((hepsi[ad] for ad in adaylar if ad in acik), None)
+
+
+def closed_pack(store: Any, hayal: str, sektor: str = "") -> dict[str, Any] | None:
+    """The best-named pack when it is not open here: {ad, baslik} for the one plain line the person sees."""
+    if paket_bul(store, hayal, sektor):
+        return None
+    ad = next(iter(pack_candidates(hayal, sektor, best_only=True)), None)
+    pk = paket_kaynagi().get(ad) if ad else None
+    return {"ad": pk["ad"], "baslik": pk["baslik"], "kok_turu": pk.get("kok_turu", "")} if pk else None
+
+
+def pack_candidates(hayal: str, sektor: str = "", best_only: bool = False) -> list[str]:
+    """The packs the dream's words name, best first, licence not asked (the proposal says when the best is shut).
+    best_only: only those with the top score (ties stay, a named sector first)."""
+    h = yetenek.anahtar(hayal)
+    puanli = []
+    for ad, pk in paket_kaynagi().items():
+        n = sum(1 for t in pk["tetik"] if re.search(r"(?<![a-z0-9])" + re.escape(yetenek.anahtar(t)), h))
+        if n:
+            puanli.append((-n, sektor not in pk["sektorler"], ad))
+    puanli.sort()
+    if best_only and puanli:
+        puanli = [x for x in puanli if x[0] == puanli[0][0]]
+    return [ad for *_, ad in puanli]
 
 
 def iskelet(
@@ -596,11 +684,26 @@ def hayal(store: Any, actor: dict[str, Any], req: dict[str, Any]) -> dict[str, A
     else:
         h = metin(req, "hayal", 8, 4000)
     pk = paket_bul(store, h, str(req.get("sektor") or ""))
+    # a shut pack: the honest general skeleton, never another kind's template (owner 28 Oct, Nosferatu: a film
+    # production file became the 30 s ad template); only a media pack's own kind (video) keeps its template
+    kapali = None if pk else closed_pack(store, h, str(req.get("sektor") or ""))
+    kind0 = req.get("tur") if req.get("tur") in KINDS else tur_bul(h)
+    if kapali and PACK_ROOT_KIND.get(kapali["kok_turu"]) == kind0:
+        kapali = None
     proje = str(req.get("proje") or req.get("project_id") or "")[:60]
     soru = netlestirme_sayisi(store, proje)
     sk = iskelet(
-        h, req.get("tur"), pk, kosu.ogrenme_gunlugu(store) if pk else None, _kartlar(store) if pk else None, proje, soru
+        h,
+        "genel" if kapali else req.get("tur"),
+        pk,
+        kosu.ogrenme_gunlugu(store) if pk else None,
+        _kartlar(store) if pk else None,
+        proje,
+        soru,
     )
+    if kapali:
+        sk["kart"]["closed_pack"] = kapali
+    pick_tools(store, sk["kart"], h)
     # the intent step (stage 1) asks the start's own questions first; the pack's or template's fill the rest
     ilk = [dict(q, cevap="") for q in sablonlar()["baslangic"][bas]["sorular"]]
     sk["sorular"] = (ilk + sk["sorular"])[:soru]
@@ -634,7 +737,7 @@ def hayal(store: Any, actor: dict[str, Any], req: dict[str, Any]) -> dict[str, A
     olay(store, actor, "plan_hayal", pid, f"skeleton {p['tur']} TL {v['kart']['toplam']['tl']:.0f}")
     ms = round((time.perf_counter() - t0) * 1000)
     ns = (
-        adim("plan_create", "An agent is connected: it fills the plan draft.", base_plan_id=pid)
+        adim("plan_create", RESEARCH_FIRST + " Then fill the plan draft.", base_plan_id=pid)
         if p["ajan_istegi"]
         else None
     )
@@ -723,6 +826,11 @@ def taslak(store: Any, actor: dict[str, Any], req: dict[str, Any]) -> dict[str, 
                     yeni[k_] = v_
         if req.get("change_request"):
             yeni.setdefault("degisiklik_istekleri", []).append(str(req["change_request"])[:600])
+        if kart and "research" in kart:
+            yeni["research"] = p["research"] = research_note(kart["research"])
+        if kart and isinstance(kart.get("tools"), dict):  # the agent's capability_search pick per step (item id)
+            yeni["asamalar"] = json.loads(json.dumps(yeni.get("asamalar") or []))
+            pick_tools(store, yeni, str(p.get("hayal") or ""), kart["tools"])
         v = _surum(p, yeni, "ajan", actor)
         p["ajan_istegi"] = False
         p["guncel"] = zaman()
@@ -737,6 +845,59 @@ def taslak(store: Any, actor: dict[str, Any], req: dict[str, Any]) -> dict[str, 
     out = degistir(store, "planlar", [], fn)
     olay(store, actor, "plan_create", base, f"draft v{out['version']}", reason=req.get("reason"))
     return zarf(out, next_step=adim("next_action", "Wait for the person to approve the plan.", context="idle"))
+
+
+def research_note(r: Any) -> dict[str, Any]:
+    """An agent's short "who did this, how" note: the text and at most 5 sources, each title / link / what."""
+    r = r if isinstance(r, dict) else {"note": str(r or "")}
+    kaynak = [x for x in r.get("sources") or [] if isinstance(x, dict)][:5]
+    return {
+        "note": str(r.get("note") or "").strip()[:3000],
+        "sources": [{f: str(x.get(f) or "").strip()[:300] for f in ("title", "link", "what")} for x in kaynak],
+        "date": zaman(),
+    }
+
+
+def ask_questions(store: Any, pid: str, sorular: Any, kaynak: str = "beyin") -> bool:
+    """Job-specific questions from the person's assistant (3-5, ready options + their own answer) replace the
+    template's while none is answered yet. False when they are unusable or the person already answered."""
+    if not isinstance(sorular, list):
+        return False
+    temiz = []
+    for i, q in enumerate(sorular[:5], 1):
+        if not isinstance(q, dict) or not str(q.get("soru") or "").strip():
+            continue
+        sec = [str(x).strip()[:120] for x in q.get("secenekler") or [] if str(x).strip()][:5]
+        alan = str(q.get("alan") or "")
+        temiz.append(
+            {
+                "id": f"b{i}",
+                "soru": str(q["soru"]).strip()[:300],
+                "secenekler": sec,
+                "onerilen": 0,
+                "neden": str(q.get("neden") or "").strip()[:300],
+                "alan": alan if alan in QUESTION_FIELDS else "",
+                "cevap": "",
+            }
+        )
+    if len(temiz) < 3:
+        return False
+
+    def fn(L: list[dict[str, Any]]) -> bool:
+        p = _bul(L, pid)
+        p.pop("questions_pending", None), p.pop("sorular_bekliyor", None)  # the old name, stored before Tur 25
+        if p.get("durum") != "soru" or any(q.get("cevap") for q in p.get("sorular") or []):
+            return False
+        p["sorular"], p["sorular_kaynak"], p["guncel"] = temiz, kaynak, zaman()
+        return True
+
+    return bool(degistir(store, "planlar", [], fn))
+
+
+def questions_done(store: Any, pid: str) -> None:
+    """The assistant's question round ended without usable questions: the template's stay."""
+    old = ("questions_pending", "sorular_bekliyor")  # the old name, stored before Tur 25
+    degistir(store, "planlar", [], lambda L: [_bul(L, pid).pop(k, None) for k in old])
 
 
 def duzelt(store: Any, actor: dict[str, Any], req: dict[str, Any]) -> dict[str, Any]:
@@ -806,6 +967,52 @@ def kapsam_karar(store: Any, actor: dict[str, Any], req: dict[str, Any]) -> dict
     return zarf({**out, "ledger": satirlar})
 
 
+def _groups(kart: dict[str, Any], biz: list[str]) -> list[list[tuple[dict[str, Any], dict[str, Any], str]]]:
+    """The cards approval makes: consecutive agent items, at most 2 per card; the person's items, locked items and
+    code steps stay alone."""
+    duz = [
+        (a, k, "ajan" if k["id"] in biz else k["kim"])
+        for a in kart.get("asamalar") or []
+        for k in a.get("kalemler") or []
+    ]
+    gruplar: list[list[tuple[dict[str, Any], dict[str, Any], str]]] = []
+    for x in duz:
+        son = gruplar[-1] if gruplar else None
+        if (
+            son
+            and x[2] == "ajan"
+            and son[-1][2] == "ajan"
+            and len(son) < 2
+            and not x[1].get("kilit")
+            and not son[-1][1].get("kilit")
+            and not x[1].get("kod")
+            and not son[-1][1].get("kod")  # a code step is its own card: one run, one output, one evidence
+        ):
+            son.append(x)
+        else:
+            gruplar.append([x])
+    return gruplar
+
+
+def approval_preview(p: dict[str, Any], store: Any = None) -> dict[str, Any]:
+    """What "Approve" will do, for the one sentence next to the button: how many cards (work + measure), the card
+    the agent starts with (else the first card, the person's) and, with the store, the plan's tools that are not
+    connected yet (each with its one-click start, or none: the person starts that one first)."""
+    kart = json.loads(json.dumps((p.get("surumler") or [{}])[-1].get("kart") or {}))
+    g = _groups(kart, [])
+    baslik = [" + ".join(f"{a['ad']}: {k['ne']}" for a, k, _ in x) for x in g]
+    first_agent_title = next((b for b, x in zip(baslik, g, strict=True) if x[0][2] == "ajan"), "")
+    return {
+        "cards": len(g) + len((kart.get("olcu") or {}).get("ne_zaman") or []),
+        "first_agent": first_agent_title,
+        "first": baslik[0] if baslik else "",
+        "tools_missing": [
+            {f: x.get(f) for f in ("id", "ad", "tur", "ucret", "calistir", "nasil")}
+            for x in (refresh_connected(store, kart) if store is not None else [])
+        ],
+    }
+
+
 def _son_tarih(gun: int) -> str:
     return (date.today() + timedelta(days=gun)).isoformat()
 
@@ -827,7 +1034,12 @@ def onayla(store: Any, actor: dict[str, Any], req: dict[str, Any]) -> dict[str, 
     olcum: list[dict[str, Any]] = []
     P = oku(store, "projeler", [])
     var = {str(x.get("id")) for x in (P.get("projeler", []) if isinstance(P, dict) else P) if isinstance(x, dict)}
-    ctx: dict[str, Any] = {"yeni_proje": f"p-{time.strftime('%Y%m%d%H%M%S')}-{secrets.token_hex(2)}"}
+    from pano_core.asistan import kisa_ad  # noqa: PLC0415 - asistan imports this module
+    from pano_core.kart import new_project_id  # noqa: PLC0415 - a readable folder name (owner, Nosferatu run)
+
+    dream0 = next((str(x.get("hayal") or "") for x in oku(store, "planlar", []) if x.get("id") == pid), "")
+    ad0 = kisa_ad(dream0) if dream0.strip() else ""  # a short readable name, never the whole sentence
+    ctx: dict[str, Any] = {"yeni_proje": new_project_id(store, ad0), "ad": ad0}
 
     def fn(L: list[dict[str, Any]]) -> dict[str, Any]:
         yeni.clear()  # degistir runs fn again after a lost race: never twice the cards
@@ -868,28 +1080,7 @@ def onayla(store: Any, actor: dict[str, Any], req: dict[str, Any]) -> dict[str, 
         for r in kart.get("on_olum") or []:
             risk.setdefault(r.get("kalem"), []).append(m("onlem", risk=r["risk"], onlem=r["onlem"]))
         biz = req.get("biz_uretelim") or []  # items the person moved to "we make it (with your own key)"
-        # group: consecutive agent items, at most 2 per card; the person's items and locked items stay alone
-        duz = [
-            (a, k, "ajan" if k["id"] in biz else k["kim"])
-            for a in kart.get("asamalar") or []
-            for k in a.get("kalemler") or []
-        ]
-        gruplar: list[list[tuple[dict[str, Any], dict[str, Any], str]]] = []
-        for x in duz:
-            son = gruplar[-1] if gruplar else None
-            if (
-                son
-                and x[2] == "ajan"
-                and son[-1][2] == "ajan"
-                and len(son) < 2
-                and not x[1].get("kilit")
-                and not son[-1][1].get("kilit")
-                and not x[1].get("kod")
-                and not son[-1][1].get("kod")  # a code step is its own card: one run, one output, one evidence
-            ):
-                son.append(x)
-            else:
-                gruplar.append([x])
+        gruplar = _groups(kart, biz)
         kilit_kart: dict[str, str] = {}
         for gun, g in enumerate(gruplar, 1):
             kim = g[0][2]
@@ -940,6 +1131,9 @@ def onayla(store: Any, actor: dict[str, Any], req: dict[str, Any]) -> dict[str, 
             c["model_gerekmez"] = all(k.get("model") == "gerekmez" for k in items)
             c["kapilar"] = [g_ for k in items for g_ in k.get("kapilar") or []]
             c["yetenekler"] = [y for k in items for y in k.get("yetenekler") or []]
+            ar = [x for k in items for x in k.get("araclar") or []]
+            if ar:  # the step's chosen tools travel to the card (dispatch names them in the agent's prompt)
+                c["araclar"] = ar
             hz = [h for k in items for h in k.get("hazir") or []]
             if hz:
                 c["hazir"] = hz
@@ -1002,6 +1196,8 @@ def onayla(store: Any, actor: dict[str, Any], req: dict[str, Any]) -> dict[str, 
         return {"plan_id": pid, "status": "acildi", "version": v["no"], "project_id": proje}
 
     out = degistir(store, "planlar", [], fn)
+    # owner 28 Oct: the first thing after the yes is the project folder with the plan inside it, then the cards
+    klasor = _plan_folder(store, pid, ctx["proje"], "en" if req.get("dil") == "en" else "tr")
     degistir(store, "kartlar", [], lambda K: K.extend([*yeni, *olcum]))
     degistir(store, "projeler", [], lambda P: _proje_raporu(P, ctx))
     bible = ((paket_kaynagi().get(str(ctx.get("paket"))) or {}).get("yonetmen") or {}).get("bible")
@@ -1044,8 +1240,24 @@ def onayla(store: Any, actor: dict[str, Any], req: dict[str, Any]) -> dict[str, 
                 for c in olcum
             ],  # fmt: skip
             "rapor": ctx["rapor"]["metin"],
+            "folder": klasor,
         }
     )
+
+
+def _plan_folder(store: Any, pid: str, proje: str, lang: str) -> dict[str, Any] | None:
+    """Open the project's folder and write the plan into its plan/ (PLAN.md, the sheet, the conversation); the
+    plan remembers where. None when the workspace has no folders (the in-memory store)."""
+    from pano_core import plan_sheet  # noqa: PLC0415
+
+    kok = kosu.proje_klasoru(store, proje)
+    if kok is None:
+        return None
+    kok.mkdir(parents=True, exist_ok=True)
+    p = _bul(oku(store, "planlar", []), pid)
+    out = {"key": kok.name, "path": str(kok), "files": plan_sheet.write(kok, p, lang)}
+    degistir(store, "planlar", [], lambda L: _bul(L, pid).update(klasor=out))
+    return out
 
 
 def olcum_baslat(L: list[dict[str, Any]], plan_id: str, neden: str) -> list[str]:
@@ -1093,7 +1305,7 @@ def _proje_raporu(P: Any, ctx: dict[str, Any]) -> None:
     if hedef is None:
         hedef = {
             "id": ctx["proje"],
-            "ad": str(ctx["baslik"])[:90],
+            "ad": str(ctx.get("ad") or ctx["baslik"])[:90],
             "amac": str(ctx["hayal"])[:300],
             "his": "",
             "durum": "fikir",
@@ -1226,6 +1438,33 @@ def plan_getir(store: Any, actor: dict[str, Any], req: dict[str, Any]) -> dict[s
     return zarf({**p, "rapor": rapor(p, (p.get("surumler") or [{}])[-1].get("kart") or {})})
 
 
+def sheet(store: Any, actor: dict[str, Any], req: dict[str, Any]) -> dict[str, Any]:
+    """GET /api/v2/plan/sheet?plan_id=&version=&lang=: the plan sheet page (one version, 0 = the latest) and what
+    approval will do."""
+    from pano_core import plan_sheet  # noqa: PLC0415
+
+    p = _bul(oku(store, "planlar", []), metin(req, "plan_id", 3, 40))
+    try:
+        no = int(req.get("version") or 0)
+    except (TypeError, ValueError):
+        raise Hata("INVALID_INPUT", "version must be a whole number.", field="version") from None
+    lang = "en" if req.get("lang") == "en" else "tr"
+    p = json.loads(json.dumps(p))  # the connected marks are read now, on a copy
+    for v in p.get("surumler") or []:
+        refresh_connected(store, v.get("kart") or {})
+    d = plan_sheet.data(p, no)
+    return zarf(
+        {
+            "plan_id": p["id"],
+            "version": d["version"],
+            "versions": d["versions"],
+            "steps": len(d["steps"]),
+            "html": plan_sheet.html_page(d, lang),
+            "approve": approval_preview(p, store),
+        }
+    )
+
+
 def eski_islem(store: Any, actor: dict[str, Any], req: dict[str, Any]) -> dict[str, Any]:
     """Pano's POST /api/v2/plan {islem: ...} kept for the existing screen code."""
     isl = req.get("islem")
@@ -1267,6 +1506,7 @@ ROUTES = {
     ("POST", "/api/v2/plan/kare-onay"): kare_kilidi_ac,
     ("POST", "/api/v2/plan/onizleme-onay"): onizleme_onay,
     ("GET", "/api/v2/plan/getir"): plan_getir,
+    ("GET", "/api/v2/plan/sheet"): sheet,
     ("POST", "/api/v2/plan/stil-kilit"): stil_kilitle,
     ("POST", "/api/v2/plan/cita"): cita_ekle,
     ("POST", "/api/v2/plan/yayin"): yayin,

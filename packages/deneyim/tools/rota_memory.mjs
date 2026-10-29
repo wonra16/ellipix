@@ -66,7 +66,7 @@ export function isPrivate(root) {
 }
 
 // ---- reading .rota/ ------------------------------------------------------------------------------------------
-// HAFIZA.md: `- [tür] özet · kaynak: <link> · 2026-10-25 · geçerli` (durum "eski" is skipped)
+// HAFIZA.md: `- [kind] summary · source: <link> · 2026-10-25 · valid` (status "eski" is skipped)
 export function facts(text) {
   const ok = [], unsourced = [];
   for (const line of bullets(text)) {

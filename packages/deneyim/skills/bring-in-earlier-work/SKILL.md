@@ -1,9 +1,9 @@
 ---
 name: bring-in-earlier-work
 description: Bring the user's earlier, scattered work into Ellipix. Use when the user picks an old folder or says "I have old projects", "organize", "import my work", "eski işlerim var". Read-only scan, plan, yes, then link or copy. Never move, rename or delete the originals.
-license: Proprietary (Ellipix)
+license: PolyForm-Noncommercial-1.0.0
 metadata:
-  rota-version: "1.0.1"
+  rota-version: "1.0.2"
   rota-tier: "core"
   rota-trust: "markdown_only"
 ---

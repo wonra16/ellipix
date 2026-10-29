@@ -1,0 +1,47 @@
+name: Bug report
+description: Something in Ellipix did not work as expected.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. A screenshot is often enough. **Never paste keys, passwords or private files here.**
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, what did you see instead?
+      placeholder: I pressed "Connect" for OpenCode and the row still says "not reached"...
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we see it too?
+      description: The steps, one per line. Skip this if you are not sure.
+      placeholder: |
+        1. Open Connections
+        2. ...
+  - type: input
+    id: version
+    attributes:
+      label: Ellipix version
+      description: Settings shows it at the bottom (for example 0.3.6).
+    validations:
+      required: true
+  - type: dropdown
+    id: agent
+    attributes:
+      label: Which agent were you using?
+      multiple: true
+      options: [None, Claude Code, Claude Desktop, Codex, Cursor, OpenCode, Ollama / LM Studio, Other]
+  - type: input
+    id: os
+    attributes:
+      label: Windows version
+      placeholder: Windows 11
+  - type: textarea
+    id: shots
+    attributes:
+      label: Screenshots
+      description: Drag images here. Hide anything private first.

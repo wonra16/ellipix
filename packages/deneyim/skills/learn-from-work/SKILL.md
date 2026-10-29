@@ -1,9 +1,9 @@
 ---
 name: learn-from-work
 description: Turn corrections and surprises into lessons so a mistake does not repeat. Use when the user corrects you ("no", "wrong", "hayır", "yanlış"), a fix took more than one try, a job closes, and weekly. Writes lessons to the memory folder; only proposes rules and person-card lines.
-license: Proprietary (Ellipix)
+license: PolyForm-Noncommercial-1.0.0
 metadata:
-  rota-version: "1.0.1"
+  rota-version: "1.0.2"
   rota-tier: "core"
   rota-trust: "markdown_only"
 ---

@@ -1,5 +1,5 @@
-/* Ellipix Radar eklentisi · "Radar'a kaydet" düğmesi. Yalnız ekranda zaten görünen öğeye düğme ekler; tıklanınca o öğenin
-   linkini, sayımlarını ve içindeki dış linkleri gönderir. Otomatik kaydırma, sekme açma, toplu okuma YOK (kodda yok). */
+/* Ellipix Radar extension · the "Save to Radar" button. It adds a button only to an item already visible on screen; on click it sends
+   that item's link, its counts and the outside links inside it. NO automatic scrolling, tab opening or bulk reading (not in the code). */
 (() => {
   const tost = (metin, iyi) => {
     const d = document.createElement('div');
@@ -34,7 +34,7 @@
   };
 
   const host = location.hostname.replace(/^www\./, '');
-  /* Pasif özet (kapalı başlar): yalnız kişinin açtığı tekil gönderi/video/depo sayfası, sayfa başına bir kez, kaydırmadan. */
+  /* Passive summary (starts off): only the single post/video/repo page the person opened, once per page, without scrolling. */
   const pasif = () => {
     const tekil = /^\/[^/]+\/status\/\d+/.test(location.pathname) || location.pathname === '/watch' || (host === 'github.com' && /^\/[^/]+\/[^/]+\/?$/.test(location.pathname));
     const anahtar = 'ellipix-pasif:' + location.pathname + location.search;
@@ -70,7 +70,7 @@
     new MutationObserver(bak).observe(document.body, { childList: true, subtree: true });
     bak();
   } else {
-    /* YouTube ve GitHub: açık sayfanın kendisi (başlık, açıklama, sayfa linki) */
+    /* YouTube and GitHub: the open page itself (title, description, page link) */
     const b = dugme('position:fixed;right:18px;bottom:18px;z-index:2147483647;padding:8px 14px;font-size:13px');
     b.addEventListener('click', () => {
       const aciklama = (document.querySelector('meta[name="description"]') || {}).content || '';

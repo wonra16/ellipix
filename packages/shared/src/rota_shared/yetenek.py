@@ -40,6 +40,7 @@ BILINMIYOR = re.compile(r"^\s*(yok|bilinmiyor|belirsiz|belirtilmemi|noassertion|
 KOD_DEPOSU = re.compile(r"^https?://(www\.)?(github\.com|gitlab\.com|codeberg\.org)/", re.I)
 
 
+@lru_cache(maxsize=65536)  # pure; a plan draft folds the same few hundred words ~60k times
 def anahtar(s: str) -> str:
     """Accent-, case- and dotless-i-insensitive form (the Turkish letters fold to ASCII)."""
     return unicodedata.normalize("NFKD", search_key(s)).encode("ascii", "ignore").decode()
@@ -140,6 +141,7 @@ KISA_ETIKET = 3  # a tag shorter than this only matches a card that carries exac
 _SOZ = re.compile(r"[a-z0-9][a-z0-9.+-]*")  # a hyphenated compound is one token: "ses-muzik" is not "muzik"
 
 
+@lru_cache(maxsize=65536)
 def kok(w: str) -> str:
     """Stem of one folded word: up to two endings off while 3+ letters stay, then the softened last consonant back
     (muzigi -> muzik, reklamlar -> reklam, videosu -> video). The same on both sides, so it only has to agree."""

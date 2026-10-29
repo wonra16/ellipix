@@ -1,9 +1,9 @@
 ---
 name: story-and-feeling
 description: Example skill (adapt it). Use when a short film, an emotional clip or an ad must tell a story. Picks the topic from research, never a guess, then the 2-second hook, the turn of feeling, a fair twist and a 50-second skeleton.
-license: Proprietary (Ellipix)
+license: PolyForm-Noncommercial-1.0.0
 metadata:
-  rota-version: "1.0.1"
+  rota-version: "1.0.2"
   rota-tier: "example"
   rota-trust: "markdown_only"
 ---

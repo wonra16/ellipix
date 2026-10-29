@@ -1,6 +1,6 @@
-/* Ellipix · Ayarlar › Ajanlar (WS-2, MK-32): API anahtarı ya da yerel adresle ajan ekle, bağlantıyı test et, ad ve rol ver.
-   Anahtar yalnız bir kez sunucuya gider ve işletim sisteminin anahtar zincirine yazılır; bu sayfa onu hiçbir yerde
-   saklamaz (gönderdikten sonra kutu boşaltılır), sunucu da geri vermez ("anahtar var" yazar). Uçlar: /api/v2/ajanlar*. */
+/* Ellipix · Settings › Agents (WS-2, MK-32): add an agent with an API key or a local address, test the connection, give it a name and a role.
+   The key goes to the server only once and is written to the operating system's keychain; this page never keeps it
+   anywhere (the box empties after sending), and the server never gives it back (it says "key present"). Endpoints: /api/v2/agents*. */
 sozlukEkle({
 tr:{ b_ajanlar:'Ajanlar', n_ajanlar:'<b>İşi kim yapsın?</b> Kendi ajanını bağla, ya da API anahtarı veya yerel modelle ajan ekle. Anahtarın yalnız bu bilgisayarın anahtar zincirinde durur.',
   aEkle:'Ajan ekle', aSag:'Sağlayıcı', aAd:'Ad', aAdYer:'ör. Araştırmacı', aRol:'Rol', aRolYok:'Rol yok (her işe)', aModel:'Model', aModelYer:'ör. qwen3:4b ya da gpt-5-mini', aUc:'Yerel adres', aUcYer:'http://127.0.0.1:11434/v1',
@@ -32,9 +32,9 @@ en:{ b_ajanlar:'Agents', n_ajanlar:'<b>Who does the work?</b> Connect your own a
   bdBas:'Try a skill', bdNot:'Runs the skill on sample text and shows the result. It does not touch your real data and saves nothing. Paste your own text if you like.', bdDene:'Try', bdYok:'Nothing found in this text.', bdBulgu:'{n} findings' }
 });
 (() => {
-const SAG = [['yerel','sagYerel'],['claude_code','Claude Code'],['codex','Codex'],['cursor','Cursor'],['anthropic','Anthropic API'],['openai','OpenAI API'],['google','Google API'],['deepseek','DeepSeek API'],['openrouter','OpenRouter']];
+const SAG = [['yerel','sagYerel'],['claude_code','Claude Code'],['codex','Codex'],['cursor','Cursor'],['anthropic','Anthropic API'],['openai','OpenAI API'],['google','Google API'],['deepseek','DeepSeek API'],['openrouter','OpenRouter'],['opencode_zen','bl_zenName']];
 let veri = null, secimler = {}, sinav = null, beceriler = [], bdSonuc = null, bdSecili = '', bdMetin = null;
-const sagAd = k => { const a = (SAG.find(x=>x[0]===k)||[k,k])[1]; return a==='sagYerel' ? T(a) : a; };
+const sagAd = k => { const a = (SAG.find(x=>x[0]===k)||[k,k])[1]; return a==='sagYerel' ? T(a) : a==='bl_zenName' ? (T(a) === a ? 'OpenCode' : T(a)) : a; };
 // this file's own words, also when its panels are drawn on the Settings page (another section's dictionary)
 const TA = (k, ...x) => { const y = YEREL.ajanlar || {}, v = (y[A.dil] || {})[k] ?? (y.tr || {})[k]; return v === undefined ? T(k, ...x) : typeof v === 'function' ? v(...x) : v; };
 const rolAd = (k, ad) => { const t = TA('rol_'+k); return t==='rol_'+k ? (ad||k) : t; };
@@ -45,13 +45,13 @@ async function api(yol, govde){
   return j.data;
 }
 async function yukle(){
-  try{ veri = await api('/api/v2/ajanlar'); }catch(_){ veri = {agents:[], roles:{}}; }
+  try{ veri = await api('/api/v2/agents'); }catch(_){ veri = {agents:[], roles:{}}; }
   secimler = {};
-  try{ sinav = (await api('/api/v2/ajanlar/sinav')).result; }catch(_){ sinav = null; }
-  try{ beceriler = (await api('/api/v2/beceri/dene')).beceriler || []; }catch(_){ beceriler = []; }
-  // hata avı #16: with no agent yet there is nothing to pick; asking only filled the console with 404/403
+  try{ sinav = (await api('/api/v2/agents/exam')).result; }catch(_){ sinav = null; }
+  try{ beceriler = (await api('/api/v2/skill/try')).beceriler || []; }catch(_){ beceriler = []; }
+  // bug hunt #16: with no agent yet there is nothing to pick; asking only filled the console with 404/403
   if(!(veri.agents||[]).length) return;
-  for(const r of Object.keys(veri.roles||{})){ try{ secimler[r] = await api('/api/v2/ajanlar/sec?rol=' + encodeURIComponent(r) + (r==='gizli'?'&gizli=1':'')); }catch(e){ secimler[r] = {hata: e.message}; } }
+  for(const r of Object.keys(veri.roles||{})){ try{ secimler[r] = await api('/api/v2/agents/pick?rol=' + encodeURIComponent(r) + (r==='gizli'?'&gizli=1':'')); }catch(e){ secimler[r] = {hata: e.message}; } }
 }
 const durum = a => `<span class="cip kucuk durgun ${a.durum==='bagli'?'an-c':a.durum==='hata'?'kir-c':'sari-c'}">${T(a.durum==='bagli'?'aBagli':a.durum==='hata'?'aHata':'aEklendi')}</span>`;
 /* Tur 23 (finding 20, 21; yonler/a-roller.png): Settings › Agents and models shows who is connected and the roles,
@@ -123,23 +123,23 @@ BOLUM.ajanlar = {
   },
   async sonra(){ if(!veri){ await yukle(); ciz(); } },
   async tikla(e, t){
-    if(t.dataset.esdisa){ try{ const d = await api('/api/v2/ekip-sablonu' + (($('#es-serbest')||{}).checked ? '?serbest=1' : '')); const a = document.createElement('a');
+    if(t.dataset.esdisa){ try{ const d = await api('/api/v2/team-template' + (($('#es-serbest')||{}).checked ? '?serbest=1' : '')); const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([JSON.stringify(d, null, 1)], {type:'application/json'})); a.download = 'ellipix-ekip-sablonu.json'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href), 1000); }catch(err){ tost(err.message); } return; }
     if(t.dataset.esice){ const f = $('#es-dosya'); f.onchange = async () => { const x = f.files[0]; f.value = ''; if(!x) return;
-      try{ const n = (await api('/api/v2/ekip-sablonu', {sablon: JSON.parse(await x.text())})).eklenen; tost(T('esTamam').replace('{r}', n.roller).replace('{b}', n.beceriler).replace('{t}', n.rutinler)); }catch(err){ tost(err.message); }
+      try{ const n = (await api('/api/v2/team-template', {sablon: JSON.parse(await x.text())})).eklenen; tost(T('esTamam').replace('{r}', n.roller).replace('{b}', n.beceriler).replace('{t}', n.rutinler)); }catch(err){ tost(err.message); }
       await yukle(); ciz(); }; f.click(); return; }
     if(t.dataset.bdsec){ bdSecili = t.dataset.bdsec; bdMetin = null; bdSonuc = null; ciz(); return; }
     if(t.dataset.bdene){ const b = beceriler.find(x=>x.id===bdSecili) || beceriler[0] || {}, m = $('#bd-metin').value.trim();
-      try{ bdSonuc = await api('/api/v2/beceri/dene', {beceri: b.id, ...(m && m !== b.ornek ? {metin: m} : {})}); }catch(err){ tost(err.message); return; }
+      try{ bdSonuc = await api('/api/v2/skill/try', {beceri: b.id, ...(m && m !== b.ornek ? {metin: m} : {})}); }catch(err){ tost(err.message); return; }
       bdSecili = b.id; bdMetin = m; ciz(); return; }
-    if(t.dataset.atest){ try{ const d = await api('/api/v2/ajanlar/test', {id:t.dataset.atest}); tost(d.ok ? T('aTestOk') : T('aTestHata') + (d.error ? ': ' + d.error : '')); }catch(err){ tost(err.message); } await yukle(); ciz(); }
+    if(t.dataset.atest){ try{ const d = await api('/api/v2/agents/test', {id:t.dataset.atest}); tost(d.ok ? T('aTestOk') : T('aTestHata') + (d.error ? ': ' + d.error : '')); }catch(err){ tost(err.message); } await yukle(); ciz(); }
   },
   async degisti(e){
     const k = e.target.dataset.arolsec; if(k === undefined) return;
     const v = veri || {agents:[]}, id = e.target.value, onceki = v.agents.find(a => a.rol === k);
     try{
-      if(id){ const a = v.agents.find(x => x.id === id); await api('/api/v2/ajanlar', {id, saglayici:a.saglayici, rol:k}); }
-      else if(onceki) await api('/api/v2/ajanlar', {id:onceki.id, saglayici:onceki.saglayici, rol:''});  // automatic: the strongest connected one
+      if(id){ const a = v.agents.find(x => x.id === id); await api('/api/v2/agents', {id, saglayici:a.saglayici, rol:k}); }
+      else if(onceki) await api('/api/v2/agents', {id:onceki.id, saglayici:onceki.saglayici, rol:''});  // automatic: the strongest connected one
       tost(T('aRolKayit'));
     }catch(err){ tost(err.message); }
     await yukle(); ciz();
@@ -148,7 +148,7 @@ BOLUM.ajanlar = {
     const kutu = $('#a-anahtar'), g = {saglayici:$('#a-sag').value, ad:$('#a-ad').value.trim(), rol:$('#a-rol').value, model:$('#a-model').value.trim(), uc:$('#a-uc').value.trim()};
     if(kutu.value) g.anahtar = kutu.value;
     kutu.value = '';  // the key leaves the page right away
-    try{ await api('/api/v2/ajanlar', g); }catch(err){ tost(err.message); }
+    try{ await api('/api/v2/agents', g); }catch(err){ tost(err.message); }
     delete g.anahtar;
     await yukle(); ciz();
   }

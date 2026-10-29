@@ -1,17 +1,86 @@
 // Ellipix desktop app: the local desk (apps/desk) in its own window. The window shows the splash / component chooser
 // (../ui), the helper app/masaustu/masaustu.py starts the bundled desk hidden on a free loopback port, the window then
-// opens it. Quitting stops the desk an app window opened. The desk code is the same one the browser and the web beta use.
+// opens it. Closing the window (X) only hides it: the desk and the agent bridge keep running, so the person's routines
+// run on time (owner #468: "stay open at the bottom right like Claude Desktop"). The tray icon opens the window again;
+// its Quit, and the computer shutting down, stop the desk an app window opened. The desk code is the same one the
+// browser and the web beta use.
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 use std::path::PathBuf;
 use std::process::Command;
 use std::sync::atomic::{AtomicBool, Ordering};
-use tauri::{AppHandle, Manager, RunEvent, Url, WebviewUrl, WebviewWindowBuilder};
+use tauri::menu::{Menu, MenuItem};
+use tauri::tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent};
+use tauri::{AppHandle, Manager, RunEvent, Url, WebviewUrl, WebviewWindowBuilder, WindowEvent};
+use tauri_plugin_notification::NotificationExt;
 
 /// Settings › App components links here (apps/desk/web/bolumler/ayarlar.js); .invalid never resolves on a network.
 const SETTINGS_HOST: &str = "masaustu.ellipix.invalid";
 /// true once this app started the desk itself (a desk already running from the browser package is left alone)
 static OWNER: AtomicBool = AtomicBool::new(false);
+/// Quit from the tray: the window's close is let through and the desk is stopped once
+static QUITTING: AtomicBool = AtomicBool::new(false);
+static STOPPED: AtomicBool = AtomicBool::new(false);
+/// the desk's language is English (the tray menu and the notice follow it; Turkish until the desk says)
+static EN: AtomicBool = AtomicBool::new(false);
+
+/// The tray menu's two rows, worded again once the desk's language is known (the desk's open command answers with it)
+struct Tray {
+    open: MenuItem<tauri::Wry>,
+    quit: MenuItem<tauri::Wry>,
+}
+
+fn words(en: bool) -> (&'static str, &'static str, &'static str) {
+    if en {
+        (
+            "Open Ellipix",
+            "Quit",
+            "Ellipix is running in the background; to close it, use Quit on the icon next to the clock.",
+        )
+    } else {
+        ("Ellipix'i a\u{e7}", "\u{c7}\u{131}k", "Ellipix arka planda \u{e7}al\u{131}\u{15f}\u{131}yor; kapatmak i\u{e7}in saatin yan\u{131}ndaki simgeden \u{c7}\u{131}k.")
+    }
+}
+
+fn set_language(app: &AppHandle, v: &serde_json::Value) {
+    let en = v["dil"].as_str() == Some("en");
+    EN.store(en, Ordering::SeqCst);
+    if let Some(t) = app.try_state::<Tray>() {
+        let (open, quit, _) = words(en);
+        let _ = t.open.set_text(open);
+        let _ = t.quit.set_text(quit);
+    }
+}
+
+fn show_main(app: &AppHandle) {
+    if let Some(w) = app.get_webview_window("main") {
+        let _ = w.unminimize();
+        let _ = w.show();
+        let _ = w.set_focus();
+    }
+}
+
+/// The first time the window goes to the tray (ever, on this computer): one notice saying where it went.
+fn first_hide_notice(app: &AppHandle) {
+    let Ok(dir) = app.path().app_config_dir() else { return };
+    let mark = dir.join("tepsi-bildirimi");
+    if mark.exists() {
+        return;
+    }
+    let _ = std::fs::create_dir_all(&dir);
+    let _ = std::fs::write(&mark, b"1");
+    let (_, _, body) = words(EN.load(Ordering::SeqCst));
+    let _ = app.notification().builder().title("Ellipix").body(body).show();
+}
+
+/// Stops the desk and the agent bridge an app window opened (the helper leaves a desk from `ellipix start` alone).
+fn stop_desk(app: &AppHandle) {
+    if STOPPED.swap(true, Ordering::SeqCst) {
+        return;
+    }
+    let owner = if OWNER.load(Ordering::SeqCst) { "--sahip" } else { "" };
+    let _ = helper(app, &["dur", owner]);
+}
 
 fn package(app: &AppHandle) -> PathBuf {
     let dir = app.path().resource_dir().expect("resource dir");
@@ -77,22 +146,24 @@ fn open_outside(url: &str) {
 async fn ac(app: AppHandle) -> Result<String, String> {
     // the program file's own path: the start-at-login entry follows it (RotaHQ.exe before the rename)
     let exe = std::env::current_exe().map_err(|e| e.to_string())?;
-    let out = blocking(app, vec!["ac".into(), exe.to_string_lossy().into_owned()]).await?;
+    let out = blocking(app.clone(), vec!["ac".into(), exe.to_string_lossy().into_owned()]).await?;
     let v: serde_json::Value = serde_json::from_str(&out).map_err(|e| e.to_string())?;
     if v["sahip"].as_bool() == Some(true) {
         OWNER.store(true, Ordering::SeqCst);
     }
+    set_language(&app, &v);
     Ok(out)
 }
 
 /// After the person's yes on a half-finished data folder: the last whole copy back, then the desk opens.
 #[tauri::command]
 async fn onar(app: AppHandle) -> Result<String, String> {
-    let out = blocking(app, vec!["onar".into()]).await?;
+    let out = blocking(app.clone(), vec!["onar".into()]).await?;
     let v: serde_json::Value = serde_json::from_str(&out).map_err(|e| e.to_string())?;
     if v["sahip"].as_bool() == Some(true) {
         OWNER.store(true, Ordering::SeqCst);
     }
+    set_language(&app, &v);
     Ok(out)
 }
 
@@ -117,15 +188,52 @@ fn main() {
     tauri::Builder::default()
         // one window: a second start (the installer's own launch plus the person's) brings this one forward, because
         // two windows share one desk and closing the one that started it left the other with no desk behind it
-        .plugin(tauri_plugin_single_instance::init(|app, _args, _cwd| {
-            if let Some(w) = app.get_webview_window("main") {
-                let _ = w.unminimize();
-                let _ = w.show();
-                let _ = w.set_focus();
-            }
-        }))
+        .plugin(tauri_plugin_single_instance::init(|app, _args, _cwd| show_main(app)))
+        .plugin(tauri_plugin_notification::init())
         .invoke_handler(tauri::generate_handler![ac, onar, bilesenler, kaydet, hazir])
+        // X hides the window into the tray; the desk and the bridge keep running (Quit is on the tray icon)
+        .on_window_event(|window, event| {
+            if let WindowEvent::CloseRequested { api, .. } = event {
+                if !QUITTING.load(Ordering::SeqCst) {
+                    api.prevent_close();
+                    let _ = window.hide();
+                    first_hide_notice(window.app_handle());
+                }
+            }
+        })
         .setup(|app| {
+            let (open_t, quit_t, _) = words(false);
+            let open = MenuItem::with_id(app, "ac", open_t, true, None::<&str>)?;
+            let quit = MenuItem::with_id(app, "cik", quit_t, true, None::<&str>)?;
+            let menu = Menu::with_items(app, &[&open, &quit])?;
+            let mut tray = TrayIconBuilder::with_id("ellipix")
+                .tooltip("Ellipix")
+                .menu(&menu)
+                .show_menu_on_left_click(false)
+                .on_menu_event(|app, e| match e.id().as_ref() {
+                    "ac" => show_main(app),
+                    "cik" => {
+                        QUITTING.store(true, Ordering::SeqCst);
+                        stop_desk(app);
+                        app.exit(0);
+                    }
+                    _ => {}
+                })
+                .on_tray_icon_event(|tray, e| {
+                    if let TrayIconEvent::Click {
+                        button: MouseButton::Left,
+                        button_state: MouseButtonState::Up,
+                        ..
+                    } = e
+                    {
+                        show_main(tray.app_handle());
+                    }
+                });
+            if let Some(icon) = app.default_window_icon() {
+                tray = tray.icon(icon.clone());
+            }
+            tray.build(app)?;
+            app.manage(Tray { open, quit });
             let handle = app.handle().clone();
             WebviewWindowBuilder::new(app, "main", WebviewUrl::App("index.html".into()))
                 .title("Ellipix")
@@ -166,11 +274,10 @@ fn main() {
         .build(tauri::generate_context!())
         .expect("Ellipix could not start")
         .run(|app, event| {
-            // no tray: closing the window stops the desk and the agent bridge an app window opened (the helper
-            // leaves a desk from `ellipix start` alone); before, a desk this window only joined kept running
+            // Quit (tray) and the computer shutting down end the loop here: the desk and the agent bridge an app
+            // window opened stop with it (the helper leaves a desk from `ellipix start` alone)
             if let RunEvent::Exit = event {
-                let owner = if OWNER.load(Ordering::SeqCst) { "--sahip" } else { "" };
-                let _ = helper(app, &["dur", owner]);
+                stop_desk(app);
             }
         });
 }

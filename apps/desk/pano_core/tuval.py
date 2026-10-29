@@ -159,6 +159,35 @@ def _lane_guess(project: dict[str, Any], i: int, n: int, done: bool) -> int:
     return min(lane, int(i * (lane + 1) / max(1, n))) if lane else 0
 
 
+_FOLD = str.maketrans("\u0131\u0130\u015f\u015e\u011f\u011e\u00fc\u00dc\u00f6\u00d6\u00e7\u00c7", "iissgguuoocc")
+DEFAULT_COLS = ("arastirma", "firsat", "plan", "isler", "teslim", "ders")  # the canvas page's default columns, folded
+# a plan step's column (owner 28 Oct, Nosferatu: "everything sits in Research"): pack stage keys and the
+# templates' stage names (plan_sablonlari.json, folded) -> Research 0, Plan 2, Work 3, Delivery 4, Lessons 5
+STEP_LANE = {
+    "niyet": 0, "arastirma": 0, "netlestir": 0, "arastir": 0, "hayal ve brif": 0, "kapsam": 0,
+    "plan": 2, "kok": 2, "senaryo ve kurgu karti": 2, "tasarim": 2,
+    "kartlar": 3, "uretim": 3, "yap": 3, "gorsel (once kare)": 3, "video uretimi": 3, "ses ve muzik": 3, "kod": 3,
+    "kontrol": 4, "teslim": 4, "kurgu ve teslim": 4, "test": 4, "yayin hazirligi": 4,
+    "olcum": 5,
+}  # fmt: skip
+
+
+def _fold(s: str) -> str:
+    return str(s or "").translate(_FOLD).lower().strip()
+
+
+def card_lane(k: dict[str, Any]) -> int | None:
+    """The default-column lane of a work-engine card from its plan step: the pack stage key, else the template stage
+    name its title starts with ("Netlestir: ..."), a "did it work?" card -> Lessons; None when it cannot tell."""
+    if k.get("olcum"):
+        return 5
+    for key in (k.get("asama"), str(k.get("baslik") or "").split(":", 1)[0] if ":" in str(k.get("baslik")) else ""):
+        lane = STEP_LANE.get(_fold(key))
+        if lane is not None:
+            return lane
+    return None
+
+
 # ---------------------------------------------------------------- read
 def team(io: Any) -> list[dict[str, Any]]:
     """The person plus the agents the workspace knows (settings + Settings > Agents)."""
@@ -306,7 +335,7 @@ CARD_STATE = {
 }
 
 
-def _card_nodes(io: Any, p: dict[str, Any], saved: dict[str, Any]) -> list[dict[str, Any]]:
+def _card_nodes(io: Any, p: dict[str, Any], saved: dict[str, Any], default_cols: bool = False) -> list[dict[str, Any]]:
     """The work engine's cards of this project (WS-2 ``kartlar``) are canvas cards too. Their title, doer and state
     belong to the engine (claim, steps, evidence, acceptance); the canvas keeps where they stand and their links."""
     path = io.vpath("kartlar")
@@ -338,8 +367,17 @@ def _card_nodes(io: Any, p: dict[str, Any], saved: dict[str, Any]) -> list[dict[
         n.setdefault("tur", "is")
         n.setdefault("gun", 0.5)
         n.setdefault("bec", "")
+        lane = card_lane(k) if default_cols else None
         if "asama" not in n:
-            n["asama"], n["asama_kaynak"] = _lane_guess(p, 0, 1, state_ == "bitti"), "tahmin"
+            n["asama"], n["asama_kaynak"] = (
+                (lane, "plan") if lane is not None else (_lane_guess(p, 0, 1, state_ == "bitti"), "tahmin")
+            )
+        elif lane is not None and n.get("asama_kaynak") == "tahmin" and n.get("asama") != lane:
+            # once, for cards placed by the old guess: the person never moved it, so it goes to its step's column;
+            # the browser finds it a free spot there (no ox/oy), the next save stores it as "plan"
+            n.update(asama=lane, asama_kaynak="plan")
+            n.pop("ox", None)
+            n.pop("oy", None)
         out.append(n)
     return out
 
@@ -398,7 +436,9 @@ def state(io: Any, pid: str) -> dict[str, Any]:
         n.setdefault("bec", "karar" if karar else "")
         nodes.append(n)
     step_ids = {a["id"] for a in p.get("adimlar") or []}
-    nodes += _card_nodes(io, p, saved)
+    cols = (layer.get("durum") or {}).get("sutunlar")
+    default_cols = not cols or [_fold(c) for c in cols] == list(DEFAULT_COLS)  # own columns: lanes stay guessed
+    nodes += _card_nodes(io, p, saved, default_cols)
     card_ids = {n["id"] for n in nodes if n.get("kart")}
     nodes += [
         n

@@ -1,5 +1,5 @@
-/* Ellipix · KURULUM VE YOL HARİTASI (19 Eki 2026 · kapalı beta · söz 41)
-   Beta nedir · nasıl kurulur (ajanına yapıştır + sağlık kontrolü) · yol haritası (iç bilgi yok) · geri bildirim (yerel kuyruk, dışarı gönderim YOK). */
+/* Ellipix · SETUP AND ROADMAP (19 Oct 2026 · closed beta · promise 41)
+   What the beta is · how to install (paste to your agent + health check) · roadmap (no internal information) · feedback (local queue, NO outside sending). */
 sozlukEkle({
 en:{ b_kurulum:'Setup & roadmap', n_kurulum:'<b>What this beta is, how to install it with your own agent, and where it is going.</b> Your work stays on your computer. <button class="metin-dug" type="button" data-gizlilik="1">What goes to the cloud →</button>',
   k_beta:'Beta', k_kur:'Install', k_yol:'Roadmap', k_geri:'Feedback', k_bag:'Connections', k_soz:'We own our mistakes', k_veri:'Your data', k_lisans:'Sources and licences',
@@ -97,7 +97,7 @@ tr:{ b_kurulum:'Kurulum ve yol haritası', n_kurulum:'<b>Bu beta nedir, kendi aj
 let bilgi = null, dok = null, dokCalisiyor = false, tur = 'hata', saglikEkle = true;
 const ISARET = {tamam:['✓','an'], uyari:['!','sari'], hata:['✗','kir'], bilgi:['i','soluk']};
 const AJANLAR = [['Claude Code',1],['opencode',1],['Codex CLI',0],['Cursor',0],['Gemini CLI',0]];
-async function bilgiAl(){ if(!bilgi){ try{ bilgi = await (await fetch('/api/v2/kurulum')).json(); }catch(_){ bilgi = {}; } } return bilgi; }
+async function bilgiAl(){ if(!bilgi){ try{ bilgi = await (await fetch('/api/v2/setup')).json(); }catch(_){ bilgi = {}; } } return bilgi; }
 const istemMetni = () => T('istem', (bilgi && bilgi.kok) || '<folder>');
 
 function beta(){
@@ -147,8 +147,8 @@ function kur(){
     <div id="dok-sonuc">${dokCiz()}</div></div>`;
 }
 
-/* Bağlantılar (ILK-DENEYIM §2.7): 4 basamak kolaydan zora; her kartta süre · ücret · ne kazanırsın + "Nasıl yaparım?";
-   anahtar isteyen kartlar son basamakta ve varsayılan kapalı. */
+/* Connections (ILK-DENEYIM §2.7): 4 steps from easy to hard; on every card time · cost · what you gain + "How do I do this?";
+   cards that ask for a key are on the last step and off by default. */
 let ileriAcik = false;
 function baglantilar(){
   const L = T('bg')||[], kart = c => `<div class="panel bag-kart"><div class="b-kucuk">${esc(c.ad)}</div>
@@ -163,7 +163,7 @@ function baglantilar(){
     ${ileriAcik ? `<div class="iki" style="gap:12px">${basamak(4).map(kart).join('')}</div>` : `<button class="cip kucuk" data-bgileri="1">${T('bg_ileriAc')}</button>`}
     <p class="soluk" style="font-size:var(--t-3);margin-top:16px">${T('bg_onerilmez')}</p>`;
 }
-/* "Hatamızı kabul ederiz" (ONARIM-VE-KABUL §2.1): herkese açık 5 söz + itiraz yolu (geri bildirim formu, "Bir şey bozuldu"). */
+/* "We own our mistakes" (ONARIM-VE-KABUL §2.1): 5 public promises + a way to object (feedback form, "Something broke"). */
 function sozumuz(){
   return `<div class="panel" style="margin-bottom:16px"><h2 class="b-orta" style="margin:0">${T('sz_bas')}</h2><p class="soluk" style="margin-top:6px">${T('sz_alt')}</p></div>
     <ol class="soz-liste">${(T('sz')||[]).map(([b,a])=>`<li><b>${esc(b)}</b> ${esc(a)}</li>`).join('')}</ol>
@@ -177,7 +177,7 @@ function verin(){
 }
 async function tamDisaAktar(){
   const parca = async (ad, url) => { try{ const r = await fetch(url); return [ad, r.ok ? await r.json() : null]; }catch(_){ return [ad, null]; } };
-  const P = await Promise.all([parca('veri', '/api/veri'), parca('ayarlar', '/api/v2/ayar'), parca('kurallar', '/api/v2/kurallarim'), parca('sablonlar', '/api/v2/sablonlar'), parca('radar_tepki', '/api/v2/radar-tepki')]);
+  const P = await Promise.all([parca('veri', '/api/veri'), parca('ayarlar', '/api/v2/settings'), parca('kurallar', '/api/v2/my-rules'), parca('sablonlar', '/api/v2/templates'), parca('radar_tepki', '/api/v2/radar-reaction')]);
   const veri = {urun:'Ellipix', bicim:1, tarih:new Date().toISOString(), ...Object.fromEntries(P.filter(x=>x[1]!=null))};
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(veri, null, 2)], {type:'application/json'}));
   a.download = `ellipix-disa-aktarim-${bugunStr()}.json`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href), 2000);
@@ -222,7 +222,7 @@ function geri(){
 
 async function doktorCalistir(){
   dokCalisiyor = true; ciz();
-  try{ dok = await (await fetch('/api/v2/doktor?dil='+A.dil)).json(); }catch(_){ dok = {calismadi: T('hata')}; }
+  try{ dok = await (await fetch('/api/v2/doctor?dil='+A.dil)).json(); }catch(_){ dok = {calismadi: T('hata')}; }
   dokCalisiyor = false; ciz();
 }
 
@@ -248,8 +248,8 @@ BOLUM.kurulum = {
     const metin = $('#geri-metin').value.trim(); saglikEkle = $('#geri-saglik').checked;
     if(!metin) return $('#geri-metin').focus();
     let ek = '';
-    if(saglikEkle){ try{ const d = dok || await (await fetch('/api/v2/doktor?dil=en')).json(); ek = '\n\n[saglik] ' + (d.sonuc||[]).map(r=>r.kod+'='+r.durum).join(' '); }catch(_){} }
-    try{ await post('/api/v2/fikir', {metin: metin + ek, tur: 'geri-bildirim:' + tur}); tost(T('kaydedildi2')); await tazele(true); }
+    if(saglikEkle){ try{ const d = dok || await (await fetch('/api/v2/doctor?dil=en')).json(); ek = '\n\n[saglik] ' + (d.sonuc||[]).map(r=>r.kod+'='+r.durum).join(' '); }catch(_){} }
+    try{ await post('/api/v2/idea', {metin: metin + ek, tur: 'geri-bildirim:' + tur}); tost(T('kaydedildi2')); await tazele(true); }
     catch(err){ tost(err.message || T('hata')); }
   }
 };
