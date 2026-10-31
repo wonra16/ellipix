@@ -13,6 +13,7 @@ import argparse
 import json
 import shutil
 import sys
+import tomllib
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -24,6 +25,11 @@ def stage(root: Path) -> None:
     m = json.loads((HERE / "bilesenler.json").read_text(encoding="utf-8"))
     if "paket" not in m:
         raise SystemExit("bilesenler.json has not been verified yet: run packaging/desktop/dogrula.py first")
+    surum = tomllib.loads((REPO / "pyproject.toml").read_text(encoding="utf-8"))["project"]["version"]
+    if m["paket"].get("surum") != surum:  # the list of the last release must not ship with this one
+        raise SystemExit(
+            f"bilesenler.json is for {m['paket'].get('surum')}, this is {surum}: run dogrula.py on this package"
+        )
     ui = REPO / "build" / "desktop" / "ui"
     if ui.exists():
         shutil.rmtree(ui)  # our own build output
@@ -53,8 +59,7 @@ def linux_root() -> Path:
     root = REPO / "build" / "linux" / "Ellipix"
     if root.exists():
         shutil.rmtree(root)  # our own build output
-    for app in portable.APPS:
-        shutil.copytree(REPO / "apps" / app, root / "app" / app, ignore=portable._skip)
+    portable.kod(root)  # owner 29 Oct: the same layout as Windows (shared code, skills, helper agents, packs)
     (root / "LICENSE").write_text(portable.app_licence(), encoding="utf-8", newline="\n")
     shutil.copy2(REPO / "THIRD-PARTY-NOTICES", root / "THIRD-PARTY-NOTICES")
     return root

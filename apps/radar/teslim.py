@@ -98,6 +98,16 @@ def contract(hedef: dict[str, Any], rec: dict[str, Any], done: bool, lang: str) 
     return {"uzunluk": uzunluk, "derinlik": derinlik, "bicim": bicim, "okur": okur}
 
 
+def quote(text: str, words: str) -> str:
+    """The source's own sentence that speaks of the match, for "click, see the sentence"; '' when none does."""
+    terms = [w for w in scale.fold(words).replace(",", " ").split() if len(w) > 2]
+    for sent in re.split(r"(?<=[.!?])\s+|\n+", str(text or "")):
+        sent = sent.strip()
+        if 30 <= len(sent) <= 300 and any(w in scale.fold(sent) for w in terms):
+            return sent
+    return ""
+
+
 def _item(
     c: dict[str, Any], cards: list[dict[str, Any]], niyet: str, eylemli: bool, known: set[str], lang: str, quick: bool
 ) -> dict[str, Any]:
@@ -121,6 +131,7 @@ def _item(
         ),
         as_of=day,
         kaynaklar=[{"url": u} for u in urls],
+        alinti=quote(str(c.get("metin") or ""), esles),
     )
     if eylemli:
         key = "t_adim_" + niyet

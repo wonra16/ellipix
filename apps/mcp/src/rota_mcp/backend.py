@@ -162,6 +162,7 @@ ROUTES: dict[str, tuple[str, str, Callable[[dict[str, Any]], dict[str, Any]] | N
             "work_id": a.get("work_id"),
             "karar": a.get("verdict"),
             "not": a.get("note", ""),
+            "rows": a.get("rows"),
             "reason": a.get("reason"),
         },
     ),
@@ -179,6 +180,7 @@ ROUTES: dict[str, tuple[str, str, Callable[[dict[str, Any]], dict[str, Any]] | N
             "limit": a.get("limit"),
         },
     ),
+    "sound_search": ("POST", "/api/v2/sounds/search", None),  # what exists on this computer, with its licence
     "connection_propose": ("POST", "/api/v2/connection-propose", None),  # asks the person; connecting is their click
     "url_read": ("GET", "/api/v2/radar/url-read", lambda a: {"url": a.get("url")}),  # K3: the Radar access router
     "quick_scan": ("POST", "/api/v2/radar/quick", None),  # K3: start a Radar quick scan, or read one by id

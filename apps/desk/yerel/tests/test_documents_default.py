@@ -16,6 +16,7 @@ pytestmark = pytest.mark.skipif(sys.platform != "win32", reason="the Documents d
 @pytest.fixture
 def ev(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     monkeypatch.delenv("ROTA_DATA_DIR", raising=False)
+    monkeypatch.setenv("ELLIPIX_HOME", str(tmp_path / "kullanıcı"))  # the temp home decides Documents
     monkeypatch.setattr(runtime, "platform_home", lambda: tmp_path / "Local" / "Ellipix")
     monkeypatch.setattr(Path, "home", classmethod(lambda cls: tmp_path / "kullan\u0131c\u0131"))
     return tmp_path

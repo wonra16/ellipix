@@ -2,13 +2,21 @@
    Your turn (the SAME rules as pano_bekci.sira_sende), What happened / did not happen today, What changed, The assistant now, System health, Quick capture, Watch.
    */
 sozlukEkle({
+en:{ gz_ac:n=>`Review them all (${n})`, gz_bas:n=>`Deliveries waiting for you (${n})`, gz_alt:'Each card went on without waiting for you. Read them here and accept once; send back what is wrong from its card.',
+  gz_sorunlu:n=>`Deliveries with a problem (${n}): look at each and tick it`, gz_temiz:n=>`Looking fine (${n})`, gz_bilerek:'I accept this one on purpose', gz_secili:n=>`Accept the selected (${n})`, gz_kabul:'Accept', gz_hepsi:n=>`Accept all (${n})`, gz_kart:'Open card', gz_kapat:'Close', gz_yok:'No delivery is waiting.', gz_suruyor:'The check is still running', gz_gerekce:'Some of these have no independent check or an open problem. Write in a sentence why you accept them.',
+  gz_gerekceYer:'Why you accept', gz_gerekceLazim:'Write why you accept first.', gz_sonuc:(a,b)=>b ? `${a} accepted, ${b} still waiting.` : `${a} accepted.`, gz_karsilanmadi:'Not met:', gz_uygulanmaz:'Does not apply:', soruDevam:o=>`Going on with "${o}" for now; your answer changes it.` },
+tr:{ gz_ac:n=>`Hepsini gözden geçir (${n})`, gz_bas:n=>`Seni bekleyen teslimler (${n})`, gz_alt:'Kartlar seni beklemeden ilerledi. Burada oku, bir kerede kabul et; yanlış olanı kartından geri gönder.',
+  gz_sorunlu:n=>`Sorunlu teslimler (${n}): her birini bakarak işaretle`, gz_temiz:n=>`Sorunsuz görünenler (${n})`, gz_bilerek:'Bunu bilerek kabul ediyorum', gz_secili:n=>`Seçilenleri kabul et (${n})`, gz_kabul:'Kabul et', gz_hepsi:n=>`Hepsini kabul et (${n})`, gz_kart:'Kartı aç', gz_kapat:'Kapat', gz_yok:'Bekleyen teslim yok.', gz_suruyor:'Kontrol sürüyor', gz_gerekce:'Bazılarında bağımsız kontrol yok ya da açık bir sorun var. Neden kabul ettiğini bir cümleyle yaz.',
+  gz_gerekceYer:'Neden kabul ediyorsun', gz_gerekceLazim:'Önce neden kabul ettiğini yaz.', gz_sonuc:(a,b)=>b ? `${a} kabul edildi, ${b} bekliyor.` : `${a} kabul edildi.`, gz_karsilanmadi:'Karşılanmadı:', gz_uygulanmaz:'Bu işte geçerli değil:', soruDevam:o=>`Şimdilik "${o}" ile sürüyor; cevabın bunu değiştirir.` }
+});
+sozlukEkle({
 en:{ b_bugun:'Today', n_bugun:'<b>What needs you right now</b>, what your agent did, and where everything stands — in one look.',
-  mk_bas:'Day-end receipt', mk_adim:n=>`${n} steps finished`, mk_kanit:n=>`${n} with proof`, mk_karar:n=>`${n} decisions by you`, mk_not:n=>`${n} notes by you`, mk_bos:'Nothing closed yet today. When the first step is done it shows up here.',
+  mk_bas:'Day-end receipt', mk_adim:n=>`${n} steps finished`, mk_kanit:n=>`${n} with proof`, mk_karar:n=>`${n} decisions by you`, mk_not:n=>`${n} notes by you`, mk_kart:n=>`${n} cards accepted`, mk_bos:'Nothing closed yet today. When the first step is done it shows up here.',
   bg_ozet:'Overview', gk_on:'What happened, what changed, system state:', gk_ad:'Day log', gk_daha:n=>`More: project wrap-ups, instant jobs, news from ${n}, system health, quick capture, active projects`, bg_gun:'What happened', bg_degisti:'What changed', bg_sistem:'Agent & system',
   k_ust:'Your studio, one shared memory', k_bas:'Find. Keep. Plan. Make.',
   k_p:n=>`Radar scans the web for you, the Brain keeps what matters, ${n} plans the work, Workbench edits the video. You decide; nothing runs blind.`,
   siraSende:'Your turn', siraSendeAlt:'short jobs and blockers first · circle = "done"', siraYok:'Nothing is waiting for you. Good.',
-  tur_onay:'APPROVAL', tur_adim:'PROJECT', tur_sonuc:'RESULT', tur_oneri:'PROPOSAL', tur_temizlik:'CLEANUP', tur_icerik:'SHARE', tur_deneme:'TRIAL', tur_soru:'QUESTION', tur_sistem:'SYSTEM',
+  tur_kisi:'YOUR CARD', tur_onay:'APPROVAL', tur_adim:'PROJECT', tur_sonuc:'RESULT', tur_oneri:'PROPOSAL', tur_temizlik:'CLEANUP', tur_icerik:'SHARE', tur_deneme:'TRIAL', tur_soru:'QUESTION', tur_sistem:'SYSTEM',
   tk_devral:'Take over', tk_yeniden_ata:'Reassign', tk_beklet:'Wait',
   kararVer:'Decide', ac:'Open', durduruyor:'blocks the work', tahmini:'estimated', ekAdim:n=>`+${n} more of your steps`,
   ajanSon:n=>`Latest from ${n}`, ajanYok:'No replies yet.', aktifProjeler:'Active projects', tumu:'All', radarFikir:'An idea from Radar',
@@ -33,18 +41,18 @@ en:{ b_bugun:'Today', n_bugun:'<b>What needs you right now</b>, what your agent 
   e_usta_uyandir:'Wake the lead agent', e_ucuz_cevap:'Short answer with free model', e_kalfa_kutu:'Task card to helper', e_sadece_kaydet:'Just save (lead sees later)', e_yok_say:'Ignore',
   kuralDegisti:'Rule changed', hemenEt:'immediate', kalkanEt:'shield', yapildiTost:'Marked done.', gunler:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],
   olay:{sahip_karar:'Your decision', sahip_not:'Your note', telegram_soru:'Question from phone', telegram_is:'Job request from phone', kritik_ariza:'Critical failure', icerik_hazir:'Content ready', radar_bulgu_yuksek:'Radar: high-score find', kalfa_danisma:'Helper agent asks', kalfa_oneri:'Helper agent suggests', test:'Test record', bilinmeyen:'Unknown event', sahip_uygula:'Apply button', sahip_mesaj:'Message to the agent', sahip_bildir:'Batch notify'},
-  kararBas:n=>`${n} decision${n===1?'':'s'} waiting for you`, kararAlt:'The most urgent one comes first. Approve right here, or open it to fix.', kararSifir:'No decisions waiting', adimBas:n=>`${n} step${n===1?'':'s'} waiting for you`, soruyor:n=>`${n} asks`, kararDaha:n=>`${n} more decisions`,
+  tarifBek:t=>`Only you can make this: ${t}`, tarifPlan:(n,t)=>`shot ${n}, ${t}`, cakBek:f=>`Two agents wrote to ${f}: which one stays?`, tur_tarif:'Recipe', tur_cakisma:'File choice', kararBas:n=>`${n} thing${n===1?'':'s'} waiting for you`, kararAlt:'The most urgent one comes first. Approve right here, or open it to fix.', kararSifir:'No decisions waiting', adimBas:n=>`${n} step${n===1?'':'s'} waiting for you`, kabulBek:a=>`A delivery waits for your decision: ${a}`, tur_kabul:'Delivery', soruyor:n=>`${n} asks`, kararDaha:n=>`${n} more decisions`,
   onayla:'Approve', onerisiz:'Approve without suggestions', duzelt:'Fix', sonraDug:'Later', sonraTost:'Moved down for today.', onaylandiTost:'Approved. The agent will see it.', onaylandiProje:n=>`Approved: project "${n}" is open.`, onaylandiYalin:'Approved.', projeyiAc:'Open', ertelendi:'later',
   digerBek:n=>`Also waiting: steps and notices (${n})`, bosKarar:n=>`Nothing is waiting for you.${n?` Radar has ${n} new card${n>1?'s':''}.`:''}`, radaraGit:'Go to Radar',
   selam:h=>h<6?'Good night':h<12?'Good morning':h<18?'Good afternoon':'Good evening'
 },
 tr:{ b_bugun:'Bugün', n_bugun:'<b>Şu an seni bekleyenler</b>, ajanının yaptıkları ve her şeyin durumu: tek bakışta.',
-  mk_bas:'Bugün bitenler', mk_adim:n=>`${n} adım bitti`, mk_kanit:n=>`${n} tanesinin sonucu ekli`, mk_karar:n=>`${n} karar verdin`, mk_not:n=>`${n} not yazdın`, mk_bos:'Bugün henüz biten iş yok.',
+  mk_bas:'Bugün bitenler', mk_adim:n=>`${n} adım bitti`, mk_kanit:n=>`${n} tanesinin sonucu ekli`, mk_karar:n=>`${n} karar verdin`, mk_not:n=>`${n} not yazdın`, mk_kart:n=>`${n} kart kabul edildi`, mk_bos:'Bugün henüz biten iş yok.',
   bg_ozet:'Özet', gk_on:'Ne oldu, ne değişti, sistem durumu:', gk_ad:'Bugün olanlar', gk_daha:n=>`Daha: proje kapanışları, anında işler, ${ek(n,'den')} haberler, sistem sağlığı, hızlı yakala, aktif projeler`, bg_gun:'Bugün ne oldu', bg_degisti:'Ne değişti', bg_sistem:'Ajan ve sistem',
   k_ust:'Stüdyon, ortak hafıza', k_bas:'Bul. Sakla. Planla. Yap.',
   k_p:n=>`Radar senin için tarar, Beyin önemli olanı saklar, ${n} işi planlar, Tuval videoyu editler. Karar senin; hiçbir şey kör çalışmaz.`,
-  siraSende:'Sıra sende', siraSendeAlt:'kısa işler ve işi durduranlar önce · yuvarlak = "yaptım"', siraYok:'Senden beklenen bir şey yok. Helal.',
-  tur_onay:'ONAY', tur_adim:'PROJE', tur_sonuc:'SONUÇ', tur_oneri:'ÖNERİ', tur_temizlik:'TEMİZLİK', tur_icerik:'PAYLAŞ', tur_deneme:'DENEME', tur_soru:'SORU', tur_sistem:'SİSTEM',
+  siraSende:'Sıra sende', siraSendeAlt:'kısa işler ve işi durduranlar önce · yuvarlak = "yaptım"', siraYok:'Senden beklenen bir şey yok.',
+  tur_kisi:'SENİN KARTIN', tur_onay:'ONAY', tur_adim:'PROJE', tur_sonuc:'SONUÇ', tur_oneri:'ÖNERİ', tur_temizlik:'TEMİZLİK', tur_icerik:'PAYLAŞ', tur_deneme:'DENEME', tur_soru:'SORU', tur_sistem:'SİSTEM',
   tk_devral:'Devral', tk_yeniden_ata:'Yeniden ata', tk_beklet:'Beklet',
   kararVer:'Karar ver', ac:'Aç', durduruyor:'işi durduruyor', tahmini:'tahmini', ekAdim:n=>`+${n} SEN adımı daha`,
   ajanSon:n=>`${ek(n,'den')} son haberler`, ajanYok:'Henüz cevap yok.', aktifProjeler:'Aktif projeler', tumu:'Hepsi', radarFikir:'Radar’dan bir fikir',
@@ -69,7 +77,7 @@ tr:{ b_bugun:'Bugün', n_bugun:'<b>Şu an seni bekleyenler</b>, ajanının yapt�
   e_usta_uyandir:'Ana ajanı uyandır (güçlü model)', e_ucuz_cevap:'Ücretsiz modelle kısa cevap', e_kalfa_kutu:'Yardımcı ajana görev kartı', e_sadece_kaydet:'Sadece kaydet (ana ajan sonra görür)', e_yok_say:'Yok say',
   kuralDegisti:'Kural değişti', hemenEt:'hemen', kalkanEt:'kalkan', yapildiTost:'Yapıldı olarak işaretlendi.', gunler:['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'],
   olay:{sahip_karar:'Senin kararın', sahip_not:'Senin notun', telegram_soru:'Telefondan soru', telegram_is:'Telefondan iş isteği', kritik_ariza:'Kritik arıza', icerik_hazir:'İçerik hazır', radar_bulgu_yuksek:'Radar: yüksek puanlı bulgu', kalfa_danisma:'Yardımcı ajan soruyor', kalfa_oneri:'Yardımcı ajan öneriyor', test:'Deneme kaydı', bilinmeyen:'Bilinmeyen olay', sahip_uygula:'Uygula düğmesi', sahip_mesaj:'Ajana mesaj', sahip_bildir:'Toplu bildirim'},
-  kararBas:n=>`Senden ${n} şey bekleniyor`, kararAlt:'En acili en üstte. Buradan onayla ya da açıp düzelt.', kararSifir:'Bekleyen karar yok', adimBas:n=>`${n} adım seni bekliyor`, soruyor:n=>`${n} soruyor`, kararDaha:n=>`${n} tane daha göster`,
+  tarifBek:t=>`Bunu yalnız sen üretebilirsin: ${t}`, tarifPlan:(n,t)=>`plan ${n}, ${t}`, cakBek:f=>`İki ajan ${f} dosyasına yazdı: hangisi kalsın?`, tur_tarif:'Tarif', tur_cakisma:'Dosya kararı', kararBas:n=>`Seni bekleyen ${n} şey`, kararAlt:'En acili en üstte. Buradan onayla ya da açıp düzelt.', kararSifir:'Bekleyen karar yok', adimBas:n=>`${n} adım seni bekliyor`, kabulBek:a=>`Teslim kararını bekliyor: ${a}`, tur_kabul:'Teslim', soruyor:n=>`${n} soruyor`, kararDaha:n=>`${n} tane daha göster`,
   onayla:'Onayla', onerisiz:'Önerisiz onayla', duzelt:'Değiştir', sonraDug:'Sonra', sonraTost:'Bugünlük aşağı alındı.', onaylandiTost:'Onaylandı. Ajan görecek.', onaylandiProje:n=>`Onaylandı: "${n}" projesi açıldı.`, onaylandiYalin:'Onaylandı.', projeyiAc:'Aç', ertelendi:'sonra',
   digerBek:n=>`Bekleyen adımlar ve bilgiler (${n})`, bosKarar:n=>`Senden bekleyen bir şey yok.${n?` Radar'da ${n} yeni kart var.`:''}`, radaraGit:"Radar'a git",
   selam:h=>h<6?'İyi geceler':h<12?'Günaydın':h<18?'İyi günler':'İyi akşamlar'
@@ -90,7 +98,7 @@ function siraSende(){
   P.filter(p=>['fikir','yapiliyor'].includes(p.durum)).forEach(p => {
     const acik = (p.adimlar||[]).filter(a=>!a.yapildi), sen = acik.filter(a=>a.kim==='sen');
     const gelen = p.id === 'p-gelen';  // 23 Eki (38): the inbox is a tray, not a job: empty it asks nothing, it never "blocks the work"
-    if(p.durum==='yapiliyor' && !acik.length){ if(gelen) return; L.push({tur:'sonuc', metin:A.dil==='tr'?'Bütün adımlar bitti: sonucu gir (Tuttu / Tutmadı)':'All steps done: enter the result (worked / didn\'t)', alt:p.ad, proje:p.id, sure:'15 dk', durdurur:true}); return; }
+    if(p.durum==='yapiliyor' && !acik.length && !p.kart_ozet){ if(gelen) return; L.push({tur:'sonuc', metin:A.dil==='tr'?'Bütün adımlar bitti: sonucu gir (Tuttu / Tutmadı)':'All steps done: enter the result (worked / didn\'t)', alt:p.ad, proje:p.id, sure:'15 dk', durdurur:true}); return; }
     if(!sen.length) return;
     /* 20 Oct (owner: "pending approvals and unanswered questions in one list"): ALL decision steps of the project + the first normal step show.
        Before, only the first step showed and the decisions behind it were hidden. The SAME rule as pano_bekci.sira_sende. */
@@ -101,19 +109,33 @@ function siraSende(){
   });
   P.filter(p=>p.durum==='sonuc_bekleniyor').forEach(p => L.push({tur:'sonuc', metin:A.dil==='tr'?'Sonucu gir: Tuttu mu, tutmadı mı?':'Enter the result: did it work?', alt:p.ad, proje:p.id, sure:'15 dk', durdurur:true}));
   // approval cards with previews (slice 2): open the card -> the project's approval page (#proje/<id>)
-  (V.onaylar_v2||[]).filter(o=>o.durum==='bekliyor' && !o.test).forEach(o => L.push({tur:'onay', onay:o.id, takildi:o.eylem==='takildi', correction:o.eylem==='correction', eski:!!(o.yuk||{}).eski, oneri_var:o.eylem==='plan' && ((o.yuk||{}).baglantilar||[]).some(r=>r.suggested), metin:o.baslik, alt:o.neden||'', proje:o.proje, karar:true, sure:'15 dk', durdurur:true}));
+  (V.onaylar_v2||[]).filter(o=>o.durum==='bekliyor' && !o.test).forEach(o => L.push({tur:'onay', onay:o.id, takildi:o.eylem==='takildi', correction:o.eylem==='correction', eski:!!(o.yuk||{}).eski, oneri_var:o.eylem==='plan' && ((o.yuk||{}).baglantilar||[]).some(r=>r.suggested), deneme:o.eylem==='plan' ? (o.yuk||{}).work_id : '', metin:o.baslik, alt:o.neden||'', proje:o.proje, karar:true, sure:'15 dk', durdurur:true}));
   (V.oneriler||[]).filter(o=>o.durum==='bekliyor').forEach(o => L.push({tur:'oneri', oneri:o.id, karar:true, metin:o.baslik, alt:A.dil==='tr'?'Onayla ya da reddet':'Approve or reject', git:'projeler', altgit:'oneriler', sure:'15 dk', durdurur:false}));
   const tm = (V.temizlik||[]).filter(t=>t.durum==='oneri').length;
   if(tm) L.push({tur:'temizlik', metin:A.dil==='tr'?`Temizlik: ${tm} öneri onayını bekliyor`:`Cleanup: ${tm} suggestions await approval`, alt:T('b_bilgi'), git:'bilgi', altgit:'temizlik', sure:'15 dk', durdurur:false});
   (V.icerik||[]).filter(x=>x.durum==='hazir' && !['yanit','takip'].includes(x.tur)).forEach(x => L.push({tur:'icerik', metin:`${(x.metin||'').split('\n')[0].slice(0,70)}`, alt:T('b_icerik'), git:'icerik', altgit:'masa', sure:'15 dk', durdurur:false}));
   (V.depo||[]).filter(d=>d.durum==='deneniyor' && d.deneme_baslangic && gunFark(d.deneme_baslangic) < -3).forEach(d => L.push({tur:'deneme', metin:(A.dil==='tr'?`Deneme ${-gunFark(d.deneme_baslangic)} gündür sürüyor: "${d.ad}" devam mı, bitsin mi?`:`Trial running for ${-gunFark(d.deneme_baslangic)} days: "${d.ad}" continue or finish?`), alt:T('b_bilgi'), git:'bilgi', altgit:'kaynaklar', depo:d.ad, sure:'15 dk', durdurur:false}));
   // own desk routines (yerel/routines.py): a run that failed today is a line here until it runs well again
-  (V.rutinler||[]).filter(r=>r.last_status==='hata' && String(r.son_kosu||'').startsWith(bugunStr())).forEach(r => L.push({tur:'rutin', metin:T('routineError', r.ad), alt:String(r.son_not||''), git:'radar', altgit:'rutinler', sure:'15 dk', durdurur:false}));
-  (V.sorular||[]).filter(s=>s.durum!=='cevaplandi').forEach(s => L.push({tur:'soru', metin:s.soru, alt:T('b_arsiv'), git:'arsiv', altgit:'sorular', sure:'15 dk', durdurur:false}));
+  (V.rutinler||[]).filter(r=>r.last_status==='hata' && String(r.son_kosu||'').startsWith(bugunStr())).forEach(r => L.push({tur:'rutin', metin:T('routineError', r.ad), alt:String(r.son_not||''), git:'rutinler', durdurur:false}));
+  (V.sorular||[]).filter(s=>s.durum!=='cevaplandi').forEach(s => L.push({tur:'soru', ilk:!!s.kart, soru:s.id, secenekler:s.secenekler, metin:s.soru, alt:(s.devam_secenek ? T('soruDevam', s.devam_secenek) + ' · ' : '') + (s.proje_ad||''), proje:s.proje, kart:s.kart, git:'arsiv', altgit:'sorular', durdurur:!!s.engelliyor}));
+  // one list (31 Oct): what the strip and the office count waits here too: what only the person can make, and file choices
+  const pAd_ = id => (P.find(p=>p.id===id)||{}).ad || '';
+  (V.bekleyen_tarif||[]).forEach(r => L.push({tur:'tarif', ilk:true, karar:true, metin:T('tarifBek', r.shot != null ? T('tarifPlan', r.shot, r.title) : r.title), alt:pAd_(r.project), proje:r.project, kart:r.id, git:'projeler'}));
+  (V.dosya_kararlari||[]).forEach(c => L.push({tur:'cakisma', karar:true, metin:T('cakBek', c.file), alt:'', git:'baglantilar', altgit:'masa', durdurur:true}));
+  P.forEach(p => (((p.kart_ozet||{}).kabul)||[]).forEach(k => L.push({tur:'kabul', ilk:true, karar:true, metin:T('kabulBek', k.baslik), alt:p.ad, proje:p.id, kart:k.id})));
+  // Y8: a finished job holds up nothing, and its person cards are no longer asked for
+  const acikIs = id => { const p = P.find(x=>x.id===id), o = p && p.kart_ozet; return !!p && ['fikir','sirada','yapiliyor'].includes(p.durum) && !(o && o.bitti >= o.toplam); };
+  P.filter(p=>acikIs(p.id)).forEach(p => (((p.kart_ozet||{}).kisi)||[]).forEach(k => {
+    // a recipe card or its shots are already in the list (bekleyen_tarif): the same card is not asked for twice
+    const tarif = L.filter(x => x.tur === 'tarif' && x.kart === k.id);
+    if(tarif.length) tarif.forEach(x => { x.durdurur = x.durdurur || !!k.durdurur; });
+    else L.push({tur:'kisi', ilk:true, karar:true, metin:k.baslik, alt:p.ad, proje:p.id, kart:k.id, durdurur:!!k.durdurur}); }));
+  L.forEach(x => { if(x.durdurur && 'proje' in x && !acikIs(x.proje)) x.durdurur = false; });
   ((V.bekci||{}).hatirlatmalar||[]).filter(h=>h.kim==='sen' && h.tur==='sistem').forEach(h => L.push({tur:'sistem', metin:h.metin, alt:A.dil==='tr'?'Bekçi':'Watcher', proje:h.proje||'', sure:h.sure||'15 dk', durdurur:false}));
-  return L.sort((a,b)=>(SURE_SIRA[a.sure]||2.5)-(SURE_SIRA[b.sure]||2.5) || (b.durdurur?1:0)-(a.durdurur?1:0));
+  const agir = x => x.durdurur ? 2 : x.ilk ? 1 : 0, sonIs = id => (((P.find(p=>p.id===id)||{}).kart_ozet||{}).son)||'';
+  return L.sort((a,b)=>agir(b)-agir(a) || sonIs(b.proje).localeCompare(sonIs(a.proje)) || (SURE_SIRA[a.sure]||2.5)-(SURE_SIRA[b.sure]||2.5) || (b.durdurur?1:0)-(a.durdurur?1:0));
 }
-const hedefAttr = x => x.proje ? `data-projegit="${esc(x.proje)}"` : `data-git="${x.git}"${x.altgit?` data-altgit="${x.altgit}"`:''}${x.depo?` data-depoara="${esc(x.depo)}"`:''}`;
+const hedefAttr = x => x.proje ? `data-projegit="${esc(x.proje)}"${x.kart?` data-kart="${esc(x.kart)}"`:''}` : `data-git="${x.git}"${x.altgit?` data-altgit="${x.altgit}"`:''}${x.depo?` data-depoara="${esc(x.depo)}"`:''}`;
 /* 21 Oct design eye: on top "N DECISIONS WAIT FOR YOU"; on an approval row, in-line Approve · Fix · Later.
    Approve = the SAME endpoints used when the card is opened (/api/v2/approval, /api/oneri). Fix = the card's own page (note/reject there). Later = moves it down for today in this browser only.
    One red per screen: only the main button of the top decision is filled. */
@@ -125,6 +147,49 @@ const ILK_KARAR = 3;  // simple desk: the three most urgent on screen, the rest 
    With decisions, the decision count ("N DECISIONS WAIT FOR YOU"), else the waiting step count; with neither, 0. */
 function bugunSayi(L = siraSende()){ const k = L.filter(kararTur).length; return k || L.length - k; }
 window.bugunSayi = bugunSayi;
+/* 31 Oct, chain: agent cards go on when delivered; the person accepts once, here, over the list they just read.
+   The same acceptance as the card's: what needs a written reason still needs one, what is being checked still waits. */
+let GOZDEN = null;
+async function gozdenYukle(){ const r = await fetch('/api/v2/card/review-all'); const j = (await r.json()) || {}; if(!r.ok || !j.data){ tost(T('hata')); return; } GOZDEN = j.data; }
+const gozdenTik = () => (GOZDEN.tik = GOZDEN.tik || new Set());  // Y10: kept across a redraw of the page; a tick is on one row
+const gozdenSecili = () => (GOZDEN.items || []).filter(x => !x.running && (!x.problem || gozdenTik().has(x.work_id)));
+const gozdenDugme = () => { const n = gozdenSecili().length; return T(n === (GOZDEN.items || []).filter(x => !x.running).length ? 'gz_hepsi' : 'gz_secili', n); };
+function gozdenHtml(){
+  const L = GOZDEN.items || [], dl = x => (x && x[A.dil]) || '', hazir = L.filter(x => !x.running), neden = hazir.some(x => x.needs_reason), tik = gozdenTik();
+  const sorunlu = L.filter(x => x.problem), temiz = L.filter(x => !x.problem);
+  const satir = x => `<div class="satir" data-gozden-satir="${esc(x.work_id)}" style="display:block">
+    <div class="baslik">${esc(kisalt(x.title, 160))}</div>
+    <div class="alt">${esc([x.project_title, x.by].filter(Boolean).join(' · '))}</div>
+    ${x.summary ? `<div style="margin-top:4px">${esc(kisalt(x.summary, 240))}</div>` : ''}
+    ${(x.reds||[]).map(o => `<div class="uyari" data-gozden-kirmizi style="margin-top:6px">${esc(dl(o))}</div>`).join('')}
+    ${(x.not_met||[]).map(o => `<div class="uyari" data-gozden-karsilanmadi style="margin-top:6px">${esc(T('gz_karsilanmadi'))} ${esc(o.metin)}: ${esc(o.neden)}</div>`).join('')}
+    ${(x.not_applicable||[]).map(o => `<div class="soluk" data-gozden-uygulanmaz style="margin-top:6px">${esc(T('gz_uygulanmaz'))} ${esc(o.neden)}</div>`).join('')}
+    ${x.review && x.review.yapilamadi ? `<div class="uyari" data-gozden-kontrol style="margin-top:6px"><b>${esc(dl(x.review.yapilamadi))}</b> ${esc(dl(x.review.satir))}</div>` : ''}
+    ${x.review && x.review.durum === 'gecti' && x.review.satir ? `<div class="uyari" data-gozden-kanitsiz style="margin-top:6px">${esc(dl(x.review.satir))}</div>` : ''}
+    ${x.upstream_warning ? `<div class="uyari" style="margin-top:6px">${esc(dl(x.upstream_warning))}</div>` : ''}
+    <div class="dugmeler" style="margin-top:8px">${x.running ? `<span class="soluk">${esc(T('gz_suruyor'))}</span>` : x.problem ? `<label><input type="checkbox" data-gozden-tik="${esc(x.work_id)}"${tik.has(x.work_id) ? ' checked' : ''}> ${esc(T('gz_bilerek'))}</label>` : `<button class="dug ikinci kucuk" data-gozden-tek="${esc(x.work_id)}"${x.needs_reason ? ' data-gerekceli="1"' : ''}>${esc(T('gz_kabul'))}</button>`}
+      ${x.project ? `<button class="metin-dug" data-projegit="${esc(x.project)}" data-kart="${esc(x.work_id)}">${esc(T('gz_kart'))}</button>` : ''}</div></div>`;
+  return `<section class="panel" data-gozden style="margin-bottom:16px"><div class="etiket">${esc(T('gz_bas', L.length))}</div>
+    <p class="soluk" style="margin:6px 0 10px">${esc(T('gz_alt'))}</p>
+    ${sorunlu.length ? `<div data-gozden-sorunlu><div class="etiket" style="margin-bottom:6px">${esc(T('gz_sorunlu', sorunlu.length))}</div><div class="liste">${sorunlu.map(satir).join('')}</div></div>` : ''}
+    ${temiz.length ? `<div data-gozden-temiz${sorunlu.length ? ' style="margin-top:16px"' : ''}>${sorunlu.length ? `<div class="etiket" style="margin-bottom:6px">${esc(T('gz_temiz', temiz.length))}</div>` : ''}<div class="liste">${temiz.map(satir).join('')}</div></div>` : ''}
+    ${L.length ? '' : `<div class="bos">${esc(T('gz_yok'))}</div>`}
+    ${neden ? `<label class="etiket" for="gz-gerekce" style="display:block;margin-top:12px">${esc(T('gz_gerekce'))}</label><textarea id="gz-gerekce" rows="2" maxlength="500" placeholder="${esc(T('gz_gerekceYer'))}" style="width:100%;margin-top:6px"></textarea>` : ''}
+    <div class="dugmeler" style="margin-top:10px">${hazir.length ? `<button class="dug kucuk" data-gozden-hepsi="1"${gozdenSecili().length ? '' : ' disabled'}>${esc(gozdenDugme())}</button>` : ''}<button class="dug ikinci kucuk" data-gozden-kapat="1">${esc(T('gz_kapat'))}</button></div></section>`;
+}
+document.addEventListener('change', e => { const id = e.target.dataset && e.target.dataset.gozdenTik; if(!id || !GOZDEN) return;
+  gozdenTik()[e.target.checked ? 'add' : 'delete'](id);
+  const b = document.querySelector('[data-gozden-hepsi]'); if(b){ b.textContent = gozdenDugme(); b.disabled = !gozdenSecili().length; } });
+async function gozdenKabul(ids, gerekliMi){
+  const g = ((document.getElementById('gz-gerekce')||{}).value||'').trim();
+  if(gerekliMi && g.length < 5){ const a = document.getElementById('gz-gerekce'); if(a) a.focus(); return tost(T('gz_gerekceLazim')); }
+  const r = await post('/api/v2/card/accept-all', {work_ids:ids, gerekce:g, ticked:[...gozdenTik()]});
+  const d = (r && r.data) || r || {};
+  const atlanan = (GOZDEN.items||[]).filter(x => x.problem && !ids.includes(x.work_id)).length;  // Y10: a problem left unticked waits, and the sum says so
+  tost(T('gz_sonuc', (d.accepted||[]).length, (d.held||[]).length + atlanan));
+  const tik = GOZDEN && GOZDEN.tik;
+  await gozdenYukle(); if(GOZDEN && tik) GOZDEN.tik = tik; if(!(GOZDEN.items||[]).length) GOZDEN = null; await tazele(true);
+}
 function siraSendeKart(){
   const tum = siraSende(), b = (V.bekci||{}).sayilar||{}, ert = sonraListe();
   const sirala = L => [...L.filter(x=>!ert.includes(sonraAnahtar(x))), ...L.filter(x=>ert.includes(sonraAnahtar(x)))];
@@ -136,15 +201,15 @@ function siraSendeKart(){
     const dug = x.correction ? ['kabul', ...(x.eski ? ['eski'] : [])].map((c, i) => `<button class="${i === 0 ? ana : 'dug ikinci kucuk'}" data-correction="${esc(x.onay)}" data-secim="${c}">${T(c === 'eski' ? 'corr_back' : 'corr_accept')}</button>`).join('')
       : x.takildi ? ['devral','yeniden_ata','beklet'].map((c, i) => `<button class="${i === 0 ? ana : 'dug ikinci kucuk'}" data-takildi="${esc(x.onay)}" data-secim="${c}">${T('tk_' + c)}</button>`).join('')
       : hizli
-      ? `<button class="${ana}" data-hizlionay="${esc(x.onay||x.oneri)}" data-hizlitur="${x.onay?'onay':'oneri'}">${T('onayla')}</button>${x.oneri_var?`<button class="metin-dug" data-hizlionay="${esc(x.onay)}" data-hizlitur="onay" data-cikar="oneri">${T('onerisiz')}</button>`:''}<button class="metin-dug" ${hedefAttr(x)}>${T('duzelt')}</button>${sonra_?'':`<button class="metin-dug gri-c" data-sonra="${esc(sonraAnahtar(x))}">${T('sonraDug')}</button>`}`
-      : `<button class="${ilk && !sonra_ ? 'dug kucuk' : 'dug ikinci kucuk'}" ${hedefAttr(x)}>${ilk && !sonra_ && x.karar ? T('kararVer') : T('ac')}</button>${kararTur(x)&&!sonra_?`<button class="metin-dug gri-c" data-sonra="${esc(sonraAnahtar(x))}">${T('sonraDug')}</button>`:''}`;
+      ? `<button class="${ana}" data-hizlionay="${esc(x.onay||x.oneri)}" data-hizlitur="${x.onay?'onay':'oneri'}">${T('onayla')}</button>${x.oneri_var?`<button class="metin-dug" data-hizlionay="${esc(x.onay)}" data-hizlitur="onay" data-cikar="oneri">${T('onerisiz')}</button>`:''}${x.deneme ? `<button class="metin-dug" data-dryrun="${esc(x.deneme)}">${esc(T('dr_button'))}</button>` : ''}<button class="metin-dug" ${hedefAttr(x)}>${T('duzelt')}</button>${sonra_?'':`<button class="metin-dug gri-c" data-sonra="${esc(sonraAnahtar(x))}">${T('sonraDug')}</button>`}`
+      : `${(x.tur==='soru' ? x.secenekler||[] : []).map(o=>`<button class="dug ikinci kucuk" data-sorusec="${esc(x.soru)}" data-secenek="${esc(o)}">${esc(o)}</button>`).join('')}<button class="${ilk && !sonra_ ? 'dug kucuk' : 'dug ikinci kucuk'}" ${hedefAttr(x)}>${ilk && !sonra_ && x.karar ? T('kararVer') : T('ac')}</button>${kararTur(x)&&!sonra_?`<button class="metin-dug gri-c" data-sonra="${esc(sonraAnahtar(x))}">${T('sonraDug')}</button>`:''}`;
     const rol = x.tur === 'onay' || x.tur === 'oneri' || !window.rolBul ? 'asistan' : window.rolBul([x.metin, x.alt, x.kim].join(' '));
     const kimAd = rol === 'asistan' ? AD() : window.rolAd(rol, A.dil);
     return `<div class="satir karar-kart${ilk && !sonra_ ? ' ilk' : ''}${sonra_?' ertelendi':''}" style="--rc:var(--k-${rol})">
     <span class="kr-kutu" aria-hidden="true">${window.karakter ? window.karakter(rol, 26) : ''}</span>
     ${x.tur==='adim' && !x.karar ? `<button class="tik-yuvarlak" data-adimtik="${esc(x.adim)}" data-proje="${esc(x.proje)}" title="✓" aria-label="done"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></button>` : ''}
     <div><div class="baslik">${esc(kisalt(soruMetni(x.metin),160))}</div>
-      <div class="alt">${x.tur==='adim' && !x.karar ? '' : esc(T('soruyor', kimAd)) + ' · '}${esc(kisalt(x.alt,90))} · <span title="${x.tahmin?T('tahmini'):''}">${x.tahmin?'~':''}${esc(sureYaz(x.sure))}</span>${x.durdurur?` · <span class="risk"><i class="durum-nokta bekliyor" aria-hidden="true"></i>${T('durduruyor')}</span>`:''}${x.ek>0?' · '+T('ekAdim', x.ek):''}${sonra_?' · '+T('ertelendi'):''}<span class="gizli-baslik"> · ${T('tur_'+x.tur)}</span></div></div>
+      <div class="alt">${x.tur==='adim' && !x.karar ? '' : esc(T('soruyor', kimAd)) + ' · '}${esc(kisalt(x.alt,90))} ${x.takildi || x.tur==='rutin' ? placeButton(x.alt) : ''}${x.durdurur?` · <span class="risk"><i class="durum-nokta bekliyor" aria-hidden="true"></i>${T('durduruyor')}</span>`:''}${x.ek>0?' · '+T('ekAdim', x.ek):''}${sonra_?' · '+T('ertelendi'):''}<span class="gizli-baslik"> · ${T('tur_'+x.tur)}</span></div></div>
     <div class="sag"><div class="satir-karar">${dug}</div></div></div>`; };
   let radarYeni = 0; try{ radarYeni = BOLUM.radar && BOLUM.radar.rozet ? BOLUM.radar.rozet() : 0; }catch(_){}
   const bekciNot = b.sira_sende!=null&&b.sira_sende!==tum.length ? ' · '+T('bekci')+' '+b.sira_sende : '';
@@ -153,7 +218,9 @@ function siraSendeKart(){
   siraSendeKart.bas = sayfaBas({kas:`<span class="kr-kutu" aria-hidden="true">${window.karakter ? window.karakter('asistan', 26) : ''}</span><span class="etiket">${esc(T('selam', g.getHours()))} · ${esc((T('gunler')||[])[g.getDay()] || '')}</span>`,
       baslik: K.length ? esc(T('kararBas', bugunSayi(tum))) : D.length ? esc(T('adimBas', bugunSayi(tum))) : esc(T('kararSifir')), h1:` data-sayi="${bugunSayi(tum)}"`,
       neden: `${K.length ? T('kararAlt') : ''}<span class="ic">${bekciNot}</span>`});
-  return `<section class="blok karar-blok">
+  if(window.liveLoad) setTimeout(window.liveLoad);
+  const gzSay = tum.filter(x => x.tur === 'kabul').length;
+  return `<div data-stopyer></div>${GOZDEN ? gozdenHtml() : gzSay ? `<div class="dugmeler" style="margin-bottom:12px"><button class="dug ikinci kucuk" data-gozden-ac="1">${esc(T('gz_ac', gzSay))}</button></div>` : ''}<section class="blok karar-blok">
     ${K.length ? `<div class="liste karar-liste">${K.slice(0, ILK_KARAR).map((x,i)=>satir(x, i===0)).join('')}</div>${K.length > ILK_KARAR && D.length ? '' : K.length > ILK_KARAR ? `<details class="sakin-liste karar-daha"><summary class="etiket">${T('kararDaha', K.length - ILK_KARAR)}</summary><div class="liste karar-liste">${K.slice(ILK_KARAR).map(x=>satir(x, false)).join('')}</div></details>` : ''}`
       : D.length ? '' : `<div class="bos">${esc(T('bosKarar', radarYeni))}${radarYeni?` <button class="cip kucuk" data-git="radar">${T('radaraGit')} →</button>`:''}</div>`}
     ${D.length ? `<details class="sakin-liste karar-daha"${K.length?'':' open'}><summary class="etiket">${K.length > ILK_KARAR ? T('kararDaha', K.length - ILK_KARAR) + ' · ' : ''}${T('digerBek', D.length)}</summary>${K.length > ILK_KARAR ? `<div class="liste karar-liste">${K.slice(ILK_KARAR).map(x=>satir(x, false)).join('')}</div>` : ''}<p class="soluk" style="font-size:var(--t-3);margin:10px 2px 6px">${T('siraSendeAlt')}</p><div class="liste">${D.map(x=>satir(x, false)).join('')}</div></details>` : ''}</section>`;  // one fold: more decisions + waiting steps
@@ -164,9 +231,9 @@ function ajanCevaplari(){
   return L.sort((a,b)=>String(b.tarih).localeCompare(a.tarih));
 }
 function projeKucuk(p){
-  const ad = p.adimlar||[], bit = ad.filter(a=>a.yapildi).length, sir = ad.find(a=>!a.yapildi), as = Math.min(7, window.iskelet8(p)) + 1;  // the 8 steps of the strip
+  const ad = p.adimlar||[], oz = p.kart_ozet, bit = oz ? oz.bitti : ad.filter(a=>a.yapildi).length, say = oz ? oz.toplam : ad.length, sir = ad.find(a=>!a.yapildi) || (oz && oz.sira ? {kim: oz.sira.kim, metin: oz.sira.baslik} : null), as = Math.min(7, window.iskelet8(p, oz)) + 1;  // the 8 steps of the strip; a planned job counts its cards
   return `<article class="kart tik" data-projegit="${esc(p.id)}" data-tikla="1">
-    <div class="ust-sira"><span class="etiket">${T('asama')} ${as}/8</span><span class="etiket">${bit}/${ad.length} ${T('adim')}</span></div>
+    <div class="ust-sira"><span class="etiket">${T('asama')} ${as}/8</span><span class="etiket">${bit}/${say} ${T('adim')}</span></div>
     <div class="asamalar">${Array.from({length:8},(_,i)=>`<i class="${i+1<as?'dolu':i+1===as?'simdi':''}"></i>`).join('')}</div>
     <h3>${esc(kisalt(p.ad,70))}</h3><p>${esc(kisalt(p.amac,150))}</p>
     ${sir?`<div class="sol-cizgi ${sir.kim==='sen'?'kir-c':''}"><div class="etiket">${T('siradaki')} ${kimEt(sir.kim==='sen'?'sen':'ajan')}</div><div style="font-size:var(--t-4);margin-top:4px">${esc(kisalt(soruMetni(sir.metin),130))}</div></div>`:''}
@@ -177,8 +244,9 @@ function makbuz(){
   const g = bugunStr(), bu = t => String(t||'').slice(0,10) === g, A_ = (V.projeler||[]).flatMap(p => p.adimlar||[]);
   const bitti = A_.filter(a => a.yapildi && bu(a.yapildi_tarih || a.tarih)), kanit = bitti.filter(a => a.kanit).length;
   const karar = A_.filter(a => a.cevap && bu(a.cevap_tarih)).length, notlar = (V.projeler||[]).flatMap(p => p.notlar||[]).filter(n => n.yazan==='sen' && bu(n.tarih)).length;
-  const ic = bitti.length || karar || notlar
-    ? `<ul class="makbuz-liste"><li>${T('mk_adim', bitti.length)}${bitti.length?` · ${T('mk_kanit', kanit)}`:''}</li><li>${T('mk_karar', karar)}</li><li>${T('mk_not', notlar)}</li></ul>`
+  const kartlar = (V.projeler||[]).flatMap(p => (p.kart_ozet||{}).kabul_tarih||[]).filter(bu).length;  // Y16: an accepted card is what closed today too
+  const ic = bitti.length || karar || notlar || kartlar
+    ? `<ul class="makbuz-liste">${kartlar?`<li>${T('mk_kart', kartlar)}</li>`:''}<li>${T('mk_adim', bitti.length)}${bitti.length?` · ${T('mk_kanit', kanit)}`:''}</li><li>${T('mk_karar', karar)}</li><li>${T('mk_not', notlar)}</li></ul>`
     : `<p class="soluk" style="margin:6px 0 0">${T('mk_bos')}</p>`;
   return `<div class="makbuz-ic" aria-label="${esc(T('mk_bas'))}"><div class="blok-bas"><span class="b-kucuk">${T('mk_bas')}</span><span class="etiket">${guzelTarih(g)}</span></div>${ic}</div>`;
 }
@@ -362,6 +430,11 @@ BOLUM.bugun = {
   sayac: k => k==='ozet' ? bugunSayi() : k==='gun' ? (((V.denetim||{}).kirmizi||[]).length) : 0,
   ciz(a){ const g = {gun, degisti, sistem}[a]; return g ? bolumBas('bugun') + g() : ozet(); },  // The summary draws its own header (the decisions)
   async tikla(e, t){
+    if(t.dataset.gozdenAc){ await gozdenYukle(); return tazele(true); }
+    if(t.dataset.gozdenKapat){ GOZDEN = null; return tazele(true); }
+    if(t.dataset.gozdenTek) return gozdenKabul([t.dataset.gozdenTek], !!t.dataset.gerekceli);
+    if(t.dataset.gozdenHepsi){ const L = gozdenSecili(); return gozdenKabul(L.map(x => x.work_id), L.some(x => x.needs_reason)); }
+    if(t.dataset.sorusec){ if(await kaydet('sorular', t.dataset.sorusec, {cevap:t.dataset.secenek, cevap_tarih:bugunStr(), durum:'cevaplandi'})){ tost(T('kaydedildi')); await tazele(true); } return; }
     if(t.dataset.projegit){ if(window.tuvalAc) return window.tuvalAc(t.dataset.projegit); window.projeOdak = t.dataset.projegit; return git('projeler', 'projeler'); }  // bug hunt: the open button goes to that project canvas, not an empty Inbox
     if(t.dataset.kpsec){
       const k = ((V.kapanis||{}).kartlar||{})[t.dataset.kpsec]||{}, o = (k.secenekler||[]).find(x=>x.tur===t.dataset.kptur)||{};

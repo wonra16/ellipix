@@ -21,7 +21,12 @@ import time
 from collections.abc import Mapping
 from typing import Any
 
-COOKIE = "rota_insan"
+COOKIE = "rota_insan"  # server.configure adds the port (cookie_name)
+
+
+def cookie_name(port: int) -> str:
+    """A browser keeps one cookie jar per host, not per port: desks sharing a name sign each other out (Y41)."""
+    return f"rota_insan_{port}"
 
 
 def new_secret() -> str:
@@ -94,7 +99,7 @@ def resolve(
     # G-02: "id" is what the agent calls itself; "anahtar" is the key it proved it holds (the limits count on it)
     key = _bearer(headers)
     held = "k:" + hashlib.sha256(key.encode()).hexdigest()[:16] if key else "anahtarsiz"
-    return {"kind": "agent", "id": re.sub(r"[^\w .:-]", "", name)[:40] or "ajan", "anahtar": held}
+    return {"kind": "agent", "id": re.sub(r"[^\w .:-]", "", name)[:40].strip() or "ajan", "anahtar": held}
 
 
 def is_human(actor: Mapping[str, Any]) -> bool:

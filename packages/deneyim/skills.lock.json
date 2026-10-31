@@ -1,8 +1,8 @@
 {
   "version": 2,
   "pack_version": 1,
-  "contract_version": "0.3.1",
-  "description_chars": 6101,
+  "contract_version": "0.3.2",
+  "description_chars": 6696,
   "skills": [
     {
       "name": "ai-voice",
@@ -13,6 +13,26 @@
       "license": "PolyForm-Noncommercial-1.0.0",
       "trust": "markdown_only",
       "tier": "example"
+    },
+    {
+      "name": "akademik",
+      "version": "1.0.0",
+      "sha256": "cd8ccb0184a8ff8410beb0155f2458481a5aa78df8e05b792b476a7e884ee8f6",
+      "source": "kapilar/akademik",
+      "commit": "",
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "trust": "markdown_only",
+      "tier": "mastery"
+    },
+    {
+      "name": "animasyon-anlatim",
+      "version": "1.0.0",
+      "sha256": "37b30f8eb210dccd892fb6dcce00e38997bf2d1f0b5c50c90c27a89de712de0b",
+      "source": "kapilar/animasyon-anlatim",
+      "commit": "",
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "trust": "markdown_only",
+      "tier": "mastery"
     },
     {
       "name": "bring-in-earlier-work",
@@ -36,8 +56,8 @@
     },
     {
       "name": "ellipix-workspace",
-      "version": "1.1.10",
-      "sha256": "3bb8e964bfeb5847d91a25f4f1b97912a1df7973b30e3036bfd2ab1a0b554b17",
+      "version": "1.1.12",
+      "sha256": "7f6c63fc514f81cc79ddccbb88a01bd6bc70ec1d5ca60250bd56248e0e70c8e2",
       "source": "skills/ellipix-workspace",
       "commit": "",
       "license": "PolyForm-Noncommercial-1.0.0",
@@ -85,6 +105,16 @@
       "tier": "core"
     },
     {
+      "name": "hukuk",
+      "version": "1.0.0",
+      "sha256": "d2c494e718c448acdf055930566feb332ce04f74f988851365c0c05e21929ce4",
+      "source": "kapilar/hukuk",
+      "commit": "",
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "trust": "markdown_only",
+      "tier": "mastery"
+    },
+    {
       "name": "human-touch",
       "version": "2.0.3",
       "sha256": "1d01b58ef6aa34c71d223abed278f8626bd846e7a7aaca904252f329596be572",
@@ -93,6 +123,16 @@
       "license": "PolyForm-Noncommercial-1.0.0; adapted MIT parts listed in references/SOURCE.md",
       "trust": "scripts",
       "tier": "core"
+    },
+    {
+      "name": "icerik-uretimi",
+      "version": "1.0.0",
+      "sha256": "5ddf4d2372a5683c12199d602c1b397d5896575ee735a9b522d34a6150f2884c",
+      "source": "kapilar/icerik-uretimi",
+      "commit": "",
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "trust": "markdown_only",
+      "tier": "mastery"
     },
     {
       "name": "interrogate",
@@ -125,6 +165,16 @@
       "tier": "core"
     },
     {
+      "name": "muhasebe",
+      "version": "1.0.0",
+      "sha256": "b0593af89026362deac4c3a602047b7b924d48ae4333bed41dea7570f4a7b3bc",
+      "source": "kapilar/muhasebe",
+      "commit": "",
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "trust": "markdown_only",
+      "tier": "mastery"
+    },
+    {
       "name": "novice-guard",
       "version": "1.0.3",
       "sha256": "75bf1c20d1567e04c8b0e9fceae9f68f6a912416ca317203c606924c65b9039f",
@@ -133,6 +183,16 @@
       "license": "PolyForm-Noncommercial-1.0.0",
       "trust": "scripts",
       "tier": "core"
+    },
+    {
+      "name": "pazarlama",
+      "version": "1.0.0",
+      "sha256": "a3545d18d1dc978440be2b0223b8e5608e54b4fd7bb08d137af380aee60e93e1",
+      "source": "kapilar/pazarlama",
+      "commit": "",
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "trust": "markdown_only",
+      "tier": "mastery"
     },
     {
       "name": "preflight",
@@ -195,6 +255,16 @@
       "tier": "example"
     },
     {
+      "name": "tasarim",
+      "version": "1.0.0",
+      "sha256": "3517094aa88d4344f5f70cae1412fa0dfaf1b7b0cd322a0aa740c3a87e39c6f9",
+      "source": "kapilar/tasarim",
+      "commit": "",
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "trust": "markdown_only",
+      "tier": "mastery"
+    },
+    {
       "name": "tool-guides",
       "version": "1.0.2",
       "sha256": "eafc99dc40158d526386d6f32d47537121d77a9d6955fe8ce0163011ebf098a8",
@@ -203,6 +273,16 @@
       "license": "PolyForm-Noncommercial-1.0.0",
       "trust": "markdown_only",
       "tier": "core"
+    },
+    {
+      "name": "video",
+      "version": "1.0.0",
+      "sha256": "c95e5d5e7fadc61556a6460a6b771e6a32d74f4471eac24cd5fef94bb605c742",
+      "source": "kapilar/video",
+      "commit": "",
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "trust": "markdown_only",
+      "tier": "mastery"
     },
     {
       "name": "visual-critique",
@@ -215,9 +295,19 @@
       "tier": "example"
     },
     {
+      "name": "x-icerik-masasi",
+      "version": "1.0.0",
+      "sha256": "e64c4507c20f54131e4e3fc9c7c66330802e92609acbad4e496151084bab71fe",
+      "source": "kapilar/x-icerik-masasi",
+      "commit": "",
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "trust": "markdown_only",
+      "tier": "mastery"
+    },
+    {
       "name": "yazi-denetcisi",
-      "version": "1.0.5",
-      "sha256": "45809ce1071a05735bd45446214e718233ff8a70907248d9c0271d03eb9dc287",
+      "version": "1.0.6",
+      "sha256": "a7debc18440122475fd8611af4357d2221409e073a35410840b0cf5ab021fad8",
       "source": "skills/yazi-denetcisi",
       "commit": "",
       "license": "PolyForm-Noncommercial-1.0.0",

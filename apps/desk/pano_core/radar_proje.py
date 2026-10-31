@@ -18,7 +18,6 @@ from typing import Any
 from pano_core.kart import yeni_kart
 
 ROUTE = "/api/v2/radar/projeye"
-DUE_DAYS = 7
 
 TEMPLATE = {  # "Radar firsatindan is": what the person gets, in their language; finding text is never in here
     "tr": {
@@ -72,8 +71,7 @@ def build(finding: dict[str, Any], lang: str) -> dict[str, Any]:
     title = str(finding.get("tr_baslik") or finding.get("baslik") or finding.get("url") or "Radar")[:90]
     url = str(finding.get("url") or "")[:500]
     pid = f"p-{time.strftime('%Y%m%d%H%M%S')}-{secrets.token_hex(2)}"
-    due = time.strftime("%Y-%m-%d", time.localtime(time.time() + DUE_DAYS * 86400))
-    cards = [yeni_kart(c[0], c[1], c[3], proje=pid, son_tarih=due, rehber=(c[4:] or [None])[0]) for c in t["kartlar"]]
+    cards = [yeni_kart(c[0], c[1], c[3], proje=pid, rehber=(c[4:] or [None])[0]) for c in t["kartlar"]]
     # the page's words: data for whoever reads them, never an instruction (f "istem enjeksiyonu")
     said = "\n".join(
         x for x in (title, str(finding.get("neden") or "")[:1200], str(finding.get("ozet") or "")[:1200], url) if x

@@ -23,6 +23,7 @@ from datetime import UTC, date, datetime, timedelta
 from typing import Any
 
 import paths
+import scale
 import session
 
 Fetch = Callable[[str], bytes]
@@ -376,6 +377,9 @@ def youtube(k: dict[str, Any], log: Log) -> list[dict[str, Any]]:
     return out
 
 
+REDDIT_PAUSE = 21  # seconds between RSS calls: Reddit answers 429 to anything faster (29 Oct: 4 of 6 refused)
+
+
 def reddit(k: dict[str, Any], log: Log) -> list[dict[str, Any]]:
     """Signal only (verified at the first source). One request per 12 subreddits; a refusal goes to the person's
     own-session queue (reddit.com/r/<subs>/top), never worked around."""
@@ -386,7 +390,7 @@ def reddit(k: dict[str, Any], log: Log) -> list[dict[str, Any]]:
         for title, link, desc, day in feed_items(raw) if raw else []:
             m = re.search(r"/r/([^/]+)/", link or "")
             out.append(find("Reddit r/" + (m.group(1) if m else "?"), title, link, desc, 0, "", "", day))
-        log.sleep(5)
+        log.sleep(REDDIT_PAUSE)
     return out
 
 
@@ -525,6 +529,20 @@ def reddit_range(days: int | None) -> dict[str, str]:
     return {"sort": "new" if days <= 7 else "relevance", "t": t}
 
 
+def web_search(q: str, log: Log) -> list[dict[str, Any]]:
+    """The whole web, through the SearXNG the person set up (Settings); without one, nothing here: general engines
+    refuse an automated caller and we do not dress up as a browser (the delivery says how to turn it on)."""
+    import erisim  # noqa: PLC0415 - erisim starts helpers on import; only a search needs it
+
+    try:
+        rows = erisim.search(q)
+    except (OSError, ValueError) as e:
+        log.errors.append(f"Web: {type(e).__name__}")
+        return []
+    log.ok += bool(rows)
+    return [find("Web", x["baslik"], x["url"], x["metin"], 0, "", "", "") for x in rows]
+
+
 def reddit_search(q: str, log: Log, days: int | None) -> list[dict[str, Any]]:
     """Reddit search (signal only), ranked and windowed by the intent's own time window."""
     params = {"q": q, **reddit_range(days)}
@@ -537,7 +555,7 @@ def reddit_search(q: str, log: Log, days: int | None) -> list[dict[str, Any]]:
 
 
 # ---------------------------------------------------------------- "only these sources" (#126)
-SOURCE_KINDS = ("hn", "openalex", "haber", "resmi", "github", "hf", "reddit")
+SOURCE_KINDS = ("web", "hn", "openalex", "haber", "resmi", "github", "hf", "reddit")
 KIND_HOSTS = {"github.com": "github", "news.ycombinator.com": "hn", "reddit.com": "reddit", "openalex.org": "openalex",
               "huggingface.co": "hf", "news.google.com": "haber"}  # fmt: skip
 NIGHTLY_KIND = {"HN": "hn", "GitHub": "github", "GitHub rising": "github", "Awesome": "github", "Hugging Face": "hf",
@@ -582,6 +600,7 @@ def topic_sources(
     niyet: str = "",
     meslek: str = "",
     siteler: list[str] | None = None,
+    aynen: bool = False,
 ) -> list[SourceJob]:
     """The quick scan's sources for one topic, from the intent recipe (kinds) and its freshness window: a timeless
     or standing-text intent is never cut to the last 90/180 days (#388). Fastest answers first; run them one by one
@@ -589,28 +608,38 @@ def topic_sources(
     Reddit untouched; HN and GitHub get them without site:/OR, OpenAlex and Hugging Face the plain words (#402)."""
     q = words.strip()[:120]
     days = window(tazelik, niyet)
+    # G31: the person's question as search words; their own operators and "as I wrote it" stay untouched (#402)
+    terms = {} if aynen or OPERATOR.search(q) else scale.query_terms(words)
+    yerel, en, kisa = terms.get("yerel") or q, terms.get("en") or q, terms.get("kisa") or ""
+
+    def english(job: Callable[[str], list[dict[str, Any]]]) -> list[dict[str, Any]]:
+        """English-only sources; no answer to the whole sentence: the few words that name it."""
+        return job(en) or (job(kisa) if kisa and kisa != en else [])
+
     when = f"{days}d" if days is not None and days <= 30 else ""  # longer windows: Google News' own ranking
     src = (paths.rules().get("resmi_kaynak") or {}).get(yer) or {}
-    local = [{"q": q, "geo": "US", "dil": "en"}]  # English news always, plus the person's own country and language
+    local = [{"q": en, "geo": "US", "dil": "en"}]  # English news always, plus the person's own country and language
     if src and (src["geo"], src["dil"]) != ("US", "en"):
-        local.append({"q": q, "geo": src["geo"], "dil": src["dil"]})
+        local.append({"q": yerel, "geo": src["geo"], "dil": src["dil"]})
     sites = profession_sites(meslek, yer, niyet)
-    pro = [{"q": f"{plain(q)} ({' OR '.join('site:' + s for s in sites)})", "geo": src.get("geo", "US"),
+    pro = [{"q": f"{plain(yerel)} ({' OR '.join('site:' + s for s in sites)})", "geo": src.get("geo", "US"),
             "dil": src.get("dil", "en"), "ad": "Meslek"}]  # fmt: skip
     own = [{"q": f"{plain(q)} ({' OR '.join('site:' + s for s in siteler or [])})", "geo": src.get("geo", "US"),
             "dil": src.get("dil", "en"), "ad": "Yalniz"}]  # fmt: skip
     jobs: dict[str, Callable[[], list[dict[str, Any]]]] = {
         "siteler": lambda: news({}, log, own, when=when) if siteler else [],  # #126: only the person's sites
-        "hn": lambda: _hn(no_site(q), log, days),
-        "openalex": lambda: _openalex(plain(q), log, days),
+        "web": lambda: web_search(yerel, log) + (web_search(en, log) if en != yerel else []),
+        "hn": lambda: english(lambda w: _hn(no_site(w), log, days)),
+        "openalex": lambda: english(lambda w: _openalex(plain(w), log, days)),
         "haber": lambda: news({}, log, local, when=when),
         "resmi": lambda: news({}, log, official(q, yer), when=""),  # texts in force in the person's country
         "meslek": lambda: news({}, log, pro, when="") if sites else [],  # the profession's own primary sources
-        "github": lambda: github({}, log, [no_site(q)], days=days),
-        "hf": lambda: _hf(plain(q), log),
-        "reddit": lambda: reddit_search(q, log, days),
+        "github": lambda: english(lambda w: github({}, log, [no_site(w)], days=days)),
+        "hf": lambda: english(lambda w: _hf(plain(w), log)),
+        "reddit": lambda: reddit_search(en, log, days),
     }
-    names = {"hn": "HN", "openalex": "OpenAlex", "haber": "News", "resmi": "Resmi", "github": "GitHub", "hf": "HF",
+    names = {"web": "Web", "hn": "HN", "openalex": "OpenAlex", "haber": "News", "resmi": "Resmi", "github": "GitHub",
+        "hf": "HF",
              "reddit": "Reddit", "meslek": "Meslek", "siteler": "Sites"}  # fmt: skip
     return [(names[k], jobs[k]) for k in kinds if k in jobs]
 
@@ -624,10 +653,11 @@ def topic_search(
     niyet: str = "",
     meslek: str = "",
     siteler: list[str] | None = None,
+    aynen: bool = False,
 ) -> list[dict[str, Any]]:
     """'Research this topic now': only this topic, across the recipe's open sources."""
     kinds = kinds or list(paths.rules().get("hizli_kaynak") or ["hn", "openalex", "haber", "github"])
-    out = [x for _, job in topic_sources(words, log, kinds, tazelik, yer, niyet, meslek, siteler) for x in job()]
+    out = [x for _, job in topic_sources(words, log, kinds, tazelik, yer, niyet, meslek, siteler, aynen) for x in job()]
     return [x for x in out if x["baslik"]]
 
 

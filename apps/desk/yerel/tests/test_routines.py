@@ -163,7 +163,7 @@ def test_an_agent_routine_runs_its_agent_in_its_folder_and_saves_the_answer(
     monkeypatch.setattr(dispatch, "_kimlik", lambda store, cli, secim: {"hazir": True})
     outside = [False]  # Settings: may agents reach the outside network? A cloud-model CLI needs the yes
     monkeypatch.setattr(dispatch, "_dis_ag", lambda store: outside[0])
-    with pytest.raises(ValueError, match="dis_ag"):
+    with pytest.raises(ValueError, match="network"):
         routines.agent_start(None, {"id": "x", "ajan": "opencode", "ne": "hi"}, "en", lambda *a: None)
     outside[0] = True
 

@@ -9,7 +9,7 @@
 (() => {
   const M = {
     tr:{ app:{onedrive:'OneDrive', google_drive:'Google Drive', dropbox:'Dropbox', icloud:'iCloud Drive'},
-         not:a => `Verin ${a} içinde. Dosyaları ${a} eşitler, Ellipix eşitleme yapmaz. Klasörü aynı anda tek bilgisayarda aç: iki yerden birden yazılırsa ${a} çakışan kopya oluşturur ve bir düzeltme kaybolabilir. Açarsan Ellipix seni uyarır, ama eşitleme uygulaması geç kalırsa bunu birkaç dakika fark etmeyebilir: başlamadan önce öbür bilgisayardaki Ellipix'i kapat.`,
+         not:a => `Verin ${a} içinde. Dosyaları ${a} eşitler, Ellipix eşitleme yapmaz. Klasörü aynı anda tek bilgisayarda aç: iki yerden birden yazılırsa ${a} çakışan kopya oluşturur ve bir düzeltme kaybolabilir. Açarsan Ellipix seni uyarır, ama eşitleme uygulaması geç kalırsa bunu hemen fark etmeyebilir: başlamadan önce öbür bilgisayardaki Ellipix'i kapat.`,
          notIs:a => `Bu klasör ${a} içinde. Ellipix onu yalnız okur; dosyaları ${a} eşitler.`,
          klasor:a => `Klasörün ${ek(a, 'de')}: projelerin orada da yedeklenir.`,
          anladim:'Anladım', bas:'İKİ BİLGİSAYAR',
@@ -26,7 +26,7 @@
          kopyaBas:'KOPYA KLASÖR',
          kopyaNot:e => `Bu klasör başka bir klasörün kopyası (${e}). Kopya kendi yerini ve kendi oturum anahtarını aldı; "yalnız bu bilgisayarda" tutulan projeler asıl klasörde kaldı.` },
     en:{ app:{onedrive:'OneDrive', google_drive:'Google Drive', dropbox:'Dropbox', icloud:'iCloud Drive'},
-         not:a => `Your data is in ${a}. ${a} syncs the files; Ellipix does no syncing. Open the folder on one computer at a time: if both write at once, ${a} makes conflict copies and an edit can be lost. If you do, Ellipix warns you, but it may not notice for a few minutes while the sync app catches up: close Ellipix on the other computer before you start.`,
+         not:a => `Your data is in ${a}. ${a} syncs the files; Ellipix does no syncing. Open the folder on one computer at a time: if both write at once, ${a} makes conflict copies and an edit can be lost. If you do, Ellipix warns you, but it may not notice right away while the sync app catches up: close Ellipix on the other computer before you start.`,
          notIs:a => `This folder is in ${a}. Ellipix only reads it; ${a} syncs the files.`,
          klasor:a => `Your folder is in ${a}: your projects are backed up there too.`,
          anladim:'Got it', bas:'TWO COMPUTERS',

@@ -14,7 +14,7 @@ en:{
   kt_oldOpen:'Bring my old sources', kt_oldPath:'Old work folder or depo.json file', kt_oldPh:'e.g. C:\\Projects', kt_oldWhat:'Only read, never changed. Sources whose link is in the catalog become your note on that card; the rest are added with their tags, notes and status. Running it again adds nothing.', kt_oldImport:'Bring them',
   kt_oldSummary:(n,m,k)=>`${n} matched the catalog · ${m} added · ${k} skipped`, kt_oldError:'No depo.json found there. Pick the old work folder or the file itself.', kt_more:n=>`${n} more: narrow the search.`,
   b_bilgi:'Knowledge', n_bilgi:'<b>Your second brain.</b> Every tool, model and method found, tried or decided on — with why it matters. Look here first before any job.',
-  bl_kaynaklar:'Sources', bl_raporlar:'Reports', bl_kd:'Decisions and lessons', bl_temizlik:'Cleanup',
+  rp_yok:'No reports yet. A Radar scan leaves one here.', rp_tara:'Start a quick scan', bl_kaynaklar:'Sources', bl_raporlar:'Reports', bl_kd:'Decisions and lessons', bl_temizlik:'Cleanup',
   kaynakAra:'Search sources: sound, video, free, 3D…', tumKat:'All categories', tumDurum:'All statuses', kaynakN:n=>`${n} sources`,
   dd_deneniyor:'Trying', dd_denenecek:'To try', dd_incelenmedi:'Not reviewed', dd_aday:'Candidate', dd_inceleniyor:'Reviewing', dd_incelendi:'Reviewed', dd_kurulu:'Installed', dd_denendi:'Tried', dd_beklemede:'On hold', dd_kaynak:'Source (account/site)', dd_uyuyor:'Sleeping', dd_elendi:'Dropped', dd_arsiv:'Archive',
   denemeGun:g=>`trial day ${g} / 3`, baslangicYok:'no start date', not:'✎ Note', notPh:'Note about this source…', deneyelim:'Let\'s try', devam3:'Continue (3 days)', bitir:'Finish', projeyeEkle:'Add to project…', yer:'Location on disk',
@@ -27,7 +27,7 @@ en:{
   hepsiniSec:'Select all', secOnayla:'Approve selected', secReddet:'Reject selected', temizYok:'No suggestions waiting. The system is clean.', gecmis:n=>`History (${n})`,
   tt_hafiza:'Memory', tt_rapor:'Report', tt_kart:'Knowledge card', tt_proje:'Project', td_onaylandi:'Approved', td_yapildi:'Done', td_reddedildi:'Rejected', td_claude_bekliyor:'Agent will do',
   onceSec:'Select at least one first.', temizlendi:'Done (moved to archive).', reddedildi:'Rejected.',
-  kd_duzenle:'✎ Edit', kd_kaydet:'Save', kd_arsiv:'Archive', kd_birlestir:'Merge into…', kd_birlestirPh:'target card id (e.g. d-061)', kd_etiket:'tags, comma separated', kd_tamam:'Saved (goes to the agent with Apply).', kd_arsivSor:'Move this card to the archive? (nothing is deleted)',
+  kd_duzenle:'✎ Edit', kd_kaydet:'Save', kd_arsiv:'Archive', kd_birlestir:'Merge into…', kd_birlestirPh:'name of the other card', kd_etiket:'tags, comma separated', kd_tamam:'Saved.', kd_arsivSor:'Move this card to the archive? (nothing is deleted)',
   bl_bolumler:'Sections', bo_alt:'Every source sits in exactly one section, with tags. Each section starts with what we learned, with evidence.', bo_kart:n=>`${n} cards`, bo_ders:'What we learned', bo_yanlis:'What we are doing wrong', bo_kaynak:'Evidence (reports)', bo_geri:'← All sections', bo_kartlar:'Cards in this section', bo_tahmin:'auto-sorted', tumBolum:'All sections',
   dk_alan:'Area', dk_ne:'What we do', dk_kalite:'Where quality rises', dk_yanlis:'What we do wrong now', dk_deneme:'1 short trial', dk_karar:'Waiting for your decision (also in "Your turn")'
 },
@@ -37,7 +37,7 @@ tr:{
   kt_t_where:'Nerede', kt_t_input:'Ne verirsin', kt_t_delivery:'Bitince', 
   kt_oldImport:'Getir',
   b_bilgi:'Bilgi', n_bilgi:'Projelerin dayandığı her şey burada.',
-  bl_kaynaklar:'Kaynaklar', bl_raporlar:'Raporlar', bl_kd:'Kararlar ve dersler', bl_temizlik:'Temizlik',
+  rp_yok:'Henüz rapor yok. Radar taraması bitince buraya düşer.', rp_tara:'Hızlı tarama başlat', bl_kaynaklar:'Kaynaklar', bl_raporlar:'Raporlar', bl_kd:'Kararlar ve dersler', bl_temizlik:'Temizlik',
   kaynakAra:'Kaynaklarda ara: ses, video, ücretsiz, 3D…', tumKat:'Tüm kategoriler', tumDurum:'Tüm durumlar', kaynakN:n=>`${n} kaynak`,
   dd_deneniyor:'Deneniyor', dd_denenecek:'Denenecek', dd_incelenmedi:'İncelenmedi', dd_aday:'Aday', dd_inceleniyor:'İnceleniyor', dd_incelendi:'İncelendi', dd_kurulu:'Kurulu', dd_denendi:'Denendi', dd_beklemede:'Beklemede', dd_kaynak:'Kaynak (hesap/site)', dd_uyuyor:'Uyuyor', dd_elendi:'Elendi', dd_arsiv:'Arşiv',
   denemeGun:g=>`deneme ${g}. gün / 3`, baslangicYok:'başlangıç tarihi yok', not:'✎ Not', notPh:'Bu kaynakla ilgili not…', deneyelim:'Deneyelim', devam3:'Devam (3 gün)', bitir:'Bitir', projeyeEkle:'Projeye ekle…', yer:'Bilgisayardaki yeri',
@@ -50,7 +50,7 @@ tr:{
   hepsiniSec:'Hepsini seç', secOnayla:'Seçilenleri onayla', secReddet:'Seçilenleri reddet', temizYok:'Bekleyen öneri yok. Sistem temiz.', gecmis:n=>`Geçmiş (${n})`,
   tt_hafiza:'Hafıza', tt_rapor:'Rapor', tt_kart:'Bilgi kartı', tt_proje:'Proje', td_onaylandi:'Onaylandı', td_yapildi:'Yapıldı', td_reddedildi:'Reddedildi', td_claude_bekliyor:'Ajan yapacak',
   onceSec:'Önce en az bir öneri işaretle.', temizlendi:'Temizlendi (arşive kalktı).', reddedildi:'Reddedildi.',
-  kd_duzenle:'✎ Düzenle', kd_kaydet:'Kaydet', kd_arsiv:'Arşive kaldır', kd_birlestir:'Şununla birleştir…', kd_birlestirPh:'hedef kart kimliği (ör. d-061)', kd_etiket:'etiketler, virgülle', kd_tamam:'Kaydedildi (Uygula ile ajana gider).', kd_arsivSor:'Bu kart arşive kalksın mı? (hiçbir şey silinmez)',
+  kd_duzenle:'✎ Düzenle', kd_kaydet:'Kaydet', kd_arsiv:'Arşive kaldır', kd_birlestir:'Şununla birleştir…', kd_birlestirPh:'öteki kartın adı', kd_etiket:'etiketler, virgülle', kd_tamam:'Kaydedildi.', kd_arsivSor:'Bu kart arşive kalksın mı? (hiçbir şey silinmez)',
   bl_bolumler:'Bölümler', bo_alt:'Her kaynak tek bir bölümde durur, yanında etiketleri olur. Her bölüm "bundan ne ders çıkardık" özetiyle başlar (kaynaklı).', bo_kart:n=>`${n} kart`, bo_ders:'Bu bölümden ne ders çıkardık', bo_yanlis:'Şu an neyi yanlış yapıyoruz', bo_kaynak:'Kaynak (raporlar)', bo_geri:'← Bütün bölümler', bo_kartlar:'Bu bölümün kartları', bo_tahmin:'otomatik yerleşti', tumBolum:'Tüm bölümler',
   dk_alan:'Alan', dk_ne:'Ne yaparız', dk_kalite:'Kalite nereye çıkar', dk_yanlis:'Neyi yanlış yapıyoruz', dk_deneme:'1 kısa deneme', dk_karar:'Senin kararını bekliyor ("Sıra sende"de de var)'
 }});
@@ -58,13 +58,14 @@ tr:{
 const DURUMLAR = ['deneniyor','denenecek','incelenmedi','aday','inceleniyor','incelendi','kurulu','denendi','beklemede','kaynak','uyuyor','elendi','arsiv'];
 let kat = 'hepsi', durum = 'hepsi', ara = '', ekleAcik = false;
 const kartNot = new Set(), temizSec = new Set(), kartDuz = new Set();
-function duzenForm(d){
-  const B = BOLUMLER(), id = esc(d.id);
+const kartTaslak = new Map();  // what the person typed in an open Edit: a redraw (the catalog arriving late) must not undo it
+function duzenForm(d0){
+  const d = {...d0, ...kartTaslak.get(d0.id)}, B = BOLUMLER(), id = esc(d.id);
   return `<form data-kartform="${id}" style="margin-top:8px;display:grid;gap:6px">
     <input name="ad" value="${esc(d.ad||'')}" aria-label="ad"><input name="link" value="${esc(d.link||'')}" placeholder="link" aria-label="link">
     <textarea name="ne_icin" rows="3" aria-label="ne için">${esc(d.ne_icin||'')}</textarea>
     <select name="bolum" aria-label="bölüm">${B.map(b=>`<option value="${esc(b.id)}" ${b.id===d.bolum?'selected':''}>${esc(b.ad)}</option>`).join('')}</select>
-    <input name="etiketler" value="${esc((d.etiketler||[]).join(', '))}" placeholder="${esc(T('kd_etiket'))}">
+    <input name="etiketler" value="${esc([].concat(d.etiketler||[]).join(', '))}" placeholder="${esc(T('kd_etiket'))}">
     <select name="durum" aria-label="durum">${DURUMLAR.filter(x=>x!=='arsiv').map(x=>`<option value="${x}" ${x===d.durum?'selected':''}>${esc(dd(x))}</option>`).join('')}</select>
     <div class="dugmeler" style="margin:0"><button class="dug kucuk">${T('kd_kaydet')}</button><button type="button" class="cip kucuk" data-kartarsiv="${id}">${T('kd_arsiv')}</button></div>
     <div class="mini-form" style="margin:0"><input id="kb-${id}" placeholder="${esc(T('kd_birlestirPh'))}"><button type="button" class="cip kucuk" data-kartbirles="${id}">${T('kd_birlestir')}</button></div></form>`;
@@ -149,7 +150,11 @@ function mineEmpty(){
     <div class="dugmeler"><button class="dug ikinci kucuk" data-eskiac="1">${T('kt_oldOpen')}</button><button class="dug ikinci kucuk" data-katman="katalog">${T('kt_seeCatalog')}</button></div></div>`;
 }
 const oldImport = async yol => { try{ const r = await post('/api/v2/source-catalog/import', {yol}); oldSummary = r.data; oldOpen = false; catView = null; await tazele(true); await catLoad(); await ciz(); }catch(_){ tost(T('kt_oldError')); } };
-const bodyRefresh = () => { const g = $('#depo-izgara'); if(g) g.innerHTML = alt.bilgi==='kaynaklar' ? govde() : izgara(); };
+const bodyRefresh = () => {
+  const g = $('#depo-izgara'), a = document.activeElement, f = a && a.name && a.closest('[data-kartform]'), yer = f && `[data-kartform="${CSS.escape(f.dataset.kartform)}"] [name="${a.name}"]`;
+  if(g) g.innerHTML = alt.bilgi==='kaynaklar' ? govde() : izgara();
+  if(yer){ const i = g.querySelector(yer); if(i) i.focus(); }
+};
 function kaynaklar(){
   if(window.depoAra){ ara = window.depoAra; kat = 'hepsi'; durum = 'hepsi'; window.depoAra = null; }
   const D = V.depo||[], katlar = BOLUMLER().map(b=>b.id).filter(id=>D.some(d=>d.bolum===id));
@@ -200,6 +205,7 @@ function raporlar(){
   const l = R.filter(r => raporTur==='hepsi' || r.tur===raporTur);
   if(!window.raporSecili || !R.some(r=>r.ad===window.raporSecili)) window.raporSecili = (l[0]||{}).ad;
   const rt = t => T('rt_'+t) !== 'rt_'+t ? T('rt_'+t) : t;
+  if(!R.length) return `<div class="bos">${T('rp_yok')} <button class="cip kucuk" data-git="radar" data-altgit="hizli">${T('rp_tara')}</button></div>`;
   return `<div class="filtre">${turler.map(t=>`<button class="cip kucuk ${raporTur===t?'on':''}" data-rtur="${esc(t)}">${esc(rt(t))}</button>`).join('')}</div>
     <div class="okuyucu uc"><div class="ok-liste">${l.map(r=>`<button class="${r.ad===window.raporSecili?'on':''}" data-rapor-ac="${esc(r.ad)}"><span class="l-ad">${esc(r.baslik||rt(r.tur))}${!okunan.has(r.ad)&&(Date.now()/1000-r.degisti)<86400*2?`<span class="yeni">${T('yeni')}</span>`:''}</span><span class="etiket">${esc(rt(r.tur))} · ${guzelTarih(r.tarih)}</span></button>`).join('') || `<div class="bos">—</div>`}</div>
     <article class="md" id="bilgi-md"></article><nav class="toc" id="bilgi-toc" aria-label="contents"></nav></div>`;
@@ -261,7 +267,7 @@ BOLUM.bilgi = {
       }
       if(d.bdurum){ durum = d.bdurum; return ciz(); }
       if(d.ekleac){ ekleAcik = !ekleAcik; await ciz(); const i = document.querySelector('[data-ekleform] input'); if(i) i.focus(); return; }
-      if(d.kartduz){ kartDuz.has(d.kartduz) ? kartDuz.delete(d.kartduz) : kartDuz.add(d.kartduz); $('#depo-izgara').innerHTML = izgara(); return; }
+      if(d.kartduz){ kartTaslak.delete(d.kartduz); kartDuz.has(d.kartduz) ? kartDuz.delete(d.kartduz) : kartDuz.add(d.kartduz); $('#depo-izgara').innerHTML = izgara(); return; }
       if(d.kartarsiv){ const n = prompt(T('kd_arsivSor') + '\n' + (A.dil==='tr'?'Neden? (kısa yaz; ajan bundan öğrenir)':'Why? (short; the agent learns from it)')); if(!n || n.trim().length<3) return; await post('/api/v2/layout/card', {id:d.kartarsiv, islem:'arsiv', neden:n}); kartDuz.delete(d.kartarsiv); tost(T('kd_tamam')); return tazele(true); }
       if(d.kartbirles){ const h = ((document.getElementById('kb-'+d.kartbirles)||{}).value||'').trim(); if(!h) return; await post('/api/v2/layout/card', {id:d.kartbirles, islem:'birlestir', hedef:h}); kartDuz.delete(d.kartbirles); tost(T('kd_tamam')); return tazele(true); }
       if(d.kartnot){ kartNot.has(d.kartnot) ? kartNot.delete(d.kartnot) : kartNot.add(d.kartnot); $('#depo-izgara').innerHTML = izgara(); const i = document.getElementById('kn-'+d.kartnot); if(i) i.focus(); return; }
@@ -288,11 +294,11 @@ BOLUM.bilgi = {
     const s = e.target.closest('[data-baglasec]'); if(!s || !s.value) return;
     try{ await post('/api/bagla', {proje:s.value, depo:s.dataset.baglasec}); tost(T('projeyeEklendi')); await tazele(true); }catch(_){ tost(T('hata')); }
   },
-  girdi(e){ if(e.target.id==='depo-ara'){ ara = e.target.value; bodyRefresh(); } },
+  girdi(e){ if(e.target.id==='depo-ara'){ ara = e.target.value; bodyRefresh(); } const kf = e.target.closest('[data-kartform]'); if(kf) kartTaslak.set(kf.dataset.kartform, Object.fromEntries(new FormData(kf).entries())); },
   async gonder(e){
     if(MOVED_TAB.includes(altSecili('bilgi')) && BOLUM[altSecili('bilgi')].gonder) return BOLUM[altSecili('bilgi')].gonder(e);
     const kf = e.target.closest('[data-kartform]');
-    if(kf){ try{ await post('/api/v2/layout/card', {id:kf.dataset.kartform, islem:'duzenle', alanlar:Object.fromEntries(new FormData(kf).entries())}); kartDuz.delete(kf.dataset.kartform); tost(T('kd_tamam')); await tazele(true); }catch(err){ tost(err.message||T('hata')); } return; }
+    if(kf){ try{ await post('/api/v2/layout/card', {id:kf.dataset.kartform, islem:'duzenle', alanlar:Object.fromEntries(new FormData(kf).entries())}); kartDuz.delete(kf.dataset.kartform); kartTaslak.delete(kf.dataset.kartform); tost(T('kd_tamam')); await tazele(true); }catch(err){ tost(err.message||T('hata')); } return; }
     const ef = e.target.closest('[data-eskiform]');
     if(ef) return oldImport(new FormData(ef).get('yol'));
     const f = e.target.closest('[data-ekleform]'); if(!f) return;

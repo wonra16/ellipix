@@ -1,0 +1,112 @@
+/* Ellipix: Studio layer, work panel and style gallery. Places only: colours and type come from the desk's tokens. */
+#tvk#tvk #studio{display:none;min-height:0}
+#tvk#tvk .gorunum-studio #tuvalKap{display:none}
+#tvk#tvk .gorunum-studio #studio{display:grid;grid-template-columns:minmax(0,1fr) 300px;height:100%;background:var(--lac2)}
+:is(#tvk#tvk,body) .studio-stage{display:flex;flex-direction:column;gap:var(--b-2);min-width:0;min-height:0;padding:var(--b-3,12px) var(--b-4,16px);overflow:auto}
+:is(#tvk#tvk,body) .studio-head{display:flex;align-items:center;justify-content:space-between;gap:var(--b-2);min-width:0}
+:is(#tvk#tvk,body) .studio-head h2{margin:0;overflow-wrap:anywhere}
+:is(#tvk#tvk,body) .studio-frame{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;background:var(--lac3);border:1px solid var(--cizgi);border-radius:var(--b-2)}
+:is(#tvk#tvk,body) .studio-media{display:block;max-width:100%;max-height:100%;width:100%;height:100%;object-fit:contain}
+:is(#tvk#tvk,body) .studio-audio{width:min(100%,520px);margin:var(--b-4,16px)}
+:is(#tvk#tvk,body) .studio-doc{display:block;width:100%;height:100%;min-height:60vh;border:0}
+:is(#tvk#tvk,body) .studio-text{align-self:stretch;width:100%;margin:0;padding:var(--b-4,16px);overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--kemik);font:var(--t-4)/1.6 var(--govde,inherit)}
+:is(#tvk#tvk,body) .studio-who{display:flex;flex-wrap:wrap;align-items:center;gap:var(--b-1,4px) var(--b-4,16px);margin:0;font-size:var(--t-3);color:var(--kemik2)}
+:is(#tvk#tvk,body) .studio-who b{font-weight:600}
+:is(#tvk#tvk,body) .studio-who button{overflow-wrap:anywhere;text-align:left}
+:is(#tvk#tvk,body) .studio-empty{margin:auto;max-width:440px;padding:var(--b-4,16px);text-align:center;color:var(--kemik2)}
+:is(#tvk#tvk,body) .studio-empty h2{margin:0 0 var(--b-1,4px);color:var(--kemik)}
+:is(#tvk#tvk,body) .studio-empty p{margin:0 0 var(--b-2);overflow-wrap:anywhere}
+:is(#tvk#tvk,body) .studio-side{min-width:0;border-left:1px solid var(--cizgi);background:var(--lac);overflow:auto}
+
+/* :is(#tvk#tvk,body): the room resets every element at two ids; these rules hold both inside and outside it */
+/* three layers: in the room's bar and on top of the project page's panel */
+#tvk#tvk .ust .tv-baslik{position:relative}
+/* placed on the name's row, out of flow: the canvas keeps its height */
+#tvk#tvk .ust .studio-seg{position:absolute;top:0;right:0;display:inline-flex;gap:2px;padding:3px;border-radius:11px;background:var(--lac3)}
+#tvk#tvk .ust .tv-baslik>.proje-h1{padding-right:200px}
+#tvk#tvk .ust .studio-seg button{height:26px;padding:0 10px;border:0;border-radius:var(--b-2);background:none;color:var(--kemik2);font:500 var(--t-3)/1 var(--govde);cursor:pointer;white-space:nowrap}
+#tvk#tvk .ust .studio-seg button[aria-pressed="true"]{background:var(--lac);color:var(--kemik);font-weight:600;box-shadow:0 0 0 1px var(--cizgi)}
+:is(#tvk#tvk,body) .studio-layers{display:flex;gap:2px;padding:3px;margin-bottom:var(--b-2);border-radius:11px;background:var(--lac3)}
+:is(#tvk#tvk,body) .studio-layers button{flex:1;min-height:28px;padding:0 var(--b-1,4px);border:0;border-radius:var(--b-2);background:none;color:var(--kemik2);font-size:var(--t-3);cursor:pointer}
+:is(#tvk#tvk,body) .studio-layers button:hover{background:var(--lac);color:var(--kemik)}
+
+/* the work panel */
+:is(#tvk#tvk,body) .work-layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:var(--b-4,16px);align-items:start}
+:is(#tvk#tvk,body) .work-main{min-width:0}
+:is(#tvk#tvk,body) .work-side{position:sticky;top:var(--b-2);min-width:0;padding:var(--b-2);border:1px solid var(--cizgi);border-radius:var(--b-2);background:var(--lac)}
+:is(#tvk#tvk,body) .work-tabs{display:flex;flex-wrap:wrap;gap:var(--b-1,4px);padding:var(--b-1,4px);border-bottom:1px solid var(--cizgi)}
+:is(#tvk#tvk,body) .work-tabs button{padding:6px var(--b-2);border:0;border-radius:var(--b-2);background:none;color:var(--kemik2);font-size:var(--t-3);cursor:pointer}
+:is(#tvk#tvk,body) .work-tabs button.on{background:var(--lac3);color:var(--kemik);font-weight:600}
+:is(#tvk#tvk,body) .work-body{padding:var(--b-2);font-size:var(--t-3);min-width:0}
+:is(#tvk#tvk,body) .work-body p{margin:var(--b-1,4px) 0;overflow-wrap:anywhere}
+:is(#tvk#tvk,body) .work-list{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+:is(#tvk#tvk,body) .work-row{display:grid;gap:2px;width:100%;padding:6px var(--b-2);border:0;border-radius:var(--b-2);background:none;color:var(--kemik);text-align:left;font:inherit;min-width:0}
+:is(#tvk#tvk,body) button.work-row{cursor:pointer}
+:is(#tvk#tvk,body) button.work-row:hover{background:var(--lac3)}
+:is(#tvk#tvk,body) .work-row b{font-weight:600;overflow-wrap:anywhere}
+:is(#tvk#tvk,body) .work-row .soluk{overflow-wrap:anywhere}
+
+/* the style gallery on the New job page */
+.style-gallery{margin:var(--b-2) 0;border-top:1px solid var(--cizgi);padding-top:var(--b-2)}
+.style-gallery>summary{cursor:pointer;font-size:var(--t-3);color:var(--kemik2)}
+.style-tabs{display:flex;flex-wrap:wrap;gap:var(--b-1,4px);align-items:center;margin:var(--b-2) 0}
+.style-tabs input{flex:1 1 140px;min-width:0}
+.style-source{margin:0 0 var(--b-2);font-size:var(--t-2);color:var(--gri)}
+.style-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:var(--b-2);max-height:420px;overflow:auto;padding-right:var(--b-1,4px)}
+.style-group{grid-column:1/-1;margin:var(--b-1,4px) 0 0;font-size:var(--t-3);color:var(--gri)}
+.style-tile{display:flex;flex-direction:column;gap:var(--b-1,4px);min-width:0;padding:var(--b-2);border:1px solid var(--cizgi);border-radius:var(--b-2);background:var(--lac)}
+.style-tile b{font-size:var(--t-3);font-weight:600;overflow-wrap:anywhere}
+.style-tile p{flex:1;margin:0;font-size:var(--t-3);color:var(--kemik2);overflow-wrap:anywhere}
+.style-tile .style-fits{flex:none;font-size:var(--t-2);color:var(--gri)}
+.style-tile .cip{align-self:flex-start}
+.style-swatch{display:flex;height:28px;border-radius:var(--b-1,4px);overflow:hidden;border:1px solid var(--cizgi)}
+.style-swatch i{flex:1}
+.style-kit{display:grid;grid-template-columns:1fr 1fr;gap:var(--b-1,4px)}
+.style-kit span{display:flex;align-items:center;justify-content:space-between;height:32px;padding:0 6px;border:1px solid var(--cizgi);border-radius:var(--b-1,4px);font-size:var(--t-3);font-weight:600}
+.style-kit i{width:12px;height:12px;border-radius:50%}
+
+@media (max-width:1200px){
+  :is(#tvk#tvk,body) .work-layout{grid-template-columns:minmax(0,1fr)}
+  :is(#tvk#tvk,body) .work-side{position:static}
+}
+@media (max-width:900px){
+  #tvk#tvk .gorunum-studio #studio{display:block;overflow:auto}
+  :is(#tvk#tvk,body) .studio-stage{overflow:visible}
+  :is(#tvk#tvk,body) .studio-frame{min-height:220px}
+  :is(#tvk#tvk,body) .studio-media{height:auto;max-height:60vh}
+  :is(#tvk#tvk,body) .studio-side{border-left:0;border-top:1px solid var(--cizgi)}
+}
+@media (max-width:600px){
+  #tvk#tvk .ust .studio-seg{position:static;width:100%}
+  #tvk#tvk .ust .tv-baslik>.proje-h1{padding-right:0}
+  /* a phone in Studio shows the output, not the canvas's controls; the three layers stay as the way back */
+  #tvk#tvk:has(#govde.gorunum-studio) :is(.tv-iskelet,.ust .gorunum){display:none}
+  #tvk#tvk .ust .studio-seg button{flex:1}
+}
+
+/* the delivery desk: the film and its measured bar on one screen, what is left in the person's hand below */
+:is(#tvk#tvk,body) .studio-film{flex:0 0 auto;display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:var(--b-2);height:clamp(280px,62vh,640px);min-height:0}
+:is(#tvk#tvk,body) .studio-film .studio-frame{min-width:0;height:100%}
+:is(#tvk#tvk,body) .studio-bar{min-width:0;padding:var(--b-2);overflow:auto;border:1px solid var(--cizgi);border-radius:var(--b-2);background:var(--lac);font-size:var(--t-3);color:var(--kemik)}
+:is(#tvk#tvk,body) .studio-bar h3,:is(#tvk#tvk,body) .studio-block h3{margin:0 0 var(--b-1,4px);font-size:var(--t-4);font-weight:600;color:var(--kemik)}
+:is(#tvk#tvk,body) .studio-olcu{display:grid;gap:2px;padding:var(--b-2) 0;border-top:1px solid var(--cizgi)}
+:is(#tvk#tvk,body) .studio-olcu b{font-size:var(--t-4);font-weight:600;overflow-wrap:anywhere}
+:is(#tvk#tvk,body) .studio-olcu small{font-size:var(--t-2);color:var(--gri)}
+:is(#tvk#tvk,body) .studio-olcu[data-durum="icinde"] .studio-olcu-durum{color:var(--vurgu-yazi)}
+:is(#tvk#tvk,body) .studio-olcu[data-durum="alt"] .studio-olcu-durum{color:var(--kir)}
+:is(#tvk#tvk,body) .studio-olcu[data-durum="olculmedi"] b{color:var(--gri);font-weight:500}
+:is(#tvk#tvk,body) .studio-olcu-not{margin:var(--b-1,4px) 0 0;font-size:var(--t-2)}
+:is(#tvk#tvk,body) .studio-blocks{flex:0 0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:var(--b-2);padding-bottom:var(--b-4,16px)}
+:is(#tvk#tvk,body) .studio-block{display:flex;flex-direction:column;align-items:flex-start;gap:var(--b-1,4px);min-width:0;padding:var(--b-2);border:1px solid var(--cizgi);border-radius:var(--b-2);background:var(--lac);font-size:var(--t-3);color:var(--kemik)}
+:is(#tvk#tvk,body) .studio-block[hidden]{display:none}
+:is(#tvk#tvk,body) .studio-block p{margin:0;overflow-wrap:anywhere}
+:is(#tvk#tvk,body) .studio-block .work-list{width:100%}
+:is(#tvk#tvk,body) .studio-copies{display:grid;grid-template-columns:72px minmax(0,1fr);gap:var(--b-2);width:100%;align-items:start}
+:is(#tvk#tvk,body) .studio-copies img{display:block;width:72px;border-radius:var(--b-1,4px);border:1px solid var(--cizgi)}
+:is(#tvk#tvk,body) a.work-row{text-decoration:none}
+:is(#tvk#tvk,body) a.work-row:hover{background:var(--lac3)}
+:is(#tvk#tvk,body) .studio-alan{display:grid;gap:2px;width:100%;color:var(--kemik2)}
+:is(#tvk#tvk,body) .studio-alan input,:is(#tvk#tvk,body) .studio-alan textarea{width:100%;min-width:0;padding:6px var(--b-2);border:1px solid var(--cizgi);border-radius:var(--b-1,4px);background:var(--lac2);color:var(--kemik);font:inherit}
+:is(#tvk#tvk,body) .studio-sonuc{display:grid;gap:var(--b-1,4px);justify-items:start;width:100%}
+@media (max-width:1100px){:is(#tvk#tvk,body) .studio-film{grid-template-columns:minmax(0,1fr);height:auto}
+  :is(#tvk#tvk,body) .studio-film .studio-frame{width:100%;height:auto;aspect-ratio:16/9}}

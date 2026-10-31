@@ -6,6 +6,8 @@ kanit, lisans (as written; null = unknown), ucretsiz (null = unknown), arsivli a
 null = not checked, never guessed), yalniz_baglan (code may not be copied: copyleft, service or unknown licence) and
 lisans_bozuk (a code repo with no known licence, or a non-commercial one). The picker never offers an archived card,
 one whose licence is broken, or one marked kurulmaz (an info / method-source card: read, never installed).
+Optional: npm / pypi / komut (how a one-click start runs it), kalite_kapisi (the tool measures its own output: Y14),
+kopyalanmaz (a special licence: never into a pack of ours, whatever the licence word says).
 
 U5 (context cost): a card may carry baglam {arac?, bayt, govde?}. bayt is what every agent reads before it does
 anything: an MCP's tool definitions (tools/list, measured when the person brings it, arac = tool count) or a skill's
@@ -64,12 +66,16 @@ def yukle(yol: Path) -> list[dict[str, Any]]:
     except (OSError, ValueError):
         return []
     kartlar = [k for k in data.get("kartlar", []) if isinstance(k, dict)] if isinstance(data, dict) else []
-    for ad in (MALIYET_DOSYA, SECILMIS_DOSYA):
+    varsayilan: dict[str, Any] = {}
+    for ad in (MALIYET_DOSYA, SECILMIS_DOSYA, IS_ARACLARI_DOSYA):
         try:
             ek = json.loads((yol.parent / ad).read_text(encoding="utf-8"))
         except (OSError, ValueError):
             ek = {}
         kartlar = maliyet_ekle(kartlar, ek) if isinstance(ek, dict) else kartlar
+        if isinstance(ek, dict) and isinstance(ek.get("varsayilan"), dict):
+            varsayilan = ek["varsayilan"]
+    kartlar = doldur(kartlar, varsayilan)
     try:
         sozluk = json.loads((yol.parent / ETIKET_DOSYA).read_text(encoding="utf-8"))
     except (OSError, ValueError):
@@ -80,6 +86,7 @@ def yukle(yol: Path) -> list[dict[str, Any]]:
 ETIKET_DOSYA = "etiketler.json"
 MALIYET_DOSYA = "maliyet.json"
 SECILMIS_DOSYA = "secilmis.json"  # E4: hand-picked cards from other projects (licence checked, linked, not copied)
+IS_ARACLARI_DOSYA = "is_araclari.json"  # the real repos of the work tools (read with gh api, not installed)
 HAZIR = "hazir_varlik"
 HAZIR_EN_COK = 3
 
@@ -98,6 +105,25 @@ def maliyet_ekle(kartlar: list[dict[str, Any]], ek: dict[str, Any]) -> list[dict
     for k in ek.get("kartlar") or []:
         if isinstance(k, dict) and str(k.get("id")) not in var:
             out.append({**k, **lisans_bayraklari(k.get("lisans"), str(k.get("link", "")), str(k.get("tur", "")))})
+    return out
+
+
+def doldur(kartlar: list[dict[str, Any]], v: dict[str, Any]) -> list[dict[str, Any]]:
+    """K23 + G22: the empty fields of a generated card, from what the card itself says (copies, the map is not changed).
+    how to connect: an honest line by its kind (never "installed"). sector: its shelf tag (raf_sektor). free: a code
+    repo under a permissive licence is free to use; a paid service behind it stays the card's own note."""
+    bag, raf = v.get("baglanti") or {}, v.get("raf_sektor") or {}
+    out = []
+    for k in kartlar:
+        kod = bool(KOD_DEPOSU.match(str(k.get("link") or "")))
+        ek: dict[str, Any] = {}
+        if not k.get("baglanti") and bag:
+            ek["baglanti"] = bag["kod"] if kod else bag["site"] if k.get("tur") == "site" else bag["diger"]
+        if not k.get("sektorler") and raf:
+            ek["sektorler"] = list(dict.fromkeys(s for e in k.get("etiketler") or [] for s in raf.get(str(e), [])))
+        if k.get("ucretsiz") is None and kod and not k.get("yalniz_baglan") and k.get("tur") != "hazir_varlik":
+            ek["ucretsiz"] = True
+        out.append({**k, **ek} if ek else k)
     return out
 
 

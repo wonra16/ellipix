@@ -134,7 +134,12 @@ def _tara(text: str) -> dict[str, Any]:
 
 # ---------------------------------------------------------------- readers (the adapter contract)
 def _yerel_istek(
-    url: str, govde: Any = None, hdr: dict[str, str] | None = None, yontem: str = ""
+    url: str,
+    govde: Any = None,
+    hdr: dict[str, str] | None = None,
+    yontem: str = "",
+    sure: int = 15,
+    sinir: int = EN_COK_BAYT,
 ) -> tuple[int, dict[str, str], bytes]:
     """One request to the address the person typed (their own server, often on this computer)."""
     if urlparse(url).scheme not in ("http", "https"):
@@ -146,8 +151,8 @@ def _yerel_istek(
         data, h["Content-Type"] = json.dumps(govde).encode(), "application/json"
     req = urllib.request.Request(url, data=data, headers=h, method=yontem or ("POST" if data else "GET"))  # noqa: S310
     try:
-        with urllib.request.urlopen(req, timeout=15) as r:  # noqa: S310 - http(s) checked above
-            return r.status, {k.lower(): v for k, v in r.headers.items()}, r.read(EN_COK_BAYT)
+        with urllib.request.urlopen(req, timeout=sure) as r:  # noqa: S310 - http(s) checked above
+            return r.status, {k.lower(): v for k, v in r.headers.items()}, r.read(sinir)
     except urllib.error.HTTPError as e:
         return e.code, {}, b""
 
@@ -195,8 +200,8 @@ def _mcp_oturum(uc: str, anahtar: str) -> dict[str, str]:
     return hdr
 
 
-def _rpc(uc: str, hdr: dict[str, str], yontem: str, params: dict[str, Any], rid: int) -> dict[str, Any]:
-    kod, h, b = _yerel_istek(uc, {"jsonrpc": "2.0", "id": rid, "method": yontem, "params": params}, hdr)
+def _rpc(uc: str, hdr: dict[str, str], yontem: str, params: dict[str, Any], rid: int, **kw: Any) -> dict[str, Any]:
+    kod, h, b = _yerel_istek(uc, {"jsonrpc": "2.0", "id": rid, "method": yontem, "params": params}, hdr, **kw)
     msg = _jsonrpc_cevap(b, h.get("content-type", ""), rid)
     if kod != 200 or not isinstance(msg.get("result"), dict):
         raise ValueError(f"{yontem} {kod}")
@@ -216,7 +221,7 @@ def mcp_http(uc: str, anahtar: str = "") -> list[dict[str, Any]]:
     return araclar[:EN_COK_ARAC]
 
 
-def _stdio(komut: list[str], son: dict[str, Any], env_ek: dict[str, str]) -> dict[str, Any]:
+def _stdio(komut: list[str], son: dict[str, Any], env_ek: dict[str, str], sure: int = 30) -> dict[str, Any]:
     """Runs the command once in an empty temp folder with no inherited secrets (only the keys the person gave it,
     from the keychain) and returns the result of ``son`` (id 2)."""
     msgs = [INIT, {"jsonrpc": "2.0", "method": "notifications/initialized"}, {"jsonrpc": "2.0", "id": 2, **son}]
@@ -231,7 +236,7 @@ def _stdio(komut: list[str], son: dict[str, Any], env_ek: dict[str, str]) -> dic
             encoding="utf-8",
             cwd=tmp,
             env=env,
-            timeout=30,
+            timeout=sure,
             check=False,
         )
     for ln in p.stdout.splitlines():
@@ -299,6 +304,13 @@ def sinif(arac: dict[str, Any]) -> str:
 def _disaridan(araclar: list[Any]) -> list[dict[str, Any]]:
     """A tool list from outside (a server's answer, a pasted manifest): ``rota_sinif`` is ours alone to set."""
     return [{k: v for k, v in a.items() if k != "rota_sinif"} for a in araclar if isinstance(a, dict)][:EN_COK_ARAC]
+
+
+def _alanlar(a: dict[str, Any]) -> dict[str, Any]:
+    """The argument names of a tool (the slot chain fills the prompt into the right one)."""
+    sema = a.get("inputSchema") if isinstance(a.get("inputSchema"), dict) else {}
+    alan = sema.get("properties")
+    return alan if isinstance(alan, dict) else {}
 
 
 def _satir(kod: str, renk: str, **kw: Any) -> dict[str, Any]:
@@ -376,6 +388,7 @@ def denetle(
                 "renk": renk,
                 "acik": s == "oku" and renk != "kirmizi",
                 **({"istek": a["istek"]} if isinstance(a.get("istek"), dict) else {}),
+                **({"alanlar": list(ozellik)[:30]} if (ozellik := _alanlar(a)) else {}),
             }
         )
     lis, link = tanim.get("lisans"), str(tanim.get("depo") or "")
@@ -832,20 +845,55 @@ def araclar_ajana(store: Any, actor: dict[str, Any], req: dict[str, Any]) -> dic
         for a in r.get("araclar") or []
         if a.get("acik") and a.get("renk") != "kirmizi"
     ]
-    return zarf({"tools": out})
+    from pano_core import skill_library  # noqa: PLC0415 - imports kart only
+
+    # S3: the skills of the cards this agent holds
+    return zarf({"tools": [*out, *skill_library.agent_tools(store, actor)]})
 
 
 def cagir(store: Any, actor: dict[str, Any], req: dict[str, Any]) -> dict[str, Any]:
     """POST /api/v2/getir/cagir {connection, tool, arguments} (MCP own_tool_call): through cagri_kapisi only. A write
     tool waits for the person's signed yes on Today, bound to these exact arguments."""
     from pano_core import guvenlik  # noqa: PLC0415 - imports kart only
-    from pano_core.kart import gizli_kimlikler, gizli_mi  # noqa: PLC0415
 
     rid, arac = metin(req, "connection", 4, 40), metin(req, "tool", 1, 60)
     args = req.get("arguments") if isinstance(req.get("arguments"), dict) else {}
+    from pano_core import skill_library  # noqa: PLC0415 - imports kart only
+
+    if rid == skill_library.CONNECTION:  # S3: a skill on the card; the desk runs it and writes the call on the card
+        if guvenlik.durduruldu(store):
+            raise Hata("SCOPE_DENIED", "The stop switch is on; nothing runs.", field="connection")
+        return skill_library.call(store, actor, req)
+    r, a, gizli = _kapi(store, actor, rid, arac, args, str(req.get("work_id") or ""))
+    if r.get("tur") == "model":  # a model call spends: it obeys outside network and the monthly cap (Tur 14 audit)
+        from pano_core import harcama  # noqa: PLC0415
+
+        if urlparse(str(r.get("uc") or "")).hostname not in LOOPBACK and not oku(store, "ayarlar_v2", {}).get("dis_ag"):
+            raise Hata("SCOPE_DENIED", "Outside network is off in this copy; this model is not on this computer.")
+        harcama.kontrol(store)
+    guvenlik.isaretle(store, str(actor.get("id") or ""), "getir")
+    try:
+        if r.get("tur") == "model":
+            sonuc = model_cagir(store, actor, r, args, gizli)
+        else:
+            sonuc = calistir(r, a, args)
+    except (OSError, ValueError, subprocess.SubprocessError) as e:
+        raise Hata("STEP_FAILED", f"The tool did not answer ({type(e).__name__}).") from None
+    out: dict[str, Any] = {"untrusted_text": sonuc[:8000], "source": r["ad"]}
+    if len(sonuc) > 8000:  # a size limit of the answer envelope, said (OZEN finding 6), never silent
+        out["cut"] = {"shown": 8000, "of": len(sonuc)}
+    return zarf({"connection": rid, "tool": arac, "result": out})
+
+
+def _kapi(
+    store: Any, actor: dict[str, Any], rid: str, arac: str, args: dict[str, Any], wid: str
+) -> tuple[dict[str, Any], dict[str, Any], bool]:
+    """The one gate before a brought tool runs: private work, the person's on/off, a signed yes for a write."""
+    from pano_core.kart import gizli_kimlikler, gizli_mi  # noqa: PLC0415
+
     r = next((x for x in oku(store, KAYIT, []) if x.get("id") == rid), None)
     sakli = gizli_kimlikler(store)
-    gizli = gizli_mi(args, sakli) or str(req.get("work_id") or "") in sakli
+    gizli = gizli_mi(args, sakli) or wid in sakli
     if r is not None and gizli:
         yerel = r.get("tur") != "mcp" or r.get("uc")  # a stdio server's network is unknown
         hed = (r.get("kapi") or {}).get("hedefler") or []
@@ -861,25 +909,29 @@ def cagir(store: Any, actor: dict[str, Any], req: dict[str, Any]) -> dict[str, A
             data={"approval_id": k["onay"]},
             fix_hint="Wait for the person's yes on Today, then call again with the same arguments.",
         )
-    if r.get("tur") == "model":  # a model call spends: it obeys outside network and the monthly cap (Tur 14 audit)
-        from pano_core import harcama  # noqa: PLC0415
+    return r, next(x for x in r["araclar"] if x.get("ad") == arac), gizli
 
-        if urlparse(str(r.get("uc") or "")).hostname not in LOOPBACK and not oku(store, "ayarlar_v2", {}).get("dis_ag"):
-            raise Hata("SCOPE_DENIED", "Outside network is off in this copy; this model is not on this computer.")
-        harcama.kontrol(store)
-    guvenlik.isaretle(store, str(actor.get("id") or ""), "getir")
-    a = next(x for x in r["araclar"] if x.get("ad") == arac)
-    try:
-        if r.get("tur") == "model":
-            sonuc = model_cagir(store, actor, r, args, gizli)
-        else:
-            sonuc = calistir(r, a, args)
-    except (OSError, ValueError, subprocess.SubprocessError) as e:
-        raise Hata("STEP_FAILED", f"The tool did not answer ({type(e).__name__}).") from None
-    out: dict[str, Any] = {"untrusted_text": sonuc[:8000], "source": r["ad"]}
-    if len(sonuc) > 8000:  # a size limit of the answer envelope, said (OZEN finding 6), never silent
-        out["cut"] = {"shown": 8000, "of": len(sonuc)}
-    return zarf({"connection": rid, "tool": arac, "result": out})
+
+def uretim_kapisi(
+    store: Any, actor: dict[str, Any], rid: str, arac: str, args: dict[str, Any], wid: str
+) -> tuple[dict[str, Any], dict[str, Any]]:
+    """A production job on a brought MCP tool (uretim._mcp_is): the same gate as an agent's own call."""
+    r, a, _ = _kapi(store, actor, rid, arac, args, wid)
+    if r.get("tur") != "mcp":
+        raise Hata("SCOPE_DENIED", "Only a brought MCP tool can sit in a producer slot.", field="baglanti")
+    return r, a
+
+
+def uretim_cagir(r: dict[str, Any], a: dict[str, Any], args: dict[str, Any]) -> dict[str, Any]:
+    """The raw answer of one call, after uretim_kapisi: a picture is not text, and it takes longer than a lookup.
+    shortcut: a tool that answers with a job id to poll counts as no file, upgrade when a real server needs it."""
+    if r.get("uc"):
+        hdr = _mcp_oturum(r["uc"], _anahtari(r))
+        return _rpc(
+            r["uc"], hdr, "tools/call", {"name": a["ad"], "arguments": args}, 3, sure=300, sinir=300 * 1024 * 1024
+        )
+    son = {"method": "tools/call", "params": {"name": a["ad"], "arguments": args}}
+    return _stdio(list(r.get("komut") or []), son, _env(r["id"]), sure=300)
 
 
 # ---------------------------------------------------------------- awesome-list intake

@@ -40,7 +40,7 @@ from urllib.parse import urljoin, urlparse
 from rota_shared import ortam
 from rota_shared import ozen as ozen_tablo
 
-from pano_core import kontrol, tarayici
+from pano_core import belge_ac, kontrol, tarayici
 from pano_core.kart import Hata, adim, degistir, insan, kart_bul, metin, oku, olay, zaman, zarf
 
 RAPOR = "teslim-raporu.json"
@@ -109,6 +109,10 @@ SEVIYE: dict[str, str] = {
     "tam_saydam": "kirmizi",
     "kucuk_gorsel": "sari",
     "ritim_tekduze": "sari",
+    "belge_acilmadi": "kirmizi",
+    "belge_bos": "kirmizi",
+    "formul_hatasi": "kirmizi",
+    "gorunum_yok": "sari",
     "pdf_okunmadi": "kirmizi",
     "bos_sayfa": "kirmizi",
     "sayfa_gorseli_yok": "sari",
@@ -213,6 +217,52 @@ def _kare(ff: str, kaynak: Path, t: float, out: Path) -> bool:
     return out.is_file() and out.stat().st_size > 0
 
 
+def _film_istatistik(ff: str, f: Path, sure: float) -> dict[str, float]:
+    """Brightness and saturation over the whole film, about 60 frames: one middle frame read the same for three
+    renders."""
+    vf = f"fps=1/{max(1.0, sure / 60):.3f},scale=160:-2,signalstats,metadata=mode=print:file=-"
+    r = subprocess.run(  # noqa: S603 - fixed argv
+        [ff, "-hide_banner", "-loglevel", "error", "-i", str(f.resolve()), "-an", "-vf", vf, "-f", "null", "-"],
+        capture_output=True, timeout=120, check=False, env=ortam.temiz(),
+    )  # fmt: skip
+    t = (r.stdout or b"").decode("utf-8", "replace")
+    y = [float(x) for x in re.findall(r"signalstats\.YAVG=([\d.]+)", t)]
+    s = [float(x) for x in re.findall(r"signalstats\.SATAVG=([\d.]+)", t)]
+    return {"yavg": round(sum(y) / len(y), 2), "satavg": round(sum(s) / len(s), 2)} if y and s else {}
+
+
+def dosya_raporu(c: dict[str, Any]) -> dict[str, Any]:
+    """One file of the deliverable_check answer: every sentence in the person's language first, measures with their
+    names."""
+    m = kontrol._metinler()  # noqa: SLF001
+    olculer = c.get("olculer", {})
+
+    def adi(k: str) -> dict[str, Any]:
+        out: dict[str, Any] = {"key": k, "value": olculer[k], "name": {d: m[d].get("o_" + k, k) for d in m}}
+        if "n_" + k in m["tr"]:
+            out["note"] = {d: m[d]["n_" + k] for d in m}
+        return out
+
+    return {
+        "file": c["dosya"],
+        "kind": c.get("tur"),
+        "result": c.get("sonuc"),
+        "red": c.get("kirmizi", 0),
+        "evidence": c.get("kanitlar", [])[:12],
+        "measures": olculer,
+        "measures_named": [adi(k) for k in olculer],
+        "items": [
+            {
+                **{x: i[x] for x in ("kod", "seviye", "bas", "son", "tr", "en") if x in i},
+                **({"fix": i["duzelt"]} if i.get("duzelt") else {}),
+            }
+            for i in c.get("maddeler") or []
+        ],
+        **({"why": c["neden"]["en"], "why_tr": c["neden"]["tr"]} if c.get("neden") else {}),
+        **({"commands": c["komutlar"]} if c.get("komutlar") else {}),
+    }
+
+
 # ---------------------------------------------------------------- video and audio
 def _video_audio(
     f: Path, kok: Path, cikis: Path, ad: str, t: str, fmt: str | None, es: dict[str, Any]
@@ -268,10 +318,8 @@ def _video_audio(
         p = cikis / f"{isim}.png"
         if _kare(ff, f, z, p):
             kart["kanitlar"].append(_rel(p, kok))
-    orta = cikis / "orta.png"
-    if orta.is_file():
-        st = _istatistik(ff, orta)
-        o.update({"parlaklik": st.get("yavg"), "doygunluk": st.get("satavg")} if st else {})
+    st = _film_istatistik(ff, f, sure)
+    o.update({"parlaklik": st["yavg"], "doygunluk": st["satavg"]} if st else {})
     return kart
 
 
@@ -403,6 +451,19 @@ def _belge(f: Path, kok: Path, cikis: Path, ad: str, es: dict[str, Any], exe: st
     pdf = f
     if f.suffix.lower() != ".pdf":
         ofis = shutil.which("soffice") or shutil.which("libreoffice")
+        bilgi = belge_ac.ac(f)
+        if bilgi["tur"]:  # G19: a docx, xlsx or pptx is opened here, with or without LibreOffice
+            kart["olculer"].update({k: v for k, v in bilgi.items() if k not in ("tur", "acildi")})
+            if not bilgi["acildi"]:
+                kart["maddeler"].append(_madde("belge_acilmadi", dosya=ad))
+                return _kapat(kart)
+            if belge_ac.bos_mu(bilgi):
+                kart["maddeler"].append(_madde("belge_bos", dosya=ad))
+            if bilgi.get("formul_hatasi"):
+                kart["maddeler"].append(_madde("formul_hatasi", n=bilgi["formul_hatasi"]))
+            if not ofis:
+                kart["maddeler"].append(_madde("gorunum_yok", dosya=ad))
+                return _kapat(kart)
         if not ofis:
             return _yapilamadi("yok_cevirici", ad, "belge")
         cikis.mkdir(parents=True, exist_ok=True)
@@ -1022,22 +1083,7 @@ def deliverable_check(store: Any, actor: dict[str, Any], req: dict[str, Any]) ->
         "work_id": wid,
         "result": rapor["sonuc"],
         "report": ozet["rapor"],
-        "files": [
-            {
-                "file": c["dosya"],
-                "kind": c.get("tur"),
-                "result": c.get("sonuc"),
-                "red": c.get("kirmizi", 0),
-                "evidence": c.get("kanitlar", [])[:12],
-                "measures": c.get("olculer", {}),
-                "items": [
-                    {x: i[x] for x in ("kod", "seviye", "bas", "son", "en") if x in i} for i in c.get("maddeler") or []
-                ],
-                **({"why": c["neden"]["en"]} if c.get("neden") else {}),
-                **({"commands": c["komutlar"]} if c.get("komutlar") else {}),
-            }
-            for c in kartlar
-        ],
+        "files": [dosya_raporu(c) for c in kartlar],
     }
     warnings: list[dict[str, Any]] = []
     if cita_out:

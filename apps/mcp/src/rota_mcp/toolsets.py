@@ -270,7 +270,7 @@ AG: tuple[ToolSpec, ...] = (  # the MCP network (#386): which connections, the t
     ),
     ToolSpec(
         "production_start",
-        "Start a voice, image or video job on a connected service (ElevenLabs: input {text, voice_id}; ComfyUI: input {workflow}). Ellipix checks the approved plan, the permission and the money cap. plan: the shot of an open fix.",
+        "Make an image, video, voice, music or 3D part. baglanti: a slot (gorsel, video, ses, muzik, 3d) or a service. input {prompt, aspect_ratio?, negative?, references?}; empty input: how to write the prompt. Checks plan and money cap.",
         "credits:spend",
         False,
         {
@@ -393,7 +393,11 @@ AG += (  # Tur 15 U4: the director card's prompt and take log (desk only: the pr
         "See the project the way the person's screen shows it, read only: stage, cards with their state, what waits for the person (acceptance, their own steps, questions), the project folder (absolute path, teslim/gelen for the person's files, files left outside it) and the delivery summary (files in teslim/, shots, frames present and missing).",
         "work:read",
         True,
-        {"project_id": {"type": "string", "minLength": 1, "maxLength": 80}},
+        {
+            "project_id": {"type": "string", "minLength": 1, "maxLength": 80},
+            "limit": {"type": "integer", "minimum": 1, "maximum": 60, "default": 20},
+            "cursor": {"type": "string", "maxLength": 200},
+        },
         ("project_id",),
     ),
     ToolSpec(
@@ -456,6 +460,20 @@ AG += (  # Tur 14 pillar 2: the run log the picker learns from, and the merge ga
             "work_id": {"type": "string", "minLength": 3, "maxLength": 40},
             "verdict": {"enum": ["gecti", "kaldi"]},
             "note": {"type": "string", "maxLength": 500},
+            "rows": {  # K5: per criterion, the delivered file looked at; the desk hashes it
+                "type": "array",
+                "maxItems": 40,
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "criterion_id": {"type": "string"},
+                        "result": {"enum": ["OK", "RED"]},
+                        "file": {"type": "string"},
+                        "saw": {"type": "string", "maxLength": 240},
+                    },
+                    "required": ["criterion_id", "result", "file"],
+                },
+            },
         },
         ("work_id", "verdict"),
     ),
@@ -525,6 +543,21 @@ AG += (  # sources: what can do this job, from the shipped catalog and the perso
             "limit": {"type": "integer", "minimum": 1, "maximum": 50},
         },
         ("query",),
+    ),
+)
+
+AG += (  # the sounds that exist on this computer, not the sounds a catalog once listed
+    ToolSpec(
+        "sound_search",
+        "Search the sounds that really exist on this computer: the free CC0 pack that ships with Ellipix and the person's linked library. Each result gives name, path, category, seconds, licence and ships_ok (false: the licence allows use inside this job only). A catalog row whose file is gone is set aside and counted in library.dead_set_aside. No library linked: library.note says so; never promise one. Read files from their path; never copy or change the person's library.",
+        "work:read",
+        True,
+        {
+            "query": {"type": "string", "maxLength": 200},
+            "category": {"type": "string", "maxLength": 40},
+            "limit": {"type": "integer", "minimum": 1, "maximum": 50},
+        },
+        (),
     ),
 )
 
@@ -674,7 +707,7 @@ GROUPS: dict[str, tuple[str, ...]] = {
         "project_view",
         "delivery_note_add",
     ),
-    "source": ("source_read", "capability_search", "connection_propose"),
+    "source": ("source_read", "capability_search", "connection_propose", "sound_search"),
     "own": ("own_tools_list", "own_tool_call"),
     "x": ("x_desk_today", "x_desk_drafts", "x_desk_measure", "x_desk_prepare"),
 }

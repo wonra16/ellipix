@@ -43,6 +43,8 @@ def config_dir() -> str:
 
 
 def _home(name: str) -> str:
+    if os.environ.get("ELLIPIX_HOME"):  # tests, a sandbox: as in yerel/runtime.py
+        return os.path.join(os.environ["ELLIPIX_HOME"], name)
     if sys.platform == "win32":
         return os.path.join(os.environ.get("LOCALAPPDATA") or os.path.expanduser("~"), name)
     if sys.platform == "darwin":

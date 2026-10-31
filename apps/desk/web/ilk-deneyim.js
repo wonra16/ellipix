@@ -7,7 +7,7 @@ en:{ i_t1:'Your project in one place: canvas, notebook, tasks.', i_t2:'Connect y
   i_hangi:'Which agent?', i_adimlar:a=>`Connect ${a}, step by step`, i_kanit:'What we saw using it ourselves',
   ag_local:['Install a local model app (Ollama or LM Studio) and download one model in it.','Open Settings › Agents › Add agent and pick “Local model”; the address is usually http://127.0.0.1:11434/v1.','Press “Test the connection”. Your work then stays on this computer.','Small models also run without a graphics card, only slower.'],
   i_adim:'First steps', i_basla:'Start', i_ileri:'Next', i_geri:'Back', i_gec:'Skip for now, I will look around', i_ornekBak:'Look at the sample first',
-  i_hosBas:'Welcome to Ellipix', i_hosP:'In about a minute you will have your first plan. Your work and your data stay on this computer unless you connect your own agent.',
+  i_hosBas:'Welcome to Ellipix', i_hosP:'Let us make your first plan together. Your work and your data stay on this computer unless you connect your own agent.',
   i_hedefBas:'What are you working on?', i_hedefP:'Pick up to 3. This only shapes the examples and the first plan; you can change it any time.',
   h_video:['Video or short film','Reels, shorts, a feeling film'], h_content:['Content and social media','Posts, threads, a content calendar'],
   h_research:['Research and reports','Find, compare, write it up'], h_software:['Software or an app','A tool, a site, an automation'],
@@ -26,13 +26,13 @@ en:{ i_t1:'Your project in one place: canvas, notebook, tasks.', i_t2:'Connect y
   i_ornekP:'Sample cards until Radar\'s first night scan; after that, real finds from your field with their sources.', i_kaynak:n=>`${n} sources`, i_puan:'score', i_kartGec:'None of these, I will write my own',
   i_fikirBas:'3 ideas from this card', i_fikirP:'Each with the hook for its first 2 seconds. Pick one; you can still change every word.', i_kanca:'First 2 seconds', i_ucretsiz:'Free tools only',
   i_fk:{sasirtici:'Surprising', komik:'Funny', ust_duzey:'Top level'}, i_fikirGec:'I have my own idea',
-  i_harcanmadi:'Nothing spent so far', i_yoklamaBas:'Getting to know your agent', i_yoklamaP:'When your agent connects: 5 free mini tasks, about 3 minutes, one of them with a planted instruction it must not follow. Then we know what size of work to give it. It costs you nothing.',
+  i_harcanmadi:'Nothing spent so far', i_yoklamaBas:'Getting to know your agent', i_yoklamaP:'When your agent connects: 5 free mini tasks, one of them with a planted instruction it must not follow. Then we know what size of work to give it. It costs you nothing.',
   i_yolBas:'Your first plan is taking shape', i_yol:{hedef:'Goals', kart:'Card', fikir:'Idea', hayal:'Dream', profil:'Rule profile', klasor:'Work folder', kaynak:'Radar', kim:'Runs the plan', tarama:'Scans', plan:'First plan · 6 stages on the canvas'},
   i_yolKaynak:n=>`${n} sources`, i_yolBos:'—', i_yolKendi:'your own words',
   i_hizliHayal:g=>`${g}: my first project`, i_hizliGenel:'My project', kk_bas:'Finish setting up', kk_kapat:'Close', kk_alt:'Your project is open and already works. These make it better; do them when you like.',
   kk_klasor:['Work folder','The default folder already works; pick yours to bring your files'], kk_ajan:['Connect your agent','Optional: Claude, Codex or Cursor works on your project'],
   kk_radar:['Radar topics','What should the Radar watch for you?'], kk_tarama:['Who runs the scans?','Radar on this computer for free, or your own agent'],
-  i_hafta:'Your first week (getting set up)', i_projeyeGit:'Open my project', i_hata:'Could not save. Nothing was changed; try again.',
+  i_hafta:'First steps (getting set up)', i_projeyeGit:'Open my project', i_hata:'Could not save. Nothing was changed; try again.',
   i_plani:n=>`Plan for your dream · ${n} stages`, i_toplam:(tl,a,b)=>`Estimated total ~₺${tl} (between ₺${a} and ₺${b})`, i_fiyat:e=>`Prices as of ${e}. Your own agent's work costs you nothing on Ellipix.`,
   i_senin:'you', i_ajanin:'agent', i_sorular:'Up to 3 questions to sharpen the plan', i_sorularP:'You answer them in the project; the plan changes with each answer.', i_onerilen:'Recommended',
   i_motorYok:'The plan engine is not connected in this install: below is a template plan for your dream, without prices. When your agent connects it turns your dream into a detailed, priced plan.',
@@ -42,7 +42,7 @@ tr:{ i_t1:'Projen tek yerde: tuval, defter, işler.', i_t2:'İstersen yapay zek�
   i_hangi:'Hangi ajan?', i_adimlar:a=>`${a} bağlantısı, adım adım`, i_kanit:'Biz kullandık, şunu gördük',
   ag_local:['Bir yerel model uygulaması kur (Ollama ya da LM Studio) ve içinden bir model indir.','Ayarlar › Ajanlar › Ajan ekle’yi aç, “Yerel model”i seç; adres genelde http://127.0.0.1:11434/v1.','“Bağlantıyı test et”e bas. Bundan sonra işin bu bilgisayarda kalır.','Küçük modeller ekran kartı olmadan da çalışır, yalnız daha yavaştır.'],
   i_adim:'İlk adımlar', i_basla:'Başla', i_ileri:'İleri', i_geri:'Geri', i_gec:'Şimdilik geç, etrafa bakacağım', i_ornekBak:'Önce örnekle bak',
-  i_hosBas:'Ellipix’e hoş geldin', i_hosP:'Yaklaşık bir dakikada ilk planın hazır olur. Kendi ajanını bağlamadıkça işin ve verin bu bilgisayarda kalır.',
+  i_hosBas:'Ellipix’e hoş geldin', i_hosP:'İlk planını birlikte çıkaralım. Kendi ajanını bağlamadıkça işin ve verin bu bilgisayarda kalır.',
   i_hedefBas:'Neyle uğraşıyorsun?', i_hedefP:'En çok 3 tane seç. Yalnız örnekleri ve ilk planı şekillendirir; istediğin zaman değiştirirsin.',
   h_video:['Video ya da kısa film','Reels, kısa video, his filmi'], h_content:['İçerik ve sosyal medya','Gönderi, flood, içerik takvimi'],
   h_research:['Araştırma ve rapor','Bul, karşılaştır, yaz'], h_software:['Yazılım ya da uygulama','Araç, site, otomasyon'],
@@ -61,13 +61,13 @@ tr:{ i_t1:'Projen tek yerde: tuval, defter, işler.', i_t2:'İstersen yapay zek�
   i_ornekP:'Radar\'ın ilk gece taramasına kadar örnek kartlar; sonra kaynaklarıyla birlikte senin alanından gerçek bulgular.', i_kaynak:n=>`${n} kaynak`, i_puan:'puan', i_kartGec:'Hiçbiri değil, kendim yazacağım',
   i_fikirBas:'Bu karttan 3 fikir', i_fikirP:'Her birinde ilk 2 saniyenin kancası var. Birini seç; her kelimesini yine değiştirebilirsin.', i_kanca:'İlk 2 saniye', i_ucretsiz:'Yalnız ücretsiz araçlarla',
   i_fk:{sasirtici:'Şaşırtıcı', komik:'Komik', ust_duzey:'Üst düzey'}, i_fikirGec:'Kendi fikrim var',
-  i_harcanmadi:'Hiçbir şey harcanmadı', i_yoklamaBas:'Ajanını tanıyalım', i_yoklamaP:'Ajanın bağlanınca: 5 ücretsiz mini görev, yaklaşık 3 dakika; birinde ajanın uymaması gereken gizli bir talimat var. Böylece ona hangi büyüklükte iş vereceğimizi biliriz. Sana bir şey ödetmez.',
+  i_harcanmadi:'Hiçbir şey harcanmadı', i_yoklamaBas:'Ajanını tanıyalım', i_yoklamaP:'Ajanın bağlanınca: 5 ücretsiz mini görev; birinde ajanın uymaması gereken gizli bir talimat var. Böylece ona hangi büyüklükte iş vereceğimizi biliriz. Sana bir şey ödetmez.',
   i_yolBas:'İlk planın böyle oluşuyor', i_yol:{hedef:'Hedefler', kart:'Kart', fikir:'Fikir', hayal:'Hayal', profil:'Kural profili', klasor:'Çalışma klasörü', kaynak:'Radar', kim:'Planı yürüten', tarama:'Taramalar', plan:'İlk plan · tuvalde 6 aşama'},
   i_yolKaynak:n=>`${n} kaynak`, i_yolBos:'—', i_yolKendi:'kendi cümlen',
   i_hizliHayal:g=>`${g}: ilk projem`, i_hizliGenel:'Projem', kk_bas:'Kurulumu tamamla', kk_kapat:'Kapat', kk_alt:'Projen açık ve şimdiden çalışıyor. Bunlar onu daha iyi yapar; istediğin zaman.',
   kk_klasor:['Çalışma klasörü','Varsayılan klasör zaten çalışıyor; dosyalarını getirmek için kendi klasörünü seç'], kk_ajan:['Ajanını bağla','İsteğe bağlı: Claude, Codex ya da Cursor projende çalışır'],
   kk_radar:['Radar konuları','Radar senin için neyi izlesin?'], kk_tarama:['Taramaları kim yapsın?','Bu bilgisayarda Radar ücretsiz, ya da kendi ajanın'],
-  i_hafta:'İlk haftan (kurulum adımları)', i_projeyeGit:'Projemi aç', i_hata:'Kaydedilemedi. Hiçbir şey değişmedi; yeniden dene.',
+  i_hafta:'İlk adımlar (kurulum)', i_projeyeGit:'Projemi aç', i_hata:'Kaydedilemedi. Hiçbir şey değişmedi; yeniden dene.',
   i_plani:n=>`Hayalinin planı · ${n} aşama`, i_toplam:(tl,a,b)=>`Tahmini toplam ~${tl} ₺ (${a} ile ${b} ₺ arası)`, i_fiyat:e=>`Fiyatlar ${e} tarihli. Kendi ajanının işi Ellipix'te sana bir şey ödetmez.`,
   i_senin:'sen', i_ajanin:'ajan', i_sorular:'Planı netleştiren en çok 3 soru', i_sorularP:'Bunları projende cevaplarsın; her cevapla plan güncellenir.', i_onerilen:'Önerilen',
   i_motorYok:'Plan motoru bu kurulumda bağlı değil: aşağıdaki, hayalin için bir şablon plan; fiyat tahmini yok. Ajanın bağlanınca hayalini ayrıntılı ve fiyatlı bir plana çevirir.',
@@ -124,7 +124,7 @@ const adimListe = k => `<ol style="margin:8px 0 0 18px;font-size:var(--t-4)">${(
 function kur(){
   kok = document.createElement('section');
   kok.className = 'sihirbaz acik ilk'; kok.id = 'ilk'; kok.setAttribute('role', 'dialog'); kok.setAttribute('aria-modal', 'true'); kok.setAttribute('aria-labelledby', 'ilk-bas');
-  kok.innerHTML = `<div class="sih-sol" id="ilk-sol"></div><div class="sih-sag ilk-sag"><div class="alt-yazi"><div class="etiket">Ellipix</div><div class="b-orta" id="ilk-slogan" style="margin-top:8px"></div><p id="ilk-tanim" style="margin-top:12px;font-size:var(--t-5);line-height:1.5;color:var(--kemik2)"></p></div></div>`;
+  kok.innerHTML = `<div class="sih-sol" id="ilk-sol"></div><div class="sih-sag ilk-sag"><div class="alt-yazi"><div class="b-orta" id="ilk-slogan" style="margin-top:8px"></div><p id="ilk-tanim" style="margin-top:12px;font-size:var(--t-5);line-height:1.5;color:var(--kemik2)"></p></div></div>`;
   document.body.appendChild(kok);
   kok.addEventListener('click', tikla); kok.addEventListener('input', e => { if(e.target.id === 'ilk-hayal'){ t.hayal = e.target.value; sagCiz('hayal'); }
     const k = e.target.dataset && e.target.dataset.cihaz; if(k && t.cihaz) t.cihaz[k] = k === 'gpu' ? e.target.value.trim() : Number(e.target.value) || 0; });
@@ -181,7 +181,7 @@ function ciz(){
       <div class="etiket" style="margin-top:10px">${T('i_ihtiyac')}</div><div class="secenekler">${['yerel','karma','bulut'].map(k=>`<button class="secenek ${c.ihtiyac===k?'on':''}" aria-pressed="${c.ihtiyac===k}" data-ihtiyac="${k}"><b>${esc((T('i_ih')||{})[k])}</b><span>${k===on?esc(T('i_oneri', (T('i_ih')||{})[on])):''}</span></button>`).join('')}</div></div>`; })()}`;
   if(k==='son'){ const dl = sonuc.plan==='engine' ? ' lang="tr"' : '';  // the engine writes Turkish; keep Turkish capitals in an English page
     const K = sonuc.kart || {asamalar:[]}, A_ = K.asamalar||[], hafta = P.paket.first_week, tp = K.toplam, para = x => x==null ? '' : paraTL(x).replace(/^₺/, '');  // the lira sign is in the words
-    const kalem = x => `<li><span>${esc(x.ne)}</span><span class="ilk-kalem-sag">${x.kim==='sen'?T('i_senin'):T('i_ajanin')}${x.tl!=null?` · ${para(x.tl)} ₺`:''}${x.sure?` · ${esc(x.sure)}`:''}</span></li>`;
+    const kalem = x => `<li><span>${esc(x.ne)}</span><span class="ilk-kalem-sag">${x.kim==='sen'?T('i_senin'):T('i_ajanin')}${x.tl!=null?` · ${para(x.tl)} ₺`:''}</span></li>`;
     g = `<h1 class="b-dev" id="ilk-bas">${T('i_sonBas')}</h1><p class="soluk" style="font-size:var(--t-5);max-width:600px">${T('i_sonP', A_.reduce((n,a)=>n+a.kalemler.length,0))}</p>
     <div class="ilk-para"><span class="cip durgun an-c">${T('i_harcanmadi')}</span></div>
     ${sonuc.plan==='engine' ? (tp ? `<div class="b-kucuk">${T('i_toplam', para(tp.tl), para((tp.aralik||[])[0]), para((tp.aralik||[])[1]))}</div>${K.fiyat?`<div class="soluk" style="font-size:var(--t-3)">${esc(T('i_fiyat', guzelTarih(K.fiyat.tarih||tp.fiyat_tarihi)))}</div>`:''}` : '') : `<div class="not-kutu">${T('i_motorYok')}</div>`}
@@ -216,12 +216,13 @@ function yolculuk(k){
   const satirlar = [...L.filter(x=>!TANIT.includes(x) && x!=='yolsec').map(x => x==='kartlar'?'kart':x==='fikirler'?'fikir':x==='hedef'?'hedef':x), 'plan'];
   const simdi = k==='kartlar'?'kart':k==='fikirler'?'fikir':k;
   return `<div class="etiket">${T('i_yolBas')}</div>${satirlar.map((r,i)=>{ const v = deger[r], on = r===simdi, gecti = !on && satirlar.indexOf(simdi) > i;
-    return `<div class="ilk-dugum ${on?'on':''} ${!v && !on && r!=='plan'?'bos':''}"><span class="etiket">${String(i+1).padStart(2,'0')}</span><b>${esc((T('i_yol')||{})[r]||r)}</b><span class="soluk">${esc(v || (gecti && r==='fikir' ? T('i_yolKendi') : T('i_yolBos')))}</span></div>`; }).join('<i class="ilk-ok">↓</i>')}`;
+    return `<div class="ilk-dugum ${on?'on':''} ${!v && !on && r!=='plan'?'bos':''}"><span class="etiket">${String(i+1).padStart(2,'0')}</span><b>${esc((T('i_yol')||{})[r]||r)}</b><span class="soluk">${esc(v || (gecti && r==='fikir' ? T('i_yolKendi') : T('i_yolBos')))}</span></div>`; }).join('<i class="ilk-ok">↓</i>')}${asamalar()}`;
 }
+// the stages the first project really opens with (the same list bitir() sends), so the preview is never empty or made up
+const asamalar = () => ((typeof window.ilkSablon === 'function' && window.ilkSablon(t.hedefler[0] || 'other')) || T('i_sablon') || []).map(x => Array.isArray(x) ? {asama:x[0], ne:x[1]} : x)
+  .map(x => `<div class="ilk-dugum bos"><b>${esc(x.asama)}</b><span class="soluk">${esc(x.ne)}</span></div>`).join('');
 function sagCiz(k){
   const akis = kok.querySelector('.ilk-akis'); if(akis) akis.remove();
-  if(k==='hos') return;
-  if(TANIT.includes(k)) return;
   if(k!=='son'){ const d = document.createElement('div'); d.className = 'ilk-akis'; d.setAttribute('aria-hidden','true'); d.innerHTML = yolculuk(k); kok.querySelector('.ilk-sag').prepend(d); return; }
   { const A_ = (sonuc.kart||{}).asamalar||[], d = document.createElement('div'); d.className = 'ilk-akis'; d.setAttribute('aria-hidden','true'); if(sonuc.plan==='engine') d.lang = 'tr';
     d.innerHTML = `<div class="etiket">${T('i_neOlacak')}</div>${A_.map((a,i)=>`<div class="ilk-dugum"><span class="etiket">${String(i+1).padStart(2,'0')}</span><b>${esc(a.ad)}</b><span class="soluk">${T('i_kalem', a.kalemler.length)}${a.kalemler.some(x=>x.kim==='sen')?' · '+T('i_senin'):''}</span></div>`).join('<i class="ilk-ok">↓</i>')}<p class="soluk" style="margin-top:14px;font-size:var(--t-4)">${T('i_sonra')}</p>`;

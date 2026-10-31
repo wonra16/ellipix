@@ -3,7 +3,8 @@ audio file itself and gives a critique card: what is broken, at which second, ho
 
 Measured with ffmpeg/ffprobe (the verifier's checks, packages/deneyim/agents/verifier.md; the criteria idea from
 earshot's critique card, MIT, method only): length and size, key frames as PNG into the card's folder, loudness
-(about -14 LUFS for short video), silence, clipping, black and frozen frames, and the aspect ratio the job asked for
+(about -14 LUFS for short video, or the target of the job's kind: pano_core.ring), silence, clipping, black and
+frozen frames, and the aspect ratio the job asked for
 (the card's "format", e.g. "9:16"). No ffmpeg: the card says "not measured" (durum "yapilamadi"), nothing crashes.
 
 Red items (kirmizi) hold the delivery button at "waiting for the check" (pano_core.kart.kabul); the person may still
@@ -28,6 +29,7 @@ from rota_shared import ortam
 METIN_DOSYA = Path(__file__).resolve().parents[1] / "veri_tohum" / "kontrol_metin.json"
 MEDYA = frozenset({".mp4", ".mov", ".webm", ".mkv", ".m4v", ".wav", ".mp3", ".m4a", ".aac", ".flac", ".ogg"})
 HEDEF_LUFS, LUFS_PAY = -14.0, 3.0  # short video target; outside +-3 LU is a yellow item
+HEDEF_TEPE, SARI = -1.0, "sari"  # true peak limit (G21)
 # peaks over -1 dBFS for 2+ audio frames: clipped (a lossy codec smears a 0 dBFS square down to -0.2..-0.8)
 KIRPMA_DB = -1.0
 KARE_SAYISI, ZAMAN_ASIMI = 4, 600
@@ -108,7 +110,10 @@ def _oran(fmt: str) -> float | None:
 
 def olc(dosya: Path, kare_klasoru: Path, format: str | None = None, ad: str = "") -> dict[str, Any]:  # noqa: A002
     """The critique card of one file. kare_klasoru gets the key frames (PNG); ad is the name shown on the card."""
+    from pano_core import ring  # noqa: PLC0415 - ring reads this module's tools
+
     ad = ad or dosya.name
+    cita = ring.proje_citasi(kare_klasoru)  # the job's bar, on a delivery check of a job that has one
     ff, fp = araclar()
     if not ff or not fp:
         return yapilamadi("yok_ffmpeg", ad)
@@ -160,8 +165,15 @@ def olc(dosya: Path, kare_klasoru: Path, format: str | None = None, ad: str = ""
         maddeler.append(_madde("siyah", bas=b, son=s))
     bas = [float(x) for x in re.findall(r"freeze_start:\s*([\d.]+)", log)]
     bit = [float(x) for x in re.findall(r"freeze_end:\s*([\d.]+)", log)]
+    kok = ring.kok_bul(kare_klasoru)
+    kapanis = sure - ring.kapanis_payi(sure, ring.tutma_sn(kok) if kok else 0.0)
     for i, b in enumerate(bas):
         s = bit[i] if i < len(bit) else sure
+        # a hold that ends the film is a closing up to its allowance; only what is before it is frozen
+        if s >= sure - 0.25:
+            s = min(s, kapanis)
+            if s - b < 1.0:  # freezedetect's own minimum (d=1 above)
+                continue
         if not any(b < ys and s > yb for yb, ys in siyah):  # a black stretch is also "frozen": say it once
             maddeler.append(_madde("donuk", bas=b, son=s))
     if v:
@@ -184,12 +196,28 @@ def olc(dosya: Path, kare_klasoru: Path, format: str | None = None, ad: str = ""
         for b, s in _araliklar(kirp, 0.03):
             maddeler.append(_madde("kirpma", bas=b, son=min(s, sure)))
         lufs = re.findall(r"I:\s+(-?[\d.]+) LUFS", log)  # the summary is the last one
+        ses = (cita or {}).get("ses") or {}  # G21: the target of this kind of job; none: short video
         if lufs:
             kart["lufs"] = float(lufs[-1])
-            if abs(kart["lufs"] - HEDEF_LUFS) > LUFS_PAY:
-                maddeler.append(_madde("lufs", lufs=str(kart["lufs"]), hedef=str(int(HEDEF_LUFS))))
+            hedef, pay = float(ses.get("lufs", HEDEF_LUFS)), float(ses.get("pay", LUFS_PAY))
+            if abs(kart["lufs"] - hedef) > pay:
+                maddeler.append(
+                    ring.madde("lufs_tur", SARI, lufs=str(kart["lufs"]), hedef=str(int(hedef)))
+                    if ses
+                    else _madde("lufs", lufs=str(kart["lufs"]), hedef=str(int(hedef)))
+                )
+        tepe = re.findall(r"Peak:\s+(-?[\d.]+) dBFS", log)  # true peak, in the same summary
+        if tepe:
+            kart["tepe"] = float(tepe[-1])
+            sinir = float(ses.get("tepe", HEDEF_TEPE))
+            if kart["tepe"] > sinir and not any(m["kod"] == "kirpma" for m in maddeler):
+                maddeler.append(ring.madde("tepe", SARI, tepe=str(kart["tepe"]), sinir=str(int(sinir))))
     elif v:
         maddeler.append(_madde("ses_yok"))
+    if v:  # the ring's measures (T6, event rate, hook); the card puts them beside the job's bar (work_rules.ozet)
+        kart["ring_olcum"] = ring.olc_video(dosya, ring.tutma_sn(kok) if kok else 0.0)
+        if cita:
+            maddeler += ring.maddeler(cita, kart["ring_olcum"])
     maddeler.sort(key=lambda x: (x.get("bas", -1), x["kod"]))
     from pano_core.teslim_dene import _kapat  # noqa: PLC0415 - the one verdict rule (red, yellow, none)
 

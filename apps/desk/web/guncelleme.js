@@ -3,12 +3,24 @@
 (() => {
   const M = {
     tr:{ bas:'YENİ SÜRÜM', alt:'Güncellemeden önce verin yedeklenir; yeni sürüm açılmazsa eski sürüm verinle birlikte kendiliğinden geri gelir.',
-         dug:'Güncelle', notlar:'Neler yeni', suruyor:'Güncelleniyor… Masa birkaç saniye kapanıp yeniden açılacak.', geri:'Yeni sürüm açılmadı; eski sürüme ve yedeğindeki verine dönüldü.', hata:'Güncelleme durdu; eski sürümün çalışmaya devam ediyor.', giris:'İndirmek için Ellipix hesabına giriş yap.', girisDug:'Giriş yap', uzun:'Hâlâ sürüyor; yedek büyükse birkaç dakika alabilir.' },
+         dug:'Güncelle', notlar:'Neler yeni', oldu:v=>`Güncellendi: ${v}`, kapat:'Tamam', suruyor:'Güncelleniyor… Masa kapanıp yeniden açılacak.', geri:'Yeni sürüm açılmadı; eski sürüme ve yedeğindeki verine dönüldü.', hata:'Güncelleme durdu; eski sürümün çalışmaya devam ediyor.', giris:'İndirmek için Ellipix hesabına giriş yap.', girisDug:'Giriş yap', uzun:'Hâlâ çalışıyor; yedek büyükse uzayabilir.' },
     en:{ bas:'NEW VERSION', alt:'Your data is backed up before the update; if the new version does not open, the old one comes back with your data by itself.',
-         dug:'Update', notlar:'What is new', suruyor:'Updating… The desk closes for a few seconds and opens again.', geri:'The new version did not open; you are back on the old version with your backed-up data.', hata:'The update stopped; your old version still works.', giris:'Sign in to your Ellipix account to download it.', girisDug:'Sign in', uzun:'Still working; a large backup can take a few minutes.' }
+         dug:'Update', notlar:'What is new', oldu:v=>`Updated to ${v}`, kapat:'Got it', suruyor:'Updating… The desk closes and opens again.', geri:'The new version did not open; you are back on the old version with your backed-up data.', hata:'The update stopped; your old version still works.', giris:'Sign in to your Ellipix account to download it.', girisDug:'Sign in', uzun:'Still working; a large backup takes longer.' }
   };
   const m = k => (M[(typeof A!=='undefined' && A.dil)==='en'?'en':'tr'])[k];
   const oku = () => fetch('/api/v2/update').then(r => r.json());
+  const NOT = 'ellipix-yeni-surum-notu';
+  const sakla = v => { try{ v ? localStorage.setItem(NOT, JSON.stringify(v)) : localStorage.removeItem(NOT); }catch(_){} };
+  const sakli = () => { try{ return JSON.parse(localStorage.getItem(NOT) || 'null'); }catch(_){ return null; } };
+  // shortcut: the note lives in this browser's storage from the Update click, so an update started elsewhere shows none; move it into surum.json when the updater writes notes there
+  function neYeni(j){
+    const n = sakli(); if(!n || !j || n.surum !== j.surum) return false;
+    const s = document.createElement('div'); s.id = 'guncelleme-oldu'; s.className = 'kopya-serit'; s.setAttribute('role','status'); s.dataset.test = 'neler-yeni';
+    s.innerHTML = `<b>${esc(m('oldu')(n.surum))}</b><span>${esc(n.notlar)}</span><button class="dug kucuk" type="button">${m('kapat')}</button>`;
+    s.querySelector('button').onclick = () => { sakla(null); s.remove(); };
+    const sahne = document.querySelector('.sahne') || document.body; sahne.insertBefore(s, sahne.firstChild);
+    return true;
+  }
   function serit(j){
     if(!j || !j.yeni) return;
     let s = document.getElementById('guncelleme-serit');
@@ -22,6 +34,7 @@
     if(j.giris === false){ s.querySelector('button').onclick = () => { if(typeof git === 'function') git('hesap'); }; return; }
     s.querySelector('button').onclick = async () => {
       try{ await post('/api/v2/update', {}); }catch(_){ return; }
+      if(j.notlar) sakla({surum: j.yeni, notlar: j.notlar});
       s.innerHTML = `<b>${m('bas')}</b><span data-test="guncelleme-suruyor">${m('suruyor')}</span>`;
       const hedef = j.yeni, bas = Date.now();
       const bekle = async () => {
@@ -39,5 +52,5 @@
       setTimeout(bekle, 1500);
     };
   }
-  oku().then(serit).catch(() => {});
+  oku().then(j => { neYeni(j); serit(j); }).catch(() => {});
 })();

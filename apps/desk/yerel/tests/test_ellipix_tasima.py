@@ -23,6 +23,7 @@ REPO = DESK.parents[1]
 
 @pytest.fixture
 def ev(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
+    monkeypatch.delenv("ELLIPIX_HOME")  # this file tests the per-user folder itself
     monkeypatch.setenv("LOCALAPPDATA", str(tmp_path))
     monkeypatch.setenv("XDG_DATA_HOME", str(tmp_path))
     return tmp_path
@@ -37,6 +38,27 @@ def _old_install(old: Path) -> None:
     (old / "anahtarlar" / "bag_claude_abcdef").write_text("k" * 43, encoding="utf-8")
     cfg = {"data_dir": str(old / "veri"), "work_folder": "C:/is"}
     (old / "config.json").write_text(json.dumps(cfg), encoding="utf-8")
+
+
+def test_a_sandboxed_desk_never_reaches_the_real_folders(ev: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """A test desk with ELLIPIX_HOME wrote its address, keys and launcher into the person's real folders: the agents
+    connected there then reached the test desk (31 Eki)."""
+    from hesap import cloud_link  # noqa: PLC0415
+    from pano_core import kasa  # noqa: PLC0415
+
+    real = runtime.platform_home()
+    (real / "veri").mkdir(parents=True)
+    old = runtime.legacy_home()
+    old.mkdir()
+    (old / runtime.MOVED_FILE).write_text("{}", encoding="utf-8")
+    sand = ev / "kum"
+    monkeypatch.setenv("ELLIPIX_HOME", str(sand))
+    monkeypatch.delenv("ROTA_CONFIG_DIR", raising=False)
+    monkeypatch.delenv("ROTA_KASA_DIR", raising=False)
+
+    for p in (runtime.platform_home(), *runtime._homes(), Path(cloud_link.config_dir()), kasa.kasa_dir()):
+        assert p.is_relative_to(sand), p
+    assert runtime.move_home() != "tasindi" and not (real / runtime.MOVED_FILE).exists()
 
 
 def test_old_folder_moves_once_and_stays_as_backup(ev: Path) -> None:

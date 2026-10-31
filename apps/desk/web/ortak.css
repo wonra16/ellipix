@@ -43,7 +43,7 @@ h1,h2,h3,.panel,.kart,.satir,.not-kutu,.uyari-kutu,.sol-cizgi,.balon,.acil-kart,
 .cip{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;font:500 var(--t-2)/1.2 var(--mono);letter-spacing:.04em;border:1px solid var(--cizgi2);color:var(--kemik2);transition:all .15s;text-decoration:none;max-width:100%}
 .cip:hover,.cip.on{border-color:var(--kir);color:var(--kemik);background:rgba(255,70,85,.1)}
 .cip.kucuk{padding:4px 8px;font-size:var(--t-2)}
-.cip.durgun{pointer-events:none}
+span.cip.durgun{pointer-events:none}
 .cip.kir-c{border-color:var(--kir);color:var(--kir)}
 .cip.an-c{border-color:var(--an);color:var(--an)}
 .cip.sari-c{border-color:var(--nefes);color:var(--nefes)}
@@ -593,6 +593,12 @@ select{max-width:100%;text-overflow:ellipsis}
 .ilk-akis .ilk-dugum{width:min(520px,100%);min-width:0;padding:7px 12px}
 .ilk-akis .ilk-dugum .soluk{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ilk-ok{line-height:.9}
+.hu-kart{position:fixed;z-index:70;right:16px;bottom:16px;width:min(420px,calc(100vw - 32px))}
+.hu-kart .kutu{background:var(--lac2);border:1px solid var(--cizgi2);border-left:3px solid var(--an);padding:16px;display:flex;flex-direction:column;gap:10px;box-shadow:0 12px 40px rgba(0,0,0,.25)}
+.hu-kart .kutu p{margin:0}
+.hu-kart.hu-dikkat .kutu{border-left-color:var(--nefes)}
+.hu-kart.hu-dur{inset:0;width:auto;display:flex;align-items:center;justify-content:center;background:rgba(5,10,15,.7);padding:16px}
+.hu-kart.hu-dur .kutu{width:min(480px,100%);border-left-color:var(--kir)}
 .zanaat{margin-top:12px}
 .zanaat-liste{margin:8px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;font-size:var(--t-3)}
 .hu-satir{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 14px;margin:0 0 14px;border:1px solid var(--cizgi);border-left:3px solid var(--an);font-size:var(--t-4)}

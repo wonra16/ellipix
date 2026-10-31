@@ -32,9 +32,19 @@ def stats() -> dict[str, Any]:
 
 
 def read_bytes(path: str) -> bytes:
-    """The file's bytes under LOCK; the caller parses them after the lock is let go."""
-    with LOCK, open(path, "rb") as f:
-        return f.read()
+    """The file's bytes under LOCK; the caller parses them after the lock is let go. Another program peeking refuses an
+    open on Windows as it refuses a swap: tried again the same way, since a caller reading that as "no file yet" went on
+    to save an empty list over its records (CI 41244884018, a Radar scan's record gone)."""
+    tries = 40 if RETRY else 1
+    while True:
+        tries -= 1
+        try:
+            with LOCK, open(path, "rb") as f:
+                return f.read()
+        except PermissionError:
+            if not tries:
+                raise
+        time.sleep(0.05)
 
 
 def _park(src: str) -> None:

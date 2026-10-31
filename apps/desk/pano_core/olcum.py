@@ -31,6 +31,7 @@ from pano_core.kart import (
     metin,
     olay,
     sha256_json,
+    yeni_id,
     yeni_kart,
     zaman,
     zarf,
@@ -137,8 +138,9 @@ def _kapat(k: dict[str, Any], gercek: str, tuttu: bool, kaynak: str, actor: dict
     }
 
 
-def _projeye_yaz(store: Any, kayit: dict[str, Any], proje: str, kalan: int) -> None:
-    """The result lands in the project; the last open measure of the plan sets the project's own result."""
+def _projeye_yaz(store: Any, kayit: dict[str, Any], proje: str, kalan: int, yeni_satir: bool = True) -> None:
+    """The result lands in the project; the last open measure of the plan sets the project's own result. A card
+    closed elsewhere (the plan screen, the watchdog) also leaves its row in the one list Studio shows."""
 
     def fn(P: Any) -> None:
         rows = P.get("projeler", []) if isinstance(P, dict) else P
@@ -146,6 +148,12 @@ def _projeye_yaz(store: Any, kayit: dict[str, Any], proje: str, kalan: int) -> N
         if p is None:
             return
         p.setdefault("olcumler", []).append(kayit)
+        if yeni_satir:
+            p.setdefault("teslim_sonuclari", []).append({
+                "id": yeni_id("sn", 8), "tarih": kayit["tarih"], "dosya": "", "yer": kayit["ne_zaman_ad"], "link": "",
+                "izlenme": None, "yazan": "kisi" if kayit["kaynak"] == "beyan" else "kod", "kart": kayit["work_id"],
+                "gercek": kayit["gercek"],
+            })  # fmt: skip
         if kalan:
             return
         mine = [x for x in p["olcumler"] if x.get("plan_id") == kayit["plan_id"]]
@@ -166,7 +174,31 @@ def _projeye_yaz(store: Any, kayit: dict[str, Any], proje: str, kalan: int) -> N
     degistir(store, "projeler", [], fn)
 
 
-def _sonuclandir(store: Any, actor: dict[str, Any], wid: str, gercek: str, tuttu: bool, kaynak: str) -> dict[str, Any]:
+def ozet(k: dict[str, Any], bugun: date | None = None) -> dict[str, Any]:
+    """The one answer to "can this measure card be answered now?", for the card and the Studio form alike: a locked
+    card has no date yet (it starts at delivery), and it opens on its due date."""
+    tarih = str(k.get("son_tarih") or "") or None
+    gun = (bugun or date.today()).isoformat()
+    vakti = k.get("durum") != "kilitli" and tarih is not None and tarih <= gun
+    return {"work_id": k["id"], "ne": k["olcum"].get("ne"), "tarih": tarih, "vakti": vakti}
+
+
+def sonraki(store: Any, proje: str, wid: str = "") -> dict[str, Any] | None:
+    """The project's open measure card: the one named, else the one due soonest."""
+    acik = [k for k in kartlar(store) if k.get("proje") == proje and isinstance(k.get("olcum"), dict)
+            and k.get("durum") not in ("bitti", "arsiv", "iptal")]  # fmt: skip
+    acik.sort(key=lambda k: str(k.get("son_tarih") or "9"))
+    return next((k for k in acik if k["id"] == wid), acik[0] if acik else None)
+
+
+def kapat_kayitli(store: Any, actor: dict[str, Any], wid: str, gercek: str, tuttu: bool) -> dict[str, Any]:
+    """The result form wrote its row already (teslim_masa.sonuc): the card closes on the same words."""
+    return _sonuclandir(store, actor, wid, gercek, tuttu, "beyan", yeni_satir=False)
+
+
+def _sonuclandir(
+    store: Any, actor: dict[str, Any], wid: str, gercek: str, tuttu: bool, kaynak: str, yeni_satir: bool = True
+) -> dict[str, Any]:
     out: dict[str, Any] = {}
 
     def fn(L: list[dict[str, Any]]) -> None:
@@ -180,7 +212,7 @@ def _sonuclandir(store: Any, actor: dict[str, Any], wid: str, gercek: str, tuttu
     kayit = {f: out[f] for f in ("work_id", "plan_id", "ne_zaman", "hedef", "gercek", "tuttu", "kaynak", "tarih")}
     kayit["ne_zaman_ad"] = out.get("zaman_ad") or out["ne_zaman"]
     if out.get("proje"):
-        _projeye_yaz(store, kayit, str(out["proje"]), int(out["kalan"]))
+        _projeye_yaz(store, kayit, str(out["proje"]), int(out["kalan"]), yeni_satir)
     olay(store, actor, "olcum", wid, f"{out['ne_zaman']} {'worked' if tuttu else 'did not work'} ({kaynak})")
     return {**kayit, "measures_left": out["kalan"], "project_id": out.get("proje")}
 

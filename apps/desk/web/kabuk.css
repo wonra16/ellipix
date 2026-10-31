@@ -287,6 +287,7 @@ html .alt-sekmeler .rz{margin-left:6px;font:500 var(--t-2)/1 var(--mono-font);co
 .gizlilik>p.soluk{margin-top:12px}
 .ayar-sayfa{position:relative}
 .ay-ust-sat{position:absolute;right:0;top:8px;margin:0;z-index:1}
+@media (max-width:700px){.ay-ust-sat{position:static;margin:0 0 4px}}  /* on a phone the tabs fill the row; Back gets its own */
 /* Try a skill (finding 22): marks inside the text, kinds counted, the reason on hover; never a raw code */
 .bd-ust{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;padding:14px 0}
 .bd .seg,.ay-ic .seg{display:inline-flex;gap:2px;padding:3px;border-radius:var(--r-2);background:var(--secili)}
@@ -338,11 +339,11 @@ mark.bd-isaret:hover,mark.bd-isaret:focus-visible{background:var(--amber-hale)}
 }
 /* the canvas is not offered on a phone (the list opens): its view button stays hidden in the new switch too */
 @media (max-width:600px){#tvk#tvk .ust .gorunum .seg button[data-g=tuval]{display:none}}
-/* a narrow canvas (side panel open on a laptop, side by side with Drawing): the palette rests as a strip of icons and
+/* a narrow canvas (a laptop, side panel open, side by side with Drawing; six columns at the far view need this room): the palette rests as a strip of icons and
    opens with its names under the pointer (the icon stays where it was), so it never sits on the cards for long.
    Names are always in the tip and for a screen reader. A wide canvas keeps the palette open and named. */
 #tvk#tvk #tuvalKap{container-type:inline-size}
-@container (max-width:1100px){
+@container (max-width:1300px){
   #tvk#tvk .palet:not(:hover):not(:has(:focus-visible)){width:46px;padding:6px}
   #tvk#tvk .palet:not(:hover):not(:has(:focus-visible)) :is(.pal-oge .ad,.palet-alt .ad){display:none!important}
   #tvk#tvk .pal-bas{display:none!important}
@@ -359,3 +360,8 @@ mark.bd-isaret:hover,mark.bd-isaret:focus-visible{background:var(--amber-hale)}
 body .icerik :has(> .iskelet-serit){container-type:inline-size}
 @container (max-width:1040px){:is(#tvk#tvk,body) .icerik .iskelet-serit{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @container (max-width:520px){:is(#tvk#tvk,body) .icerik .iskelet-serit{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* a delivered card shows its frame on the canvas */
+#tvk#tvk .dugum.kareli{padding-top:0;overflow:hidden}
+#tvk#tvk .dugum.kareli .tur{display:none}
+#tvk#tvk .dugum .kart-kare{display:block;width:calc(100% + 28px);margin:0 -14px 2px;height:58px;object-fit:cover;pointer-events:none}
+#tvk#tvk .dugum.kareli h4{display:-webkit-box;-webkit-line-clamp:2!important;flex:none}

@@ -30,8 +30,8 @@ from yerel import esitleme, os_adapters, runtime, workspace
 
 NO_WINDOW = 0x0800_0000 if sys.platform == "win32" else 0  # no console window (the dialog itself still shows)
 PROGRAM = runtime.DESK.parents[1]  # the package folder (the updater swaps it) or the repository
-# The current Windows folder picker (IFileOpenDialog, the one Explorer uses), owned by the window in front: the Ellipix
-# window the person just clicked, so it opens on top of the app. Windows PowerShell's FolderBrowserDialog was the old
+# The current Windows folder picker (IFileOpenDialog, the one Explorer uses), owned by the Ellipix window in front (the
+# one the person just clicked), so it opens on top of the app. Windows PowerShell's FolderBrowserDialog was the old
 # tree dialog and opened behind the app (owner, 23 Eki).
 PICK_CS = """
 using System; using System.Runtime.InteropServices;
@@ -61,6 +61,14 @@ public static class RotaKlasor {
   [DllImport("shell32.dll", CharSet = CharSet.Unicode, PreserveSig = false)]
   static extern void SHCreateItemFromParsingName(string path, IntPtr pbc, ref Guid riid, out IShellItem item);
   [DllImport("user32.dll")] static extern IntPtr GetForegroundWindow();
+  [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern int GetWindowText(IntPtr h, System.Text.StringBuilder s, int n);
+  // a dialog disables its owner until it closes: only Ellipix may be the owner, never another program in front
+  static IntPtr Owner() {
+    IntPtr h = GetForegroundWindow();
+    var s = new System.Text.StringBuilder(256);
+    GetWindowText(h, s, 256);
+    return s.ToString().Contains("Ellipix") ? h : IntPtr.Zero;
+  }
   public static string Pick(string start) {
     IFileDialog d = (IFileDialog)new Dialog();
     uint o; d.GetOptions(out o); d.SetOptions(o | 0x20 | 0x40 | 0x800);
@@ -71,11 +79,11 @@ public static class RotaKlasor {
         SHCreateItemFromParsingName(start, IntPtr.Zero, ref g, out si); d.SetFolder(si);
       } catch (Exception) { }
     }
-    if (d.Show(GetForegroundWindow()) != 0) return null;
+    if (d.Show(Owner()) != 0) return null;
     IShellItem r; d.GetResult(out r); string path; r.GetDisplayName(0x80058000, out path); return path;
   }
 }
-"""
+"""  # noqa: E501 (C# source text)
 PICK_PS = (
     "Add-Type -TypeDefinition $env:ROTA_CS;"
     "$p=[RotaKlasor]::Pick($env:ROTA_YOL);"

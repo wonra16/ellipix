@@ -646,7 +646,13 @@ def _yazabilir(store: Any, pid: str, kim: dict[str, Any]) -> None:
     me = str(kim.get("id") or "")
     kartlar = kart_oku(store, "kartlar", [])
     if not me or not any(
-        isinstance(c, dict) and c.get("proje") == pid and (kart_aktif_kira(c) or {}).get("ajan") == me
+        isinstance(c, dict)
+        and c.get("proje") == pid
+        and (
+            (kart_aktif_kira(c) or {}).get("ajan") == me
+            # its delivery waits for the person: the agent can still finish the project's records (row 24)
+            or (c.get("durum") == "kabul_bekliyor" and (c.get("teslim") or {}).get("ajan") == me)
+        )
         for c in (kartlar if isinstance(kartlar, list) else [])
     ):
         raise PermissionError(_t("error.no_lease"))

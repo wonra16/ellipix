@@ -1,0 +1,66 @@
+{
+  "_not": "Ses yolunun kişiye görünen sözleri: ses arama, masanın müzik yapıcısı, üretici yokken yazılan tarif kartı. 'denendi' alanı dürüst durum: burada gerçekten denenmediyse 'denenmedi' yazar.",
+  "kutuphane_yok": {
+    "tr": "Bu bilgisayarda bağlı ses kütüphanesi yok; yalnız masayla gelen ücretsiz paket (CC0) aranıyor. Kendi kütüphanen varsa Bilgi › Sesler'den bağla.",
+    "en": "No sound library is linked on this computer; only the free pack that ships with the desk (CC0) is searched. If you have your own, link it in Knowledge > Sounds."
+  },
+  "lisans_kisitli": {
+    "tr": "Bu sesin lisansı dağıtmaya izin vermiyor: yalnız bu işin dosyasında kullanılır, ürüne ya da pakete girmez.",
+    "en": "This sound's licence does not allow passing it on: use it inside this job's file only, never in a product or a pack."
+  },
+  "muzik_etiket": {
+    "tr": "program ile oluşturuldu, kulakla dinle",
+    "en": "made by a program, listen before you use it"
+  },
+  "muzik_ad": {
+    "tr": "Masanın müzik yapıcısı",
+    "en": "The desk's music maker"
+  },
+  "tarif_baslik": {
+    "tr": "Tarif kartı: {ad}",
+    "en": "Recipe card: {ad}"
+  },
+  "tarif_metin_baslik": {
+    "tr": "Kullanılacak metin (aynen)",
+    "en": "The text to use (exactly)"
+  },
+  "tarif_birak": {
+    "tr": "Dosya hazır olunca teslim/gelen klasörüne bırak; plan oradan görür.",
+    "en": "When the file is ready, drop it in the teslim/gelen folder; the plan sees it there."
+  },
+  "tarifler": {
+    "ses": {
+      "ad": {"tr": "Seslendirme", "en": "Voice"},
+      "yollar": [
+        {"ad": {"tr": "Elle", "en": "By hand (Elle)"}, "ucret": {"tr": "ücretsiz", "en": "free"}, "denendi": {"tr": "kendi sesin: kayıt olmaz, en güvenli yol", "en": "your own voice: no account, the safest path"},
+         "adim": {"tr": "Metni telefonunla sesli oku, tek parça kaydet.", "en": "Read the text aloud on your phone and record it in one take."}},
+        {"ad": {"tr": "Yerel", "en": "Local (Yerel)"}, "ucret": {"tr": "ücretsiz, hesap gerekmez", "en": "free, no account"}, "denendi": {"tr": "denenmedi", "en": "not tried"},
+         "adim": {"tr": "Piper ile tr_TR-dfki-medium sesi: bilgisayarında çalışır, metni ona ver, WAV al. Lisansını kullanmadan önce oku.", "en": "Piper with the tr_TR-dfki-medium voice: it runs on your computer, give it the text, get a WAV. Read its licence before you use it."}},
+        {"ad": {"tr": "Bulut", "en": "Cloud (Bulut)"}, "ucret": {"tr": "ücretli", "en": "paid"}, "denendi": {"tr": "denenmedi", "en": "not tried"},
+         "adim": {"tr": "ElevenLabs gibi bir ses üreticisi: Bağlantılar › Üreticiler'den bağlarsan aynı iş kendiliğinden yeniden başlar.", "en": "A voice producer such as ElevenLabs: connect it in Connections > Producers and the same job starts again by itself."}}
+      ]
+    },
+    "muzik": {
+      "ad": {"tr": "Müzik", "en": "Music"},
+      "yollar": [
+        {"ad": {"tr": "Elle", "en": "By hand (Elle)"}, "ucret": {"tr": "ücretsiz", "en": "free"}, "denendi": {"tr": "kendi kütüphanen varsa çalışır", "en": "works if you have your own library"},
+         "adim": {"tr": "Ajan sound_search ile bu bilgisayardaki sesleri ve lisanslarını arar; birini seç.", "en": "The agent searches the sounds on this computer and their licences with sound_search; pick one."}},
+        {"ad": {"tr": "Yerel", "en": "Local (Yerel)"}, "ucret": {"tr": "ücretsiz, hesap gerekmez", "en": "free, no account"}, "denendi": {"tr": "program ile oluşturur, kulakla dinle", "en": "made by a program, listen to it"},
+         "adim": {"tr": "Masanın müzik yapıcısı ffmpeg ister: ffmpeg'i kur, aynı işi yeniden başlat.", "en": "The desk's music maker needs ffmpeg: install ffmpeg, start the same job again."}},
+        {"ad": {"tr": "Bulut", "en": "Cloud (Bulut)"}, "ucret": {"tr": "çoğu ücretli", "en": "mostly paid"}, "denendi": {"tr": "denenmedi", "en": "not tried"},
+         "adim": {"tr": "Bir müzik üreticisini Bağlantılar › Üreticiler'den bağla. Kullanım lisansını oku.", "en": "Connect a music producer in Connections > Producers. Read its licence for use."}}
+      ]
+    },
+    "_diger": {
+      "ad": {"tr": "Üretim", "en": "Production"},
+      "yollar": [
+        {"ad": {"tr": "Elle", "en": "By hand (Elle)"}, "ucret": {"tr": "çoğu ücretsiz", "en": "mostly free"}, "denendi": {"tr": "denenmedi", "en": "not tried"},
+         "adim": {"tr": "Metni kendi kullandığın üreticinin sitesine yapıştır, sonucu indir.", "en": "Paste the text into the site of the maker you use and download the result."}},
+        {"ad": {"tr": "Yerel", "en": "Local (Yerel)"}, "ucret": {"tr": "ücretsiz", "en": "free"}, "denendi": {"tr": "denenmedi", "en": "not tried"},
+         "adim": {"tr": "Bilgisayarında çalışan bir üretici varsa Bağlantılar › Üreticiler'den ekle.", "en": "If a maker runs on your computer, add it in Connections > Producers."}},
+        {"ad": {"tr": "Bulut", "en": "Cloud (Bulut)"}, "ucret": {"tr": "çoğu ücretli", "en": "mostly paid"}, "denendi": {"tr": "denenmedi", "en": "not tried"},
+         "adim": {"tr": "Bir üreticiyi Bağlantılar › Üreticiler'den bağla; aynı iş yeniden başlar.", "en": "Connect a maker in Connections > Producers; the same job starts again."}}
+      ]
+    }
+  }
+}

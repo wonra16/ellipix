@@ -1,0 +1,321 @@
+{
+ "tarih": "2026-10-29",
+ "not_tr": {
+  "tr": "Rakamlar Bionluk ilanlarının başlangıç fiyatlarından (orta yarı); tipik iş daha yüksek olabilir. Tahmindir, teklif değildir.",
+  "global": "Rakamlar Upwork ve Fiverr rehberlerinin özetinden. Tahmindir, teklif değildir."
+ },
+ "not_en": {
+  "tr": "Figures come from the starting prices of Bionluk listings (middle half); a typical job can cost more. An estimate, not a quote.",
+  "global": "Figures come from summaries of Upwork and Fiverr guides. An estimate, not a quote."
+ },
+ "satirlar": {
+  "reklam_filmi": {
+   "global": {
+    "min": 168,
+    "max": 2500,
+    "para": "USD",
+    "birim": "job",
+    "kaynak": "https://www.upwork.com/hire/video-animation-freelancers/",
+    "kaynak_ad": "Upwork"
+   },
+   "tr": {
+    "min": 845,
+    "max": 3350,
+    "para": "TRY",
+    "birim": "job",
+    "kaynak": "https://bionluk.com/freelancer-bul/video-reklamlar",
+    "kaynak_ad": "Bionluk",
+    "armut": [
+     2500,
+     45000
+    ]
+   }
+  },
+  "animasyon": {
+   "global": {
+    "min": 168,
+    "max": 2500,
+    "para": "USD",
+    "birim": "job",
+    "kaynak": "https://www.upwork.com/hire/video-animation-freelancers/",
+    "kaynak_ad": "Upwork"
+   },
+   "tr": {
+    "min": 1000,
+    "max": 4000,
+    "para": "TRY",
+    "birim": "job",
+    "kaynak": "https://bionluk.com/freelancer-bul/animasyon-3d",
+    "kaynak_ad": "Bionluk",
+    "armut": [
+     1000,
+     50000
+    ]
+   }
+  },
+  "logo": {
+   "global": {
+    "min": 63,
+    "max": 500,
+    "para": "USD",
+    "birim": "job",
+    "kaynak": "https://www.fiverr.com/resources/guides/costs/brand-designer",
+    "kaynak_ad": "Fiverr"
+   },
+   "tr": {
+    "min": 762,
+    "max": 2900,
+    "para": "TRY",
+    "birim": "job",
+    "kaynak": "https://bionluk.com/freelancer-bul/logo-tasarimi",
+    "kaynak_ad": "Bionluk",
+    "armut": [
+     500,
+     14000
+    ]
+   }
+  },
+  "kimlik": {
+   "global": {
+    "min": 400,
+    "max": 2500,
+    "para": "USD",
+    "birim": "job",
+    "kaynak": "https://www.upwork.com/hire/brand-identity-and-guidelines-freelancers/",
+    "kaynak_ad": "Upwork"
+   },
+   "tr": {
+    "min": 485,
+    "max": 2825,
+    "para": "TRY",
+    "birim": "job",
+    "kaynak": "https://bionluk.com/freelancer-bul/kurumsal-kimlik-kartvizit",
+    "kaynak_ad": "Bionluk",
+    "armut": [
+     1250,
+     30000
+    ]
+   }
+  },
+  "eticaret": {
+   "global": {
+    "min": 150,
+    "max": 10000,
+    "para": "USD",
+    "birim": "job",
+    "kaynak": "https://www.upwork.com/hire/web-designers/cost/",
+    "kaynak_ad": "Upwork"
+   },
+   "tr": {
+    "min": 2100,
+    "max": 11125,
+    "para": "TRY",
+    "birim": "job",
+    "kaynak": "https://bionluk.com/freelancer-bul/e-ticaret",
+    "kaynak_ad": "Bionluk",
+    "armut": [
+     5000,
+     50000
+    ]
+   }
+  },
+  "web": {
+   "global": {
+    "min": 100,
+    "max": 5000,
+    "para": "USD",
+    "birim": "job",
+    "kaynak": "https://www.upwork.com/hire/web-designers/",
+    "kaynak_ad": "Upwork"
+   },
+   "tr": {
+    "min": 625,
+    "max": 3750,
+    "para": "TRY",
+    "birim": "job",
+    "kaynak": "https://bionluk.com/freelancer-bul/web-yazilim",
+    "kaynak_ad": "Bionluk",
+    "armut": [
+     3500,
+     111110
+    ]
+   }
+  },
+  "sunum": {
+   "global": {
+    "min": 25,
+    "max": 1200,
+    "para": "USD",
+    "birim": "job",
+    "kaynak": "https://www.upwork.com/hire/microsoft-powerpoint-producers/",
+    "kaynak_ad": "Upwork"
+   },
+   "tr": {
+    "min": 238,
+    "max": 1000,
+    "para": "TRY",
+    "birim": "job",
+    "kaynak": "https://bionluk.com/freelancer-bul/sunum-infografik",
+    "kaynak_ad": "Bionluk",
+    "armut": [
+     1000,
+     5000
+    ]
+   }
+  },
+  "makale": {
+   "global": {
+    "min": 50,
+    "max": 175,
+    "para": "USD",
+    "birim": "job",
+    "kaynak": "https://www.upwork.com/resources/freelance-writing-rates",
+    "kaynak_ad": "Upwork"
+   },
+   "tr": {
+    "min": 105,
+    "max": 258,
+    "para": "TRY",
+    "birim": "job",
+    "kaynak": "https://bionluk.com/freelancer-bul/web-sitesi-icerigi",
+    "kaynak_ad": "Bionluk",
+    "armut": [
+     500,
+     11110
+    ]
+   }
+  },
+  "takvim": {
+   "global": {
+    "min": 100,
+    "max": 1500,
+    "para": "USD",
+    "birim": "month",
+    "kaynak": "https://www.upwork.com/hire/social-media-managers/",
+    "kaynak_ad": "Upwork"
+   },
+   "tr": {
+    "min": 762,
+    "max": 9575,
+    "para": "TRY",
+    "birim": "month",
+    "kaynak": "https://bionluk.com/freelancer-bul/sosyal-medya-yonetimi",
+    "kaynak_ad": "Bionluk",
+    "armut": [
+     2500,
+     20000
+    ]
+   }
+  },
+  "metin": {
+   "global": {
+    "min": 25,
+    "max": 200,
+    "para": "USD",
+    "birim": "job",
+    "kaynak": "https://www.upwork.com/resources/freelance-writing-rates",
+    "kaynak_ad": "Upwork"
+   },
+   "tr": {
+    "min": 200,
+    "max": 575,
+    "para": "TRY",
+    "birim": "job",
+    "kaynak": "https://bionluk.com/freelancer-bul/metin-yazarligi",
+    "kaynak_ad": "Bionluk",
+    "armut": [
+     500,
+     40000
+    ]
+   }
+  },
+  "post": {
+   "global": {
+    "min": 10,
+    "max": 50,
+    "para": "USD",
+    "birim": "job",
+    "kaynak": "https://www.upwork.com/services/social-media-design",
+    "kaynak_ad": "Upwork"
+   },
+   "tr": {
+    "min": 400,
+    "max": 738,
+    "para": "TRY",
+    "birim": "job",
+    "kaynak": "https://bionluk.com/freelancer-bul/sosyal-medya-tasarimlari",
+    "kaynak_ad": "Bionluk",
+    "armut": [
+     700,
+     15000
+    ]
+   }
+  },
+  "video": {
+   "global": {
+    "min": 65,
+    "max": 400,
+    "para": "USD",
+    "birim": "job",
+    "kaynak": "https://www.upwork.com/hire/short-form-video-editors/",
+    "kaynak_ad": "Upwork"
+   },
+   "tr": {
+    "min": 460,
+    "max": 1000,
+    "para": "TRY",
+    "birim": "job",
+    "kaynak": "https://bionluk.com/freelancer-bul/kurgu-post-produksiyon",
+    "kaynak_ad": "Bionluk",
+    "armut": [
+     500,
+     7500
+    ]
+   }
+  },
+  "grafik": {
+   "global": {
+    "min": 10,
+    "max": 50,
+    "para": "USD",
+    "birim": "job",
+    "kaynak": "https://www.upwork.com/hire/graphic-designers/",
+    "kaynak_ad": "Upwork"
+   },
+   "tr": {
+    "min": 492,
+    "max": 1000,
+    "para": "TRY",
+    "birim": "job",
+    "kaynak": "https://bionluk.com/freelancer-bul/reklam-banner-tasarimi",
+    "kaynak_ad": "Bionluk",
+    "armut": [
+     380,
+     30000
+    ]
+   }
+  },
+  "sosyal_yonetim": {
+   "global": {
+    "min": 90,
+    "max": 3500,
+    "para": "USD",
+    "birim": "month",
+    "kaynak": "https://www.upwork.com/hire/social-media-managers/",
+    "kaynak_ad": "Upwork"
+   },
+   "tr": {
+    "min": 762,
+    "max": 9575,
+    "para": "TRY",
+    "birim": "month",
+    "kaynak": "https://bionluk.com/freelancer-bul/sosyal-medya-yonetimi",
+    "kaynak_ad": "Bionluk",
+    "armut": [
+     2500,
+     40000
+    ]
+   }
+  }
+ }
+}

@@ -37,10 +37,21 @@ def gunluk(store: Any) -> list[dict[str, Any]]:
 def ogrenme_gunlugu(store: Any) -> list[dict[str, Any]]:
     """The log for learning: every row marked proje_var (does its project exist in this workspace), so only real
     projects can promote a card (rota_shared.kosu.basari_projeleri). Copies; the stored rows are not changed."""
-    P = oku(store, "projeler", [])
+    return _gunluk_oku(lambda n, e: oku(store, n, e))
+
+
+def _gunluk_oku(read: Any) -> list[dict[str, Any]]:
+    P = read("projeler", [])
     rows = P.get("projeler", []) if isinstance(P, dict) else P
     var = {str(x.get("id")).lower() for x in rows if isinstance(x, dict)} if isinstance(rows, list) else set()
-    return [{**r, "proje_var": str(r.get("proje")) in var} for r in gunluk(store)]
+    data = read(KAYIT, [])
+    log = [r for r in data if isinstance(r, dict)] if isinstance(data, list) else []
+    return [{**r, "proje_var": str(r.get("proje")) in var} for r in log]
+
+
+def ogrenme_oku(read: Any, proje: str | None = None) -> dict[str, dict[str, Any]]:
+    """ogrenme for a caller that holds only a read function (the catalog's routes)."""
+    return kosu_bicimi.ogren(_gunluk_oku(read), simdi(), proje)
 
 
 def ogrenme(store: Any, proje: str | None = None) -> dict[str, dict[str, Any]]:
@@ -102,9 +113,21 @@ def kaydet(store: Any, actor: dict[str, Any], req: dict[str, Any]) -> dict[str, 
 
 
 def kullanilan(k: dict[str, Any]) -> str | None:
-    """The tool a card works with: the one chosen on it, else the picker's first."""
-    sec = k.get("yetenek_secilen") or next(iter(k.get("yetenekler") or []), None)
+    """The tool a card works with: the one chosen on it, else the picker's first, else the plan's first."""
+    ar = k.get("araclar") if isinstance(k.get("araclar"), list) else []
+    sec = k.get("yetenek_secilen") or next(iter(k.get("yetenekler") or []), None) or (ar[0].get("id") if ar else None)
     return str(sec) if sec else None
+
+
+def _kullanildi(k: dict[str, Any], arac: str) -> bool:
+    """Did the agent's own session mention this card (id or name) in a call it made? The desk read the calls itself
+    (dispatch.gercek_araclar); the agent's word does not count.
+    shortcut: a name match in the call's text, so a tool used under another name reads as unused; upgrade when the
+    card carries the command or tool names it runs as."""
+    ad = next((str(x.get("ad") or "") for x in k.get("araclar") or [] if x.get("id") == arac), "")
+    izler = [arac.lower(), *([ad.split(" (")[0].strip().lower()] if ad else [])]
+    metin_ = " ".join(f"{c.get('ad')} {c.get('ozet')}" for c in k["gercek_araclar"]).lower()
+    return any(i and i in metin_ for i in izler)
 
 
 def _sure(k: dict[str, Any]) -> float | None:
@@ -119,6 +142,10 @@ def karttan(
 ) -> list[dict[str, Any]]:
     """The run log rows for a card that ended (one per plan step it covers). A card without a project or a tool
     writes nothing: it was not a capability step. ek: yerine, tl (when the person gave it)."""
+    if not arac and isinstance(k.get("gercek_araclar"), list):  # two tools on a card: the one the agent really called
+        arac = next(
+            (str(x["id"]) for x in k.get("araclar") or [] if x.get("id") and _kullanildi(k, str(x["id"]))), None
+        )
     arac = arac or kullanilan(k)
     if not arac or not k.get("proje"):
         return []
@@ -126,6 +153,8 @@ def karttan(
     adimlar = [a for a in str(k.get("kalem") or k.get("id") or "").split("+") if a]
     temel = {"proje": k["proje"], "plan": k.get("plan_id"), "kart": arac, "yol": yol, "sonuc": sonuc}
     temel |= {"sure_sn": _sure(k), "adaylar": list(k.get("yetenekler") or [])[: yetenek.EN_COK] or None, **ek}
+    if isinstance(k.get("gercek_araclar"), list):  # the desk saw this session; an outside agent's stays unsaid
+        temel["kullanildi"] = _kullanildi(k, arac)
     # the delivered part: the first accepted file evidence (a path relative to the project folder) and, per step, the
     # kind the plan asked for, so the merge gate checks the real bytes (pano_core.birlestirme)
     dosya = next(
@@ -234,6 +263,14 @@ def birlestir(store: Any, actor: dict[str, Any], req: dict[str, Any]) -> dict[st
     return zarf(birlestirme.kapi(_plan_adimlari(p), parcalar, proje_klasoru(store, proje)))
 
 
+def _kabul_parcasi(c: dict[str, Any], adim: str) -> dict[str, Any]:
+    dosya = next(
+        (e["value"] for e in c.get("kanitlar") or [] if e.get("type") in ("file", "frame", "screenshot")), None
+    )
+    turler = c.get("cikti_turu") if isinstance(c.get("cikti_turu"), dict) else {}
+    return {"adim": adim, "sonuc": "tamam", "yazan": "kisi", "dosya": dosya, "tur": turler.get(adim)}
+
+
 def last_delivery_gate(store: Any, wid: str) -> dict[str, Any] | None:
     """K7 (#445 "the parts are merged at the end"): when this card is its plan's last work card and the plan made more
     than one part, the merge gate (merge_gate) runs before the final delivery; the delivery records it and a gate
@@ -252,6 +289,10 @@ def last_delivery_gate(store: Any, wid: str) -> dict[str, Any] | None:
     kendi = set(str((k or {}).get("kalem") or "").split("+"))  # this delivery's own steps are what it delivers now
     parcalar = [r for r in gunluk(store) if r.get("plan") == pid]
     proje = str(p.get("proje") or next((r["proje"] for r in parcalar), ""))
+    kayitli = {str(r.get("adim")) for r in parcalar}
+    for c in is_:  # an accepted card with no tool writes no run row (karttan): its acceptance is its record
+        if c.get("durum") == "bitti":
+            parcalar += [_kabul_parcasi(c, a) for a in str(c.get("kalem") or "").split("+") if a and a not in kayitli]
     adimlar = [a for a in _plan_adimlari(p) if str(a["id"]) not in kendi]
     g = birlestirme.kapi(adimlar, parcalar, proje_klasoru(store, proje))
     return {"tamam": g["tamam"], "bekliyor": g["bekliyor"][:20], "sorunlar": [str(x) for x in g["sorunlar"]][:8]}

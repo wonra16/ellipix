@@ -36,6 +36,8 @@ ORTAM_AYARLARI: dict[str, tuple[str, ...]] = {
     "foto": ("cozunurluk", "renkler", "kamera"),
 }
 
+TASLAK_SEKTOR = {"hukuk", "muhasebe"}  # M15: what these packs make stays a draft until the expert reads it
+
 
 def _say(locale: str) -> Any:
     def say(code: str, path: str, **kw: Any) -> str:
@@ -74,6 +76,8 @@ def dogrula(paket: Any, klasor: Path | None = None, locale: str = "tr", kurulu: 
         out.append(i18n.t("paket.asama_eksik", locale, liste=", ".join(eksik)))
     ids = [str(a.get("id")) for a in adimlar]
     out.extend(i18n.t("paket.adim_tekrar", locale, id=i) for i in sorted({i for i in ids if ids.count(i) > 1}))
+    if set(paket.get("sektorler") or []) & TASLAK_SEKTOR and not str(paket.get("taslak_etiketi") or "").strip():
+        out.append(i18n.t("paket.taslak_yok", locale))
     kapilar = {str(k.get("id")): k for k in paket.get("kapilar") or [] if isinstance(k, dict)}
     for a in adimlar:
         for k in a.get("kapilar") or []:

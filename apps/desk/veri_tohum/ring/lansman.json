@@ -1,0 +1,308 @@
+{
+ "tur": "lansman",
+ "ad": {
+  "tr": "Lansman filmi",
+  "en": "Launch film"
+ },
+ "anahtar": "lansman|\\blaunch|tanitim (filmi|videosu)|acilis (filmi|videosu)",
+ "olcer": "video",
+ "ornek_yonu": "yatay",
+ "_kaynak": "10 films measured 29 Oct with the method in pano_core.ring.olc_video; bands are computed from these rows, never typed. Limits below: the ring's floor table. Event rate re-measured 31 Oct: sudden changes only (ring._olay_sn).",
+ "ses": {
+  "lufs": -15,
+  "pay": 1,
+  "tepe": -1
+ },
+ "ses_turleri": [
+  {
+   "_not": "Owner's master, 31 Oct: one bar for a local business film; the band stays computed from the examples.",
+   "anahtar": "yerel isletme|esnaf|dukkan|kahve|kafe|cafe|restoran|firin|berber|kuafor|pastane|butik",
+   "lufs": -14,
+   "pay": 1,
+   "tepe": -1
+  }
+ ],
+ "sinirlar": {
+  "sure": {
+   "alt": 20
+  },
+  "t6": {
+   "alt": 0.7
+  },
+  "t12": {
+   "alt": 0.5
+  },
+  "ilk_hareket_sn": {
+   "ust": 0.5,
+   "yalniz_sinir": true
+  },
+  "ilk3_hareket": {
+   "alt": 0.7
+  },
+  "vurus_kare": {
+   "ust": 3,
+   "yalniz_sinir": true
+  },
+  "ses_var": {
+   "zorunlu_sure": 15
+  }
+ },
+ "gozle": [
+  {
+   "kod": "kanca",
+   "ad": {
+    "tr": "Kanca: ilk 4 sn'de net bir söz ya da görüntü",
+    "en": "Hook: a clear line or picture in the first 4 s"
+   },
+   "cita": {
+    "tr": "10 filmin hepsinde var (gözle sayıldı)",
+    "en": "in all 10 films (counted by eye)"
+   }
+  },
+  {
+   "kod": "gerceklik",
+   "ad": {
+    "tr": "Gerçek ürün, insan ya da mekân",
+    "en": "Real product, person or place"
+   },
+   "cita": {
+    "tr": "10 filmin 8'inde var (gözle sayıldı)",
+    "en": "in 8 of 10 films (counted by eye)"
+   }
+  },
+  {
+   "kod": "palet",
+   "ad": {
+    "tr": "Sade renk: bir zemin, tek vurgu",
+    "en": "Plain colour: one ground, one accent"
+   },
+   "cita": {
+    "tr": "arayüz filmlerinin çoğunda (gözle bakıldı)",
+    "en": "in most interface films (by eye)"
+   }
+  },
+  {
+   "kod": "kapanis",
+   "ad": {
+    "tr": "Kapanış: ad ve adres okunur kalıyor",
+    "en": "Closing: name and address stay readable"
+   },
+   "cita": {
+    "tr": "10 filmin 7'sinde (gözle bakıldı)",
+    "en": "in 7 of 10 films (by eye)"
+   }
+  }
+ ],
+ "ornekler": [
+  {
+   "ad": "Cheerful (launch-film)",
+   "yapan": "",
+   "tarih": "2026",
+   "link": "https://github.com/AbubakrChan/product-launch-motion",
+   "grup": "ajanla",
+   "kanit": "A",
+   "olculer": {
+    "sure": 30.4,
+    "olay_sn": 0.63,
+    "t6": 0.86,
+    "t12": 0.67,
+    "donuk_sn": 2.88,
+    "ilk_hareket_sn": 0.0,
+    "ilk3_hareket": 2.33,
+    "sert_kesim_sn": 0.0,
+    "ses_var": true,
+    "lufs": -15.4,
+    "tepe_dbtp": -0.6
+   }
+  },
+  {
+   "ad": "Hoopoe Club",
+   "yapan": "",
+   "tarih": "2026",
+   "link": "https://github.com/AbubakrChan/product-launch-motion",
+   "grup": "ajanla",
+   "kanit": "A",
+   "olculer": {
+    "sure": 42.7,
+    "olay_sn": 0.33,
+    "t6": 0.76,
+    "t12": 0.5,
+    "donuk_sn": 3.62,
+    "ilk_hareket_sn": 0.5,
+    "ilk3_hareket": 1.53,
+    "sert_kesim_sn": 0.0,
+    "ses_var": true,
+    "lufs": -15.7,
+    "tepe_dbtp": -0.6
+   }
+  },
+  {
+   "ad": "Cheerful (cam görünüm)",
+   "yapan": "",
+   "tarih": "2026",
+   "link": "https://github.com/AbubakrChan/product-launch-motion",
+   "grup": "ajanla",
+   "kanit": "A",
+   "olculer": {
+    "sure": 27.0,
+    "olay_sn": 0.22,
+    "t6": 0.84,
+    "t12": 0.74,
+    "donuk_sn": 0.75,
+    "ilk_hareket_sn": 0.0,
+    "ilk3_hareket": 2.65,
+    "sert_kesim_sn": 0.0,
+    "ses_var": true,
+    "lufs": -15.5,
+    "tepe_dbtp": -1.4
+   }
+  },
+  {
+   "ad": "Room to think (Tidy)",
+   "yapan": "",
+   "tarih": "",
+   "link": "https://github.com/mileson/chaojifeng-video-design",
+   "grup": "ajanla",
+   "kanit": "A",
+   "olculer": {
+    "sure": 42.0,
+    "olay_sn": 0.21,
+    "t6": 0.76,
+    "t12": 0.71,
+    "donuk_sn": 1.38,
+    "ilk_hareket_sn": 0.38,
+    "ilk3_hareket": 0.72,
+    "sert_kesim_sn": 0.048,
+    "ses_var": true,
+    "lufs": -14.1,
+    "tepe_dbtp": -1.0
+   }
+  },
+  {
+   "ad": "Hyperframes lansmanı",
+   "yapan": "HeyGen",
+   "tarih": "2026-05-04",
+   "link": "https://youtu.be/VPpnrbNnSs8",
+   "grup": "kodla",
+   "kanit": "A",
+   "olculer": {
+    "sure": 54.0,
+    "olay_sn": 0.65,
+    "t6": 0.79,
+    "t12": 0.74,
+    "donuk_sn": 2.75,
+    "ilk_hareket_sn": 0.0,
+    "ilk3_hareket": 6.31,
+    "sert_kesim_sn": 0.148,
+    "ses_var": true,
+    "lufs": -19.9,
+    "tepe_dbtp": -4.0
+   }
+  },
+  {
+   "ad": "Notion 3.0: Agents",
+   "yapan": "Notion",
+   "tarih": "2025-09-18",
+   "link": "https://youtu.be/R1cF4T4lgI4",
+   "grup": "studio",
+   "kanit": "A",
+   "olculer": {
+    "sure": 90.0,
+    "olay_sn": 0.26,
+    "t6": 0.7,
+    "t12": 0.6,
+    "donuk_sn": 6.75,
+    "ilk_hareket_sn": 0.0,
+    "ilk3_hareket": 3.22,
+    "sert_kesim_sn": 0.067,
+    "ses_var": true,
+    "lufs": -15.2,
+    "tepe_dbtp": -1.0
+   }
+  },
+  {
+   "ad": "New Raycast. Coming 2026",
+   "yapan": "Raycast",
+   "tarih": "2025-12-18",
+   "link": "https://youtu.be/Mi173xGb0ZA",
+   "grup": "studio",
+   "kanit": "A",
+   "olculer": {
+    "sure": 38.6,
+    "olay_sn": 0.26,
+    "t6": 0.75,
+    "t12": 0.68,
+    "donuk_sn": 8.25,
+    "ilk_hareket_sn": 0.0,
+    "ilk3_hareket": 1.62,
+    "sert_kesim_sn": 0.13,
+    "ses_var": true,
+    "lufs": -13.2,
+    "tepe_dbtp": -0.0
+   }
+  },
+  {
+   "ad": "Never Explain Yourself Again",
+   "yapan": "The Browser Company",
+   "tarih": "2025-06-11",
+   "link": "https://youtu.be/YVOw0TAO9ok",
+   "grup": "studio",
+   "kanit": "A",
+   "olculer": {
+    "sure": 77.8,
+    "olay_sn": 0.67,
+    "t6": 0.95,
+    "t12": 0.91,
+    "donuk_sn": 2.0,
+    "ilk_hareket_sn": 0.0,
+    "ilk3_hareket": 24.06,
+    "sert_kesim_sn": 0.514,
+    "ses_var": true,
+    "lufs": -17.8,
+    "tepe_dbtp": -2.7
+   }
+  },
+  {
+   "ad": "Keep thinking with Claude",
+   "yapan": "Anthropic",
+   "tarih": "2025-09-18",
+   "link": "https://youtu.be/FDNkDBNR7AM",
+   "grup": "studio",
+   "kanit": "A",
+   "olculer": {
+    "sure": 90.0,
+    "olay_sn": 1.08,
+    "t6": 0.99,
+    "t12": 0.99,
+    "donuk_sn": 2.25,
+    "ilk_hareket_sn": 0.0,
+    "ilk3_hareket": 12.21,
+    "sert_kesim_sn": 0.833,
+    "ses_var": true,
+    "lufs": -14.1,
+    "tepe_dbtp": -1.1
+   }
+  },
+  {
+   "ad": "Orbit (by Linear)",
+   "yapan": "Linear",
+   "tarih": "2026",
+   "link": "https://youtu.be/PsY9J2DB1FM",
+   "grup": "studio",
+   "kanit": "A",
+   "olculer": {
+    "sure": 28.6,
+    "olay_sn": 0.25,
+    "t6": 0.74,
+    "t12": 0.72,
+    "donuk_sn": 0.25,
+    "ilk_hareket_sn": 0.0,
+    "ilk3_hareket": 9.18,
+    "sert_kesim_sn": 0.035,
+    "ses_var": true,
+    "lufs": -21.9,
+    "tepe_dbtp": -6.8
+   }
+  }
+ ]
+}

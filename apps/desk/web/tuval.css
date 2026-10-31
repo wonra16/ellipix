@@ -434,7 +434,7 @@ body.tv-tam .iskelet{display:none}
 @keyframes pnDus{to{transform:translateY(var(--dy)) rotate(var(--r));opacity:.15}}
 #tvk#tvk .pn-salla{animation:pnSalla .4s}
 @keyframes pnSalla{25%{translate:-6px 0}50%{translate:6px 0}75%{translate:-3px 0}}
-@media (prefers-reduced-motion:reduce){#tvk#tvk *{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){#tvk#tvk *{animation:none!important;transition:none!important}#tvk#tvk.tv-yeni :is(.dugum.calisiyor .av,.ts-sol.calisan .ts-kare){animation:none}}
 
 /* ---- product additions: linked items, source preview, search palette ---- */
 #tvk#tvk .kay-oz{margin-top:6px;max-height:220px;overflow:auto;font-size:var(--t-3);line-height:1.45;color:var(--yazi2)}
@@ -580,7 +580,7 @@ html.odak #tvk{left:0;bottom:0;z-index:58}
 /* ===== Canvas first (ledger #298-#301, approved mock-up option A + B's "Side by side"): top tabs like a browser, a second bar
    with the title and the 6 views, the canvas fills the rest; the side panel opens on demand ("Suggestions"). Work card
    264x112, 13 px, 3 rows (radar/raporlar/tuval-n8n-kullanim.md §4). ===== */
-#tvk#tvk{--W:264px;--H:112px}
+#tvk#tvk{--W:264px;--H:136px}
 #tvk#tvk .tv-oda{display:flex;flex-direction:column}
 #tvk#tvk .tv-sekmeler{height:40px;flex:none;display:flex;align-items:flex-end;gap:2px;padding:0 10px;background:var(--lac2);border-bottom:1px solid var(--cizgi)}
 #tvk#tvk .sekme{height:var(--b-6);display:flex;align-items:center;border-radius:10px 10px 0 0;color:var(--kemik2);max-width:230px;position:relative}
@@ -977,6 +977,7 @@ html.odak #tvk .tv-sekmeler{display:none!important}
   #tvk#tvk .ara-dug span{display:none}#tvk#tvk .ara-dug{width:auto}#tvk#tvk .ust .gorunum button{padding:0 7px}
 }
 @media (max-width:900px){
+  #tvk#tvk.tv-yeni .tv-siradaki .tv-ozet{display:none}#tvk#tvk.tv-yeni .ust{flex-wrap:wrap}#tvk#tvk.tv-yeni .ust .tv-baslik{order:9;flex:1 1 100%}#tvk#tvk.tv-yeni .ust>.bosluk{display:block}#tvk#tvk.tv-yeni .tv-siradaki{margin:0 12px 8px}
   #tvk#tvk .cz-anlam{position:fixed;z-index:1000}html:has(#czAnlam) .alt-sekme{display:none}#tvk#tvk .ca-govde{grid-template-columns:1fr;grid-template-rows:auto 1fr;overflow:auto}#tvk#tvk .ca-sag{border-left:0;border-top:1px solid var(--zemin3)}#tvk#tvk .ca-resim img{max-height:38vh}#tvk#tvk .ca-ozen{grid-template-columns:repeat(2,1fr)}
   #tvk{left:0;bottom:62px}html.odak #tvk{bottom:0}
   #tvk#tvk .harita{display:none}
@@ -1019,3 +1020,73 @@ html.odak #tvk .tv-sekmeler{display:none!important}
 #tvk#tvk .dugum.hayal .hay-dug button{font:600 var(--y-etiket)/1 var(--govde);padding:var(--b-1) var(--b-2);border-radius:var(--hap);border:thin solid var(--oneri);background:var(--kart);color:var(--oneri);cursor:pointer}
 #tvk#tvk .dugum.hayal .hay-dug .hay-ok{background:var(--oneri);color:#fff}
 #tvk#tvk .dugum.hayal .hay-dug button:focus-visible{outline:medium solid var(--oneri);outline-offset:var(--b-1)}
+/* PROG-13: the layout counts on one card height; a long title is cut at three lines, the whole text is in the tip and the panel */
+#tvk#tvk #tuvalKap .dugum:not(.notk){height:var(--H);overflow:visible}
+#tvk#tvk #tuvalKap .dugum:not(.notk) h4{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+#tvk#tvk #tuvalKap .dugum.sira-bekler{border-style:dashed;background:transparent}#tvk#tvk #tuvalKap .dugum.sira-bekler h4{color:var(--yazi2)}
+/* The new look (owner 31 Oct): only under the "..." switch, #tvk.tv-yeni. The desk's own colours and fonts; the one new
+   value is a dark veil so a title stays readable on a playing film. On the canvas, type follows the zoom so a card still
+   reads at fit zoom. tuval-yeni.js holds the logic. */
+#tvk#tvk .tv-siradaki{display:none}#tvk#tvk .tv-amac-y{display:none}
+#tvk#tvk.tv-yeni .ust{align-items:center;flex-wrap:nowrap;gap:10px;padding:10px var(--kenar-g) 8px}
+#tvk#tvk.tv-yeni .ust .tv-baslik{order:0;flex:1 1 0;gap:1px}
+#tvk#tvk.tv-yeni .ust>.bosluk{display:none}
+#tvk#tvk.tv-yeni .ust-daha-ic .tam-dug .tam-yazi{display:inline}
+#tvk#tvk.tv-yeni .ust .proje b{font-size:var(--t-6)!important}
+#tvk#tvk.tv-yeni .tv-amac-y{display:block;margin:0;font-size:var(--t-3);color:var(--soluk);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tvk#tvk.tv-yeni .ust .gorunum .ayir{display:none}
+#tvk#tvk.tv-yeni .ust-daha-ic .g-grup{display:flex;flex-direction:column;gap:2px}
+#tvk#tvk.tv-yeni .ust-daha-ic :is(.g-grup button,#yanDug){display:flex;align-items:center;gap:8px;width:100%;padding:9px 10px;border:0;background:none;border-radius:var(--r-1);font:600 var(--t-3)/1 var(--govde-font);color:var(--yazi)}
+#tvk#tvk.tv-yeni .ust-daha-ic :is(.g-grup button,#yanDug):hover{background:var(--secili)}
+#tvk#tvk.tv-yeni .ust-daha-ic #yanDug::after{content:attr(aria-label)}
+#tvk#tvk.tv-yeni .ust-daha-ic #yeniGorDug{border-top:1px solid var(--cizgi-a);border-radius:0;margin-top:4px;padding-top:12px}
+#tvk#tvk.tv-yeni .tv-siradaki:not([hidden]){display:flex;align-items:center;gap:16px;flex:none;margin:0 var(--kenar-g) 8px}
+#tvk#tvk.tv-yeni .ts-sol{flex:1 1 0;min-width:0;display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 8px 6px 14px;border:1px solid var(--cizgi-b);border-radius:var(--r-3);background:var(--yuzey);box-shadow:var(--golge-k)}
+#tvk#tvk.tv-yeni .ts-kare:empty{width:8px;height:8px;border-radius:50%;background:var(--amber);flex:none}
+#tvk#tvk.tv-yeni .ts-sol.calisan .ts-kare:empty{animation:tvYeniNabiz 1.6s ease-in-out infinite}
+#tvk#tvk.tv-yeni .ts-kare:not(:empty){flex:none;width:64px;height:36px;border-radius:var(--r-1);overflow:hidden;background:var(--secili)}
+#tvk#tvk.tv-yeni .ts-kare video{display:block;width:100%;height:100%;object-fit:cover}
+#tvk#tvk.tv-yeni .ts-metin{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:var(--t-4);color:var(--yazi)}
+#tvk#tvk.tv-yeni .ts-metin b{font-weight:700}#tvk#tvk.tv-yeni .ts-metin span{color:var(--yazi2)}
+#tvk#tvk.tv-yeni .ts-sol .ana-dug{flex:none;height:36px;padding:0 18px}
+#tvk#tvk.tv-yeni .tv-siradaki .tv-ozet{flex:none;margin:0;font-size:var(--t-3)}
+#tvk#tvk.tv-yeni .tv-siradaki .tv-amac{display:none}
+#tvk#tvk.tv-yeni .tv-siradaki .tv-say{margin:0;gap:4px 14px;flex-wrap:nowrap;white-space:nowrap}
+/* the 8 steps: one quiet line, the columns below carry the detail */
+#tvk#tvk.tv-yeni .tv-iskelet{padding:0 var(--kenar-g) 8px}
+#tvk#tvk.tv-yeni .iskelet-serit{gap:2px}
+#tvk#tvk.tv-yeni .iskelet-serit li{min-height:26px;padding:2px 6px;border:0;background:none;box-shadow:none;gap:6px;font-size:var(--t-2);color:var(--soluk)}
+#tvk#tvk.tv-yeni .iskelet-serit li[data-d="simdi"]{color:var(--yazi);font-weight:700}
+#tvk#tvk.tv-yeni .iskelet-serit .isk-no{width:18px;height:18px;font-size:10px}
+#tvk#tvk.tv-yeni .iskelet-serit em.nokta-i{display:none}
+/* columns: a calm band, the name and a line that fills */
+#tvk#tvk.tv-yeni .serit-bas .sb-i::after{content:"";position:absolute;left:var(--b-3);bottom:0;height:2px;width:calc((100% - 2*var(--b-3))*var(--oran,0));background:var(--kanit)}
+#tvk#tvk.tv-yeni .serit-bas .sb-i.tam{color:var(--soluk)}
+/* cards: the title carries the card; type grows as the zoom shrinks, so it stays readable when everything is in view */
+#tvk#tvk.tv-yeni .dugum:not(.notk){height:var(--H);overflow:visible;border-color:var(--cizgi-b);box-shadow:none}
+#tvk#tvk.tv-yeni .dugum.tur-is:not(.hayal) .tur{display:none}
+#tvk#tvk.tv-yeni .dugum:not(.notk) h4{flex:1;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-weight:600;font-size:clamp(14px,calc(11.5px/var(--olcek,1)),19px);line-height:1.22}
+#tvk#tvk.tv-yeni .dugum .alt{font-size:clamp(12px,calc(9.5px/var(--olcek,1)),15px);height:auto}
+#tvk#tvk.tv-yeni .dugum .durum,#tvk#tvk.tv-yeni .dugum .yardimci,#tvk#tvk.tv-yeni .dugum .kim-ad{font-size:inherit}
+#tvk#tvk.tv-yeni .dugum.sira-bekler{background:none;border-style:dashed}
+#tvk#tvk.tv-yeni .dugum.sira-bekler h4{color:var(--yazi2);font-weight:500}
+#tvk#tvk.tv-yeni .dugum.sira-bekler .alt{opacity:.7}
+#tvk#tvk.tv-yeni .dugum.bitti:not(.kareli):not(.filmli) h4{color:var(--yazi2)}
+/* the one next card */
+#tvk#tvk.tv-yeni .dugum.siradaki{border:2px solid var(--amber);box-shadow:0 0 0 4px var(--amber-hale)}
+#tvk#tvk.tv-yeni .dugum .kart-bas{position:absolute;right:12px;top:-16px;z-index:2;padding:7px 14px;border:0;border-radius:999px;background:var(--amber);color:#0E1418;font:700 clamp(13px,calc(10.5px/var(--olcek,1)),17px)/1 var(--govde-font);cursor:pointer;box-shadow:var(--golge-k)}
+/* who is working, on the card itself */
+#tvk#tvk.tv-yeni .dugum.calisiyor{border-color:var(--amber)}
+#tvk#tvk.tv-yeni .dugum.calisiyor .yardimci .av,#tvk#tvk.tv-yeni .dugum.calisiyor .kim .av{animation:tvYeniNabiz 1.6s ease-in-out infinite}
+#tvk#tvk.tv-yeni .dugum.calisiyor .ilerleme{height:4px;left:0;right:0;border-radius:0 0 var(--r-3) var(--r-3);overflow:hidden}
+#tvk#tvk.tv-yeni .dugum.calisiyor .ilerleme i{background:var(--amber)}
+@keyframes tvYeniNabiz{0%,100%{box-shadow:0 0 0 0 var(--amber-hale)}50%{box-shadow:0 0 0 6px var(--amber-hale)}}
+/* the output on the card: the frame or the film fills it, the title sits on a veil */
+#tvk#tvk.tv-yeni .dugum:is(.kareli,.filmli){padding:0;overflow:visible}
+#tvk#tvk.tv-yeni .dugum:is(.kareli,.filmli) :is(.kart-kare,.kart-film){position:absolute;inset:0;width:100%;height:100%;margin:0;object-fit:cover;border-radius:inherit;pointer-events:none;background:var(--secili)}
+#tvk#tvk.tv-yeni .dugum.filmli .kart-kare{display:none}
+#tvk#tvk.tv-yeni .dugum:is(.kareli,.filmli) h4{position:absolute;left:0;right:0;bottom:0;margin:0;padding:34px 12px 34px;display:block;max-height:100%;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.72));border-radius:0 0 var(--r-3) var(--r-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;-webkit-line-clamp:unset}
+#tvk#tvk.tv-yeni .dugum:is(.kareli,.filmli) .alt{position:absolute;left:12px;right:12px;bottom:8px;color:#fff}
+#tvk#tvk.tv-yeni .dugum:is(.kareli,.filmli) .alt :is(.durum,.kim,.yardimci,.kim-ad){color:#fff;background:none;border:0}
+/* the tools stay, without their labels; solid, because cards pass under them */
+#tvk#tvk.tv-yeni .yakin-ipucu .tg-ad{display:none}

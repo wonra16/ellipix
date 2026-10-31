@@ -1,0 +1,17 @@
+{
+  "_not": "What the desk can measure in a film (pano_core.ring.olc_video). Every ring uses these same rows; a ring only adds its limits.",
+  "video": [
+    {"kod": "sure", "yon": "aralik", "birim": {"tr": "sn", "en": "s"}, "ad": {"tr": "Süre", "en": "Length"}, "nedir": {"tr": "Filmin uzunluğu", "en": "How long the film runs"}},
+    {"kod": "olay_sn", "yon": "aralik", "kapi": false, "birim": {"tr": "/sn", "en": "/s"}, "ad": {"tr": "Olay hızı", "en": "Event rate"}, "nedir": {"tr": "Yalnız bilgi: saniyede kaç kez ekran ani değişiyor (kesim, flaş, yeni sahne); sürekli hareket sayılmaz", "en": "For information only: how often per second the screen changes suddenly (a cut, a flash, a new scene); steady motion is not counted"}},
+    {"kod": "t6", "yon": "en_az", "carpan": 100, "on_ek": "%", "ad": {"tr": "Yeni bilgi sıklığı", "en": "New information"}, "nedir": {"tr": "2 saniyelik anların kaçında ekran değişiyor", "en": "In how many 2-second moments the screen changes"}},
+    {"kod": "t12", "yon": "en_az", "carpan": 100, "on_ek": "%", "ad": {"tr": "Güçlü değişim", "en": "Strong change"}, "nedir": {"tr": "2 saniyelik anların kaçında ekran belirgin biçimde değişiyor", "en": "In how many 2-second moments the screen clearly changes"}},
+    {"kod": "donuk_sn", "yon": "en_cok", "birim": {"tr": "sn", "en": "s"}, "ad": {"tr": "En uzun donuk an", "en": "Longest still stretch"}, "nedir": {"tr": "Hiçbir şeyin oynamadığı en uzun süre", "en": "The longest time nothing moves"}},
+    {"kod": "ilk_hareket_sn", "yon": "en_cok", "birim": {"tr": "sn", "en": "s"}, "ad": {"tr": "Kanca: ilk hareket", "en": "Hook: first motion"}, "nedir": {"tr": "Film başlayınca ilk hareketin geldiği an", "en": "When the first motion comes after the film starts"}},
+    {"kod": "ilk3_hareket", "yon": "en_az", "ad": {"tr": "Kanca: ilk 3 sn hareket", "en": "Hook: motion in the first 3 s"}, "nedir": {"tr": "İlk 3 saniyede kareler arası ortalama değişim", "en": "Average change between frames in the first 3 seconds"}},
+    {"kod": "sert_kesim_sn", "yon": "aralik", "kapi": false, "birim": {"tr": "/sn", "en": "/s"}, "ad": {"tr": "Sert kesim hızı", "en": "Hard cut rate"}, "nedir": {"tr": "Yalnız bilgi: kesimsiz film de iyi olabilir, tek başına ölçüt değil", "en": "For information only: an uncut film can be good, so it is not a test alone"}},
+    {"kod": "vurus_kare", "yon": "en_cok", "kapi": false, "birim": {"tr": "kare", "en": "frames"}, "ad": {"tr": "Kesim ve ses", "en": "Cuts and sound"}, "nedir": {"tr": "Yalnız bilgi: sert kesimin sesteki en yakın vuruşa uzaklığı (ortanca, 30 kare/sn); 3 kare altı kulağa oturmuş gelir, müziksiz akan film bu ölçüye girmez", "en": "For information only: how far a hard cut sits from the nearest hit in the sound (median, at 30 fps); under 3 frames sounds locked, a film that flows without a beat does not need it"}},
+    {"kod": "ses_var", "yon": "var", "ad": {"tr": "Ses", "en": "Sound"}, "nedir": {"tr": "Filmde ses var mı", "en": "Whether the film has sound"}},
+    {"kod": "lufs", "yon": "aralik", "birim": {"tr": "LUFS", "en": "LUFS"}, "ad": {"tr": "Ses yüksekliği", "en": "Loudness"}, "nedir": {"tr": "Filmin ortalama ses seviyesi", "en": "The film's average loudness"}},
+    {"kod": "tepe_dbtp", "yon": "en_cok", "birim": {"tr": "dBTP", "en": "dBTP"}, "ad": {"tr": "Ses tepesi", "en": "Peak level"}, "nedir": {"tr": "En yüksek ses anı; bunun üstü telefonda bozulabilir", "en": "The loudest moment; above this it can distort on a phone"}}
+  ]
+}

@@ -6,7 +6,7 @@ en:{ b_arsiv:'Archive', n_arsiv:'<b>Older views, nothing deleted.</b> New work n
   ar_sorular:'Questions', ar_isler:'My tasks', ar_yaptik:'What we did', ar_toplanti:'Meeting room',
   bo_what:'What it does', bo_price:{free:'Free', paid:'Paid', not_checked:'Price: not checked'}, bo_evidence:'Evidence', bo_noEvidence:'nobody checked it yet', bo_single:'One click: the security check runs first, then you add it.', bo_yourself:n=>`You need to start this one yourself first. ${n}`, bo_connect:'Connect', bo_none:'Not needed', bo_step:'For',
   soruYok:'No questions waiting.', cevapPh:'Write your own answer if you like…', cevapKaydet:'Save answer', cevaplananlar:n=>`Answered (${n})`, degistir:'Change', cevapKaydedildi:'Answer saved.',
-  gecikmis:'Overdue', buHafta:'This week', sonra:'Later', raf:n=>`Shelved (${n})`, hepsiBitti:'All tasks done.', yapildi:'Done', notlar:n=>`Notes (${n})`, notYaz:'Write note / result', notPh:'What happened? Result, answer or where you got stuck.',
+  gecikmis:'Overdue', buHafta:'This week', sonra:'Later', raf:n=>`Shelved (${n})`, hepsiBitti:'No tasks waiting.', yapildi:'Done', notlar:n=>`Notes (${n})`, notYaz:'Write note / result', notPh:'What happened? Result, answer or where you got stuck.',
   d_bos:'To do', d_devam:'In progress', d_takildim:'Stuck', basarilar:'Achievements', bitenler:'Finished jobs', gonderiAc:'Open post ↗', metniKopyala:'Copy text', gunGecti:n=>`${n} days late`, bugun:'Today', yarin:'Tomorrow', gunKaldi:n=>`${n} days left`
 },
 tr:{ b_arsiv:'Arşiv', n_arsiv:'<b>Eski görünümler, hiçbir şey silinmedi.</b> Yeni işler artık Projeler adımlarında, kararlar İş önerilerinde, araçlar Bilgi\'de.',
@@ -14,7 +14,7 @@ tr:{ b_arsiv:'Arşiv', n_arsiv:'<b>Eski görünümler, hiçbir şey silinmedi.</
   ar_sorular:'Sorular', ar_isler:'İşlerim', ar_yaptik:'Yaptıklarımız', ar_toplanti:'Toplantı odası',
   bo_what:'Ne yapar', bo_none:'Gerek yok', 
   soruYok:'Bekleyen soru yok.', cevapPh:'İstersen kendi cevabını yaz…', cevapKaydet:'Cevabı kaydet', cevaplananlar:n=>`Cevaplananlar (${n})`, degistir:'Değiştir', cevapKaydedildi:'Cevabın kaydedildi.',
-  gecikmis:'Gecikmiş', buHafta:'Bu hafta', sonra:'Sonra', raf:n=>`Rafa kalkanlar (${n})`, hepsiBitti:'Bütün işler bitti. Helal.', yapildi:'Yapıldı', notlar:n=>`Notlar (${n})`, notYaz:'Not / sonuç yaz', notPh:'Ne oldu? Sonucu, cevabı ya da takıldığın yeri yaz.',
+  gecikmis:'Gecikmiş', buHafta:'Bu hafta', sonra:'Sonra', raf:n=>`Rafa kalkanlar (${n})`, hepsiBitti:'Bekleyen işin yok.', yapildi:'Yapıldı', notlar:n=>`Notlar (${n})`, notYaz:'Not / sonuç yaz', notPh:'Ne oldu? Sonucu, cevabı ya da takıldığın yeri yaz.',
   d_bos:'Yapılacak', d_devam:'Devam ediyor', d_takildim:'Takıldım', basarilar:'Başarılar', bitenler:'Biten işler', gonderiAc:'Gönderiyi aç ↗', metniKopyala:'Metni kopyala', gunGecti:n=>`${n} gün geçti`, bugun:'Bugün', yarin:'Yarın', gunKaldi:n=>`${n} gün kaldı`
 }});
 (() => {
@@ -35,8 +35,11 @@ window.proposalAnswer = async (sid, bagla) => { const s = (V.sorular || []).find
   if(!(await kaydet('sorular', sid, {cevap: s.secenekler[bagla ? 0 : 1], cevap_tarih: bugunStr(), durum: 'cevaplandi'}))) return;
   tost(T('cevapKaydedildi')); await tazele(true); if(bagla && window.proposalConnect) window.proposalConnect([proposalOf(s)]); };
 function sorular(){
-  const S = V.sorular||[], bek = S.filter(s=>s.durum!=='cevaplandi'), cev = S.filter(s=>s.durum==='cevaplandi').reverse();
+  // an agent's reason in another language is not the person's to read (the desk has no translator for it here)
+  const yabanci = s => A.dil === 'tr' && !/[çğıöşüÇĞİÖŞÜ]/.test(s) && /\b(the|needs|and|for|with|this|should)\b/i.test(s);
+  const S = (V.sorular||[]).map(s => s.neden && yabanci(s.neden) ? {...s, neden:''} : s), bek = S.filter(s=>s.durum!=='cevaplandi'), cev = S.filter(s=>s.durum==='cevaplandi').reverse();
   return `<div style="display:flex;flex-direction:column;gap:16px">${bek.map(s=> proposalOf(s) ? `<div class="panel" data-soru="${esc(s.id)}"><div style="font-size:var(--t-6);font-weight:600">${esc(s.soru)}</div><div class="soluk" style="margin-top:4px">${esc(s.neden||'')}</div>${window.oneriKart(s)}<div class="dugmeler"><button class="dug kucuk" data-bocevap="${esc(s.id)}" data-bagla="1">${T('bo_connect')}</button><button class="dug ikinci kucuk" data-bocevap="${esc(s.id)}" data-bagla="">${T('bo_none')}</button></div></div>` : `<div class="panel" data-soru="${esc(s.id)}"><div style="font-size:var(--t-6);font-weight:600">${esc(s.soru)}</div><div class="soluk" style="margin-top:4px">${esc(s.neden||'')}</div>
+      ${s.devam_secenek&&s.durum!=='cevaplandi'?`<div class="soluk" data-soru-devam>${esc(T('soruDevam', s.devam_secenek))}</div>`:''}
       ${(s.secenekler||[]).length?`<div class="dugmeler">${s.secenekler.map(o=>`<button class="cip" data-secenek="${esc(o)}" data-sid="${esc(s.id)}">${esc(o)}</button>`).join('')}</div>`:''}
       <textarea id="c-${esc(s.id)}" rows="2" placeholder="${esc(T('cevapPh'))}" style="margin-top:10px"></textarea><div class="dugmeler"><button class="dug kucuk" data-cevap="${esc(s.id)}">${T('cevapKaydet')}</button></div></div>`).join('') || `<div class="bos">${T('soruYok')}</div>`}</div>
     <details style="margin-top:20px" ${bek.length?'':'open'}><summary class="b-kucuk">${T('cevaplananlar', cev.length)}</summary><div class="liste" style="margin-top:10px">${cev.map(s=>`<div class="satir iki"><div><div class="baslik">${esc(s.soru)}</div><div class="not-kutu" style="margin-top:6px">${esc(s.cevap)}</div><div class="etiket" style="margin-top:4px">${s.cevap_tarih?guzelTarih(s.cevap_tarih):''}</div></div><button class="cip kucuk" data-yeniden="${esc(s.id)}">${T('degistir')}</button></div>`).join('')}</div></details>`;

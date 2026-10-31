@@ -5,6 +5,11 @@
    projeler/studyo/vizyon/IS-AKISI-TUVALI.md, radar/raporlar/vizyon-15-excalidraw-tersine.md.
    Rule (#301): a button that cannot work now is not drawn. */
 window.TUVAL_MODUL = window.TUVAL_MODUL || [];
+sozlukEkle({ en: {
+  ck_olcumler: 'Measurements', ck_sure: 'Length', ck_t6: 'How often something new appears', ck_t12: 'How lively the picture is',
+  ck_donuk_sn: 'Flow, no frozen stretches', ck_ilk_hareket_sn: 'How fast it opens', ck_ilk3_hareket: 'How lively the first 3 seconds are',
+  ck_ses_var: 'Sound', ck_lufs: 'Loudness', ck_tepe_dbtp: 'Clean sound, no distortion',
+} });
 /* first run (ilk-deneyim.js) asks window.ilkSablon(goal) -> [{asama, ne}]: the matching project-type template's cards,
    each with its column. Loaded once here so the answer is ready when the first run ends; null = the first run's own. */
 (() => {
@@ -323,7 +328,8 @@ document.addEventListener('pointerdown', e => {
   if (!p || p.contains(e.target) || e.target.closest('dialog, .menu, [role="dialog"], [role="alertdialog"]')) return;
   ayrintiKapat();
   // a right-click gives no click to eat: arming the eater swallowed the next menu pick (Open) within 600 ms (a CI canvas spec)
-  if (e.button !== 0 || !e.target.closest('.tv-oda')) return;
+  // a button in the room's top bar does what it says: only a click on the work itself is eaten (it would select a card)
+  if (e.button !== 0 || !e.target.closest('.tv-oda') || e.target.closest('.ust')) return;
   e.stopPropagation(); e.preventDefault();
   const yut = ev => { ev.stopPropagation(); ev.preventDefault(); };
   document.addEventListener('click', yut, { capture: true, once: true });
@@ -379,26 +385,74 @@ async function izDoldur(d) {
   kutu.innerHTML = `<h4 style="margin:0 0 6px">${esc(ns.TS('izBas'))}</h4>
     ${L.length ? `<ol style="margin:0;padding-left:18px;display:grid;gap:4px;font-size:var(--t-3)">${L.map(r => `<li data-izsatir><b>${esc(r.baglanti)}</b> · <code>${esc(r.arac)}</code> · ${esc(D[r.durum] || r.durum)} · <span class="soluk">${esc(saat(r.tarih))}</span>${r.harcama_kurus != null ? ` · ${esc(para(r.harcama_kurus))}` : ''}${r.kaynak === 'ajan' ? ` <span class="soluk">(${esc(ns.TS('izAjan'))})</span>` : ''}</li>`).join('')}</ol>` : `<p class="soluk" style="margin:0;font-size:var(--t-3)">${esc(ns.TS('izYok'))}</p>`}
     ${bilinen ? `<p style="margin:6px 0 0;font-size:var(--t-3)">${esc(ns.TS('izToplam'))} ${esc(para(bilinen))}</p>` : ''}
-    ${U.length ? `<div style="margin-top:8px;font-size:var(--t-3)"><b>${esc(ns.TS('izUretim'))}</b>${U.map(j => `<div data-uretim>${esc(j.ad)} · ${esc(j.durum)} ${j.durum === 'calisiyor' ? `<progress max="100" value="${j.ilerleme}" aria-label="${esc(j.ad)}"></progress> ${j.ilerleme}%` : ''}${j.dosya ? ` · ${esc(ns.TS('izDosya'))}: <code>${esc(j.dosya)}</code>` : ''}</div>`).join('')}</div>` : ''}`;
+    ${U.length ? `<div style="margin-top:8px;font-size:var(--t-3)"><b>${esc(ns.TS('izUretim'))}</b>${U.map(j => `<div data-uretim style="display:flex;gap:8px;align-items:center;margin-top:4px">${/\.(png|jpe?g|webp)$/i.test(j.dosya || '') ? `<img data-uretim-resim="${esc(j.id)}" alt="${esc(ns.TS('izDosya'))}" style="width:96px;height:96px;object-fit:cover;border-radius:8px" hidden>` : ''}<span>${esc(j.ad)} · ${esc(D[{ bitti: 'ok', hata: 'hata', calisiyor: 'bekliyor' }[j.durum]] || '')}${j.dosya ? ` · ${esc(ns.TS('izDosya'))}` : ''}</span></div>`).join('')}</div>` : ''}`;
+  kutu.querySelectorAll('[data-uretim-resim]').forEach(async im => { try { const r = await (await fetch('/api/v2/producers/preview?id=' + encodeURIComponent(im.dataset.uretimResim))).json(); if (r.data && r.data.resim) { im.src = r.data.resim; im.hidden = false; } } catch (_) { /* the row still says the file is there */ } });
+  kutu.hidden = false;
+}
+/* V4: this card's role and stage, and who does what on the whole job. All words come ready from the server
+   (pano_core.hat.ekran); a job with no production line shows nothing. */
+async function orkestraDoldur(d) {
+  let k = null;
+  try { const r = await fetch('/api/v2/card/bring?id=' + encodeURIComponent(d.id)); k = ((await r.json()) || {}).data; } catch (_) { return; }
+  const kutu = $('#ayrinti [data-orkestra]'), O = k && k.work_rules && k.work_rules.orkestra;
+  if (!kutu || AY !== d.id || !O) return;
+  const dl = x => (x && (MASA.dil() === 'en' ? x.en : x.tr)) || '';
+  kutu.innerHTML = `<div style="font-size:var(--t-3);padding:12px 24px;border-bottom:1px solid var(--cizgi-a)">
+    <p style="margin:0" data-orkrol="${esc(O.rol_kod)}"><b>${esc(dl(O.rol))}</b> · <span data-orkasama>${esc(dl(O.satir))}: ${esc(dl(O.asama))}</span></p>
+    <p class="soluk" style="margin:2px 0 0">${esc(dl(O.ne))}</p>
+    ${(O.ekip || []).length > 1 ? `<details data-orkekip style="margin-top:6px"><summary class="soluk">${esc(dl(O.ekip_baslik))}</summary><ul style="margin:6px 0 0;padding-left:18px">${O.ekip.map(e => `<li data-orksatir="${esc(e.id)}"><b style="font-weight:600">${esc(dl(e.rol))}</b>: ${esc(e.baslik)} <span class="soluk">· ${esc(dl(e.durum))}${e.kisi ? ` · ${esc(dl(O.sen))}` : e.yapan ? ` · ${esc(e.yapan)}` : ''}</span></li>`).join('')}</ul></details>` : ''}</div>`;
+  kutu.hidden = false;
+}
+/* Y1: the job's measured bar on the card; a delivered film stands beside it. All words come ready from the server
+   (pano_core.ring.ekran). */
+async function citaDoldur(d) {
+  let k = null;
+  try { const r = await fetch('/api/v2/card/bring?detail=full&id=' + encodeURIComponent(d.id)); k = ((await r.json()) || {}).data; } catch (_) { return; }
+  const kutu = $('#ayrinti [data-citakutu]'), R = k && k.work_rules && k.work_rules.bar && k.work_rules.bar.ring;
+  if (!kutu || AY !== d.id || !R || !R.goster) return;
+  const dl = x => (x && (MASA.dil() === 'en' ? x.en : x.tr)) || '';
+  const ikon = { icinde: '✓', disinda: '!', alt: '✕', bilgi: '·', olculmedi: '–' };
+  const renk = { icinde: 'var(--vurgu-yazi)', disinda: 'var(--sari, #c9a227)', alt: 'var(--kir)' };
+  const Te = (R.teslim || [])[(R.teslim || []).length - 1];
+  const satir = s => { const x = Te && Te.satirlar.find(y => y.kod === s.kod);
+    return `<tr data-citasatir="${esc(s.kod)}" ${x ? `data-citadurum="${esc(x.durum)}"` : ''} title="${esc(dl(s.nedir))}"><td style="padding:3px 10px 3px 0">${esc(dl(s.ad))}</td><td style="padding:3px 10px 3px 0">${esc(dl(s.cita))}</td>${x ? `<td style="padding:3px 0;color:${renk[x.durum] || 'inherit'}"><span aria-hidden="true">${ikon[x.durum] || ''}</span> ${esc(dl(x.deger))}</td>` : (Te ? '<td></td>' : '')}</tr>`; };
+  const kisi = Te ? Te.satirlar.filter(x => x.durum !== 'bilgi') : [];
+  const olcumler = (R.satirlar || []).length ? `<details data-citaolcum style="margin-top:8px"><summary class="soluk">${esc(T('ck_olcumler'))}</summary><div style="overflow-x:auto;margin-top:6px"><table style="border-collapse:collapse;width:100%"><thead><tr class="soluk" style="text-align:left"><th style="font-weight:500;padding:0 10px 3px 0">${esc(dl(R.sutun.olcu))}</th><th style="font-weight:500;padding:0 10px 3px 0">${esc(dl(R.sutun.cita))}</th>${Te ? `<th style="font-weight:500;padding:0 0 3px">${esc(dl(R.sutun.teslim))}</th>` : ''}</tr></thead><tbody>${R.satirlar.map(satir).join('')}</tbody></table></div>
+    <p class="soluk" data-citanot style="margin:8px 0 0">${esc(dl(R.olcum_not))}</p>
+    ${(R.gozle || []).length ? `<ul class="soluk" data-citagozle style="margin:8px 0 0;padding-left:18px">${R.gozle.map(g => `<li title="${esc(dl(g.neden))}">${esc(dl(g.ad))}: ${esc(dl(g.cita))}</li>`).join('')}</ul>` : ''}
+    ${(R.ornekler || []).length ? `<p class="soluk" style="margin:8px 0 2px">${esc(dl(R.ornekler_baslik))}</p><ul style="margin:0;padding-left:18px">${R.ornekler.map(e => `<li data-citaornek>${e.link ? `<a href="${esc(e.link)}" target="_blank" rel="noopener">${esc(e.ad)}</a>` : esc(e.ad)}${e.yapan ? ` · ${esc(e.yapan)}` : ''}${e.tarih ? ` · ${esc(e.tarih)}` : ''}</li>`).join('')}</ul>` : ''}</details>` : '';
+  kutu.innerHTML = `<div data-cita-kart="${esc(String(R.tur))}" data-citadolu="${R.dolu ? 1 : 0}" style="font-size:var(--t-3);padding:12px 24px;border-bottom:1px solid var(--cizgi-a)"><h4 style="margin:0 0 4px">${esc(dl(R.baslik))}</h4>
+    ${Te ? `<p data-citaozet style="margin:0 0 6px;font-weight:600;overflow-wrap:anywhere">${esc(dl(Te.ozet))}</p>
+    <ul data-citakisi style="margin:0;padding:0;list-style:none">${kisi.map(x => `<li data-citakisisatir="${esc(x.kod)}" style="padding:2px 0">${esc(T('ck_' + x.kod) === 'ck_' + x.kod ? dl(x.ad) : T('ck_' + x.kod))}: <b style="font-weight:600;color:${renk[x.durum] || 'inherit'}">${esc(dl(R.durum_ad[x.durum]))}</b></li>`).join('')}</ul>` : `<p class="soluk" style="margin:0">${esc(dl(R.alt))}</p>`}
+    ${olcumler}</div>`;
   kutu.hidden = false;
 }
 async function teslimDoldur(d) {
   let k = null;
   try { const r = await fetch('/api/v2/card/bring?detail=full&id=' + encodeURIComponent(d.id)); k = ((await r.json()) || {}).data; } catch (_) { return; }
   const kutu = $('#ayrinti [data-teslim]'), t = k && k.delivery;
+  if (kutu && AY === d.id && k && k.measure_state) return olcumDoldur(kutu, d, k);
+  if (kutu && AY === d.id && k && k.pick && k.pick.secilen && k.status === 'bitti') { kutu.innerHTML = `<p data-secilen style="margin:0">${esc(ns.TS('pickDone'))} <b>${esc(String(k.pick.secilen.dosya).split('/').pop())}</b></p>${pickMedia(k, k.pick.tur, k.pick.secilen.dosya)}`; kutu.hidden = false; return; }
   if (kutu && AY === d.id && k && k.owner === 'sahip' && k.guide && ['hazir', 'calisiyor', 'review_pending'].includes(k.status)) return rehberDoldur(kutu, d, k.guide, k);
   if (!kutu || AY !== d.id || !t || !['kabul_bekliyor', 'review_pending', 'bitti'].includes(k.status)) return;
+  /* the panel opened from an older canvas read ("working" on a delivered card): the card's own word decides, the canvas reads again */
+  if (d.kart_durum !== k.status) { d.kart_durum = k.status; d.durum = k.status === 'bitti' ? 'bitti' : 'bekliyor'; const y = $('#ayrinti .ay-durum'); if (y) { y.dataset.d = d.durum; y.textContent = ns.DURUM[d.durum]; } ns.durumAl(ns.PID(), true); }
   const ev = k.evidence || [], eksik = t.eksik || [], bitti = k.status === 'bitti';
+  /* one counter for the person (31 Oct jury: "2/2" beside "8/9"): the card's items plus what the desk measured on the last film */
+  const sayac = () => {
+    const sat = (((((k.work_rules || {}).bar || {}).ring || {}).teslim || []).slice(-1)[0] || {}).satirlar || [];
+    const olc = sat.filter(x => ['icinde', 'disinda', 'alt'].includes(x.durum));
+    const kirmizi = (t.kontrol || []).filter(c => !c.ring_olcum).reduce((n, c) => n + (c.kirmizi || 0), 0);  // a film's reds are its rows already
+    const tam = (k.criteria || []).length - eksik.length - (t.karsilanmayan || []).length + olc.filter(x => x.durum === 'icinde').length, top = (k.criteria || []).length + olc.length + kirmizi;
+    return ns.TS('tekSayac', tam, top) + (bitti || eksik.length || bekle ? '' : ', ' + ns.TS('karariBekliyor'));
+  };
   const en = MASA.dil() === 'en', dl = x => (x && (en ? x.en : x.tr)) || '';
-  const hk = t.hakem || [], sonH = hk[hk.length - 1], kirmizi = (t.kontrol || []).reduce((a, c) => a + (c.kirmizi || 0), 0);
-  /* K4: an agent's delivery waits for a pass from someone other than its producer (another agent, or the person) */
-  const reviewWaits = !bitti && !!(t.reviewer_needed || t['hakem_gerekli']) && !hk.some(h => h.karar === 'gecti' && h.kim !== t.ajan);
-  const lookCheck = t.look_check || t['gorsel_kapi'] || [], review = t.review_request || t['hakem_istek'];
-  const lookRed = lookCheck.filter(i => i.durum === 'kirmizi');
-  const writingRed = t.yazi_kontrol && typeof t.yazi_kontrol.puan === 'number' && t.yazi_kontrol.puan < 50;
-  const bekle = !bitti && (kirmizi > 0 || (sonH && sonH.karar === 'kaldi') || reviewWaits || lookRed.length > 0 || writingRed);
-  const reviewHtml = reviewWaits ? `<div data-bagimsiz class="uyari" style="margin:0 0 8px">${esc(ns.TS('independentReview'))}${review && review.status === 'sent' ? ` <span class="soluk" data-hakemgitti>${esc(ns.TS('reviewerSent', review.by))}</span>` : ''}
-    <div style="margin-top:6px"><button type="button" class="dug2" data-kendimbak>${esc(ns.TS('selfChecked'))}</button></div></div>` : '';
+  const hk = t.hakem || [], rv = k.review || {};
+  const lookCheck = t.look_check || t['gorsel_kapi'] || [];
+  /* K4: the server's one accept rule. The person is no reviewer: they see where the check stands, try again or write why */
+  const bekle = !bitti && !!rv.bekliyor, kapali = !bitti && !!rv.kabul_kapali;
+  const reviewHtml = rv.satir || rv.birlestirme ? `<div data-bagimsiz="${esc(String(rv.durum || ''))}" class="uyari" style="margin:0 0 8px">${rv.yapilamadi ? `<div data-yapilamadi><b>${esc(dl(rv.yapilamadi))}</b></div>` : ''}${rv.satir ? `<div data-hakemsatir>${esc(dl(rv.satir))}</div>` : ''}${rv.birlestirme ? `<div data-birlesme>${esc(dl(rv.birlestirme))}</div>` : ''}
+    ${!bitti && rv.tekrar ? `<div style="margin-top:6px"><button type="button" class="dug2" data-hakemtekrar>${esc(dl(rv.tekrar))}</button></div>` : ''}</div>` : '';
   const lookHtml = lookCheck.length ? `<div data-gorselkapi style="margin:0 0 8px;font-size:var(--t-3)"><b>${esc(ns.TS('lookCheckTitle'))}</b>${lookCheck.map(i => `<div data-gmadde="${esc(i.kod)}" data-durum="${esc(i.durum)}">${i.durum === 'kirmizi' ? '✕' : i.durum === 'temiz' ? '✓' : '·'} ${esc(MASA.dil() === 'en' ? i.en : i.tr)}</div>`).join('')}</div>` : '';
   const dzUrl = v => '/api/v2/file?k=projeler&p=' + encodeURIComponent(((ns.PROJE() || {}).klasor || ns.PID()) + '/' + v);  // the folder the desk wrote to
   /* one verdict, one look: the badge reads the same sonuc as the report (teslim_dene._kapat / rapor_yaz) */
@@ -412,7 +466,8 @@ async function teslimDoldur(d) {
       ${pngs.length ? `<div data-kkanit class="dn-kareler">${pngs.map(kare).join('')}</div>` : ''}
       ${(c.komutlar || []).length ? `<div class="soluk" data-kkomut>${esc(ns.TS('denemeKomut'))} <code>${c.komutlar.map(esc).join(' · ')}</code></div>` : ''}
       ${n ? `<ul class="dn-maddeler">${c.maddeler.map(i => `<li data-kmadde="${esc(i.kod)}" data-seviye="${esc(i.seviye)}"><span class="dn-ikon" aria-hidden="true">${i.seviye === 'kirmizi' ? '✕' : '!'}</span><span class="dn-sorun">${esc(en ? i.en : i.tr)}</span>${dl(i.duzelt) ? `<span class="dn-duzelt"><b>${esc(ns.TS('dnNasil'))}</b> ${esc(dl(i.duzelt))}</span>` : ''}</li>`).join('')}</ul>` : c.durum === 'olculdu' ? `<div class="soluk">${esc(ns.TS('kontrolTemiz'))}</div>` : ''}</div>`; }).join('')}
-    ${hk.map(h => `<div data-hakem="${esc(h.karar)}" style="margin-top:4px">${esc(ns.TS('hakemNot'))} <b>${esc(h.kim_ad || h.kim)}</b>: ${esc(h.karar === 'gecti' ? ns.TS('hakemGecti') : ns.TS('hakemKaldi'))}${h.not ? ` · ${esc(h.not)}` : ''}</div>`).join('')}
+    ${hk.map(h => `<div data-hakem="${esc(h.karar)}" style="margin-top:4px">${esc(ns.TS('hakemNot'))} <b>${esc(h.kim_ad || h.kim)}</b>: ${esc(h.karar === 'gecti' ? ns.TS('hakemGecti') : ns.TS('hakemKaldi'))}${h.yeni_oturum ? ` <span class="soluk" data-hakemyeni>(${esc(dl(rv.yeni_oturum))})</span>` : ''}${h.not && h.not !== '-' ? ` · ${esc(h.not)}` : ''}
+      ${(h.kanit || []).length ? `<ul data-hakemkanit style="margin:4px 0 0;padding-left:18px">${h.kanit.map(x => `<li data-hakemolcut="${esc(x.criterion_id)}" data-sonuc="${esc(x.sonuc)}">${x.sonuc === 'OK' ? '✓' : '✕'} ${esc(x.olcut)}<div class="soluk" style="overflow-wrap:anywhere">${esc(dl(rv.dosya_ad))}: <a href="${dzUrl(x.dosya)}" target="_blank" rel="noopener">${esc(ns.TS('kanitAd', x.dosya))}</a>${x.gorulen ? ` · ${esc(x.gorulen)}` : ''}</div></li>`).join('')}</ul>` : ''}</div>`).join('')}
     ${t.gecis ? `<div data-gecis style="margin-top:4px">${esc(ns.TS('gecisGerekce'))} ${esc(t.gecis.gerekce)}</div>` : ''}</section>` : '';
   /* d3 + d14 "Teslimi dene": the desk opens and uses the delivery (watch: the same window on screen); a reference
      example puts the output beside it with a difference list, at most 3 rounds */
@@ -445,19 +500,29 @@ async function teslimDoldur(d) {
       <button type="button" class="dug2 on" data-dzgonder>${esc(ns.TS('dzGonder'))}</button></div></div>`;
   let dz = null;
   const deger = x => /^https?:\/\//.test(String(x.value)) ? `<a href="${esc(x.value)}" target="_blank" rel="noopener">${esc(kisalt(x.value, 70))}</a>` : esc(kisalt(x.value, 240));
-  kutu.innerHTML = `${bitti ? '' : `<p data-teslimne style="margin:0 0 6px;font-weight:600">${esc(ns.TS('deliveryWhatNext'))}</p>`}<h4 style="margin:0 0 6px">${bitti ? 'Teslim · kabul edildi' : ns.TS("teslimSeninKararin")}</h4>
-    ${t.ozet ? `<p style="margin:0 0 8px">${t.ajan_ad ? `<b data-ozetkim>${esc(t.ajan_ad)}</b>: ` : ''}<span data-ozet>${esc(t.ozet)}</span> <span class="soluk" data-ozetsay>(${(k.criteria || []).length - eksik.length}/${(k.criteria || []).length} ölçütün sonucu var${bitti ? '' : eksik.length ? '' : ', kararını bekliyor'})</span></p>` : ''}
+  kutu.innerHTML = `${window.studyo && window.studyo.hasOutput(k) ? `<button type="button" class="dug kucuk" data-studio-open="${esc(d.id)}" style="margin:0 0 8px">${esc(MASA.T('st_open'))}</button>` : ''}${bitti ? '' : `<p data-teslimne style="margin:0 0 6px;font-weight:600">${esc(ns.TS('deliveryWhatNext'))}</p>`}<h4 style="margin:0 0 6px">${bitti ? 'Teslim · kabul edildi' : ns.TS("teslimSeninKararin")}</h4>
+    ${t.ozet ? `<p style="margin:0 0 8px">${t.ajan_ad ? `<b data-ozetkim>${esc(t.ajan_ad)}</b>: ` : ''}<span data-ozet>${esc(t.ozet)}</span> <span class="soluk" data-ozetsay>${esc(sayac())}</span></p>` : ''}
     ${k.usage && k.usage.source === 'unknown' ? `<p class="soluk" style="margin:0 0 8px;font-size:var(--t-3)" data-isjeton="yok">${esc(ns.TS('isJetonYok'))}</p>` : k.usage && k.usage.tokens != null ? `<p class="soluk" style="margin:0 0 8px;font-size:var(--t-3)" data-isjeton title="${esc((ns.TS('isJetonKaynak') || {})[k.usage.source] || '')}">${esc(ns.TS('isJeton', Number(k.usage.tokens).toLocaleString(MASA.dil() === 'en' ? 'en-GB' : 'tr-TR'), k.usage.share_of_plan))}</p>` : ''}
     ${t.yazi_kontrol ? `<p class="soluk" style="margin:0 0 8px;font-size:var(--t-3)" data-yazikontrol="${esc(String(t.yazi_kontrol.puan))}" title="${esc((t.yazi_kontrol.ornek || []).join(' · '))}">${esc(ns.TS('yaziKontrol', t.yazi_kontrol.puan, t.yazi_kontrol.bulgu))} ${t.yazi_kontrol.neden ? `<b>${esc(ns.TS('yaziNeden'))}:</b> <span data-yazineden>${esc(t.yazi_kontrol.neden)}</span>` : esc(ns.TS('yaziNedenYok'))}</p>` : ''}
     ${reviewHtml}${lookHtml}${kontrolHtml}${denemeHtml}${dzHtml}
     <ul style="margin:0;padding-left:18px;display:grid;gap:6px">${(k.criteria || []).map(o => { const e = ev.filter(x => x.criterion_id === o.id);
-      return `<li data-olcut="${esc(o.id)}" data-sonucvar="${e.length ? 1 : 0}"><b>${e.length ? '✓' : '✗'}</b> ${esc(o.metin)}${e.map(x => `<div class="soluk" style="font-size:var(--t-3);overflow-wrap:anywhere">${deger(x)}${x.kopya && x.kopya.from ? `<div data-kopya>${esc(ns.TS('copyArrived', x.kopya.from))}</div>` : ''}</div>`).join('')}</li>`; }).join('')}</ul>
+      return `<li data-olcut="${esc(o.id)}" data-sonucvar="${e.length ? 1 : 0}"><b>${!e.length || e.some(x => x.state === 'not_met') ? '✗' : e.every(x => x.state === 'not_applicable') ? '–' : '✓'}</b> ${esc(o.metin)}${e.map(x => `<div class="soluk" style="font-size:var(--t-3);overflow-wrap:anywhere"${x.state && x.state !== 'met' ? ` data-kanitdurum="${esc(x.state)}"` : ''}>${x.state === 'not_met' ? esc(ns.TS('olcutKarsilanmadi')) + ' ' : x.state === 'not_applicable' ? esc(ns.TS('olcutUygulanmaz')) + ' ' : ''}${deger(x)}${x.kopya && x.kopya.from ? `<div data-kopya>${esc(ns.TS('copyArrived', x.kopya.from))}</div>` : ''}</div>`).join('')}</li>`; }).join('')}</ul>
     ${extraNoteHtml(k)}${folderHtml(k)}
     ${bitti ? '' : `${eksik.length ? `<div class="uyari" role="alert" data-eksik style="margin-top:8px">${eksik.length} ${ns.TS("olcutunSonucuYokBu")}</div>` : ''}
-    <div class="dugmeler" style="margin:10px 0 0;gap:8px"><button type="button" class="dug2 on" data-tkabul ${bekle ? 'data-bekle' : ''} ${eksik.length ? 'disabled' : ''}>${bekle ? esc(ns.TS('kontrolBekliyor')) : 'Kabul et'}</button><button type="button" class="dug2" data-tduzelt>${ns.TS("duzelt")}</button></div>
-    <div data-tgerekce hidden style="margin-top:8px"><textarea id="tGerekce" rows="2" aria-label="${esc(ns.TS('kontrolGerekce'))}" placeholder="${esc(ns.TS('kontrolGerekce'))}" style="width:100%;margin-bottom:6px"></textarea><button type="button" class="dug2" data-tgecis>${esc(ns.TS('gerekceyleKabul'))}</button></div>
+    <div class="dugmeler" style="margin:10px 0 0;gap:8px"><button type="button" class="dug2 on" ${bekle ? '' : 'data-kabulhazir style="background:var(--murekkep);color:var(--murekkep-ustu);border-color:var(--murekkep)"'} data-tkabul ${bekle && !kapali ? 'data-bekle' : ''} ${eksik.length || kapali ? 'disabled' : ''}>${kapali ? esc(ns.TS('kontrolBekliyor')) : bekle ? esc(ns.TS('yineDeKabul')) : 'Kabul et'}</button><button type="button" class="dug2" data-tduzelt>${ns.TS("duzelt")}</button></div>
+    <div data-tgerekce hidden style="margin-top:8px">${rv.gerekce ? `<p class="soluk" data-hakemgerekce style="margin:0 0 6px">${esc(dl(rv.gerekce))}</p>` : ''}<textarea id="tGerekce" rows="2" aria-label="${esc(ns.TS('kontrolGerekce'))}" placeholder="${esc(ns.TS('kontrolGerekce'))}" style="width:100%;margin-bottom:6px"></textarea><button type="button" class="dug2" data-tgecis>${esc(ns.TS('gerekceyleKabul'))}</button></div>
     <div data-tnot hidden style="margin-top:8px"><textarea id="tNot" rows="2" aria-label="${ns.TS("neDuzelmeli")}" placeholder="${ns.TS("neDuzelmeliAjanBunu")}" style="width:100%;margin-bottom:6px"></textarea><button type="button" class="dug2" data-tgonder>${ns.TS("ajanaGeriGonder")}</button></div>`}`;
   kutu.hidden = false;
+  if (kapali) { // the note lands by itself: the card turns when the reviewer has written it
+    const izle = async () => {
+      if (AY !== d.id || !kutu.isConnected) return;
+      let v = null;
+      try { const r = await fetch('/api/v2/card/bring?detail=full&id=' + encodeURIComponent(d.id)); v = ((await r.json()) || {}).data; } catch (_) { /* tried again below */ }
+      if (v && v.review && !v.review.kabul_kapali) return ayrintiTazele();
+      setTimeout(izle, 4000);
+    };
+    setTimeout(izle, 4000);
+  }
   kutu.addEventListener('click', async e => {
     const kb = e.target.closest('.dn-kare'); // the house enlarger (cekirdek.js [data-buyut]) opens on the picture; a key on the frame too
     if (kb) { if (!e.target.closest('img')) kb.querySelector('img').click(); return; }
@@ -503,10 +568,12 @@ async function teslimDoldur(d) {
       if (j && j.ok !== false && !(j._kod >= 400)) { toast(ns.TS('denemeBitti', (j.data || {}).result)); ayrintiTazele(); } else b.disabled = false;
       return;
     }
-    if (b.dataset.kendimbak != null) { // K4: the person is the independent reviewer; a review_note in their name
+    if (b.dataset.hakemtekrar != null) {
       b.disabled = true;
-      const j = await ns.istek('/api/v2/card/check', { work_id: d.id, karar: 'gecti', not: ns.TS('selfCheckedNote'), reason: 'person: reviewed it myself' });
-      if (j && j.ok !== false && !(j._kod >= 400)) { await ns.durumAl(ns.PID(), true); ayrintiTazele(); } else b.disabled = false;
+      const j = await ns.istek('/api/v2/yurutucu/review', { work_id: d.id });
+      const soz = ((j || {}).data || {}).words;  // Y4: the try always says what it came to
+      if (soz) toast(MASA.dil() === 'en' ? soz.en : soz.tr);
+      if (j && j.ok !== false && !(j._kod >= 400)) ayrintiTazele(); else b.disabled = false;
       return;
     }
     if (b.dataset.tduzelt != null) { kutu.querySelector('[data-tnot]').hidden = false; return $('#tNot').focus(); }
@@ -538,14 +605,40 @@ document.addEventListener('click', async e => {
   const j = await ns.istek('/api/v2/klasor-ac', { k: 'projeler', p: b.dataset.tklasor });
   if (!j || j.ok === false || j._kod >= 400) toast(ns.TS('folderOpenFailed'));
 });
+/* a "did it work" card: Studio's own form, or a plain word about when it opens; it never has a Bitirdim to fail */
+function olcumDoldur(kutu, d, k) {
+  const son = (k.measure || {}).sonuc;
+  kutu.innerHTML = k.status === 'bitti' && son ? window.studyo.resultClosed(son) : window.studyo.resultCard(k.measure_state);
+  kutu.hidden = false;
+  const form = kutu.querySelector('[data-sonuc-form]'); if (!form) return;
+  form.addEventListener('submit', async e => { e.preventDefault();
+    const v = await window.studyo.saveResult(ns.istek, form, ns.PID(), { work_id: d.id });
+    if (v) { toast(ns.TS("bittiIsKapandi")); await ns.durumAl(ns.PID(), true); ayrintiTazele(); } });
+}
+/* what the earlier cards made, on the card that asks to pick: through the guarded file route, as Studio reads it */
+function pickMedia(k, tur, rel) {
+  const u = '/api/v2/file?k=projeler&p=' + encodeURIComponent(((k.project_folder || {}).key || ns.PID()) + '/' + rel);
+  return tur === 'ses' ? `<audio data-secim-ses src="${u}" controls preload="metadata" style="width:100%;margin-top:4px"></audio>` : `<img data-buyut src="${u}" alt="${esc(rel)}" loading="lazy" style="width:160px;max-width:100%;margin-top:4px">`;
+}
+function pickHtml(k) {
+  const P = k.pick; if (!P) return '';
+  if (!P.dosyalar.length) return `<p data-secim-yok class="uyari" style="margin:0">${esc(ns.TS('pickNone', P.tur))}</p>`;
+  return `<div data-secim="${esc(P.tur)}" role="radiogroup" aria-label="${esc(ns.TS('pickHead', P.tur))}" style="margin:10px 0 0;display:grid;gap:10px"><b>${esc(ns.TS('pickHead', P.tur))}</b>
+    ${P.dosyalar.map(f => `<div data-secenek="${esc(f.rel)}"><label style="display:flex;gap:6px;align-items:center;overflow-wrap:anywhere"><input type="radio" name="tSecim" value="${esc(f.rel)}" style="width:auto;flex:none"> ${esc(f.ad)}</label>${pickMedia(k, P.tur, f.rel)}</div>`).join('')}
+    <textarea id="tSecimNot" rows="2" maxlength="500" aria-label="${esc(ns.TS('pickNote'))}" placeholder="${esc(ns.TS('pickNote'))}" style="width:100%"></textarea></div>`;
+}
 function rehberDoldur(kutu, d, g, k) {
+  const bos = k.pick && !k.pick.dosyalar.length;  // nothing was made: the steps that say "listen" would be untrue
   kutu.innerHTML = `<h4 style="margin:0 0 6px">${ns.TS("nasilYaparim")}</h4>
-    <ol data-rehber style="margin:0;padding-left:20px;display:grid;gap:4px">${(g.nasil || []).map(x => `<li>${esc(x)}</li>`).join('')}</ol>
+    ${bos ? '' : `<ol data-rehber style="margin:0;padding-left:20px;display:grid;gap:4px">${(g.nasil || []).map(x => `<li>${esc(x)}</li>`).join('')}</ol>`}${pickHtml(k)}
     ${g.cikti ? `<p class="soluk" style="margin:8px 0 0;font-size:var(--t-3)">${ns.TS("neCikacak")} ${esc(g.cikti)}</p>` : ''}
     <div class="dugmeler" style="margin:10px 0 0"><button type="button" class="dug2 on" data-tbitir>Bitirdim</button></div>${folderHtml(k)}`;
   kutu.hidden = false;
-  kutu.querySelector('[data-tbitir]').addEventListener('click', async e => { const b = e.currentTarget; b.disabled = true;
-    const j = await ns.istek('/api/v2/card/accept', { work_id: d.id, karar: 'kabul' });
+  kutu.querySelector('[data-tbitir]').addEventListener('click', async e => { const b = e.currentTarget;
+    const pick = kutu.querySelector('[name="tSecim"]:checked');
+    if (k.pick && k.pick.dosyalar.length && !pick) return toast(ns.TS('pickNeed'));
+    b.disabled = true;
+    const j = await ns.istek('/api/v2/card/accept', { work_id: d.id, karar: 'kabul', ...(pick ? { secim: pick.value, not: ($('#tSecimNot').value || '').trim() } : {}) });
     if (j && j.ok !== false && !(j._kod >= 400)) { toast(ns.TS("bittiIsKapandi")); await ns.durumAl(ns.PID(), true); ayrintiTazele(); } else b.disabled = false; });
 }
 function ayrintiTazele() { if (AY && dug(AY)) ayrintiAc(AY, { koru: true }); else ayrintiKapat(); }
@@ -577,7 +670,10 @@ function ayrintiAc(id, o = {}) {
     ${aj ? ns.modelSat(d) : ''}`;
   const karar = d.tur === 'karar' && sende && secenek.length && !kil;
   p.innerHTML = `<header><div class="ay-bas"><div class="ay-ust"><i class="${aj ? 'kare-i' : 'nokta-i'}" aria-hidden="true"></i><span>${esc(turAd)} · ${esc(ASAMA[d.asama] || '')}</span><b class="ay-durum" data-d="${esc(d.durum || '')}">${esc(ns.DURUM[d.durum] || '')}</b>${d.kart ? '<span>· iş motorunun kartı</span>' : ''}</div><input id="ayBas" value="${esc(d.baslik)}" aria-label="Başlık" ${kil || d.kart ? 'disabled' : ''}></div><button type="button" class="x" id="ayKapat" aria-label="Kapat">${ik(IK.kapat, 16)}</button></header>
-  ${d.kart ? '<div class="ay-teslim" data-teslim hidden></div><div class="ay-teslim" data-sozlesme hidden></div><div class="ay-teslim" data-iz hidden></div>' : ''}
+  ${d.ajan_bekliyor ? `<div class="uyari" role="alert" data-test="ajan-bekliyor">${esc(window.ajanBekCumle(d.ajan_bekliyor))} ${d.ajan_bekliyor.kod === 'izin' ? '' : `<a class="metin-dug" href="#baglantilar/ajanlar">${esc(TSa("ajanBekSec"))}</a>`}</div>` : ''}
+  ${d.bag_uyari ? `<div class="uyari" role="alert" data-test="bag-uyari">${esc(TSa("zincirGeriUyari", d.bag_uyari.baslik))}</div>` : ''}
+  ${d.kanitsiz && d.durum !== 'bitti' ? `<div class="uyari" role="alert" data-test="kanitsiz">${esc(TSa("kanitsizTeslim") + ' ' + d.kanitsiz.join(' · '))}</div>` : ''}
+  ${d.kart ? '<div class="ay-teslim" data-orkestra hidden></div><div class="ay-teslim" data-teslim hidden></div><div class="ay-teslim" data-skillbox hidden></div><div class="ay-teslim" data-citakutu hidden></div><div class="ay-teslim" data-sozlesme hidden></div><div class="ay-teslim" data-iz hidden></div>' : ''}
   <div class="ay-iki">
    <div class="ay-ana">
     <label class="ay-alan"><span class="ay-ad">${esc(TSa("ayNe"))}</span><textarea id="ayNot" rows="3" placeholder="Ne yapılacak? Kısa ve açık yaz." ${kil ? 'disabled' : ''}>${esc(d.not || '')}</textarea></label>
@@ -602,7 +698,7 @@ function ayrintiAc(id, o = {}) {
   KOK.querySelector('.tv-oda').appendChild(p);
   const $p = s => p.querySelector(s), on = (s, ev, f) => { const e = $p(s); if (e) e.addEventListener(ev, f); };
   on('#ayKapat', 'click', ayrintiKapat);
-  if (d.kart) { teslimDoldur(d); sozlesmeDoldur(d); izDoldur(d); }
+  if (d.kart) { orkestraDoldur(d); teslimDoldur(d); citaDoldur(d); sozlesmeDoldur(d); izDoldur(d); window.skillCardFill(d.id, $('#ayrinti [data-skillbox]')); }
   p.addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); ayrintiKapat(); } });
   on('#ayBas', 'change', e => { d.baslik = e.target.value.trim() || d.baslik; d.yazan = 'insan'; ciz(); });
   on('#ayNot', 'change', e => { d.not = e.target.value; ciz(); });

@@ -158,9 +158,20 @@ def rapor(*p: str) -> str:
 
 
 def read_json(path: str, empty: Any) -> Any:
+    # shortcut: a failed read looks empty, and writers other than quick and session can save that back;
+    # upgrade: each writer to read_for_write
     try:
         return json.loads(json_io.read_bytes(path).decode("utf-8"))  # parsed outside the lock
     except (OSError, ValueError):
+        return empty
+
+
+def read_for_write(path: str, empty: Any) -> Any:
+    """For a read whose result is saved back: only a missing file is empty. A file held or broken raises, so it is never
+    overwritten with an empty list and the records with it."""
+    try:
+        return json.loads(json_io.read_bytes(path).decode("utf-8"))
+    except FileNotFoundError:
         return empty
 
 

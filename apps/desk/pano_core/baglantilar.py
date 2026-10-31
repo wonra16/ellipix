@@ -155,7 +155,14 @@ def _birlestir(L: list[dict[str, Any]], gelen: dict[str, Any]) -> bool:
     """Upsert by id; the person's own settings (izin, erisim, a renamed ad) are never overwritten. True = changed."""
     var = next((x for x in L if x.get("id") == gelen["id"]), None)
     if var is None:
-        L.append(_yeni(**gelen))
+        yeni = _yeni(**gelen)
+        if gelen.get("kaynak") == "bagla":  # connected again: a new id, but the person's own limits stay (B12)
+            eski = next(
+                (x for x in reversed(L) if x.get("kaynak") == "bagla" and x.get("saglayici") == gelen["saglayici"]),
+                None,
+            )
+            yeni.update({k: eski[k] for k in ("izin", "erisim") if eski and k in eski})
+        L.append(yeni)
         return True
     degisti = False
     for k in (*AYNA, "durum"):
@@ -761,11 +768,108 @@ def son_isler(store: Any, actor: dict[str, Any], req: dict[str, Any]) -> dict[st
     return zarf({"id": ident, "isler": rows[:n]})
 
 
+# ---------------------------------------------------------------- what a connection can change (J4, #478)
+PAY_WORDS = re.compile(r"(^|_)(pay|payment|charge|purchase|buy|checkout|refund|transfer|invoice|order)(_|$)")
+PUBLISH_WORDS = re.compile(r"(^|_)(publish|tweet|retweet|repost|post|like|follow|reply|quote)(_|$)")
+EFFECT_ORDER = ("spends", "publishes", "sends", "writes", "unchecked", "reads")
+
+
+def _tool_effect(a: dict[str, Any]) -> str:
+    """One tool from the class the bring gate gave it (getir.sinif: its name, never the author's word). The class tells
+    reading from writing from the person's own work; only the name tells paying from publishing from sending."""
+    tool_class, name = str(a.get("sinif") or ""), str(a.get("ad") or "").replace("-", "_").lower()
+    if tool_class == "oku":
+        return "reads"
+    if tool_class == "yaz":
+        return "writes"
+    if tool_class != "insan":
+        return "unchecked"
+    if PAY_WORDS.search(name):
+        return "spends"
+    if PUBLISH_WORDS.search(name):
+        return "publishes"
+    return "writes" if "delete" in name else "sends"
+
+
+def _effects(codes: Any, asks: Any = ()) -> list[dict[str, Any]]:
+    """Largest first. "reads" stands alone: it says "only reads", so it goes when anything bigger is there."""
+    found = set(codes) or {"unchecked"}
+    if found - {"reads"}:
+        found.discard("reads")
+    return [{"kod": c, **({"sor": True} if c in asks else {})} for c in EFFECT_ORDER if c in found]
+
+
+def _record_effects(k: dict[str, Any]) -> list[dict[str, Any]]:
+    tur = k.get("tur")
+    # a model answers text: it reaches nothing, but the prompt leaves and the person's key bills
+    if tur == "bulut_model":
+        return _effects({"sends", "spends"})
+    if tur == "yerel_model":
+        return _effects({"reads"})
+    levels = {**VARSAYILAN_IZIN, **(k.get("izin") or {})}
+    codes = {"reads"} if levels["oku"] != "kapali" else set()
+    codes |= {"writes"} if levels["yaz"] != "kapali" else set()
+    codes |= {"sends"} if levels["dis"] != "kapali" else set()
+    if not codes:  # everything off: it can change nothing, and "not looked at" would be a lie
+        return []
+    asks = {c for c, cls in (("writes", "yaz"), ("sends", "dis")) if levels[cls] == "sor"}
+    # an agent app's own tools are not ours to list: paying and publishing are asked in every mode (#477), but not read
+    return _effects(codes | {"unchecked"} if "sends" in codes else codes, asks)
+
+
+def _usage(rows: list[dict[str, Any]], ids: set[str], names: dict[str, str]) -> dict[str, Any] | None:
+    """From the run log only; a run the desk saw not calling the tool does not count. None: no line on the card."""
+    used = [r for r in rows if str(r.get("kart")) in ids and r.get("kullanildi") is not False]
+    if not used:
+        return None
+    jobs = list(dict.fromkeys(names.get(str(r.get("proje")), "") for r in reversed(used)))
+    return {
+        "n": len(used),
+        "accepted": sum(1 for r in used if r.get("sonuc") == "tamam" and r.get("yazan") == "kisi"),
+        "jobs": [j for j in jobs if j][:3],
+    }
+
+
+def effects(store: Any, actor: dict[str, Any], req: dict[str, Any]) -> dict[str, Any]:
+    """GET /api/v2/baglantilar/effects: per connection, agent app, brought tool and producer, what it can change and
+    where it was really used. Never a star count: popularity is not trust (#478). Reads only."""
+    from pano_core import getir, kosu, mcp_agi  # noqa: PLC0415 - they import this module's neighbours
+
+    insan_sart(actor, "see what a connection can change")
+    rows = kosu.gunluk(store)
+    names = {str(p.get("id")): str(p.get("ad") or "") for p in oku(store, "projeler", [])}
+    out: dict[str, dict[str, Any]] = {}
+
+    def put(key: str, eff: list[dict[str, Any]], ids: set[str]) -> None:
+        out[key] = {"effects": eff, "kullanim": _usage(rows, ids, names)}
+
+    for k in kayitlar(store):
+        put(str(k["id"]), _record_effects(k), {str(k["id"])})
+    for r in oku(store, getir.KAYIT, []):
+        rid, tools = str(r.get("id")), r.get("araclar")
+        ids = {rid, str(r.get("catalog_card") or "")} - {""}
+        open_ = [
+            a for a in tools or [] if a.get("renk") != "kirmizi" and (r.get("durum") != "eklendi" or a.get("acik"))
+        ]
+        put(rid, _effects({_tool_effect(a) for a in open_}), ids)
+        for a in open_:  # a producer slot runs one tool; what it makes lands in the project folder
+            put(f"{rid}|{a.get('ad')}", _effects({_tool_effect(a), "writes"}), ids)
+    for x in mcp_agi.kayitlar(store):
+        kat = mcp_agi.KATALOG.get(str(x.get("katalog")), {})
+        codes = {"writes"} if kat.get("uretim") else set()
+        codes |= {"spends"} if kat.get("ucretli") else set()
+        codes |= set() if kat.get("yerel") else {"sends"}
+        ids = {str(x.get("id")), str(x.get("katalog") or "")} - {""}
+        put(str(x.get("id")), _effects(codes), ids)
+    return zarf({"baglantilar": out})
+
+
 ROUTES = {
     ("GET", "/api/v2/baglantilar"): liste,
     ("POST", "/api/v2/baglantilar/ayar"): ayarla,
     ("GET", "/api/v2/baglantilar/kapi"): kapi,  # GET: one per tool call, outside the write limit
     ("GET", "/api/v2/baglantilar/son"): son_isler,
+    ("GET", "/api/v2/baglantilar/effects"): effects,
 }
 
 __all__ = [

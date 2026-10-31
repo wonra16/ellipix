@@ -326,6 +326,7 @@
   "paket.type.string": "{yer}: must be text.",
   "paket.type.boolean": "{yer}: must be true or false.",
   "paket.type.integer": "{yer}: must be a whole number.",
+  "paket.taslak_yok": "A law or accounting pack needs taslak_etiketi: say what the first line of its output reads.",
   "paket.enum": "{yer}: must be one of: {v}.",
   "paket.const": "{yer}: must be {v}.",
   "paket.empty": "{yer}: left empty.",

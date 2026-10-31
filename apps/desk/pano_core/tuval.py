@@ -28,7 +28,7 @@ from typing import Any
 from urllib.parse import parse_qs, urlparse
 
 from pano_core import ajanlar, cizim_anla, gecmis
-from pano_core.kart import baglanti_adi
+from pano_core.kart import bag_kilidi_ac, baglanti_adi, kontrol_bekliyor
 
 STAGES = 6  # default columns; a project may set its own (body "sutunlar", template or "Sutunlari duzenle")
 MAX_STAGES = 12
@@ -185,10 +185,24 @@ def card_lane(k: dict[str, Any]) -> int | None:
         lane = STEP_LANE.get(_fold(key))
         if lane is not None:
             return lane
-    return None
+    return 3 if k.get("plan_id") else None  # a plan's step with an unknown stage is work, never Research (PROG-13)
 
 
 # ---------------------------------------------------------------- read
+def _bagli_ajan(io: Any) -> str:
+    """Who a card nobody was assigned shows before it starts: the connected agent, by its own name; the generic
+    assistant
+    with none. The card's atanan stays empty on purpose: it means any connected agent may take it.
+    shortcut: the first healthy connection, not dispatch's own pick, upgrade when several agents answer the same
+    desk."""
+    B = io.read_json(io.vpath("baglantilar"), {})
+    for b in B.get("baglantilar") or [] if isinstance(B, dict) else []:
+        if b.get("bolum") == "ajan" and not b.get("arsiv") and (b.get("saglik") or {}).get("durum") != "kirmizi":
+            if baglanti_adi(b.get("id")):
+                return str(b["id"])
+    return "claude"
+
+
 def team(io: Any) -> list[dict[str, Any]]:
     """The person plus the agents the workspace knows (settings + Settings > Agents)."""
     st = io.settings() if hasattr(io, "settings") else {}
@@ -327,12 +341,35 @@ def _versions(io: Any) -> dict[str, int]:
 CARD_STATE = {
     "taslak": "sirada",
     "hazir": "sirada",
+    "kilitli": "sirada",
     "calisiyor": "calisiyor",
     "takildi": "sirada",
     "kabul_bekliyor": "bekliyor",
     "review_pending": "bekliyor",
     "bitti": "bitti",
 }
+
+
+def delivered_frame(k: dict[str, Any]) -> str | None:
+    """The frame a delivered card shows on the canvas: the image itself, a page's desktop shot, or a film's middle
+    frame."""
+    for c in (k.get("teslim") or {}).get("kontrol") or []:
+        dosya = str(c.get("dosya") or "")
+        if re.search(r"\.(png|jpe?g|webp)$", dosya, re.I):
+            return dosya
+        kare = [str(v) for v in c.get("kanitlar") or [] if str(v).lower().endswith(".png")]
+        if kare:
+            return next((v for v in kare if v.endswith("masaustu.png")), kare[len(kare) // 2])
+    return None
+
+
+def delivered_film(k: dict[str, Any]) -> str | None:
+    """The film a delivered card can play on the canvas (the new look's thumbnail); a read, like delivered_frame."""
+    for c in (k.get("teslim") or {}).get("kontrol") or []:
+        dosya = str(c.get("dosya") or "")
+        if re.search(r"\.(mp4|webm|mov)$", dosya, re.I):
+            return dosya
+    return None
 
 
 def _card_nodes(io: Any, p: dict[str, Any], saved: dict[str, Any], default_cols: bool = False) -> list[dict[str, Any]]:
@@ -342,6 +379,7 @@ def _card_nodes(io: Any, p: dict[str, Any], saved: dict[str, Any], default_cols:
     if not os.path.exists(path):
         return []
     out = []
+    ajan = _bagli_ajan(io)
     for k in io.read_json(path, []):
         if (
             not isinstance(k, dict)
@@ -352,16 +390,39 @@ def _card_nodes(io: Any, p: dict[str, Any], saved: dict[str, Any], default_cols:
             continue
         n = dict(saved.get(k["id"]) or {})
         state_ = CARD_STATE.get(str(k.get("durum")), "sirada")
+        # the agent said done but no file came: the person reads the open criteria, not their ids
+        kt = k.get("kanitsiz_teslim") if state_ == "sirada" else None  # a later delivery answers it
+        kanitsiz = None
+        if isinstance(kt, dict):
+            kanitsiz = [
+                str(o.get("metin") or o["id"])[:120]
+                for o in k.get("olcutler") or []
+                if isinstance(o, dict) and o.get("id") in (kt.get("eksik") or [])
+            ] or [str(kt.get("ozet") or "")[:120]]
         n.update(
             id=str(k["id"]),
             kart=True,
             baslik=str(k.get("baslik", ""))[:300],
             # "Ata > Claude Code": the card names that connection, not the generic assistant
-            yapan={"sahip": "sen", "ajan": k.get("atanan") or "claude"}.get(str(k.get("kim"))),
+            yapan={"sahip": "sen", "ajan": k.get("atanan") or ajan}.get(str(k.get("kim"))),
             durum=state_,
             kanit=state_ == "bitti" or bool(n.get("kanit")),
             maliyet=float((k.get("tahmin") or {}).get("tl", 0) or 0),
             kart_durum=k.get("durum"),
+            kart_kare=delivered_frame(k),
+            kart_film=delivered_film(k),
+            # a delivery's next move, for the rail: the separate check still open, or the person's decision
+            kart_bekler=("kontrol" if kontrol_bekliyor(k.get("teslim") or {}) else "karar")
+            if state_ == "bekliyor"
+            else None,
+            kanitsiz=kanitsiz,
+            # What to do: the person's own note wins; else the plan's sentence, which the card agent reads too
+            **{"not": n.get("not") or str(k.get("ne") or "")[:1000]},
+            # the run could not go on (quota, a restart...): the card says it in one sentence, the job is not lost
+            bag_uyari=k.get("bag_uyari"),  # a card it builds on was sent back: said on the card, nothing deleted
+            ajan_bekliyor=k.get("ajan_bekliyor")
+            if state_ == "sirada" or (k.get("ajan_bekliyor") or {}).get("kod") == "izin"
+            else None,
             olcut="; ".join(str(o.get("metin", "")) for o in (k.get("olcutler") or []) if isinstance(o, dict))[:600],
         )
         n.setdefault("tur", "is")
@@ -701,6 +762,9 @@ def save(io: Any, req: dict[str, Any], headers: Any) -> dict[str, Any]:
             prev = (layer.get("durum") or {}).get("dugumler") or []
             gone = [n for n in prev if isinstance(n, dict) and n.get("adim") and n["adim"] not in kept]
             _sync_steps(io, pid, nodes, archived + gone)
+            _sync_cards(
+                io, pid, ids, {str(n.get("id")) for n in archived}, (layer.get("durum") or {}).get("arsiv") or []
+            )
         new_steps = {n["id"]: n["adim"] for n in fresh if n.get("adim")}
         body = {
             k: st[k]
@@ -740,6 +804,38 @@ def save(io: Any, req: dict[str, Any], headers: Any) -> dict[str, Any]:
     return {"ok": True, "surum": layer["surum"], "adimlar": locals().get("new_steps") or {}}
 
 
+def _sync_cards(io: Any, pid: str, here: set[str], archived: set[str], before: list[Any]) -> None:
+    """Delete on the canvas closes the person's work card (never deletes it); Ctrl+Z gives back its status. Only a card
+    deleted in this save: one the person opened elsewhere later is not closed again by an old archive row. An accepted
+    delivery stays delivered."""
+    path = io.vpath("kartlar")
+    if not os.path.exists(path):
+        return
+    cards = io.read_json(path, [])
+    new = archived - here - {str(n.get("id")) for n in before if isinstance(n, dict)}
+    changed = False
+    for k in cards:
+        if not isinstance(k, dict) or k.get("proje") != pid:
+            continue
+        if k.get("id") in new and k.get("durum") not in ("arsiv", "bitti"):
+            k["arsiv_onceki"], k["durum"], k["arsiv_kaynak"], k["arsiv_tarih"] = (
+                k.get("durum"),
+                "arsiv",
+                "tuval",
+                io.now(),
+            )
+            k.pop("kira", None)
+            k.pop("arsiv_ajan", None)
+            changed = True
+        elif k.get("id") in here and k.get("durum") == "arsiv" and k.get("arsiv_kaynak") == "tuval":
+            k["durum"] = k.pop("arsiv_onceki", None) or "hazir"
+            k.pop("arsiv_kaynak", None)
+            k.pop("arsiv_tarih", None)
+            changed = True
+    if changed:
+        io.write_json(path, cards)
+
+
 def _write_edges(io: Any, pid: str, edges: list[list[str]]) -> None:
     deps = _deps(io)
     want = {(a, b) for a, b in edges}
@@ -756,6 +852,9 @@ def _write_edges(io: Any, pid: str, edges: list[list[str]]) -> None:
         did = "dep_" + hashlib.sha256(f"{pid}:{a}>{b}:{io.now()}".encode()).hexdigest()[:10]
         deps.append({"id": did, "kaynak": a, "hedef": b, "proje": pid, "tarih": io.now()})
     io.write_json(io.vpath("bagimliliklar"), deps)
+    cards = io.read_json(io.vpath("kartlar"), [])
+    if bag_kilidi_ac(cards, deps):  # the person removed the link that held a card: it opens
+        io.write_json(io.vpath("kartlar"), cards)
 
 
 def link(io: Any, req: dict[str, Any], headers: Any) -> dict[str, Any]:

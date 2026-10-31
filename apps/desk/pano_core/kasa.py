@@ -32,6 +32,8 @@ def kasa_dir() -> Path:
     """The vault folder for computers without a keychain. ROTA_KASA_DIR moves it (tests)."""
     if os.environ.get("ROTA_KASA_DIR"):
         return Path(os.environ["ROTA_KASA_DIR"])
+    if os.environ.get("ELLIPIX_HOME"):  # tests, a sandbox: as in yerel/runtime.py
+        return Path(os.environ["ELLIPIX_HOME"]) / "Ellipix-kasa"
     if sys.platform == "win32":
         base = Path(os.environ.get("LOCALAPPDATA") or Path.home() / "AppData" / "Local")
         now, old = base / "Ellipix-kasa", base / "RotaHQ-kasa"

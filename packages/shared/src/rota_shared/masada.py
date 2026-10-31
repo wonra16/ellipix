@@ -56,6 +56,19 @@ DESK_ONLY = (
     "/api/radar-tara",  # starts the radar process
     "/api/chat",  # Ollama's own paths (the radar's local brain), not desk routes
     "/api/tags",
+    # Added on the desk since 0.3.7, closed until the cloud is decided (audit 31 Oct): agents, folders and files of this
+    # computer; skills/bring would read a path on the server's disk
+    "/api/v2/agent-panel",
+    "/api/v2/asistan/first-answer",
+    "/api/v2/asistan/process",
+    "/api/v2/kazanc",
+    "/api/v2/producers",
+    "/api/v2/project-files",
+    "/api/v2/radar-agent",
+    "/api/v2/skills",
+    "/api/v2/sounds/search",
+    "/api/v2/style-gallery",
+    "/api/v2/teslim-masa",
 )
 
 

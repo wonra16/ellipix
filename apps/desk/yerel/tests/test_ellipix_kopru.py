@@ -143,6 +143,7 @@ def test_a_key_saved_before_the_rename_is_found_and_a_delete_takes_both() -> Non
 
 def test_a_vault_made_before_the_rename_stays_where_it_is(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.delenv("ROTA_KASA_DIR", raising=False)
+    monkeypatch.delenv("ELLIPIX_HOME")  # this file tests the per-user folder itself
     monkeypatch.setenv("LOCALAPPDATA", str(tmp_path))
     monkeypatch.setattr(Path, "home", lambda: tmp_path)
     now, old = (
@@ -167,6 +168,7 @@ def test_the_old_dot_folder_is_read_where_it_is(tmp_path: Path) -> None:
 
 # ---- what old agent entries and hooks run ----------------------------------------------------------------------
 def test_old_entry_and_hook_names_run_the_new_code(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv("ELLIPIX_HOME")  # this file tests the per-user folder itself
     monkeypatch.setenv("LOCALAPPDATA", str(tmp_path))
     monkeypatch.setenv("XDG_DATA_HOME", str(tmp_path))
     if sys.platform == "darwin":
@@ -215,6 +217,7 @@ def test_the_old_start_at_login_file_takes_the_new_name(tmp_path: Path, system: 
 def test_the_app_points_the_old_start_at_login_entry_at_its_new_program(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
+    monkeypatch.delenv("ELLIPIX_HOME")  # this file tests the per-user folder itself
     monkeypatch.setenv("LOCALAPPDATA", str(tmp_path))
     monkeypatch.setenv("APPDATA", str(tmp_path / "Roaming"))
     m = _load("masaustu_kopru", REPO / "packaging" / "desktop" / "masaustu.py")

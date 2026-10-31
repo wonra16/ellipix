@@ -12,7 +12,7 @@ en:{ u_slogan:'Dream it; we will carry the rest together.', u_baslik:'Dream it; 
   b_bugun2:'Today', b_not:'Your own agent works on your own subscription; Ellipix charges you no AI fee.',
   hu_seviye:{bilgi:'Note', dikkat:'Heads up', dur:'Stop'}, hu_devam:'Continue anyway', hu_vazgec:'Cancel', hu_anladim:'Got it', hu_kapatSor:'Does this warning feel unnecessary? Turn it off?', hu_durdu:'Not sent. Nothing was saved.',
   be_bugun:'Open projects', be_projeler:'Find an idea on Radar', be_radar:'Add a topic to follow', be_bilgi:'Add a source', be_icerik:'Make content from a Radar find', be_kurallar:'Write a rule', be_ses:'See setup', be_belgeler:'See setup', be_arsiv:'Back to Today', be_kontrol:'See setup', be_kurulum:'Back to Today', be_yonetim:'See setup',
-  n_calisiyor:'Working…', n_uzun:'Still working; this can take a minute. You can keep using the page.', n_yok:'No connection. Your changes are kept and sent when the connection is back.', n_kuyruk:n=>`${n} changes waiting to be sent`, n_dolu:n=>`${n} changes are waiting, more than this page keeps comfortably. All are kept; connect to send them.`, n_yer:'This browser has no room left to keep more offline changes. Connect before making more.', n_gonderildi:n=>`${n} waiting changes sent.`, n_hata:m=>`Could not save: ${m}. Nothing else changed.`, n_tekrar:'Try again', n_iptal:'Cancel',
+  n_calisiyor:'Working…', n_uzun:'Still working. You can keep using the page.', n_yok:'No connection. Your changes are kept and sent when the connection is back.', n_kuyruk:n=>`${n} changes waiting to be sent`, n_red:n=>`${n} changes could not be saved here`, n_birak:'Set aside', n_dolu:n=>`${n} changes are waiting, more than this page keeps comfortably. All are kept; connect to send them.`, n_yer:'This browser has no room left to keep more offline changes. Connect before making more.', n_gonderildi:n=>`${n} waiting changes sent.`, n_hata:m=>`Could not save: ${m}. Nothing else changed.`, n_tekrar:'Try again', n_iptal:'Cancel',
   yol_bas:(n,m)=>`Getting started ${n}/${m}`, yol_s:['Account','Your field','First plan','Who runs it','First job done'],
   a_veri:'Your data and our promise', ky_simdi:q=>`Tell the queue: “${q}” · do it now`, ky_kuyruk:q=>`Tell the queue: “${q}” · add to the queue`, ky_plan:q=>`Tell the queue: “${q}” · plan it first`, ky_eklendi:p=>`Added to the queue of ${p}.`, ky_projeYok:'Open a project first; the request joins its queue.', ky_eylem:'Queue',
   on_bas:'This cannot be undone', on_metin:t=>`“${t}” cannot be undone after you press it. Go ahead?`, on_evet:'Yes, do it', on_hayir:'Cancel',
@@ -20,7 +20,7 @@ en:{ u_slogan:'Dream it; we will carry the rest together.', u_baslik:'Dream it; 
   b_calisma:'Workspace', n_calisma:'<b>Your work on the canvas.</b> Pick a project on the left; F opens the canvas full screen.', d_gelen:'Inbox', d_alan:'Workspace', d_gelenler:'Incoming', d_bugunOzet:'Today', d_daha:'More', d_yeni:'+ New project', d_tuval:'Canvas', d_ayrinti:'Details', d_projeYok:'No project yet: write your dream and the first plan opens here.', d_hayal:'Write your dream', d_kutuphane:'Files', d_dahaProje:n=>`+${n} more projects`, d_tumProjeler:'All projects', d_alanKisa:'Space', e_ekle:'Add',
   isk_adlar:['Intent','Questions','Plan','Cards','Production','Check','Delivery','Result'], isk_bas:'The 8 steps of this job', isk_sen:'your approval',
   b_proje:'Project', d_projelerim:'My projects', d_sonProjeler:'Recent projects', d_tumProjeler:n=>`All projects (${n})`, d_menu:'Menu', d_yeniIs:'New job',
-  ak_bagli:'connected', ak_hazir:a=>`${a} · ready`, ak_yok:'No agent connected', ak_bagla:'Connect one: your plans still work without it', ak_calisiyor:m=>`working on: ${m}`, ak_sirada:n=>`${n} waiting`, ak_bakiliyor:'Checking your agent…',  // Tur 3 path bar: My projects / <project>
+  ak_disarac:'Outside tool', ak_kopru:'connected, but it cannot reach Ellipix yet: see Connections', ak_bagli:'connected', ak_hazir:a=>`${a} · ready`, ak_yok:'No agent connected', ak_bagla:'Connect one: your plans still work without it', ak_kilitli:'connected, cannot answer yet', ak_calisiyor:m=>`working on: ${m}`, ak_sirada:n=>`${n} waiting`, ak_bakiliyor:'Checking your agent…',  // Tur 3 path bar: My projects / <project>
   yan_ozet:'Summary',
   nasilCalisir:'How does it work?', by_bugun:'When your agents or projects need a decision or an approval from you, it lines up here, most urgent first.', by_projeler:'Every project moves through stages: idea, plan, work, delivery. Open a project and write the first step; your agent suggests the next one.', by_radar:'Radar scans the sources you choose and brings what may matter to your work here, most important first.', by_bilgi:'Sources you read, save or your agent finds collect here and are reused in your projects.', by_icerik:'Post ideas from Radar or your projects become drafts here; nothing is shared until you approve it.', by_kurallar:'Each correction you make can become a rule; your agent follows these rules in the next job.', by_ses:'Sound files in the folder you connect are listed here and can be used in projects.', by_belgeler:'Files in the folder you connect are read here; your files stay on your computer.', by_arsiv:'Finished or stopped work is never deleted; it moves here and you can reopen it any time.', by_kontrol:'What you asked your agent for and the routines that run on a schedule show here; you can switch each one on or off.', by_kurulum:'Setup connects your agent, your folder and your apps once; after that everything runs on its own.', by_yonetim:'Members, devices and system health of the cloud account show here.',
   t_asistan:'✦ Assistant', t_paylas:'Share', t_paylasildi:'Link copied.', t_bekliyor:n=>`${n} changes are waiting for you`, t_isle:'Process now', t_yaz:n=>`Write to ${n}`, t_bildir:'Notify', t_butce:(a,b)=>`${a} / ${b}`, a_geri:'Feedback', t_tuvaleEklendi:p=>`Added to the canvas of ${p}.`, t_tuvalYok:'Open a project first.', t_odak:'Full screen (F)', t_odakYazi:'Full screen', t_odakCik:'Exit full screen · Esc', t_odakIpucu:'<kbd>F</kbd> for full screen, <kbd>Esc</kbd> to leave', t_ipucuKapat:'Close the hint',
@@ -36,7 +36,7 @@ tr:{ u_slogan:'Hayal et, gerisini birlikte yürütelim.', u_baslik:'Hayal et, ge
   b_bugun2:'Bugün', b_not:'Kendi ajanın kendi aboneliğinle çalışır; Ellipix senden yapay zekâ ücreti almaz.',
   hu_seviye:{bilgi:'Bilgi', dikkat:'Dikkat', dur:'Dur'}, hu_devam:'Yine de devam', hu_vazgec:'Vazgeç', hu_anladim:'Anladım', hu_kapatSor:'Bu uyarı sana gereksiz mi geliyor? Kapatayım mı?', hu_durdu:'Gönderilmedi; hiçbir şey kaydedilmedi.',
   be_bugun:'Projeleri aç', be_projeler:'Radar’da bir fikir bul', be_radar:'Takip edilecek konu ekle', be_bilgi:'Kaynak ekle', be_icerik:'Bir Radar bulgusundan içerik yap', be_kurallar:'Kural yaz', be_ses:'Kuruluma bak', be_belgeler:'Kuruluma bak', be_arsiv:'Bugün’e dön', be_kontrol:'Kuruluma bak', be_kurulum:'Bugün’e dön', be_yonetim:'Kuruluma bak',
-  n_calisiyor:'Çalışıyor…', n_uzun:'Hâlâ çalışıyor; bir dakika sürebilir. Sayfayı kullanmaya devam edebilirsin.', n_yok:'Bağlantı yok. Değişikliklerin saklanıyor, bağlantı gelince gönderilecek.', n_kuyruk:n=>`${n} değişiklik gönderilmeyi bekliyor`, n_dolu:n=>`${n} değişiklik bekliyor; bu çok fazla. Hepsi saklanıyor, göndermek için bağlan.`, n_yer:'Bu tarayıcıda çevrimdışı değişiklik saklayacak yer kalmadı. Yenilerini yapmadan önce bağlan.', n_gonderildi:n=>`Bekleyen ${n} değişiklik gönderildi.`, n_hata:m=>`Kaydedilemedi: ${m}. Başka hiçbir şey değişmedi.`, n_tekrar:'Yeniden dene', n_iptal:'İptal',
+  n_calisiyor:'Çalışıyor…', n_uzun:'Hâlâ çalışıyor. Sayfayı kullanmaya devam edebilirsin.', n_yok:'Bağlantı yok. Değişikliklerin saklanıyor, bağlantı gelince gönderilecek.', n_kuyruk:n=>`${n} değişiklik gönderilmeyi bekliyor`, n_red:n=>`${n} değişiklik bu masaya kaydedilemedi`, n_birak:'Kenara koy', n_dolu:n=>`${n} değişiklik bekliyor; bu çok fazla. Hepsi saklanıyor, göndermek için bağlan.`, n_yer:'Bu tarayıcıda çevrimdışı değişiklik saklayacak yer kalmadı. Yenilerini yapmadan önce bağlan.', n_gonderildi:n=>`Bekleyen ${n} değişiklik gönderildi.`, n_hata:m=>`Kaydedilemedi: ${m}. Başka hiçbir şey değişmedi.`, n_tekrar:'Yeniden dene', n_iptal:'İptal',
   yol_bas:(n,m)=>`Başlangıç yolu ${n}/${m}`, yol_s:['Hesap','Alanın','İlk plan','Planı yürüten','İlk iş bitti'],
   a_veri:'Verin ve sözümüz', ky_simdi:q=>`Kuyruğa söyle: “${q}” · şimdi yap`, ky_kuyruk:q=>`Kuyruğa söyle: “${q}” · sıraya ekle`, ky_plan:q=>`Kuyruğa söyle: “${q}” · önce planla`, ky_eklendi:p=>`${p} sırasına eklendi.`, ky_projeYok:'Önce bir proje aç; istek onun sırasına girer.', ky_eylem:'Sıra',
   on_bas:'Bu geri alınamaz', on_metin:t=>`“${t}” basınca geri alınamaz. Devam edeyim mi?`, on_evet:'Evet, yap', on_hayir:'Vazgeç',
@@ -44,7 +44,7 @@ tr:{ u_slogan:'Hayal et, gerisini birlikte yürütelim.', u_baslik:'Hayal et, ge
   b_calisma:'Çalışma alanı', n_calisma:'<b>İşin tuvalde.</b> Soldan bir proje seç; F tuşu tuvali tam ekran açar.', d_gelen:'Gelen kutusu', d_alan:'Çalışma alanı', d_gelenler:'Gelenler', d_bugunOzet:'Bugün özeti', d_daha:'Daha', d_yeni:'+ Yeni proje', d_tuval:'Tuval', d_ayrinti:'Ayrıntı', d_projeYok:'Henüz proje yok: hayalini yaz, ilk plan burada açılsın.', d_hayal:'Hayalini yaz', d_kutuphane:'Dosyalar', d_dahaProje:n=>`+${n} proje daha`, d_tumProjeler:'Bütün projeler', d_alanKisa:'Alan', e_ekle:'Ekle',
   isk_adlar:['Niyet','Sorular','Plan','Kartlar','Üretim','Kontrol','Teslim','Sonuç'], isk_bas:'Bu işin 8 adımı', isk_sen:'senin onayın',
   b_proje:'Proje', d_projelerim:'Projelerim', d_sonProjeler:'Son projeler', d_tumProjeler:n=>`Tüm projeler (${n})`, d_menu:'Menü', d_yeniIs:'Yeni iş',
-  ak_bagli:'bağlı', ak_hazir:a=>`${a} · hazır`, ak_yok:'Ajan bağlı değil', ak_bagla:'Bağla: planların ajansız da çalışır', ak_calisiyor:m=>`şu an: ${m}`, ak_sirada:n=>`${n} iş sırada`, ak_bakiliyor:'Ajanına bakılıyor…',  // Tur 3 path bar: My projects / <project>
+  ak_disarac:'Dış araç', ak_kopru:'bağlı, ama Ellipix\'e henüz ulaşamıyor: Bağlantılar\'a bak', ak_bagli:'bağlı', ak_hazir:a=>`${a} · hazır`, ak_yok:'Ajan bağlı değil', ak_bagla:'Bağla: planların ajansız da çalışır', ak_kilitli:'bağlı, henüz cevap veremiyor', ak_calisiyor:m=>`şu an: ${m}`, ak_sirada:n=>`${n} iş sırada`, ak_bakiliyor:'Ajanına bakılıyor…',  // Tur 3 path bar: My projects / <project>
   yan_ozet:'Özet',
   nasilCalisir:'Nasıl çalışır?', by_bugun:'Ajanların ya da projelerin senden bir karar veya onay beklediğinde burada sıraya girer; en acil olan en üstte durur.', by_projeler:'Her proje aşamalardan geçer: fikir, plan, iş, teslim. Bir proje aç, ilk adımı yaz; ajanın sıradakini önerir.', by_radar:'Radar seçtiğin kaynakları tarar, işine yarayabilecek yenilikleri önem sırasıyla buraya getirir.', by_bilgi:'Okuduğun, kaydettiğin ya da ajanının bulduğu kaynaklar burada toplanır ve projelerinde yeniden kullanılır.', by_icerik:'Radar’dan ya da projelerinden çıkan paylaşım fikirleri burada taslağa döner; sen onaylamadan hiçbir şey paylaşılmaz.', by_kurallar:'Yaptığın her düzeltme bir kurala dönüşebilir; ajanın sonraki işte bu kurallara uyar.', by_ses:'Bağladığın klasördeki ses dosyaları burada listelenir ve projelerde kullanılabilir.', by_belgeler:'Bağladığın klasördeki dosyalar burada okunur; dosyaların bilgisayarında kalır.', by_arsiv:'Biten ya da durdurulan işler silinmez, buraya taşınır; istediğin zaman yeniden açabilirsin.', by_kontrol:'Ajanından istediklerin ve düzenli çalışan rutinler burada görünür; her birini açıp kapatabilirsin.', by_kurulum:'Kurulum ajanını, klasörünü ve uygulamalarını bir kez bağlar; sonra her şey kendiliğinden çalışır.', by_yonetim:'Bulut hesabındaki üyeler, cihazlar ve sistem sağlığı burada görünür.',
   t_asistan:'✦ Asistan', t_paylas:'Paylaş', t_paylasildi:'Bağlantı kopyalandı.', t_bekliyor:n=>`${n} değişiklik seni bekliyor`, t_isle:'Şimdi işle', t_yaz:n=>`${ek(n,'e')} yaz`, t_bildir:'Bildir', t_butce:(a,b)=>`${a} / ${b}`, a_geri:'Geri bildirim', t_tuvaleEklendi:p=>`${p} tuvaline eklendi.`, t_tuvalYok:'Önce bir proje aç.', t_odak:'Tam ekran (F)', t_odakYazi:'Tam ekran', t_odakCik:'Tam ekrandan çık · Esc', t_odakIpucu:'<kbd>F</kbd> ile tam ekran, <kbd>Esc</kbd> ile çık', t_ipucuKapat:'İpucunu kapat',
@@ -64,7 +64,9 @@ function iskelet8(p, oz){
   const K = (oz && oz.kartlar || []).filter(k => !k.olcum && k.sutun !== 5);  // "did it work?" cards wait for time
   if(K.length){  // a plan's cards are the truth (owner 28 Oct: "05 Production" while 4/6 done and delivered)
     const acik = K.filter(k => k.durum !== 'bitti'), bekler = k => ['kabul_bekliyor', 'review_pending', 'bekliyor'].includes(k.durum);
-    i = !acik.length ? 6 : acik.every(k => k.sutun === 4) ? (acik.every(bekler) ? 6 : 5) : acik.length < K.length ? 4 : 3;
+    // Kontrol earns its tick only when no delivery still waits for its check (31 Oct jury: ticked while it waited)
+    const son = acik.some(k => k.bekler === 'kontrol') ? 5 : 6;
+    i = !acik.length ? 6 : acik.every(bekler) ? son : acik.every(k => k.sutun === 4) ? 5 : acik.length < K.length ? 4 : 3;
   }
   else{ if(toplam && i < 3) i = 3; if(bitti && i < 4) i = 4; if(toplam && bitti >= toplam && i < 5) i = 5; }
   if(p.durum === 'sonuc_bekleniyor') i = Math.max(i, 7);
@@ -72,8 +74,10 @@ function iskelet8(p, oz){
   return i;
 }
 window.iskelet8 = iskelet8;
-window.iskeletSerit = (p, oz) => { const n = iskelet8(p, oz);
-  return `<ol class="asama-cizgi iskelet-serit" aria-label="${esc(T('isk_bas'))}">${T('isk_adlar').map((a, i) => `<li data-d="${i < n ? 'bitti' : i === n ? 'simdi' : 'sirada'}"${i === n ? ' aria-current="step"' : ''}><i class="isk-no" aria-hidden="true">${i < n ? '✓' : String(i + 1).padStart(2, '0')}</i><span>${esc(a)}</span>${ISK_SEN.has(i) ? `<em class="nokta-i" title="${esc(T('isk_sen'))}" aria-label="${esc(T('isk_sen'))}"></em>` : ''}</li>`).join('')}</ol>`; };
+/* a delivery that waits while other cards are still being made: the rail stays on making and also lights where it waits */
+const iskeletBekleyen = oz => { const K = (oz && oz.kartlar || []).filter(k => k.durum !== 'bitti'); return K.some(k => k.bekler === 'kontrol') ? 5 : K.some(k => k.bekler === 'karar') ? 6 : -1; };
+window.iskeletSerit = (p, oz) => { const n = iskelet8(p, oz), bk = iskeletBekleyen(oz);
+  return `<ol class="asama-cizgi iskelet-serit" aria-label="${esc(T('isk_bas'))}">${T('isk_adlar').map((a, i) => `<li data-d="${i === bk && i > n ? 'simdi' : i < n ? 'bitti' : i === n ? 'simdi' : 'sirada'}"${i === n ? ' aria-current="step"' : ''}><i class="isk-no" aria-hidden="true">${i < n ? '✓' : String(i + 1).padStart(2, '0')}</i><span>${esc(a)}</span>${ISK_SEN.has(i) ? `<em class="nokta-i" title="${esc(T('isk_sen'))}" aria-label="${esc(T('isk_sen'))}"></em>` : ''}</li>`).join('')}</ol>`; };
 /* Proof seal on a finished step (TASARIM-GOZU 3.1): proven in green, delivered without proof in yellow. */
 function kanitMuhru(a){ return !a || !a.yapildi ? '' : `<span class="cip kucuk durgun muhur ${a.kanit ? 'an-c' : 'sari-c'}">${T(a.kanit ? 'm_kanitli' : 'm_bekliyor')}</span>`; }
 /* Z-25 money in the Turkish way: 1.234,56 with the lira sign (EN pages: 1,234.56); one formatter everywhere */
@@ -193,16 +197,25 @@ function soruMetni(m){ const s = String(m || ''), k = s.replace(/^\s*(KARAR|SORU
   // Z-03 progress after 1 s, a longer note after 10 s · Z-11 offline banner < 2 s and a write queue that survives a reload
   // · Z-22 a failed write says what happened and offers "Try again" (the server's own text is shown, never hidden)
   const postCekirdek = window.post, KUYRUK = 'rota-kuyruk';
-  const kuyruk = () => { try{ return JSON.parse(localStorage.getItem(KUYRUK) || '[]'); }catch(_){ return []; } };
+  const tumKuyruk = () => { try{ return JSON.parse(localStorage.getItem(KUYRUK) || '[]'); }catch(_){ return []; } };
+  // a browser keeps one store per address, and another desk may have stood on this port: its changes wait for it, never sent here
+  let masaKimlik = '';
+  const masaHazir = fetch('/api/v2/kimlik').then(r => r.json()).then(j => { masaKimlik = j.veri || ''; agDurum(); }).catch(() => {});
+  const bizim = x => !x.m || !masaKimlik || x.m === masaKimlik;
+  const kuyruk = () => tumKuyruk().filter(bizim);
   // F4: nothing is dropped; over 200 the person is told (agDurum), and a full browser store says so instead of losing it
-  const kuyrukYaz = L => { try{ localStorage.setItem(KUYRUK, JSON.stringify(L)); serit2('ag-yer', ''); return true; }catch(_){ serit2('ag-yer', T('n_yer')); return false; } };
+  const kuyrukYaz = L => { try{ localStorage.setItem(KUYRUK, JSON.stringify([...tumKuyruk().filter(x => !bizim(x)), ...L])); serit2('ag-yer', ''); return true; }catch(_){ serit2('ag-yer', T('n_yer')); return false; } };
   const yeniAnahtar = () => (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : Date.now().toString(36) + '-' + Math.random().toString(36).slice(2);
   const SERIT_ROTA = {'ag-yok':'cevrimdisi', 'ag-suruyor':'ilerleme'};  // test hooks (Z-03, Z-11)
   function serit2(id, metin, dug){ let e = document.getElementById(id); if(!metin){ if(e) e.remove(); return; }
     if(!e){ e = document.createElement('div'); e.id = id; e.className = 'ag-serit'; e.setAttribute('role', 'status'); document.body.appendChild(e);
       if(SERIT_ROTA[id]) e.dataset.rota = SERIT_ROTA[id]; if(id === 'ag-suruyor') e.setAttribute('aria-busy', 'true'); }
     e.innerHTML = `<span>${esc(metin)}</span>${dug ? `<button class="cip kucuk" type="button">${esc(dug[0])}</button>` : ''}`; if(dug) e.querySelector('button').onclick = dug[1]; }
-  function agDurum(){ const n = kuyruk().length; serit2('ag-yok', navigator.onLine === false || n ? (navigator.onLine === false ? T('n_yok') : '') + (n ? ' ' + T(n > 200 ? 'n_dolu' : 'n_kuyruk', n) : '') : ''); }
+  // a change the desk refused cannot be "waiting": it says so and the person can set it aside (kept, not deleted)
+  function kenaraKoy(){ const L = kuyruk(), red = L.filter(x => x.hata); try{ localStorage.setItem(KUYRUK + '-kenar', JSON.stringify([...JSON.parse(localStorage.getItem(KUYRUK + '-kenar') || '[]'), ...red])); }catch(_){ return; } kuyrukYaz(L.filter(x => !x.hata)); agDurum(); }
+  function agDurum(){ const L = kuyruk(), r = L.filter(x => x.hata).length, n = L.length - r;
+    serit2('ag-yok', navigator.onLine === false || n ? (navigator.onLine === false ? T('n_yok') : '') + (n ? ' ' + T(n > 200 ? 'n_dolu' : 'n_kuyruk', n) : '') : '');
+    serit2('ag-red', r ? T('n_red', r) : '', [T('n_birak'), kenaraKoy]); }
   // zero loss (K-40): each write leaves the stored queue only once the server has it, so a reload or a closed tab
   // mid-send loses nothing (at worst one write is sent again); a write the server refused stays, marked, never dropped
   let gonderiyor = false;
@@ -210,7 +223,7 @@ function soruMetni(m){ const s = String(m || ''), k = s.replace(/^\s*(KARAR|SORU
     if(j >= 0) yeni ? L.splice(j, 1, yeni) : L.splice(j, 1); kuyrukYaz(L); };
   // two tabs share the stored queue: one sends at a time (Web Locks), and each item's key (k) makes a repeat the same write
   function kuyrukGonder(){ return navigator.locks ? navigator.locks.request('rota-kuyruk', kuyrukGonder1) : kuyrukGonder1(); }
-  async function kuyrukGonder1(){ if(gonderiyor || navigator.onLine === false || !kuyruk().length) return; gonderiyor = true; let ok = 0;
+  async function kuyrukGonder1(){ await masaHazir; if(gonderiyor || navigator.onLine === false || !kuyruk().length) return; gonderiyor = true; let ok = 0;
     try{  // the writes were made offline, against older data: they go with the versions the desk has now (no false 409),
       // and one refused last time is tried again on this run (it is still the person's change)
       const s = await fetch('/api/v2/version').then(r => r.ok ? r.json() : {}).catch(() => ({}));
@@ -245,7 +258,7 @@ function soruMetni(m){ const s = String(m || ''), k = s.replace(/^\s*(KARAR|SORU
     const t1 = setTimeout(() => serit2('ag-suruyor', T('n_calisiyor')), 1000), t2 = setTimeout(() => { serit2('ag-suruyor', T('n_uzun'), [T('n_iptal'), () => window.post.iptal()]); const b = document.querySelector('#ag-suruyor button'); if(b) b.dataset.rota = 'iptal'; }, 10000);
     try{ const j = await postCekirdek.apply(this, arguments); serit2('ag-hata', ''); return j; }
     catch(e){
-      if(e instanceof TypeError){ kuyrukYaz([...kuyruk(), {yol, govde, t: Date.now(), k: yeniAnahtar()}]); agDurum(); throw e; }  // network: kept, sent later
+      if(e instanceof TypeError){ kuyrukYaz([...kuyruk(), {yol, govde, t: Date.now(), k: yeniAnahtar(), m: masaKimlik}]); agDurum(); throw e; }  // network: kept, sent later
       if(!e.kapali && !/kapal|closed|disabled/i.test(String(e.message)) && e.message !== T('hu_durdu'))  // an 'off here' answer already has its own card (EN 'Off in the sample…' got a second, red one)
        
         serit2('ag-hata', T('n_hata', e.message || T('hata')), [T('n_tekrar'), () => { serit2('ag-hata', ''); window.post(yol, govde).then(() => tazele(true)).catch(() => {}); }]);
@@ -452,17 +465,22 @@ function soruMetni(m){ const s = String(m || ''), k = s.replace(/^\s*(KARAR|SORU
   let beyin = null, beyinZ = 0;
   async function beyinAl(){ if(Date.now() - beyinZ < 60000) return; beyinZ = Date.now();
     try{ const r = await fetch('/api/v2/assistant/brain?proje='); const j = await r.json(); if(r.ok && j.data){ beyin = j.data; serit(); } }catch(_){ } }
+  window.ajanSeritTazele = () => { beyinZ = 0; beyinAl(); };  // Connections or New job just changed who can answer
   function serit(){
     let e = document.getElementById('ajan-serit'); if(!e){ e = document.createElement('div'); e.id = 'ajan-serit'; e.className = 'ajan-serit'; e.setAttribute('aria-live', 'polite'); const alt = document.querySelector('.ray .alt'); alt.parentNode.insertBefore(e, alt); }
     beyinAl();
     const ad = (V && V.projeler || []).flatMap(p => (p.adimlar||[]).filter(a => !a.yapildi && a.kim !== 'sen' && !['atlandi','bekletildi','iptal'].includes(a.durum)));
     const L = ad.filter(a => (a.usta||{}).durum === 'alindi'), sira = ad.filter(a => (a.usta||{}).durum === 'sirada').length;
     const canli = (window.CANLI_LISTE || []).map(r => r.title), simdi = canli[0] || (L[0] && L[0].metin) || '';
-    const s = beyin && beyin.secilen, bagli = !!(s || (V && V.ajan_okuyan));
-    const ad1 = s ? s.ad : bagli ? AD() : T('ak_yok');
-    const alt = simdi ? T('ak_calisiyor', simdi) : !beyin && V && V.ajan_okuyan === undefined ? T('ak_bakiliyor') : bagli ? (sira ? T('ak_sirada', sira) : T('ak_bagli')) : T('ak_bagla');
+    // the brain's answer is the one truth once it is here: a message the desk marked read says nothing about an agent
+    const s = beyin && beyin.secilen, k = (beyin && beyin.kurulum) || {}, kilitli = !s && ['abonelik', 'dis_ag'].includes(k.yol);
+    const temas = V && V.ajan_temas;  // an agent reached Ellipix just now, also one that came with its own key
+    const bagli = !!(s || temas || canli.length || (beyin ? false : V && V.ajan_okuyan));
+    const ad1 = s ? s.ad : kilitli ? k.ad : temas ? (temas === 'outside_tool' ? T('ak_disarac') : temas) : bagli ? AD() : T('ak_yok');
+    const kopruYok = bagli && beyin && beyin.kopru === false;
+    const alt = simdi ? T('ak_calisiyor', simdi) : kilitli ? T('ak_kilitli') : kopruYok ? T('ak_kopru') : !beyin && V && V.ajan_okuyan === undefined ? T('ak_bakiliyor') : bagli ? (sira ? T('ak_sirada', sira) : T('ak_bagli')) : T('ak_bagla');
     e.innerHTML = `<button type="button" class="ajan-kart-ray${simdi ? ' calisiyor' : ''}" data-seritrol="${bagli ? 'ekip' : 'bagla'}" aria-label="${esc(ad1 + ' · ' + alt)}">
-      <span class="ak-ust"><i class="${simdi ? 'kare-i' : bagli ? 'yesil-i' : 'bos-nokta-i'}" aria-hidden="true"></i><b>${esc(ad1)}</b></span><span class="ak-alt">${esc(alt)}</span></button>`;
+      <span class="ak-ust"><i class="${simdi ? 'kare-i' : bagli && !kopruYok ? 'yesil-i' : 'bos-nokta-i'}" aria-hidden="true"></i><b>${esc(ad1)}</b></span><span class="ak-alt">${esc(alt)}</span></button>`;
   }
   // the menu never scrolls (owner 26 Oct: "scrolling down does not suit it at all"): the project rows are the one part
   // whose length varies, so the menu shows as many as the window holds (the open one always) and "All projects (N)"

@@ -1,0 +1,7 @@
+{
+  "_not": "Loudness target by kind of job (G21). First match wins; none: the short-video default in pano_core.kontrol. -16: Apple Podcasts spec; -23: EBU R128; -1 dBTP: both.",
+  "turler": [
+    {"anahtar": "podcast|sesli kitap|seslendirme|audiobook|voice ?over", "lufs": -16, "pay": 1, "tepe": -1},
+    {"anahtar": "televizyon|broadcast|tv yayin|tv reklam|sinema reklam", "lufs": -23, "pay": 1, "tepe": -1}
+  ]
+}

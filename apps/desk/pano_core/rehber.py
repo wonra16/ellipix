@@ -64,6 +64,25 @@ def gorev_karti(g: dict[str, Any], goal: str) -> str:
     return "\n".join(lines)
 
 
+def _kart_projesi(store: Any, actor: dict[str, Any], req: dict[str, Any]) -> str:
+    """The project a card opened on purpose belongs to: the one named, else the one of the card this agent holds."""
+    pid = str(req.get("project_id") or "")
+    if pid:
+        return pid
+    me = actor.get("id")
+    kartlar = oku(store, "kartlar", [])
+    tutulan = (k.get("proje") for k in kartlar if k.get("proje") and (k.get("kira") or {}).get("ajan") == me)
+    pid = next(tutulan, "")
+    if not pid:
+        raise Hata(
+            "MISSING_FIELD",
+            "A card opened from a guide belongs to a project; name it.",
+            field="project_id",
+            fix_hint="work_list scope=projects gives the ids; or read the guide without open_card.",
+        )
+    return str(pid)
+
+
 def guide_get(store: Any, actor: dict[str, Any], req: dict[str, Any]) -> dict[str, Any]:
     gid = req.get("guide_id")
     intent = str(req.get("intent") or "")
@@ -101,7 +120,7 @@ def guide_get(store: Any, actor: dict[str, Any], req: dict[str, Any]) -> dict[st
     gun = date.today().isoformat()
     key = f"{actor.get('id')}|{g['id']}|{g['version']}|{gun}"
     sent = oku(store, "rehber_gonderim", [])
-    if key in sent and not req.get("open_card", True):
+    if key in sent and not req.get("open_card"):
         return zarf(
             {"matches": lst, "guide": meta, "unchanged": True, "note": f"Card unchanged, version {g['version']}."}
         )
@@ -112,13 +131,13 @@ def guide_get(store: Any, actor: dict[str, Any], req: dict[str, Any]) -> dict[st
         "task_card": gorev_karti(g, intent or g["title_en"]),
         "pitfalls_tr": g.get("pitfalls_tr", []),
     }
-    if req.get("open_card", True):
+    if req.get("open_card"):  # reading a guide opens nothing (Kahveci run: an orphan card in the queue)
+        proje = _kart_projesi(store, actor, req)
         musts = [r for r in g["rules"] if r["weight"] == "must"]
         c = yeni_kart(
             m("rehber_baslik", kart=g["baslik_tr"], niyet=intent[:80]),
             "ajan",
             [f"{r['id']} {r['text_tr']}" for r in musts],
-            son_tarih=(date.today() + timedelta(days=2)).isoformat(),
             adimlar=[
                 {
                     "id": "s1",
@@ -132,6 +151,7 @@ def guide_get(store: Any, actor: dict[str, Any], req: dict[str, Any]) -> dict[st
                 },
             ],
             rol="yazilim",
+            proje=proje,
         )
         c["rehber_karti"] = {"id": g["id"], "version": g["version"]}
         degistir(store, "kartlar", [], lambda L: L.append(c))

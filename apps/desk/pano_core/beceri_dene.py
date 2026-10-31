@@ -203,9 +203,13 @@ LOOK_ITEMS = (
 )
 
 
-def look_checklist(evidence: list[Any]) -> list[dict[str, Any]]:
+RESIMSIZ_FILM = ("yazi", "titreme", "filigran")  # a film drawn by code from text: no hand, face or melting object in it
+
+
+def look_checklist(evidence: list[Any], resimsiz: bool = False) -> list[dict[str, Any]]:
     """K9: the visual checklist for a delivery with pictures or video (each item bakilmadi until a reviewer marks
-    it temiz or kirmizi); [] when the delivery has none."""
+    it temiz or kirmizi); [] when the delivery has none. resimsiz: the film shows no picture
+    (teslim_masa.resimsiz_film), so only what such a film can get wrong is asked."""
     dosya = [str(e.get("value", "")) for e in evidence if isinstance(e, dict) and e.get("type") in ("file", "frame",
              "screenshot")]  # fmt: skip
     gorsel = [d for d in dosya if LOOK_SUFFIX.search(d)]
@@ -213,7 +217,7 @@ def look_checklist(evidence: list[Any]) -> list[dict[str, Any]]:
     return [
         {"kod": kod, "tr": tr, "en": en, "durum": "bakilmadi"}
         for kod, tr, en, yalniz in LOOK_ITEMS
-        if gorsel and (yalniz != "video" or video)
+        if gorsel and (yalniz != "video" or video) and (not resimsiz or kod in RESIMSIZ_FILM)
     ]
 
 
@@ -236,3 +240,11 @@ def dene(store: Any, actor: dict[str, Any], req: dict[str, Any]) -> dict[str, An
 
 
 ROUTES = {("GET", "/api/v2/beceri/dene"): liste, ("POST", "/api/v2/beceri/dene"): dene}
+
+from pano_core import (  # noqa: E402 - the card core's module list names this module, not that one
+    skill_library,
+    skill_sources,
+)
+
+ROUTES.update(skill_library.ROUTES)
+ROUTES.update(skill_sources.ROUTES)

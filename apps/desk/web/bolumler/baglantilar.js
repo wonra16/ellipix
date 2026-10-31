@@ -22,7 +22,7 @@ tr:{ b_baglantilar:'Bağlantılar', n_baglantilar:'Ellipix\'in birlikte çalış
   bl_h_yanlis:'Bu anahtar kabul edilmedi. Doğru kopyaladığından emin ol.', bl_h_ag:n=>`${n} hizmetine ulaşamadım. İnternetini kontrol edip tekrar dene.`, bl_h_kota:n=>`${n} hesabın şu an cevap vermiyor (kota ya da bakiye). Hesabına bak.`,
   bl_h_kasa:'Bu bilgisayarda güvenli şifre kasası bulamadım, o yüzden anahtarı kaydetmedim.', bl_h_diger:'Olmadı. Biraz sonra tekrar dene.',
   bl_klasor:'Bilgisayardaki klasör', bl_klasorNe:'İşlerinin durduğu klasör. Ellipix onu yalnız okur, dosyalarını bulur; sen istemeden hiçbir şeyi değiştirmez.', bl_klasorSecili:'Seçili klasör:', bl_klasorYok:'Henüz klasör seçilmedi.',
-  bl_klasorYer:'Klasörün tam yolu', bl_klasorKullan:'Bu klasörü kullan', bl_klasorOneri:'Bulduklarım:', bl_klasorTamam:n=>`Klasör seçildi. ${n} dosya bulundu.`, bl_klasorUyari:{indirilenler:'İndirilenler klasörünü seçme: oraya internetten gelen dosyalar düşer ve ajan onları talimat sanabilir. Bunun yerine işe ayrı bir klasör aç.', ev:'Bütün kullanıcı klasörünü seçme: ajan her şeyine erişir. Bunun yerine işe ayrı bir klasör aç.', genis:'Bu klasörde birçok proje var. Tek bir projenin klasörünü seç ya da işe ayrı bir klasör aç.', dolu:'Bu klasörde başka işler var. Ajan buradaki dosyaları okuyup değiştirebilir. Yine de kullanılsın mı?'}, bl_klasorYeni:'Önerdiğim yeni klasör:',
+  bl_klasorYer:'Klasörün tam yolu', bl_klasorGozat:'Klasör seç', bl_klasorKullan:'Bu klasörü kullan', bl_klasorOneri:'Bulduklarım:', bl_klasorTamam:n=>`Klasör seçildi. ${n} dosya bulundu.`, bl_klasorUyari:{indirilenler:'İndirilenler klasörünü seçme: oraya internetten gelen dosyalar düşer ve ajan onları talimat sanabilir. Bunun yerine işe ayrı bir klasör aç.', ev:'Bütün kullanıcı klasörünü seçme: ajan her şeyine erişir. Bunun yerine işe ayrı bir klasör aç.', genis:'Bu klasörde birçok proje var. Tek bir projenin klasörünü seç ya da işe ayrı bir klasör aç.', dolu:'Bu klasörde başka işler var. Ajan buradaki dosyaları okuyup değiştirebilir. Yine de kullanılsın mı?'}, bl_klasorYeni:'Önerdiğim yeni klasör:',
   bl_drive:'Google Drive', bl_onedrive:'OneDrive', bl_dropbox:'Dropbox', bl_bulutDosya:'Bu klasörlerdeki dosyalarını bulup işine ekler. Seçtiğin dosyalar dışında hiçbir şeye bakmaz.',
   bl_telegram:'Telegram', bl_telegramNe:'Yalnız acil işler ve senin istediğin bildirimler telefonuna gelir. Telefondan iş de gönderebilirsin.', bl_telegramAc:'Telegram ayarları',
   bl_eposta:'E-postayla iş gönder', bl_epostaNe:'Bir e-posta at, iş olarak Gelen kutuna düşsün.', bl_takvim:'Takvim', bl_takvimNe:'Bitiş tarihleri takvimine gelsin.',
@@ -34,7 +34,7 @@ tr:{ b_baglantilar:'Bağlantılar', n_baglantilar:'Ellipix\'in birlikte çalış
   bl_ig_nasil:'Veri indirmeyi nasıl alırım?', bl_ig_adim:['Instagram › Ayarlar › Hesaplar Merkezi › Bilgilerin ve izinlerin › Bilgilerini indir.', 'Biçim olarak JSON\'u seç (HTML değil).', 'Gelen dosyayı projenin Dosyalar bölümüne bırak.'],
   bl_linkedin:'LinkedIn', bl_linkedinNe:'Yalnız bağlantı kartı: LinkedIn\'i buradan açarsın. Ellipix LinkedIn\'den hiçbir veri toplamaz, taramaz, senin adına bir şey göndermez.', bl_li_ac:'LinkedIn\'i aç',
   bl_kapali:'Bu kopyada bağlantılar kapalı: yalnız kendi bilgisayarındaki Ellipix\'te çalışır.',
-  bl_kurulumGerek:'Kurulum gerekiyor', bl_bagli:'Bağlı', bl_d_kurNe:'Google Drive\'ı bağlamak için önce Google\'dan kendi uygulama kimliğini alman gerekiyor. Bir kez yapılır, yaklaşık 10 dakika sürer.',
+  bl_kurulumGerek:'Kurulum gerekiyor', bl_bagli:'Bağlı', bl_d_kurNe:'Google Drive\'ı bağlamak için önce Google\'dan kendi uygulama kimliğini alman gerekiyor. Bir kez yapılır.',
   bl_d_adimlar:'Nasıl yapılır?', bl_d_adim:['console.cloud.google.com adresinde yeni bir proje oluştur.', '"Google Drive API" ve "Google Picker API" hizmetlerini aç.', '"OAuth izin ekranı"nı kur: türü "Harici" seç, izin olarak yalnız "drive.file" ekle, kendi e-postanı test kullanıcısı yap.', '"Kimlik bilgileri" bölümünde "OAuth istemci kimliği" oluştur, türü "Masaüstü uygulaması" olsun. İstemci kimliğini ve istemci sırrını kopyala.', 'Aynı bölümde bir "API anahtarı" oluştur ve yalnız Google Picker API ile sınırla.', 'Proje ayarlarından proje numarasını al (yalnız rakam).', 'Dördünü aşağıya yapıştır ve kaydet.'],
   bl_d_kimlik:'İstemci kimliği', bl_d_sir:'İstemci sırrı', bl_d_api:'API anahtarı', bl_d_no:'Proje numarası', bl_d_kaydet:'Kaydet', bl_d_kayitli:'Kaydedildi.',
   bl_d_bagla:'Google Drive\'ı bağla', bl_d_bekle:'Google\'da onay bekleniyor. Açılan sekmede izin ver.', bl_d_hesap:h=>`Bağlı hesap: ${h}`,
@@ -80,7 +80,7 @@ en:{ b_baglantilar:'Connections', n_baglantilar:'Everything Ellipix works with l
   bl_h_yanlis:'This key wasn\'t accepted. Check you copied it fully.', bl_h_ag:n=>`Couldn't reach ${n}. Check your connection and try again.`, bl_h_kota:n=>`Your ${n} account isn't answering right now (quota or balance). Check your account.`,
   bl_h_kasa:'I couldn\'t find a secure password store on this computer, so I didn\'t save the key.', bl_h_diger:'That didn\'t work. Try again in a moment.',
   bl_klasor:'Folder on this computer', bl_klasorNe:'The folder where your work lives. Ellipix only reads it to find your files; it never changes anything without your say.', bl_klasorSecili:'Chosen folder:', bl_klasorYok:'No folder chosen yet.',
-  bl_klasorYer:'Full path of the folder', bl_klasorKullan:'Use this folder', bl_klasorOneri:'Found here:', bl_klasorTamam:n=>`Folder chosen. ${n} files found.`, bl_klasorUyari:{indirilenler:'Do not pick your Downloads folder: files from the internet land there and an agent may take them as instructions. Make a separate folder for the work instead.', ev:'Do not pick your whole user folder: the agent would reach everything. Make a separate folder for the work instead.', genis:'This folder holds several projects. Pick one project’s folder, or make a separate folder for the work.', dolu:'This folder already holds other work. The agent will read and change files here. Use it anyway?'}, bl_klasorYeni:'A new folder I suggest:',
+  bl_klasorYer:'Full path of the folder', bl_klasorGozat:'Choose a folder', bl_klasorKullan:'Use this folder', bl_klasorOneri:'Found here:', bl_klasorTamam:n=>`Folder chosen. ${n} files found.`, bl_klasorUyari:{indirilenler:'Do not pick your Downloads folder: files from the internet land there and an agent may take them as instructions. Make a separate folder for the work instead.', ev:'Do not pick your whole user folder: the agent would reach everything. Make a separate folder for the work instead.', genis:'This folder holds several projects. Pick one project’s folder, or make a separate folder for the work.', dolu:'This folder already holds other work. The agent will read and change files here. Use it anyway?'}, bl_klasorYeni:'A new folder I suggest:',
   bl_drive:'Google Drive', bl_onedrive:'OneDrive', bl_dropbox:'Dropbox', bl_bulutDosya:'Finds your files in these folders and adds them to your work. It looks at nothing but the files you pick.',
   bl_telegram:'Telegram', bl_telegramNe:'Only urgent things and the notices you choose come to your phone. You can send work from your phone too.', bl_telegramAc:'Telegram settings',
   bl_eposta:'Send work by email', bl_epostaNe:'Send an email and it lands in your Inbox as work.', bl_takvim:'Calendar', bl_takvimNe:'Due dates show up in your calendar.',
@@ -92,7 +92,7 @@ en:{ b_baglantilar:'Connections', n_baglantilar:'Everything Ellipix works with l
   bl_ig_nasil:'How do I get the download?', bl_ig_adim:['Instagram › Settings › Accounts Center › Your information and permissions › Download your information.', 'Choose JSON as the format (not HTML).', 'Drop the file into the project\'s Files.'],
   bl_linkedin:'LinkedIn', bl_linkedinNe:'A connection card only: open LinkedIn from here. Ellipix never collects or scans anything from LinkedIn and never sends anything in your name.', bl_li_ac:'Open LinkedIn',
   bl_kapali:'Connections are off in this copy: they work only in Ellipix on your own computer.',
-  bl_kurulumGerek:'Set-up needed', bl_bagli:'Connected', bl_d_kurNe:'To connect Google Drive, first get your own app id from Google. You do it once; it takes about 10 minutes.',
+  bl_kurulumGerek:'Set-up needed', bl_bagli:'Connected', bl_d_kurNe:'To connect Google Drive, first get your own app id from Google. You do it once.',
   bl_d_adimlar:'How do I do it?', bl_d_adim:['Create a new project at console.cloud.google.com.', 'Turn on "Google Drive API" and "Google Picker API".', 'Set up the "OAuth consent screen": pick "External", add only "drive.file" as the permission, and add your own email as a test user.', 'Under "Credentials", create an "OAuth client ID" of type "Desktop app". Copy the client ID and the client secret.', 'In the same place, create an "API key" and limit it to the Google Picker API.', 'Take the project number from the project settings (digits only).', 'Paste all four below and save.'],
   bl_d_kimlik:'Client ID', bl_d_sir:'Client secret', bl_d_api:'API key', bl_d_no:'Project number', bl_d_kaydet:'Save', bl_d_kayitli:'Saved.',
   bl_d_bagla:'Connect Google Drive', bl_d_bekle:'Waiting for Google. Allow access in the tab that opened.', bl_d_hesap:h=>`Connected account: ${h}`,
@@ -121,6 +121,8 @@ en:{ b_baglantilar:'Connections', n_baglantilar:'Everything Ellipix works with l
   bl_g_acik:'On', bl_g_kapali:'Off', bl_g_ac:a=>`Turn ${a} on`, bl_g_kapat:a=>`Turn ${a} off`, bl_g_kirmiziKapali:'Off for safety', bl_g_onayli:'Every use asks you on Today',
   bl_g_listeSonuc:(y,b)=>`${y} new candidates, ${b} already known.`, bl_g_listeOkunamadi:'I couldn\'t read the list. Check the address.', bl_g_tamam:'Saved.', bl_g_kabulEksik:'Read and tick the yellow rows first.', bl_g_hata:'I could not check this. Check the address and the kind you picked.' }
 });
+// shortcut: the panel's script is loaded from here because index.html has another lane's edits; upgrade with a <script> line beside yurutucu.js
+document.head.appendChild(Object.assign(document.createElement('script'), {src:'/v2/bolumler/ajan-panel.js', async:false}));
 (() => {
 const BULUT = [['deepseek','DeepSeek'], ['google','Gemini'], ['openrouter','OpenRouter'], ['opencode_zen','OpenCode'], ['openai','OpenAI'], ['anthropic','Anthropic']];
 let zenModels = null;  // owner 29 Oct: OpenCode's gateway, its model list (no key needed), free ones marked
@@ -139,9 +141,21 @@ const grup = (k, ic) => `<div class="panel" style="margin-top:16px"><div class="
 async function zarfAl(yol, govde){
   const r = await fetch(yol, govde ? {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(govde)} : {});
   const j = await r.json().catch(() => ({}));
-  if(!j.ok) throw new Error(((j.error || {}).message || ''));
+  if(!j.ok) throw new Error(((j.data || {}).words || {})[A.dil] || humanError((j.error || {}).message || ''));
   return j.data;
 }
+/* J4 (#478): what a connection can change, from pano_core.baglantilar.effects; a card with no record says nothing.
+   window.effectHtml is drawn by the cards; effectsLoad refills what was drawn before the answer came. */
+let effectData = null;
+const EFFECT_CHIP = {spends:'sari-c', publishes:'sari-c', reads:'an-c'};
+window.effectHtml = id => { if(!effectData) return ''; const r = effectData[id];
+  if(!r) return `<div style="margin-top:4px"><span class="cip kucuk durgun" data-effect="unknown">${esc(T('et_title'))}: ${esc(T('et_unknown'))}</span></div>`;
+  const chips = r.effects.length ? r.effects.map(e => `<span class="cip kucuk durgun ${EFFECT_CHIP[e.kod] || ''}" data-effect="${e.kod}">${esc(T('et_' + e.kod))}${e.sor ? ' · ' + esc(T('et_asks')) : ''}</span>`).join(' ') : `<span class="cip kucuk durgun" data-effect="none">${esc(T('et_none'))}</span>`;
+  const u = r.kullanim, use = u ? `<div class="soluk" style="font-size:var(--t-3);margin-top:4px" data-effectuse>${esc(T('et_used', u.jobs.join(', '), u.n, u.accepted))}</div>` : '';
+  return `<div style="display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-top:4px"><span class="soluk" style="font-size:var(--t-3)">${esc(T('et_title'))}:</span> ${chips}</div>${use}`; };
+window.effectsFill = () => document.querySelectorAll('[data-effectof]').forEach(x => { x.innerHTML = effectHtml(x.dataset.effectof); });
+window.effectsLoad = async () => { try{ effectData = ((await zarfAl('/api/v2/connections/effects')) || {}).baglantilar || {}; }catch(_){ effectData = {}; } effectsFill(); };
+document.addEventListener('change', e => { if(e.target.closest && e.target.closest('[data-abizin]')) setTimeout(effectsLoad, 400); });  // a changed level is a changed badge
 
 function hataMetni(d, ad){
   const k = Number(d.status || 0);
@@ -159,7 +173,7 @@ function bulutKart([s, ad]){
       <details style="margin-top:6px"><summary class="etiket">${T('bl_nasil')}</summary><p class="soluk" style="font-size:var(--t-3);margin:4px 0 0">${T('bl_nasilMetin')}</p></details></div>`
     : `<div class="dugmeler" style="margin-top:6px">${a && a.anahtar_var ? `<span class="cip kucuk durgun">${T('bl_kayitli')}</span> <button class="dug ikinci kucuk" data-blac="${id}">${T('bl_degistir')}</button> <button class="dug ikinci kucuk" data-bltest="${id}">${T('bl_dene')}</button>`
       : `<button class="dug ikinci kucuk" data-blac="${id}">${T('bl_anahtarEkle')}</button>`}</div>`;
-  const not = s === 'deepseek' ? `<p style="font-size:var(--t-3);margin:6px 0 0" data-veriyeri>${T('bl_dsYer')}</p>` : s === 'opencode_zen' ? zenPicker(a) : '';
+  const not = (a && a.anahtar_var ? `<div data-effectof="${esc(a.id)}">${effectHtml(a.id)}</div>` : '') + (s === 'deepseek' ? `<p style="font-size:var(--t-3);margin:6px 0 0" data-veriyeri>${T('bl_dsYer')}</p>` : s === 'opencode_zen' ? zenPicker(a) : '');
   return kart(esc(s === 'opencode_zen' ? T('bl_zenName') : ad), esc(s === 'opencode_zen' ? T('bl_zenWhat') : T('bl_m')[s]), not + form + durum, `data-blmodel="${id}"`);
 }
 function zenPicker(a){
@@ -308,7 +322,7 @@ function getirKart(r){
     + `<p class="soluk" style="font-size:var(--t-3);margin:6px 0 0">${T('bl_g_lisans')}: ${esc(r.lisans || T('bl_g_lisansYok'))}</p>`
     + (r.baglam ? `<p class="soluk" style="font-size:var(--t-3);margin:2px 0 0" data-blgbaglam>${esc(T('bl_g_baglam', r.baglam.arac, Math.max(0.1, r.baglam.bayt / 1024).toLocaleString(A.dil === 'en' ? 'en-GB' : 'tr-TR', {minimumFractionDigits:1, maximumFractionDigits:1})))}</p>` : '')
     + (aday ? `<div class="dugmeler" style="margin-top:6px"><button class="dug ikinci kucuk" data-blgekle="${id}">${T('bl_g_ekle')}</button></div>` : '');
-  return kart(`${esc(r.ad)} <span class="cip kucuk ${aday ? 'durgun' : 'an-c'}">${T(aday ? 'bl_g_aday' : 'bl_g_eklendi')}</span> <span class="soluk" style="font-size:var(--t-3)">${esc(r.baglanti || r.tur)}</span>`, '', ic, `data-blgetirkart="${id}"`);
+  return kart(`${esc(r.ad)} <span class="cip kucuk ${aday ? 'durgun' : 'an-c'}">${T(aday ? 'bl_g_aday' : 'bl_g_eklendi')}</span> <span class="soluk" style="font-size:var(--t-3)">${esc(r.baglanti || r.tur)}</span>`, `<div data-effectof="${id}">${effectHtml(r.id)}</div>`, ic, `data-blgetirkart="${id}"`);
 }
 function getirPanel(){
   const Tr = T('bl_g_turler') || {}, L = (getirV || {}).getirilenler || [];
@@ -353,7 +367,7 @@ function dosyalar(){
     : `<p style="margin:6px 0 0">${k.klasor ? `${T('bl_klasorSecili')} <code>${esc(k.klasor)}</code>` : T('bl_klasorYok')}</p>
       ${(k.oneri || []).length ? `<div class="etiket" style="margin-top:8px">${T('bl_klasorOneri')}</div><div class="dugmeler">${k.oneri.map(o => `<button class="cip kucuk" data-bloneri="${esc(o)}">${esc(o)}</button>`).join('')}</div>` : ''}
       <label class="etiket" for="bl-klasor" style="display:block;margin:8px 0 4px">${T('bl_klasorYer')}</label><input id="bl-klasor" style="width:100%;box-sizing:border-box" value="${esc(k.klasor || '')}">
-      <div class="dugmeler"><button class="dug kucuk" data-blklasor="1">${T('bl_klasorKullan')}</button></div>
+      <div class="dugmeler"><button class="dug ikinci kucuk" data-blgozat="1">${T('bl_klasorGozat')}</button><button class="dug kucuk" data-blklasor="1">${T('bl_klasorKullan')}</button></div>
       <div class="soluk" role="status" id="bl-klasor-durum" style="font-size:var(--t-3)">${esc(klasorMesaj)}</div>`;
   return grup('bl_dosyalar', kart(esc(T('bl_klasor')), T('bl_klasorNe'), ic, 'data-blklasorkart')
     + driveKart() + ['bl_onedrive', 'bl_dropbox'].map(x => yakinda(x, 'bl_bulutDosya')).join(''));
@@ -438,6 +452,15 @@ async function klasorYukle(){
   try{ klasor = await post('/api/v2/work-folder', {islem:'bilgi'}); }catch(e){ klasor = {kapali:true}; }
 }
 const yenile = () => { if(sekme === 'baglantilar') ciz(); };
+let ajanKutu = null, ajanZaman = 0;
+// The right panel needs the agent list; it came late and narrowed the page, so every row (and its Connect button) jumped under the mouse.
+// Whoever had a panel last time gets its place from the first paint.
+const yanYer = () => {
+  const K = window.ajanBaglaYan ? ajanBaglaYan() : [], d = ajanKutu && ajanKutu.dataset.durum;
+  if(K.length){ yerel.koy('bl_yan', '1'); return K; }
+  if(d === 'bos' || d === 'hata') yerel.koy('bl_yan', '');
+  return yerel.al('bl_yan') ? ['<div class="iskelet" style="min-height:120px" aria-hidden="true"></div>'] : [];
+};
 
 async function dene(s, anahtar){
   const ad = (BULUT.find(x => x[0] === s) || [s, s])[1];
@@ -452,20 +475,28 @@ async function dene(s, anahtar){
   await modelYukle(); yenile();
 }
 
+sozlukEkle({en:{ et_title:'What it can change', et_spends:'Spends money', et_publishes:'Publishes', et_sends:'Sends outside', et_writes:'Writes files', et_reads:'Only reads', et_unchecked:'Other powers: not looked at', et_none:'Touches nothing', et_asks:'asks first', et_unknown:'not looked at',
+  et_used:(j,n,a)=>`Used ${n} time${n===1?'':'s'}${j ? ' on ' + j : ''}${a ? `; the person accepted ${a}` : ''}.` }});
 BOLUM.baglantilar = {
   alt: [['ajanlar', 'bl_ajanlar'], ['masa', 'bl_masa'], ['dosyalar', 'bl_dosyalar'], ['uygulamalar', 'bl_uygulamalar']],
   ciz(a){
-    if(a === 'masa') return bolumBas('baglantilar') + sayfaGovde(window.yurutucuCiz ? yurutucuCiz() : '', []);  // yurutucu.js
+    if(a === 'masa') return bolumBas('baglantilar') + sayfaGovde((window.ajanPanelHtml ? ajanPanelHtml() : '') + (window.yurutucuCiz ? yurutucuCiz() : ''), []);
     if(a === 'dosyalar') return bolumBas('baglantilar') + dosyalar();
     if(a === 'uygulamalar') return bolumBas('baglantilar') + uygulamalar();
     // Tur 3 right panel (B): health, what it may do, recent work (ajan-bagla.js; redrawn when its data arrives)
-    return bolumBas('baglantilar') + sayfaGovde(`<p class="soluk" style="margin:0 0 10px">${T('ay_ajanlarA')}</p><div class="etiket" style="margin-bottom:4px">${T('bl_g_ide')}</div><p class="soluk" style="font-size:var(--t-3);margin:0 0 8px" data-blidene>${T('bl_ideNe')}</p>` + `<div class="bl-ajanlar">${window.ajanBaglaKutu ? ajanBaglaKutu('sayfa') : ''}</div>` + ajanlarEk(), window.ajanBaglaYan ? ajanBaglaYan() : []);
+    return bolumBas('baglantilar') + sayfaGovde(`<p class="soluk" style="margin:0 0 10px">${T('ay_ajanlarA')}</p><div class="etiket" style="margin-bottom:4px">${T('bl_g_ide')}</div><p class="soluk" style="font-size:var(--t-3);margin:0 0 8px" data-blidene>${T('bl_ideNe')}</p>` + `<div class="bl-ajanlar">${window.ajanBaglaKutu ? ajanBaglaKutu('sayfa') : ''}</div>` + ajanlarEk(), yanYer());
   },
   async sonra(k, a){
     const alt_ = a || 'ajanlar';
+    if(alt_ === 'ajanlar'){ if(effectData) effectsFill(); else effectsLoad(); }
+    if(alt_ === 'masa' && window.ajanPanelKoy) ajanPanelKoy();
     if(alt_ === 'masa' && window.yurutucuYukle) yurutucuYukle();
     if(alt_ === 'ajanlar'){
-      if(window.ajanBaglaYukle) ajanBaglaYukle();
+      /* every redraw of this page rebuilt the agent list from nothing: the Connect button vanished under the mouse 8 times in the first 5 s.
+         The filled list is carried across redraws; it is asked again only when the page is opened anew. */
+      const yer = document.querySelector('[data-ajanbagla]');
+      if(ajanKutu && yer && ajanKutu !== yer && Date.now() - ajanZaman < 60000) yer.replaceWith(ajanKutu);
+      else if(yer){ ajanKutu = yer; ajanZaman = Date.now(); if(window.ajanBaglaYukle) ajanBaglaYukle(); }
       if(!modeller){ await modelYukle(); yenile(); }
       if(!zenModels){ try{ zenModels = ((await zarfAl('/api/v2/agents/opencode-models?dene=1')) || {}).models || []; }catch(_){ zenModels = []; } yenile(); }
       if(!harcama){ await harcamaYukle(); yenile(); }
@@ -568,6 +599,12 @@ BOLUM.baglantilar = {
       try{ await zarfAl('/api/v2/calendar-google/remove', {}); gtMesaj = T('bl_gt_kalkti'); }
       catch(_){ gtMesaj = T('bl_d_olmadi'); }
       await takvimYukle(); return yenile();
+    }
+    if(d.blgozat){  // G40: the computer's own folder window; typing a path stays for those who want it
+      t.disabled = true;
+      try{ const r = await post('/api/v2/data-folder', {islem:'gozat', baslangic:($('#bl-klasor') || {}).value || ''}); const i = $('#bl-klasor'); if(r.klasor && i) i.value = r.klasor; }
+      catch(err){ klasorMesaj = err.message; yenile(); }
+      t.disabled = false; return;
     }
     if(d.blklasor){
       const v = ($('#bl-klasor') || {}).value || '';

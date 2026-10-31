@@ -20,7 +20,7 @@
   window.kapaliGoster = metin => {
     let n = document.getElementById('kapali-not');
     if(!n){ n = document.createElement('div'); n.id = 'kapali-not'; n.className = 'kapali-not'; n.setAttribute('role','alert'); document.body.appendChild(n); }
-    n.innerHTML = `<span>${esc(metin)}</span>${yerelOrnek ? `<button class="dug kucuk" type="button" data-kendialan="1">${m('dene')}</button>` : ''}<button class="dug ikinci kucuk" type="button" data-kapat="1">${m('kapat')}</button>`;
+    n.innerHTML = `<span>${esc(metin)}</span>${window.placeButton ? placeButton(metin, 'dug ikinci kucuk') : ''}${yerelOrnek ? `<button class="dug kucuk" type="button" data-kendialan="1">${m('dene')}</button>` : ''}<button class="dug ikinci kucuk" type="button" data-kapat="1">${m('kapat')}</button>`;
     if(window.tekBildirim) tekBildirim(n);  // Tur 3 §3.6: the 'off in this copy' card takes the one notice slot too
     window.kapaliGoster.son = metin;  // tost() skips the same words while this card is up: one notice, not two
     n.querySelector('[data-kapat]').onclick = () => n.classList.remove('on');

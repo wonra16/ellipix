@@ -26,7 +26,8 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[3]
 STARTER = ROOT / "packages" / "deneyim" / "starter"
 SAMPLE_CARDS = Path(__file__).resolve().parents[1] / "veri_tohum" / "ornek_alan" / "ilk_kartlar.json"
-GOALS = ("video", "content", "research", "software", "business", "design", "learning", "other")
+# order on the screen: the focus first (#508)
+GOALS = ("video", "design", "content", "research", "business", "learning", "software", "other")
 RUNNERS = ("agent", "local", "later")
 AGENTS = ("claude", "codex", "cursor")  # `ellipix connect --client` names (#273)
 MAX_GOALS = 3

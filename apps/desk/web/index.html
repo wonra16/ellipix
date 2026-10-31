@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ellipix</title>
+<link rel="manifest" href="/manifest.webmanifest">
 <!-- Ellipix desk front end (see apps/desk/README.md).
      Reference board choice (owner): 11 Valorant = style and character · 12 Vercel = use of an object · 06 Obsidian = showing plainly what it is for.
      File layout: ortak.css (style) · cekirdek.js (language, menu, agent, wizard) · obje3d.js (3D object) · bolumler/<name>.js (each section in its own file). -->
@@ -133,7 +134,8 @@
 <script src="/v2/bolumler/arsiv.js"></script>
 <script src="/v2/bolumler/tuval-sozluk.js"></script><!-- the canvas room's words, TR/EN (before tuval.js) -->
 <script src="/v2/bolumler/tuval.js"></script>
-<script src="/v2/bolumler/ajanlar.js"></script><script src="/v2/bolumler/baglantilar.js"></script><script src="/v2/bolumler/yurutucu.js"></script><!-- Tur 2a: Connections (#baglantilar/ajanlar) --><!-- WS-2: Settings › Agents (uyum #5) --><!-- Ellipix: work-flow canvas (tuval.html in a frame) -->
+<script src="/v2/bolumler/cikti.js"></script><!-- Studio layer: the output itself, the work panel -->
+<script src="/v2/bolumler/ajanlar.js"></script><script src="/v2/bolumler/baglantilar.js"></script><script src="/v2/bolumler/ureticiler.js"></script><script src="/v2/bolumler/yurutucu.js"></script><!-- Tur 2a: Connections (#baglantilar/ajanlar) --><!-- WS-2: Settings › Agents (uyum #5) --><!-- Ellipix: work-flow canvas (tuval.html in a frame) -->
 <script src="/v2/kopya.js"></script><!-- Ellipix: copy banner + honest "disabled in this copy" -->
 <script src="/v2/esitleme.js"></script><!-- #338: synced folder, a second computer, conflict copies -->
 <script src="/v2/zanaat.js"></script><!-- content craft: 10 checks -->
@@ -147,6 +149,8 @@
 <script src="/v2/tarama-ajan.js"></script><!-- #296: Settings › Scans and agents (who does which scan, API keys, free models) -->
 <script src="/v2/ilk-deneyim.js"></script><!-- Ellipix: first run for a new, empty workspace (never in an existing one) -->
 <script src="/v2/baslangic.js"></script><!-- Tur 22: clean start, bring earlier work back one by one -->
+<script src="/v2/kip.js"></script><!-- view mode: Simple or Full, picked by the person -->
+<script src="/v2/ilk-tur.js"></script><!-- first tour on the real screen -->
 <script>baslat();</script>
 </body>
 </html>

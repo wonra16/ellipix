@@ -6,21 +6,23 @@
 sozlukEkle({
 en:{ ab_bas:'Connect your agent', ab_alt:'Your agent works with your own subscription or key. The cloud is only for your account, your phone and your team. No AI cost from us.',
   ab_bulundu:'On this computer', ab_yok:'Not found on this computer', ab_bagli:'Connected', ab_kuruldu:'Set up · not checked yet', ab_saglik:'Health', ab_bagla:'Connect', ab_geriAl:'Undo',
-  ab_yazilacak:'Only this will be written:', ab_evet:'Yes, write it', ab_vazgec:'Cancel', ab_digerleri:'Not found here (connect anyway)',
-  ab_beceri:n=>`Also add our ${n} skills to this agent`, ab_beceriA:'Each skill is a folder in the agent\'s skills folder; undo takes them back out.',
+  ab_vazgec:'Cancel', ab_digerleri:'Not found here (connect anyway)',
+  ab_beceri:n=>`Also add our ${n} skills to this agent`, ab_beceriA:'Each skill is a folder in the agent\'s skills folder. When you undo, you choose whether they go too.',
   ab_dogru:'✓ Checked', ab_dogruA:'Our own check, nobody else\'s approval', ab_dogrulanmadi:'⚠ Not checked: added at your own risk',
-  ab_geriSor:'Remove Ellipix from this agent? Only the "rota" entry is removed; a copy of the file is kept.', ab_beceriGeri:'Take the skills back out too',
-  ab_tamam:'Connected. If your agent is open, restart it once. Then just say "check my Ellipix work".', ab_geriTamam:'Removed. Your agent can no longer reach Ellipix. A copy of your old files is kept.',
+  ab_geriSor:'Remove Ellipix from this agent? Its connection is removed and a copy of the file is kept. Your skills stay unless you tick the box.', ab_geriSorTam:'Remove Ellipix from this agent? Its connection and the skills I set up are removed; a copy of your old files is kept.', ab_beceriGeri:'Take the skills back out too',
+  ab_tamam:'Connected. If your agent is open, restart it once. Then just say "check my Ellipix work".', ab_tamamSur:'Connected. One step left: its first answer.', ab_geriTamam:'Removed. Your agent can no longer reach Ellipix. A copy of your old files is kept.',
   ab_kopruKapali:'Ellipix\'s agent connection is off right now, so I can\'t connect.', ab_hata:'That failed; I undid my changes. Your settings are as they were.',
-  ab_temas:w=>`last contact ${w}`, ab_temasYok:'not reached yet: open your agent and say "check my Ellipix work"',
+  ab_temas:w=>`last contact ${w}`, ab_temasYok:'not reached yet: open your agent and say "check my Ellipix work"', ab_temasYokSur:'no answer yet: press "Test the connection"',
   ab_kur:n=>`Here's what I'll set up in ${n}`, ab_kur1:'<b>Connection:</b> so it can see your work in Ellipix.', ab_kur2:'<b>Work skills:</b> teaches it how to take work and leave its result in Ellipix.',
   ab_kur3:'<b>Helper roles:</b> lets it split work like research and checking.', ab_kur4:'<b>Reminder and guard:</b> in your Ellipix work it remembers you and your waiting task, and asks before installing anything.',
-  ab_kurAlt:'I keep a copy of your old files. "Undo" removes it all, any time.', ab_evetKur:'Yes, set it up', ab_ayrinti:'Details',
-  ab_dene:'Test the connection', ab_deniyor:'Testing…', ab_a1:'Installed on this computer', ab_a2:'Connection setting in place', ab_a3:'Ellipix answers', ab_a4:n=>`${n} reached Ellipix`,
+  ab_kurAlt:'I keep a copy of your old files. You can undo it with "Undo", any time.', ab_evetKur:'Yes, set it up', ab_ayrinti:'Details',
+  ab_dene:'Test the connection', ab_deniyor:'Testing…', ab_a1:'Installed on this computer', ab_a2:'Connection setting in place', ab_a3:'Ellipix answers', ab_a4:n=>`${n} reached Ellipix`, ab_a4Sur:'Its first answer',
   ab_k1:n=>`${n} was not found on this computer.`, ab_k2:'The connection setting was removed or is out of date.', ab_k3:'Ellipix\'s agent connection is not answering.',
   ab_k4:n=>`Everything is set, but ${n} has not reached us yet. Close ${n} and open it again, then say "check my Ellipix work".`, ab_kZaman:'No answer (10 s).',
   ab_oRehber:'How do I install it?', ab_rehber:n=>`Install ${n} from its own website, open it once, then come back here and press "Test the connection".`, ab_oOnar:'Repair', ab_oYeniden:'Restart', ab_oTekrar:'Try again',
-  ab_yesil:n=>`${n} is connected.`, ab_sari:'Ready, waiting for the agent.',
+  ab_yesil:n=>`${n} is connected.`, ab_sari:'Ready, waiting for the agent.', ab_sariSur:'Connected. One step left.',
+  ab_ilkNe:n=>`${n} writes one short answer with its own model. You don't need to open anything.`, ab_ilkDug:'Get the first answer', ab_ilkAbone:n=>`Get the first answer with my ${n} subscription`, ab_ilkNot:'This lets the agent go online with your own sign-in or key; a subscription counts it as its own use. You can turn it off in Settings.',
+  ab_ilkBekle:n=>`${n} is writing its first answer…`, ab_ilkGeldi:'Its first answer', ab_ilkOlmadi:n=>`${n} did not answer. It may need a model or a sign-in: choose a model below, or sign in once in ${n}, then try again.`, ab_modelGecti:m=>`The model's free allowance had run out, so I moved to the free ${m}. You can change it below.`, ab_beceriOrtak:n=>`The skills are already in the folder ${n} reads: it uses them too, nothing new is written.`, ab_cevap:n=>`Let ${n} answer: it writes a short first answer right away`, ab_ilkDon:'Back to your job', ab_ilkKota:'This model\'s free allowance is used up. Choose another model below, then try again.', ab_ilkSonra:'Start a job', ab_model:'Which model works', ab_modelKendi:'Its own choice', ab_ucretsizM:'free', ab_modelOldu:'Saved. The next job uses this model.', ab_modelNot:'The free models come first in this list. Pick one, then go back and press Try again.', ab_modelNotYok:'No free model is on this list now. Sign in once in the agent, or connect another agent.', ab_planaDon:'Back to my plan',
   ab_git:'Go to Connections', ab_bakiyor:'Looking at the tools on your computer…', ab_kapali:'Ellipix can\'t be reached right now; your connections are kept and show again when it answers.', ab_yeniden:'Restart',
   ab_bos:'Connect a helper and let it do the work for you.', ab_bagla1:n=>`Connect ${n}`, ab_bulunamadi:'We couldn\'t find a helper on your computer. We can connect a free model instead.', ab_ucretsiz:'Add a free model',
   ab_ccNe:'Writes code, edits your files and does the work for you.', ab_onar:'Repair', ab_eski:'Needs one repair: Ellipix now gives its agents a private local key.', ab_simdi:'just now', ab_dk:n=>`${n} min ago`, ab_sa:n=>`${n} h ago`, ab_gun:n=>`${n} days ago`,
@@ -38,21 +40,23 @@ en:{ ab_bas:'Connect your agent', ab_alt:'Your agent works with your own subscri
   sk_plugin:'Installed as a Claude Code plugin.', sk_error:'Could not install; nothing was left half done.' },
 tr:{ ab_bas:'Ajanını bağla', ab_alt:'Ajanın senin aboneliğinle ya da kendi anahtarınla çalışır. Bulut yalnız hesabın, telefonun ve ekibin içindir. Bizden yapay zekâ ücreti yok.',
   ab_bulundu:'Bu bilgisayarda var', ab_yok:'Bu bilgisayarda bulunamadı', ab_bagli:'Bağlı', ab_kuruldu:'Kuruldu · henüz doğrulanmadı', ab_saglik:'Sağlık', ab_bagla:'Bağla', ab_geriAl:'Geri al',
-  ab_yazilacak:'Yalnız şu yazılacak:', ab_evet:'Evet, yaz', ab_vazgec:'Vazgeç', ab_digerleri:'Burada bulunamayanlar (yine de bağla)',
-  ab_beceri:n=>`Becerilerimizden ${n} tanesini de bu ajana ekle`, ab_beceriA:'Her beceri ajanın beceri klasörüne bir klasör olarak gider; geri al hepsini çıkarır.',
+  ab_vazgec:'Vazgeç', ab_digerleri:'Burada bulunamayanlar (yine de bağla)',
+  ab_beceri:n=>`Becerilerimizden ${n} tanesini de bu ajana ekle`, ab_beceriA:'Her beceri ajanın beceri klasörüne bir klasör olarak gider. Geri alırken bunları da çıkarıp çıkarmayacağını sen seçersin.',
   ab_dogru:'✓ Doğrulandı', ab_dogruA:'Bizim kendi kontrolümüz, başka birinin onayı değil', ab_dogrulanmadi:'⚠ Doğrulanmadı: kendi riskinle ekle',
-  ab_geriSor:'Ellipix bu ajandan çıkarılsın mı? Yalnız "rota" kaydı silinir; dosyanın bir kopyası saklanır.', ab_beceriGeri:'Becerileri de geri al',
-  ab_tamam:'Bağlandı. Ajanın açıksa bir kez kapatıp aç. Sonra ona "Ellipix\'teki işime bak" demen yeter.', ab_geriTamam:'Kaldırıldı. Ajanın artık Ellipix\'e ulaşamaz. Eski dosyalarının kopyası saklandı.',
+  ab_geriSor:'Ellipix bu ajandan çıkarılsın mı? Bağlantısı kaldırılır, dosyanın bir kopyası saklanır. Kutuyu işaretlemezsen becerilerin yerinde kalır.', ab_geriSorTam:'Ellipix bu ajandan çıkarılsın mı? Bağlantısı ve kurduğum beceriler kaldırılır; eski dosyalarının kopyası saklanır.', ab_beceriGeri:'Becerileri de geri al',
+  ab_tamam:'Bağlandı. Ajanın açıksa bir kez kapatıp aç. Sonra ona "Ellipix\'teki işime bak" demen yeter.', ab_tamamSur:'Bağlandı. Tek adım kaldı: ilk cevabı.', ab_geriTamam:'Kaldırıldı. Ajanın artık Ellipix\'e ulaşamaz. Eski dosyalarının kopyası saklandı.',
   ab_kopruKapali:'Ellipix\'in ajan bağlantısı şu an kapalı, o yüzden bağlayamıyorum.', ab_hata:'Olmadı; yaptığım değişiklikleri geri aldım. Senin ayarların eskisi gibi.',
-  ab_temas:w=>`son temas ${w}`, ab_temasYok:'henüz ulaşmadı: ajanını aç ve "Ellipix\'teki işime bak" de',
+  ab_temas:w=>`son temas ${w}`, ab_temasYok:'henüz ulaşmadı: ajanını aç ve "Ellipix\'teki işime bak" de', ab_temasYokSur:'henüz cevap vermedi: "Bağlantıyı dene"ye bas',
   ab_kur:n=>`${ek(n,'e')} şunları kuracağım`, ab_kur1:'<b>Bağlantı:</b> Ellipix\'teki işlerini görebilsin.', ab_kur2:'<b>Çalışma becerileri:</b> Ellipix\'te nasıl iş alınır, sonuç nasıl bırakılır, onu öğretir.',
   ab_kur3:'<b>Yardımcı roller:</b> araştırma, kontrol gibi işleri kendi içinde bölüştürür.', ab_kur4:'<b>Hatırlatıcı ve koruyucu:</b> Ellipix işlerinde seni ve bekleyen işini hatırlar; bir şey kurmadan önce sana sorar.',
-  ab_kurAlt:'Eski dosyalarının kopyasını saklarım. İstediğin an "Geri al" ile hepsini kaldırırım.', ab_evetKur:'Evet, kur', ab_ayrinti:'Ayrıntı',
-  ab_dene:'Bağlantıyı dene', ab_deniyor:'Deniyorum…', ab_a1:'Bu bilgisayarda kurulu', ab_a2:'Bağlantı ayarı yerinde', ab_a3:'Ellipix cevap veriyor', ab_a4:n=>`${n} Ellipix\'e ulaştı`,
+  ab_kurAlt:'Eski dosyalarının kopyasını saklarım. İstediğin an "Geri al" ile kaldırabilirsin.', ab_evetKur:'Evet, kur', ab_ayrinti:'Ayrıntı',
+  ab_dene:'Bağlantıyı dene', ab_deniyor:'Deniyorum…', ab_a1:'Bu bilgisayarda kurulu', ab_a2:'Bağlantı ayarı yerinde', ab_a3:'Ellipix cevap veriyor', ab_a4:n=>`${n} Ellipix\'e ulaştı`, ab_a4Sur:'İlk cevabı',
   ab_k1:n=>`${n} bu bilgisayarda bulunamadı.`, ab_k2:'Bağlantı ayarı silinmiş ya da eskimiş.', ab_k3:'Ellipix\'in ajan bağlantısı cevap vermiyor.',
   ab_k4:n=>`Ayar doğru ama ${n} henüz bize ulaşmadı. ${ek(n,'i')} kapatıp yeniden aç, sonra ona "Ellipix'teki işime bak" de.`, ab_kZaman:'Cevap gelmedi (10 sn).',
   ab_oRehber:'Nasıl kurulur?', ab_rehber:n=>`${ek(n,'i')} kendi sitesinden kur, bir kez aç, sonra buraya dönüp "Bağlantıyı dene"ye bas.`, ab_oOnar:'Onar', ab_oYeniden:'Yeniden başlat', ab_oTekrar:'Tekrar dene',
-  ab_yesil:n=>`${n} bağlı.`, ab_sari:'Hazır, ajan bekleniyor.',
+  ab_yesil:n=>`${n} bağlı.`, ab_sari:'Hazır, ajan bekleniyor.', ab_sariSur:'Bağlandı. Tek adım kaldı.',
+  ab_ilkNe:n=>`${n} kendi modeliyle kısa bir cevap yazar. Hiçbir şey açman gerekmez.`, ab_ilkDug:'İlk cevabı al', ab_ilkAbone:n=>`${n} aboneliğimle ilk cevabı al`, ab_ilkNot:'Bu, ajanın senin girişinle ya da anahtarınla internete çıkmasına izin verir; aboneliğin varsa oradan sayılır. Ayarlar\'dan kapatabilirsin.',
+  ab_ilkBekle:n=>`${n} ilk cevabını yazıyor…`, ab_ilkGeldi:'İlk cevabı', ab_ilkOlmadi:n=>`${n} cevap vermedi. Bir modele ya da girişe ihtiyacı olabilir: aşağıdan bir model seç ya da ${ek(n,'de')} bir kez giriş yap, sonra yeniden dene.`, ab_modelGecti:m=>`Modelin ücretsiz hakkı dolmuştu, ücretsiz ${m} modeline geçtim. Aşağıdan değiştirebilirsin.`, ab_beceriOrtak:n=>`Beceriler ${n}'nın okuduğu klasörde zaten var: o da kullanır, yeni bir şey yazılmaz.`, ab_cevap:n=>`${n} cevap verebilsin: hemen kısa bir ilk cevap yazar`, ab_ilkDon:'İşine dön', ab_ilkKota:'Bu modelin ücretsiz hakkı doldu. Aşağıdan başka bir model seç, sonra yeniden dene.', ab_ilkSonra:'Bir iş başlat', ab_model:'Hangi model çalışsın', ab_modelKendi:'Kendi seçimi', ab_ucretsizM:'ücretsiz', ab_modelOldu:'Kaydedildi. Sonraki iş bu modelle çalışır.', ab_modelNot:'Ücretsiz modeller bu listede en üstte. Birini seç, sonra plana dönüp Yeniden dene’ye bas.', ab_modelNotYok:'Bu listede şu an ücretsiz model yok. Ajana bir kez giriş yap ya da başka bir ajan bağla.', ab_planaDon:'Planıma dön',
   ab_git:'Bağlantılar\'a git', ab_bakiyor:'Bilgisayarındaki araçlara bakıyorum…', ab_kapali:'Ellipix\'e şu an ulaşılamıyor; bağlantıların yerinde, cevap verince yeniden görünür.', ab_yeniden:'Yeniden başlat',
   ab_bos:'Bir yardımcı bağla, işlerini senin yerine yapsın.', ab_bagla1:n=>`${ek(n,'i')} bağla`, ab_bulunamadi:'Bilgisayarında bir yardımcı bulamadık. İstersen ücretsiz bir model bağlayalım.', ab_ucretsiz:'Ücretsiz model ekle',
   ab_ccNe:'Kod yazar, dosyalarını düzenler, işleri senin yerine yapar.', ab_onar:'Onar', ab_eski:'Bir kez onarılmalı: Ellipix artık ajanlarına özel bir yerel anahtar veriyor.', ab_simdi:'az önce', ab_dk:n=>`${n} dk önce`, ab_sa:n=>`${n} sa önce`, ab_gun:n=>`${n} gün önce`,
@@ -70,6 +74,7 @@ tr:{ ab_bas:'Ajanını bağla', ab_alt:'Ajanın senin aboneliğinle ya da kendi 
 });
 (() => {
 let veri = null, acik = '', beceri = {}, kutu = null, onar = false, dene = {}, deniyor = '', rehber = '';
+let cevap = {}, ilk = {}, modeller = null, modelSecim = {};  // the first answer per agent, OpenCode's models and the pick
 let son = {}, degisti = {}, makbuz = {}, mcp = [];  // mcp: the MCP servers the agent apps here list (names only)  // Tur 2b step 11: recent work per connection, and which card just changed its permissions
 let sayfa = false, yukleniyor = false, gec = false, hata = false, kapaliMetin = '';  // page mode (#baglantilar/ajanlar): 4 states
 const esc_ = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -88,14 +93,15 @@ function rozet(){
 // Tur 7 item 9 / #292: one live state per connection (connected / last seen / error / off) and the badge that lists
 // only the checks that really ran (the connection test with its date, then the package's own checks)
 const testPassed = a => !!(dene[a.id] && dene[a.id].sonuc === 'yesil');  // the 4 checks just passed on this screen
+const temasYok = a => T(a.taki ? 'ab_temasYokSur' : 'ab_temasYok');
 const canliMetin = a => { const c = a.canli; if(testPassed(a) && !(c && c.son_gorulme)) return T('ab_temas', T('ab_simdi'));
-  if(!c) return a.eski ? T('ab_eski') : a.temas ? T('ab_temas', once(a.temas)) : veri && veri.temas_bilinir ? T('ab_temasYok') : '';
+  if(!c) return a.eski ? T('ab_eski') : a.temas ? T('ab_temas', once(a.temas)) : veri && veri.temas_bilinir ? temasYok(a) : '';
   if(c.durum === 'kapali') return T('ab_cd_kapali');
   if(c.durum === 'hata') return a.eski ? T('ab_eski') : T('ab_cd_hata') + (c.hata_asama ? ' · ' + T('ab_hataAsama', c.hata_asama) : '');
-  return c.son_gorulme ? T('ab_temas', once(c.son_gorulme)) : T('ab_temasYok'); };
+  return c.son_gorulme ? T('ab_temas', once(c.son_gorulme)) : temasYok(a); };
 function rozetBag(a){
   const d = a.dogrulama; if(!d) return '';
-  if(!d.dogrulandi) return testPassed(a) ? '' : ` <span class="cip kucuk sari-c" data-abrozet="0">${T('ab_dogrulanmadiB')}</span>`;
+  if(!d.dogrulandi) return testPassed(a) || !(a.canli && a.canli.son_gorulme) ? '' :  /* never seen: the health line already says it */ ` <span class="cip kucuk sari-c" data-abrozet="0">${T('ab_dogrulanmadiB')}</span>`;
   const k = d.kontroller || {}, t = k.baglanti_testi || {};
   const sat = `<li><b>${T('ab_kTest')}</b>: ${T('ab_kTestA')}${t.tarih ? ' · ' + esc_(String(t.tarih).replace('T', ' ').slice(0, 16)) : ''}</li>`
     + Object.entries(k).filter(([n]) => n !== 'baglanti_testi').map(([ad, c]) => `<li><b>${esc_(ad)}</b>: ${esc_(c.ayrinti)}${c.tarih ? ` · ${esc_(c.tarih)}` : ''}${c.sha256 ? ` · <code>${esc_(c.sha256.slice(0, 12))}…</code>` : ''}</li>`).join('');
@@ -106,13 +112,29 @@ const ONAR = {rehber:'ab_oRehber', onar:'ab_oOnar', yeniden_baslat:'ab_oYeniden'
 function asamalar(a){
   if(deniyor === a.id) return `<div class="soluk" role="status" style="margin-top:8px">${T('ab_deniyor')}</div>`;
   const r = dene[a.id]; if(!r) return '';
-  const ad = a.ad, isim = [T('ab_a1'), T('ab_a2'), T('ab_a3'), T('ab_a4', ad)];
+  const ad = a.ad, isim = [T('ab_a1'), T('ab_a2'), T('ab_a3'), r.taki ? T('ab_a4Sur') : T('ab_a4', ad)];
   const neden = {1:T('ab_k1', ad), 2:T('ab_k2'), 3:T('ab_k3'), 4:T('ab_k4', ad)};
   const isaret = {yesil:'✓', kirmizi:'✕', zaman:'✕', bekliyor:'…'};
-  const satirlar = r.asamalar.map(s => `<li data-asama="${s.asama}" data-durum="${esc_(s.durum)}"><span aria-hidden="true">${isaret[s.durum] || ''}</span> ${esc_(isim[s.asama - 1])}${s.durum === 'yesil' ? '' : `<div class="soluk" style="font-size:var(--t-3)">${esc_(s.durum === 'zaman' ? T('ab_kZaman') : neden[s.asama])}</div>
+  const ic = ilk[a.id], surulen = r.taki && r.sonuc === 'sari';  // the desk starts this agent itself: no "open it again"
+  const satirlar = r.asamalar.map(s => `<li data-asama="${s.asama}" data-durum="${esc_(s.durum)}"><span aria-hidden="true">${isaret[s.durum] || ''}</span> ${esc_(isim[s.asama - 1])}${s.durum === 'yesil' ? '' : surulen ? ilkBlok(a, ic) : `<div class="soluk" style="font-size:var(--t-3)">${esc_(s.durum === 'zaman' ? T('ab_kZaman') : neden[s.asama])}</div>
     <button class="dug kucuk" style="margin-top:6px" data-abfix="${esc_(s.onar)}" data-abfixid="${esc_(a.id)}">${T(ONAR[s.onar] || 'ab_oTekrar')}</button>`}</li>`).join('');
-  const sonuc = r.sonuc === 'yesil' ? `<div class="baslik an-c" data-sonuc="yesil">✓ ${esc_(T('ab_yesil', ad))}</div>` : r.sonuc === 'sari' ? `<div class="baslik sari-c" data-sonuc="sari">${T('ab_sari')}</div>` : '';
+  const sonuc = r.sonuc === 'yesil' ? `<div class="baslik an-c" data-sonuc="yesil">✓ ${esc_(T('ab_yesil', ad))}</div>${ic && ic.metin ? `<p style="margin:6px 0" data-abilkmetin><span class="etiket">${T('ab_ilkGeldi')}:</span> “${esc_(ic.metin)}”</p>${ic.gecti ? `<p class="soluk" style="margin:0 0 6px;font-size:var(--t-3)" data-abgecti>${esc_(T('ab_modelGecti', ic.gecti))}</p>` : ''}<button class="dug kucuk" data-git="yeni">${T(window.yeniPlan ? 'ab_ilkDon' : 'ab_ilkSonra')}</button>` : ''}` : r.sonuc === 'sari' ? `<div class="baslik sari-c" data-sonuc="sari">${T(surulen ? 'ab_sariSur' : 'ab_sari')}</div>` : '';
   return `<div style="margin-top:10px" data-abdenesonuc="${esc_(a.id)}">${sonuc}<ul style="list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px">${satirlar}</ul>${r.hata ? `<p class="sari-c" role="alert" style="font-size:var(--t-3)" data-abhata>${esc_(r.hata)}</p>` : ''}${rehber === a.id ? `<p class="soluk" style="font-size:var(--t-3)">${esc_(T('ab_rehber', ad))}</p>` : ''}</div>`;
+}
+
+// stage 4 of an agent the desk starts itself: one button, the desk runs it and shows what it said
+function ilkBlok(a, ic){
+  if(ic && ic.bekliyor) return `<div class="soluk" role="status" style="font-size:var(--t-3)" data-abilkbekle>⏳ ${esc_(T('ab_ilkBekle', a.ad))}</div>`;
+  return `<div class="soluk" style="font-size:var(--t-3)">${esc_(ic && ic.kota ? T('ab_ilkKota') : ic && ic.olmadi ? T('ab_ilkOlmadi', a.ad) : T('ab_ilkNe', a.ad))}</div>
+    <button class="dug kucuk" style="margin-top:6px" data-abilk="${esc_(a.id)}">${esc_((dene[a.id] || {}).abone ? T('ab_ilkAbone', a.ad) : T('ab_ilkDug'))}</button>
+    <div class="soluk" style="font-size:var(--t-2);margin-top:4px">${T('ab_ilkNot')}</div>`;
+}
+// BAG-61: one OpenCode reaches many models with one sign-in; free ones first
+function modelBlok(a){
+  if(a.id !== 'opencode' || !a.bagli || !sayfa) return '';
+  const secili = modelSecim[a.id] || '', bedava = bedavaMi, L = [...(modeller || [])].sort((x, y) => bedava(y) - bedava(x));
+  const geldi = modelIcin === a.id;  // came here from a plan its model could not write: says why, and the way back
+  return `${geldi ? `<p class="soluk" style="font-size:var(--t-3);margin:8px 0 0" data-abmodelnot>${esc_(T(L.some(bedava) ? 'ab_modelNot' : 'ab_modelNotYok'))}</p>` : ''}<label style="display:grid;gap:2px;margin-top:8px" data-abmodelyer><span class="etiket">${T('ab_model')}</span><select style="width:100%;min-width:0;box-sizing:border-box" data-abmodel="opencode"><option value="">${T('ab_modelKendi')}</option>${L.map(m => `<option value="${esc_(m)}" ${m === secili ? 'selected' : ''}>${esc_(m)}${bedava(m) ? ' · ' + T('ab_ucretsizM') : ''}</option>`).join('')}</select></label>${geldi && window.yeniPlan ? `<div class="dugmeler" style="margin:6px 0 0"><button type="button" class="dug ikinci kucuk" data-abplandon="1">${esc_(T('ab_planaDon'))}</button></div>` : ''}`;
 }
 
 // Tur 2b step 11 (b.6): what it may do (allow / ask first / off), which projects it sees, what it did lately
@@ -175,28 +197,28 @@ function satir(a){
   const durum = dogruBagli(a) ? `<span class="cip kucuk an-c" data-abrozetbag="bagli">${T('ab_bagli')}</span>` : a.bagli ? `<span class="cip kucuk sari-c" data-abrozetbag="kuruldu">${T('ab_kuruldu')}</span>` : `<span class="cip kucuk durgun">${T(a.kurulu ? 'ab_bulundu' : 'ab_yok')}</span>`;
   // #327 health: when it last reached Ellipix; connected but never seen -> one click "Repair" writes the entry again
   const bilinir = !!(veri && veri.temas_bilinir), cm = a.bagli ? canliMetin(a) : '', kotu = a.canli && ['hata', 'kapali'].includes(a.canli.durum);
-  const saglik = (cm ? `<span class="${kotu ? 'cip kucuk sari-c' : 'etiket'}" style="margin-left:6px" data-abcanli="${esc_((a.canli || {}).durum || '')}">${esc_(cm)}</span>` : '') + (a.bagli ? rozetBag(a) : '');
+  const saglik = dene[a.id] && dene[a.id].taki ? '' : (cm ? `<span class="${kotu ? 'cip kucuk sari-c' : 'etiket'}" style="margin-left:6px" data-abcanli="${esc_((a.canli || {}).durum || '')}">${esc_(cm)}</span>` : '') + (a.bagli ? rozetBag(a) : '');
   const dug = a.bagli ? `${(a.temas || !bilinir) && !a.eski ? '' : `<button class="dug kucuk" data-abac="${esc_(a.id)}" data-abonar="1">${T('ab_onar')}</button> `}<button class="dug ikinci kucuk" data-abdene="${esc_(a.id)}" ${deniyor === a.id ? 'disabled aria-busy="true"' : ''}>${deniyor === a.id ? '⏳ ' : ''}${T('ab_dene')}</button> <button class="dug ikinci kucuk" data-abgeri="${esc_(a.id)}">${T('ab_geriAl')}</button>` : `<button class="dug kucuk" data-abac="${esc_(a.id)}">${T('ab_bagla')}</button>`;
   let ic = '';
-  if(acik === a.id && (!a.bagli || onar) && a.id === 'claude'){
-    ic = `<div style="margin-top:10px" data-abkur><div class="baslik">${esc_(T('ab_kur', a.ad))}</div><ul style="margin:8px 0 0 18px;display:grid;gap:4px">${['ab_kur1','ab_kur2','ab_kur3','ab_kur4'].map(k => `<li>${T(k)}</li>`).join('')}</ul>
+  if(acik === a.id && (!a.bagli || onar)){
+    // the person reads what happens; the exact lines wait under Details (31 Oct: raw "only mcp.rota = {...}" came first)
+    const tam = a.id === 'claude', B = tam ? [] : a.beceriler.filter(b => !String(b.durum).startsWith('skip:'));
+    const ham = a.yazilacak + (beceri[a.id] && B.length ? '\n' + B.map(b => `${A.dil === 'tr' ? b.tr : b.en} → ${b.hedef}`).join('\n') : '');
+    ic = `<div style="margin-top:10px" data-abkur><div class="baslik">${esc_(T('ab_kur', a.ad))}</div><ul style="margin:8px 0 0 18px;display:grid;gap:4px">${(tam ? ['ab_kur1','ab_kur2','ab_kur3','ab_kur4'] : ['ab_kur1']).map(k => `<li>${T(k)}</li>`).join('')}</ul>
+      ${ortakBeceri(a) ? `<p class="soluk" style="font-size:var(--t-3);margin:8px 0" data-abortak>${esc_(T('ab_beceriOrtak', a.ad))}</p>` : ''}
+      ${B.length ? `<label style="display:flex;gap:8px;align-items:flex-start;margin:8px 0"><input type="checkbox" data-abbeceri="${esc_(a.id)}" ${beceri[a.id] ? 'checked' : ''}><span>${T('ab_beceri', B.length)} ${rozet()}<br><span class="soluk" style="font-size:var(--t-3)">${T('ab_beceriA')}</span></span></label>` : ''}
+      ${a.taki ? `<label style="display:flex;gap:8px;align-items:flex-start;margin:8px 0"><input type="checkbox" data-abcevap="${esc_(a.id)}" ${cevap[a.id] === false ? '' : 'checked'}><span>${esc_(T('ab_cevap', a.ad))}<br><span class="soluk" style="font-size:var(--t-3)">${T('ab_ilkNot')}</span></span></label>` : ''}
       <p class="soluk" style="font-size:var(--t-3);margin:8px 0">${T('ab_kurAlt')}</p>
-      <details><summary class="etiket">${T('ab_ayrinti')}</summary><pre style="white-space:pre-wrap;word-break:break-all;font-size:var(--t-3);margin:6px 0">${esc_(a.yazilacak)}</pre></details>
+      <details><summary class="etiket">${T('ab_ayrinti')}</summary><pre style="white-space:pre-wrap;word-break:break-all;font-size:var(--t-3);margin:6px 0">${esc_(ham)}</pre></details>
       <div class="dugmeler"><button class="dug kucuk" data-abevet="${esc_(a.id)}">${T('ab_evetKur')}</button><button class="dug ikinci kucuk" data-abvazgec="1">${T('ab_vazgec')}</button></div></div>`;
-  } else if(acik === a.id && (!a.bagli || onar)){
-    const B = a.beceriler.filter(b => !String(b.durum).startsWith('skip:'));
-    ic = `<div style="margin-top:10px"><div class="etiket">${T('ab_yazilacak')}</div><pre style="white-space:pre-wrap;word-break:break-all;font-size:var(--t-3);margin:6px 0">${esc_(a.yazilacak)}</pre>
-      ${B.length ? `<label style="display:flex;gap:8px;align-items:flex-start;margin:8px 0"><input type="checkbox" data-abbeceri="${esc_(a.id)}" ${beceri[a.id] ? 'checked' : ''}><span>${T('ab_beceri', B.length)} ${rozet()}<br><span class="soluk" style="font-size:var(--t-3)">${T('ab_beceriA')}</span>
-        ${beceri[a.id] ? `<ul style="margin:6px 0 0 18px;font-size:var(--t-3)">${B.map(b => `<li>${esc_(A.dil === 'tr' ? b.tr : b.en)} → <code>${esc_(b.hedef)}</code></li>`).join('')}</ul>` : ''}</span></label>` : ''}
-      <div class="dugmeler"><button class="dug kucuk" data-abevet="${esc_(a.id)}">${T('ab_evet')}</button><button class="dug ikinci kucuk" data-abvazgec="1">${T('ab_vazgec')}</button></div></div>`;
   }
   if(acik === a.id && a.bagli){
-    ic = `<div style="margin-top:10px"><p style="margin:0 0 8px">${T('ab_geriSor')}</p>${a.beceriler.length ? `<label style="display:flex;gap:8px"><input type="checkbox" data-abgeribeceri="1" checked> ${T('ab_beceriGeri')}</label>` : ''}
+    ic = `<div style="margin-top:10px"><p style="margin:0 0 8px">${T(a.id === 'claude' ? 'ab_geriSorTam' : 'ab_geriSor')}</p>${a.beceriler.length && a.id !== 'claude' ? `<label style="display:flex;gap:8px"><input type="checkbox" data-abgeribeceri="1"> ${T('ab_beceriGeri')}</label>` : ''}
       <div class="dugmeler"><button class="dug kucuk" data-abgerievet="${esc_(a.id)}">${T('ab_geriAl')}</button><button class="dug ikinci kucuk" data-abvazgec="1">${T('ab_vazgec')}</button></div></div>`;
   }
   const ne = a.id === 'claude' && sayfa ? `<div class="soluk" style="font-size:var(--t-3)">${T('ab_ccNe')}</div>` : '';
   const bk = acik === a.id ? '' : skillsBlock(a);
-  return `<div class="satir" data-abajan="${esc_(a.id)}" style="grid-template-columns:minmax(0,1fr) auto;display:grid;gap:10px"><div><div class="baslik">${esc_(a.ad)} ${durum}${saglik}</div>${ne}${ic}${acik === a.id ? '' : asamalar(a)}${bk}${acik === a.id ? '' : mcpBlock(a)}</div><div class="sag" style="display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end">${acik === a.id ? '' : dug}</div>${sayfa && a.bagli && a.baglanti && !a.eski && acik !== a.id ? izinBlok(a) : ''}</div>`;
+  return `<div class="satir" data-abajan="${esc_(a.id)}" style="grid-template-columns:minmax(0,1fr) auto;display:grid;gap:10px"><div><div class="baslik">${esc_(a.ad)} ${durum}${saglik}</div>${a.bagli && a.baglanti ? `<div data-effectof="${esc_(a.baglanti)}">${window.effectHtml ? effectHtml(a.baglanti) : ''}</div>` : ''}${ne}${ic}${acik === a.id ? '' : asamalar(a)}${bk}${acik === a.id ? '' : mcpBlock(a) + modelBlok(a)}</div><div class="sag" style="display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end">${acik === a.id ? '' : dug}</div>${sayfa && a.bagli && a.baglanti && !a.eski && acik !== a.id ? izinBlok(a) : ''}</div>`;
 }
 
 function ciz(){
@@ -219,6 +241,9 @@ function ciz(){
     ${yok.length ? `<details style="margin-top:8px" ${yok.some(a => a.id === acik) ? 'open' : ''}><summary class="etiket">${T('ab_digerleri')}</summary><div class="liste">${yok.map(satir).join('')}</div></details>` : ''}
     <div class="soluk" id="ab-durum" role="status" style="font-size:var(--t-3);margin-top:8px"></div>`;
   yanTazele();
+  // the page asks again when it opens and draws anew: the picker keeps the focus until the person moves on
+  const odak = modelOdak && kutu.querySelector(`[data-abajan="${CSS.escape(modelIcin)}"] [data-abmodel]`);
+  if(odak){ odak.scrollIntoView({block:'center'}); odak.focus(); }
 }
 
 const durumYaz = m => { const d = document.getElementById('ab-durum'); if(d) d.textContent = m; };
@@ -238,6 +263,12 @@ async function yukle(el){
   ciz();
   if(sayfa && veri){
     try { mcp = ((await (await fetch('/api/v2/agents/mcp-servers')).json()) || {}).data || []; } catch(_) { mcp = []; }
+    if(veri.ajanlar.some(a => a.id === 'opencode' && a.bagli) && !modeller){
+      const m = await istek({islem:'modeller'}); modeller = (m.ok && m.modeller) || [];
+      try { modelSecim = (((await (await fetch('/api/v2/yurutucu')).json()).data || {}).ayar || {}).model || {}; } catch(_) { /* the list stays on its own choice */ }
+    }
+    // after F5 the page has no test result: an agent the desk starts itself would lose its "first answer" button
+    await Promise.all(veri.ajanlar.filter(a => a.bagli && a.taki && !dene[a.id] && !ilk[a.id]).map(a => deneYap(a.id)));
     await Promise.all(veri.ajanlar.filter(a => a.bagli && a.baglanti).map(async a => {
       try { const j = await (await fetch('/api/v2/connections/last?id=' + encodeURIComponent(a.baglanti))).json(); son[a.baglanti] = ((j && j.data) || {}).isler || []; } catch(_) { son[a.baglanti] = []; }
     }));
@@ -247,6 +278,8 @@ async function yukle(el){
 
 document.addEventListener('change', async e => {
   const b = e.target.closest('[data-abbeceri]'); if(b){ beceri[b.dataset.abbeceri] = b.checked; ciz(); return; }
+  const ce = e.target.closest('[data-abcevap]'); if(ce){ cevap[ce.dataset.abcevap] = ce.checked; return; }
+  const mo = e.target.closest('[data-abmodel]'); if(mo){ try { await post('/api/v2/yurutucu/ayar', {model:{opencode: mo.value}}); modelSecim.opencode = mo.value; durumYaz(T('ab_modelOldu')); } catch(err){ durumYaz(err.message); } return; }
   const z = e.target.closest('[data-abizin],[data-aberisim]'); if(!z || !kutuBagla(z)) return;
   const id = z.dataset.abizin || z.dataset.aberisim, a = (veri && veri.ajanlar || []).find(x => x.baglanti === id);
   const govde = z.dataset.abizin ? {id, izin:{[z.dataset.sinif]: z.value}} : {id, erisim:{projeler: z.value ? [z.value] : 'hepsi'}};
@@ -261,12 +294,59 @@ async function deneYap(id, islem){
   const r = await istek({islem: islem || 'dene', ajan: id});
   deniyor = '';
   dene[id] = r.ok && r.asamalar ? r : {asamalar:[{asama:3, durum:'kirmizi', onar:'yeniden_baslat'}], sonuc:'kirmizi', hata:r.hata || T('ab_hata')};
+  if(r.taki) try {  // a sign-in is what is missing: the button says "my subscription" before the click
+    const k = (((await (await fetch('/api/v2/asistan/beyin')).json()) || {}).data || {}).kurulum || {};
+    dene[id].abone = k.taki === r.taki && k.yol === 'abonelik';
+  } catch(_) { /* the plain button */ }
   ciz();
 }
 
+// "Get the first answer": the desk runs the agent itself; the contact it leaves turns stage 4 green
+const ILK_SN = 240;  // a free model can queue for minutes; past this the row says so and the person may try again
+async function tekCevap(taki){
+  let oturum = '', metin = '', kota = false;
+  try {
+    oturum = (await post('/api/v2/asistan/first-answer', {taki, dil:A.dil})).data.oturum;
+    for(let n = 0; n < ILK_SN / 2; n++){
+      await new Promise(f => setTimeout(f, 2000));
+      const v = ((await (await fetch('/api/v2/yurutucu/olaylar?oturum=' + encodeURIComponent(oturum) + '&sonra=999999')).json()) || {}).data || {};
+      const so = v.sonuc || {};
+      if(so.hata){ kota = /usage limit|rate.?limit|quota|\b429\b/i.test(so.metin || ''); break; }
+      // OpenCode reports a result after every step, the tool call included: the answer is the one at the end ("hazir": a chat session waiting)
+      if(['bitti','hata','durdu','hazir'].includes(v.durum)){ metin = String(so.metin || '').trim(); break; }
+    }
+  } catch(_) { metin = ''; }
+  if(oturum) post('/api/v2/yurutucu/durdur', {oturum}).catch(() => {});  // a chat session stays open after its answer
+  return {metin, kota};
+}
+// another agent's skills already sit in the folder this one reads (Y30): connecting writes nothing new, it only
+// counts this agent in, so undoing the other one does not empty the folder under it.
+// shortcut: a pack with some new skills asks with the box and an unticked box counts nothing, fine until packs differ per agent
+const ortakBeceri = a => a.id !== 'claude' && a.beceriler.length && a.beceriler.every(b => String(b.durum).startsWith('skip:')) && a.beceriler.some(b => b.durum === 'skip:exists');
+const bedavaMi = m => /-free$|:free$/.test(m);
+async function ilkCevap(id){
+  const r = dene[id]; if(!r) return;
+  ilk[id] = {bekliyor:true}; ciz();
+  let c = await tekCevap(r.taki), gecti = '';
+  // a free allowance ran out (31 Oct: OpenCode's own default did, for a new person): another free model costs nothing.
+  // A model the person pays for is never left without asking.
+  const secili = modelSecim[id] || '', sira = id === 'opencode' && (!secili || bedavaMi(secili)) ? (modeller || []).filter(m => bedavaMi(m) && m !== secili) : [];
+  for(const m of sira.slice(0, 4)){
+    if(!c.kota) break;
+    try { await post('/api/v2/yurutucu/ayar', {model:{opencode:m}}); } catch(_) { break; }
+    modelSecim.opencode = gecti = m; ciz();
+    c = await tekCevap(r.taki);
+  }
+  ilk[id] = c.metin ? {metin:c.metin.slice(0, 300), gecti} : {olmadi:true, kota:c.kota};
+  await deneYap(id);
+  if(typeof tazele === 'function') tazele(true);
+  if(window.ajanSeritTazele) window.ajanSeritTazele();
+}
+
 document.addEventListener('click', async e => {
-  const t = e.target.closest('[data-abac],[data-abgeri],[data-abevet],[data-abvazgec],[data-abgerievet],[data-abdene],[data-abfix],[data-abyeniden]'); if(!t || !kutuBagla(t)) return;
+  const t = e.target.closest('[data-abac],[data-abgeri],[data-abevet],[data-abvazgec],[data-abgerievet],[data-abdene],[data-abfix],[data-abyeniden],[data-abilk]'); if(!t || !kutuBagla(t)) return;
   const d = t.dataset;
+  if(d.abilk) return ilkCevap(d.abilk);
   if(d.abyeniden){ t.disabled = true; await istek({islem:'yeniden_baslat', ajan:'claude'}); return yukle(kutu); }
   if(d.abdene) return deneYap(d.abdene);
   if(d.abfix === 'rehber'){ rehber = d.abfixid; return ciz(); }
@@ -277,13 +357,17 @@ document.addEventListener('click', async e => {
   if(d.abevet && window.onamIste && !(await window.onamIste())) return;  // #227: 'read and understood' comes first
   t.disabled = true;
   try {
-    const r = d.abevet ? await istek({islem:'bagla', ajan:d.abevet, beceriler:!!beceri[d.abevet]})
+    const r = d.abevet ? await istek({islem:'bagla', ajan:d.abevet, beceriler:!!beceri[d.abevet] || !!ortakBeceri(veri.ajanlar.find(x => x.id === d.abevet))})
       : await istek({islem:'geri_al', ajan:d.abgerievet, beceriler:!!(kutu.querySelector('[data-abgeribeceri]') || {}).checked});
     acik = ''; onar = false;
     await yukle(kutu);
-    durumYaz(r.ok ? T(d.abevet ? 'ab_tamam' : 'ab_geriTamam') : r.sebep === 'claude_acik' ? T('ab_claudeAcik') : r.hata === 'kopru_kapali' ? T('ab_kopruKapali') : T('ab_hata'));
-    if(r.ok && d.abevet) await deneYap(d.abevet);  // screen 3: the test runs right after connecting
-    if(d.abgerievet) delete dene[d.abgerievet];
+    durumYaz(r.ok ? T(d.abevet ? ((veri.ajanlar.find(a => a.id === d.abevet) || {}).taki ? 'ab_tamamSur' : 'ab_tamam') : 'ab_geriTamam') : r.sebep === 'claude_acik' ? T('ab_claudeAcik') : r.hata === 'kopru_kapali' ? T('ab_kopruKapali') : T('ab_hata'));
+    if(r.ok && d.abevet){  // screen 3: the test runs right after connecting; the same yes lets it answer
+      await deneYap(d.abevet);
+      if(window.ajanSeritTazele) window.ajanSeritTazele();
+      if((dene[d.abevet] || {}).sonuc === 'sari' && dene[d.abevet].taki && cevap[d.abevet] !== false) await ilkCevap(d.abevet);
+    }
+    if(d.abgerievet){ delete dene[d.abgerievet]; delete ilk[d.abgerievet]; }
   } catch(_) { t.disabled = false; durumYaz(T('ab_hata')); }
 });
 
@@ -299,6 +383,23 @@ document.addEventListener('click', async e => {
   if(kutu && kutu.isConnected && kutu.contains(t)) return ciz();
   if(yer) yer.innerHTML = skReceipt(r);
 });
+
+// "Change the model" on a plan that failed: the row of the agent that failed, its picker in focus, once the list has come
+let modelIcin = '', modelOdak = false;
+for(const o of ['pointerdown', 'keydown']) document.addEventListener(o, () => { modelOdak = false; }, true);
+window.ajanModelAc = ad => {
+  git('baglantilar', 'ajanlar');
+  let n = 0;
+  const t = setInterval(() => {
+    const L = (veri && veri.ajanlar) || [], a = L.find(x => x.bagli && ad && (ad === x.ad || ad.startsWith(x.ad))) || L.find(x => x.bagli && x.id === 'opencode');
+    if(++n > 80){ clearInterval(t); return; }
+    if(yukleniyor || !a || (a.id === 'opencode' && !modeller)) return;
+    clearInterval(t); modelIcin = a.id; modelOdak = true; ciz();
+    const row = kutu && kutu.querySelector(`[data-abajan="${CSS.escape(a.id)}"]`);
+    if(row && !row.querySelector('[data-abmodel]')) row.scrollIntoView({block:'center'});
+  }, 150);
+};
+document.addEventListener('click', e => { if(e.target.closest('[data-abplandon]')){ modelIcin = ''; git('yeni'); } });
 
 window.ajanBaglaKutu = kip => kip === 'sayfa' ? '<div data-ajanbagla data-sayfa></div>' : '<div class="panel" data-ajanbagla hidden></div>';
 // call after the box is in the page: the page always asks again (fresh state); a small box reuses the last answer

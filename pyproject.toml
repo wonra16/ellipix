@@ -1,6 +1,6 @@
 [project]
 name = "ellipix"
-version = "0.3.7"
+version = "0.3.8"
 description = "Ellipix desk (uv workspace)."
 requires-python = ">=3.11"
 license = "PolyForm-Noncommercial-1.0.0"
@@ -20,7 +20,7 @@ package = false
 # Supply-chain quarantine: never resolve a release younger than 14 days (GUVENLIK-BARINDIRMA Â§4).
 exclude-newer = "2026-10-07T00:00:00Z"
 # Security-fix exceptions to the quarantine, each recorded in docs/PREFLIGHT.md (date, advisory, reason).
-exclude-newer-package = { certifi = "2026-10-21T00:00:00Z", pillow = "2026-10-17T00:00:00Z", brotli = "2026-10-23T00:00:00Z", filelock = "2026-10-18T00:00:00Z", nltk = "2026-10-22T00:00:00Z" }
+exclude-newer-package = { pyasn1 = "2026-10-28T00:00:00Z", certifi = "2026-10-21T00:00:00Z", pillow = "2026-10-17T00:00:00Z", brotli = "2026-10-23T00:00:00Z", filelock = "2026-10-18T00:00:00Z", nltk = "2026-10-22T00:00:00Z" }
 
 [tool.uv.workspace]
 members = ["apps/mcp", "packages/shared"]

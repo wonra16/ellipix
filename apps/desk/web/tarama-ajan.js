@@ -6,7 +6,7 @@
 sozlukEkle({
 en:{ sd_ayTarama:'Scans and agents', ta_kimBas:'Who does which scan?', ta_kimAlt:'Your agent or model works with your own subscription or key; no AI cost from us. If a choice is missing, the recommended one runs.',
   ta_is:{gece:'Night scan of public sources', hizli:'Quick scan (a topic or link you leave)', oturum:'Reading with your own session (X)', derin:'Deep research', icerik:'Content idea card'},
-  ta_onerilen:'recommended', ta_radar:'Radar on this computer (free, ranks by rules)', ta_ne:a=>`Radar collects open sources (GitHub, news, RSS) and ranks them by your topics' rules, for free, on this computer. The smart summary and score use ${a}.`, ta_neYok:'nothing yet: pick an agent or model below', ta_son:(t,n,y)=>`Last real scan: ${t} · ${n} collected · ${y} new finds`, ta_sonYok:'No scan has run yet.', ta_kaynak:'These options come from what you connected: add a key below or press “Use it” on a local model, and they appear here.', ta_grBurada:'Agents on this computer', ta_grYerel:'Local model', ta_grBulut:'Cloud API (your own key)',
+  ta_bagliDegil:'not connected', ta_onerilen:'recommended', ta_radar:'Radar on this computer (free, ranks by rules)', ta_ne:a=>`Radar collects open sources (GitHub, news, RSS) and ranks them by your topics' rules, for free, on this computer. The smart summary and score use ${a}.`, ta_neYok:'nothing yet: pick an agent or model below', ta_son:(t,n,y)=>`Last real scan: ${t} · ${n} collected · ${y} new finds`, ta_sonYok:'No scan has run yet.', ta_kaynak:'These options come from what you connected: add a key below or press “Use it” on a local model, and they appear here.', ta_grBurada:'Agents on this computer', ta_grYerel:'Local model', ta_grBulut:'Cloud API (your own key)',
   ta_kapali:'Radar is not running on this desk, so these cannot be changed here; the recommended choices are shown.', ta_kaydedildi:'Saved.',
   ta_yerelBulundu:a=>`${a} answers on this computer.`, ta_yerelEkle:'Use it', ta_yerelYok:'No local model app answers right now (Ollama or LM Studio).',
   ta_anahtarBas:'API keys', ta_anahtarAlt:'Keys stay only on this device, in the system key store (Windows Credential Manager). They are never written to the data folder, logs or the cloud. This box empties after saving.',
@@ -16,17 +16,17 @@ en:{ sd_ayTarama:'Scans and agents', ta_kimBas:'Who does which scan?', ta_kimAlt
   ta_ucBas:'Scan with free models (your own accounts)', ta_ucAlt:'FreeLLMAPI (MIT) runs on your own computer with your own provider keys and gives one OpenAI-compatible address. Ellipix only talks to that address; it never runs on our servers or with our keys.',
   ta_ucNot1:'Some free tiers may use your data for training. Check each provider\'s terms.', ta_ucNot2:'Free quotas run out; the gateway then switches to another model, and quality may differ.',
   ta_ucNasil:'How to install', ta_ucAdim:['Download the Windows installer from the project\'s Releases page on GitHub (or run it with Docker).','Open http://localhost:3001 and add your own provider keys on the Keys page.','Copy the unified key (freellmapi-…) from the top of the Keys page, paste it below and press Connect.'],
-  ta_okBas:'Pages that need a sign-in', ta_okAlt:'When on, Radar opens pages that need a sign-in (Instagram, X, TikTok…) on this computer with your own browser session, read only. Your session never leaves this computer and never reaches us or the cloud. No posts, likes, follows or messages; human speed; personal data is filtered out; LinkedIn is never opened. One click turns it off.', ta_okTarayici:'Browser',
-  ta_ucKur:'Set up on this computer', ta_ucKuruluyor:'Setting up… (the first time it downloads the app, a few minutes)',
+  ta_webBas:'The whole web', ta_webAlt:'A connected agent researches a question with its own tools. Without one, Radar searches the whole web through a SearXNG of yours: run docker run -d -p 8080:8080 searxng/searxng, turn on the json format in its settings, and write its address here.', ta_webAdres:'SearXNG address', ta_arBas:'Sources behind a sign-in (Agent Reach)', ta_arAlt:'Reads X, Reddit and TikTok with your own session on this computer: pip install git+https://github.com/Panniantong/Agent-Reach, then agent-reach login twitter.', ta_arVar:'Installed on this computer.', ta_arYok:'Not installed on this computer yet.', ta_okBas:'Pages that need a sign-in', ta_okAlt:'When on, Radar opens pages that need a sign-in (Instagram, X, TikTok…) on this computer with your own browser session, read only. Your session never leaves this computer and never reaches us or the cloud. No posts, likes, follows or messages; human speed; personal data is filtered out; LinkedIn is never opened. One click turns it off.', ta_okTarayici:'Browser',
+  ta_ucKur:'Set up on this computer', ta_ucKuruluyor:'Setting up… (the first time it downloads the app)',
   ta_ucCalisiyor:a=>`Running at ${a}. Add your own provider keys on its Keys page, then paste the unified key below.`, ta_ucSayfa:'Open its page',
-  ta_ucBasliyor:'Started; it needs a few more seconds. Press the button again shortly.', ta_ucElle:'Docker is not available here, so the installer is the way: download it from the official Releases page and run it.',
+  ta_ucBasliyor:'Started. Press the button again shortly.', ta_ucElle:'Docker is not available here, so the installer is the way: download it from the official Releases page and run it.',
   ta_ucIndir:'Open the Releases page', ta_ucOlmadi:'Setup did not work: ',
   ta_ucKesif:'New free models', ta_ucKesifAlt:'From the AI makers’ own public model lists: their own free tiers. The gateway moves to the next one when a quota runs out.',
   ta_ucYeniSay:n=>`${n} new since the last look`, ta_ucIlk:'First look: this list is the starting point; next time new ones are marked.', ta_ucYeni:'new', ta_ucHicYok:'No list could be read right now.',
   ta_ucAnahtar:'Unified key', ta_baglan:'Connect', ta_bagli:'Connected', ta_dogru:'✓ Checked', ta_dogrulanmadi:'⚠ Not checked: use at your own risk' },
 tr:{ sd_ayTarama:'Tarama ve ajanlar', ta_kimBas:'Taramaları kim yapsın?', ta_kimAlt:'Ajanın ya da modelin senin aboneliğinle ya da kendi anahtarınla çalışır; bizden yapay zekâ ücreti yok. Seçim yoksa önerilen çalışır.',
   ta_is:{gece:'Açık kaynakların gece taraması', hizli:'Hızlı tarama (bıraktığın konu ya da link)', oturum:'Kendi oturumunla okuma (X)', derin:'Derin araştırma', icerik:'İçerik fikri kartı'},
-  ta_onerilen:'önerilen', ta_radar:'Bu bilgisayarda Radar (ücretsiz, kurallarla sıralar)', ta_ne:a=>`Radar açık kaynakları (GitHub, haber, RSS) bu bilgisayarda ücretsiz toplar ve konularının kurallarıyla sıralar. Akıllı özet ve puan için ${a} kullanılır.`, ta_neYok:'henüz yok: aşağıdan bir ajan ya da model seç', ta_son:(t,n,y)=>`Son gerçek tarama: ${t} · ${n} toplandı · ${y} yeni bulgu`, ta_sonYok:'Henüz tarama olmadı.', ta_kaynak:'Buradaki seçenekler bağladıklarından gelir: aşağıya anahtar ekle ya da yerel modelde “Kullan”a bas, burada görünür.', ta_grBurada:'Bu bilgisayardaki ajanlar', ta_grYerel:'Yerel model', ta_grBulut:'Bulut API (kendi anahtarın)',
+  ta_bagliDegil:'bağlı değil', ta_onerilen:'önerilen', ta_radar:'Bu bilgisayarda Radar (ücretsiz, kurallarla sıralar)', ta_ne:a=>`Radar açık kaynakları (GitHub, haber, RSS) bu bilgisayarda ücretsiz toplar ve konularının kurallarıyla sıralar. Akıllı özet ve puan için ${a} kullanılır.`, ta_neYok:'henüz yok: aşağıdan bir ajan ya da model seç', ta_son:(t,n,y)=>`Son gerçek tarama: ${t} · ${n} toplandı · ${y} yeni bulgu`, ta_sonYok:'Henüz tarama olmadı.', ta_kaynak:'Buradaki seçenekler bağladıklarından gelir: aşağıya anahtar ekle ya da yerel modelde “Kullan”a bas, burada görünür.', ta_grBurada:'Bu bilgisayardaki ajanlar', ta_grYerel:'Yerel model', ta_grBulut:'Bulut API (kendi anahtarın)',
   ta_kapali:'Radar bu masada çalışmıyor, bu yüzden buradan değiştirilemez; önerilen seçimler gösteriliyor.', ta_kaydedildi:'Kaydedildi.',
   ta_yerelBulundu:a=>`${a} bu bilgisayarda cevap veriyor.`, ta_yerelEkle:'Kullan', ta_yerelYok:'Şu an cevap veren yerel model uygulaması yok (Ollama ya da LM Studio).',
   ta_anahtarBas:'API anahtarları', ta_anahtarAlt:'Anahtarlar yalnız bu cihazda, sistemin anahtar kasasında (Windows Kimlik Bilgisi Yöneticisi) durur. Veri klasörüne, kayıtlara ya da buluta hiç yazılmaz. Kaydedince kutu boşalır.',
@@ -36,10 +36,10 @@ tr:{ sd_ayTarama:'Tarama ve ajanlar', ta_kimBas:'Taramaları kim yapsın?', ta_k
   ta_ucBas:'Ücretsiz modellerle tara (kendi hesaplarınla)', ta_ucAlt:'FreeLLMAPI (MIT) senin bilgisayarında, senin sağlayıcı anahtarlarınla çalışır ve tek bir OpenAI uyumlu adres verir. Ellipix yalnız o adresle konuşur; bizim sunucumuzda ya da bizim anahtarlarımızla asla çalışmaz.',
   ta_ucNot1:'Bazı ücretsiz katmanlar verini model eğitiminde kullanabilir. Her sağlayıcının koşullarına bak.', ta_ucNot2:'Ücretsiz kotalar biter; o zaman ağ geçidi başka bir modele geçer ve kalite değişebilir.',
   ta_ucNasil:'Nasıl kurulur', ta_ucAdim:['Projenin GitHub’daki Releases sayfasından Windows kurulum dosyasını indir (ya da Docker ile çalıştır).','http://localhost:3001 adresini aç, Keys sayfasında kendi sağlayıcı anahtarlarını ekle.','Keys sayfasının üstündeki birleşik anahtarı (freellmapi-…) kopyala, aşağıya yapıştır ve Bağlan’a bas.'],
-  ta_okBas:'Giriş isteyen sayfalar', ta_okAlt:'Açarsan Radar, giriş isteyen sayfaları (Instagram, X, TikTok…) bu bilgisayarda kendi tarayıcı oturumunla, yalnız okuyarak açar. Oturum bilgin bu bilgisayardan çıkmaz, bize ya da buluta gelmez. Gönderi, beğeni, takip, mesaj yok; insan hızında; kişisel veriler süzülür; LinkedIn hiç açılmaz. Tek tıkla kapatırsın.', ta_okTarayici:'Tarayıcı',
-  ta_ucKur:'Bu bilgisayara kur', ta_ucKuruluyor:'Kuruluyor… (ilk seferde uygulamayı indirir, birkaç dakika)',
+  ta_webBas:'Tüm web', ta_webAlt:'Bağlı ajanın bir soruyu kendi araçlarıyla araştırır. Ajan yoksa Radar tüm webde senin SearXNG’inle arar: docker run -d -p 8080:8080 searxng/searxng çalıştır, ayarında json biçimini aç, adresini buraya yaz.', ta_webAdres:'SearXNG adresi', ta_arBas:'Giriş isteyen kaynaklar (Agent Reach)', ta_arAlt:'X, Reddit ve TikTok’u bu bilgisayarda kendi oturumunla okur: pip install git+https://github.com/Panniantong/Agent-Reach, sonra agent-reach login twitter.', ta_arVar:'Bu bilgisayarda kurulu.', ta_arYok:'Bu bilgisayarda henüz kurulu değil.', ta_okBas:'Giriş isteyen sayfalar', ta_okAlt:'Açarsan Radar, giriş isteyen sayfaları (Instagram, X, TikTok…) bu bilgisayarda kendi tarayıcı oturumunla, yalnız okuyarak açar. Oturum bilgin bu bilgisayardan çıkmaz, bize ya da buluta gelmez. Gönderi, beğeni, takip, mesaj yok; insan hızında; kişisel veriler süzülür; LinkedIn hiç açılmaz. Tek tıkla kapatırsın.', ta_okTarayici:'Tarayıcı',
+  ta_ucKur:'Bu bilgisayara kur', ta_ucKuruluyor:'Kuruluyor… (ilk seferde uygulamayı indirir)',
   ta_ucCalisiyor:a=>`${a} adresinde çalışıyor. Keys sayfasında kendi sağlayıcı anahtarlarını ekle, sonra birleşik anahtarı aşağıya yapıştır.`, ta_ucSayfa:'Sayfasını aç',
-  ta_ucBasliyor:'Başlatıldı; birkaç saniye daha gerekiyor. Az sonra düğmeye yeniden bas.', ta_ucElle:'Burada Docker yok, bu yüzden kurulum dosyasıyla kurulur: resmi Releases sayfasından indir ve çalıştır.',
+  ta_ucBasliyor:'Başlatıldı. Az sonra düğmeye yeniden bas.', ta_ucElle:'Burada Docker yok, bu yüzden kurulum dosyasıyla kurulur: resmi Releases sayfasından indir ve çalıştır.',
   ta_ucIndir:'Releases sayfasını aç', ta_ucOlmadi:'Kurulum olmadı: ',
   ta_ucKesif:'Yeni ücretsiz modeller', ta_ucKesifAlt:'Yapay zekâ üreticilerinin kendi herkese açık model listelerinden: kendi ücretsiz katmanları. Bir kota bitince ağ geçidi sıradakine geçer.',
   ta_ucYeniSay:n=>`Son bakıştan beri ${n} yeni`, ta_ucIlk:'İlk bakış: bu liste başlangıç; bir dahaki sefere yeniler işaretlenir.', ta_ucYeni:'yeni', ta_ucHicYok:'Şu an hiçbir liste okunamadı.',
@@ -49,7 +49,7 @@ tr:{ sd_ayTarama:'Tarama ve ajanlar', ta_kimBas:'Taramaları kim yapsın?', ta_k
 const ISLER = ['gece','hizli','oturum','derin','icerik'];
 const ONERI = {gece:'ellipix', hizli:'ellipix', oturum:'claude', derin:'claude', icerik:'claude'};  // = session.SCAN_AGENTS
 const YALNIZ = ['gece','hizli'];  // where Radar works alone
-const AJAN_AD = {claude:'Claude Code', 'claude-desktop':'Claude Desktop', codex:'Codex', cursor:'Cursor'};
+const AJAN_AD = {claude:'Claude Code', 'claude-desktop':'Claude Desktop', codex:'Codex', cursor:'Cursor', opencode:'OpenCode'};
 const SAG = [['google','Gemini'],['openai','OpenAI'],['anthropic','Anthropic'],['openrouter','OpenRouter'],['uyumlu','OpenAI uyumlu adres']];
 const UC = 'agt_freellmapi', UC_ADRES = 'http://127.0.0.1:3001/v1';
 let kutu = null, ajanlar = [], burada = null, yerel = [], ucRozet = {}, ucAcik = null, sonuc = {}, ucKur = null, ucKesif = null;
@@ -65,7 +65,8 @@ const sohbet = y => (y.modeller || []).filter(m => !/embed/i.test(m));  // an em
 const hataYaz = d => d.ok ? T('ta_ok') : d.status === 0 ? T('ta_e0') : [401,403].includes(d.status) ? T('ta_e401') : d.status === 404 ? T('ta_e404') : d.status === 429 ? T('ta_e429') : T('ta_eDiger') + (d.error || d.status);
 
 function secenekler(is, simdi){
-  const ad = T('ta_onerilen'), o = (v, metin) => `<option value="${e_(v)}" ${simdi === v ? 'selected' : ''}>${e_(metin)}${ONERI[is] === v ? ' · ' + ad : ''}</option>`;
+  const ad = T('ta_onerilen'), yok = v => burada && AJAN_AD[v] && !burada.some(a => a.id === v && a.bagli),
+    o = (v, metin) => `<option value="${e_(v)}" ${simdi === v ? 'selected' : ''}>${e_(metin)}${yok(v) ? ' · ' + T('ta_bagliDegil') : ONERI[is] === v ? ' · ' + ad : ''}</option>`;
   const here = burada ? burada.filter(a => a.kurulu || a.bagli).map(a => a.id) : Object.keys(AJAN_AD);
   if(AJAN_AD[simdi] && !here.includes(simdi)) here.push(simdi);
   const yerelOk = ajanlar.filter(a => a.saglayici === 'yerel' && yerel.some(y => String(a.uc || '').startsWith(y.uc)));
@@ -118,6 +119,14 @@ function ucPanel(){
       ${sonuc.uc ? `<div class="soluk" role="status" style="font-size:var(--t-3);margin-top:6px">${e_(sonuc.uc)}</div>` : ''}</div>` : ''}`;
 }
 
+function webPanel(){
+  const E = (typeof V !== 'undefined' && V && V.radar_erisim) || null;
+  if(!E) return '';
+  return `<h3 style="margin:18px 0 4px">${T('ta_webBas')}</h3><div class="soluk" style="font-size:var(--t-3)">${T('ta_webAlt')}</div>
+    <label class="ay-sat" data-rota="searxng"><span>${T('ta_webAdres')}</span><input data-tasearx="1" type="url" placeholder="http://127.0.0.1:8080" value="${e_(E.searxng||'')}"></label>
+    <h3 style="margin:18px 0 4px">${T('ta_arBas')}</h3><div class="soluk" style="font-size:var(--t-3)" data-rota="agent-reach">${T('ta_arAlt')} ${T(E.ar_var?'ta_arVar':'ta_arYok')}</div>`;
+}
+
 function oturumPanel(){  // #410: the session-copy switch; apps/radar/erisim.py enforces the rules, not this page
   const E = (typeof V !== 'undefined' && V && V.radar_erisim) || null;
   if(!E) return '';
@@ -152,7 +161,7 @@ function kesifYaz(){
 
 function ciz(){
   if(!kutu || !kutu.isConnected) return;
-  kutu.innerHTML = `<h3 style="margin:0 0 4px">${T('ta_kimBas')}</h3>` + kimPanel() + oturumPanel() + anahtarPanel() + ucPanel();
+  kutu.innerHTML = `<h3 style="margin:0 0 4px">${T('ta_kimBas')}</h3>` + kimPanel() + webPanel() + oturumPanel() + anahtarPanel() + ucPanel();
 }
 
 async function yukle(el){
@@ -178,6 +187,7 @@ async function dene(id, k){
 document.addEventListener('change', e => {
   if(!kutu || !kutu.contains(e.target)) return;
   const s = e.target.closest('[data-takim]'); if(s) return secimYaz({[s.dataset.takim]: s.value});
+  if(e.target.matches('[data-tasearx]')) return erisimYaz({searxng: e.target.value});
   if(e.target.matches('[data-taoturum]')) return erisimYaz({oturum_kopyasi: e.target.checked});
   if(e.target.matches('[data-tatarayici]')) return erisimYaz({tarayici: e.target.value});
   if(e.target.matches('[data-tauc]')){ ucAcik = e.target.checked;

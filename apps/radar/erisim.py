@@ -612,6 +612,24 @@ def _video_text(info: dict[str, Any]) -> str:
     return "\n\n".join(x for x in (str(k.get("title", "")), str(k.get("description", "")), counts) if x)
 
 
+def _caption_url(info: dict[str, Any]) -> str:
+    """The words of a video, the person's own subtitles first; the automatic list holds a translation in every language,
+    so the spoken one ("-orig") comes before them."""
+    lang = str(info.get("language") or "")
+    for pool in (info.get("subtitles") or {}, info.get("automatic_captions") or {}):
+        names = [lang + "-orig", lang, "tr", "en"] + [k for k in pool if k.endswith("-orig")]
+        for name in names:
+            for track in pool.get(name) or []:
+                if track.get("ext") == "json3" and track.get("url"):
+                    return str(track["url"])
+    return ""
+
+
+def _caption_text(raw: bytes) -> str:
+    events = json.loads(raw.decode("utf-8", "replace")).get("events") or []
+    return " ".join("".join(s.get("utf8", "") for e in events for s in e.get("segs") or []).split())
+
+
 # ---------- the router ----------
 class Router:
     def __init__(
@@ -811,7 +829,13 @@ class Router:
         cmd = [tool_python("yt_dlp"), "-I", "-m", "yt_dlp", "--skip-download", "--dump-json", "--no-warnings"]
         cmd += ["--no-playlist", "--ignore-config"] + (["--cookies-from-browser", cookies] if cookies else []) + [url]
         out = self.run(cmd, None, 120)
-        return _video_text(json.loads(out.strip().splitlines()[-1]))
+        info = json.loads(out.strip().splitlines()[-1])
+        text, url = _video_text(info), _caption_url(info)
+        try:  # a tool named only out loud is in no description
+            said = _caption_text(self.fetch(url)[1]) if url else ""
+        except (Fail, OSError, ValueError, paths.Blocked):  # no words: the video is still read
+            said = ""
+        return f"{text}\n\n{said}" if said else text
 
     def p_instaloader(self, url: str) -> str:
         self._tool_url(url)

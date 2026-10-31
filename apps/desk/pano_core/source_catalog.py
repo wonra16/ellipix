@@ -80,6 +80,9 @@ def calistir(k: dict[str, Any]) -> dict[str, Any]:
     address) or {} when nothing can be derived (then the person starts it first, by the card's how-to line).
     Read from the card's own npm / pypi field when it has one, else from its link; kartlar.json is never rewritten."""
     link = str(k.get("link") or "").strip()
+    komut = k.get("komut")
+    if isinstance(komut, list) and komut and all(isinstance(x, str) and x for x in komut):  # the card's own start line
+        return {"komut": list(komut)}
     npm = str(k.get("npm") or "") or (NPM.match(link).group(2) if NPM.match(link) else "")
     if npm and re.fullmatch(r"(@[\w.-]+/)?[\w.-]+", npm):
         return {"komut": ["npx", "-y", npm]}
@@ -122,7 +125,8 @@ def _catalog_card(k: dict[str, Any], benim: dict[str, Any]) -> dict[str, Any]:
         # #292: only a check that was done; the repo host answered (last push known), nothing else is claimed
         "verified": bool(k.get("son_push")),
         "verified_what": f"repo host read, last push {k.get('son_push')}" if k.get("son_push") else "",
-        "copy_ok": not k.get("yalniz_baglan"),
+        "copy_ok": not k.get("yalniz_baglan") and not k.get("kopyalanmaz"),
+        "quality_gate": bool(k.get("kalite_kapisi")),
         "layer": "catalog",
         "mine": b is not None,
         "status": (b or {}).get("durum"),
@@ -181,8 +185,18 @@ def benimkiler(read: Read) -> list[dict[str, Any]]:
     return depo + incoming
 
 
-def ara(read: Read, q: str, asama: str = "", kind: str = "", ucretsiz: bool = False, limit: int = 10) -> dict[str, Any]:
-    """capability_search: both layers, a whole-word (stemmed) match on name, tags and text, best first."""
+def ara(
+    read: Read,
+    q: str,
+    asama: str = "",
+    kind: str = "",
+    ucretsiz: bool = False,
+    limit: int = 10,
+    ogrenme: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """capability_search: both layers, a whole-word (stemmed) match on name, tags and text, best first. ogrenme: what
+    the run log taught (kosu.ogren); among cards matching as well, the one that worked goes first and says so (K12)."""
+    ogrenme = ogrenme or {}
     sorgu = yetenek.anahtar(q)
     # "free" among the words or free_only puts the cards known free first and the unchecked ones last ("bakilmadi");
     # free_only hides only the cards known paid (303 of 540 cards were never checked: hiding them hid most tools)
@@ -205,6 +219,7 @@ def ara(read: Read, q: str, asama: str = "", kind: str = "", ucretsiz: bool = Fa
         if kok and not tut:
             continue
         p = 3 * len(kok & ad) + 2 * len(kok & etk) + len(kok & govde)
+        p += float((ogrenme.get(k["id"]) or {}).get("ayar") or 0)
         skor.append(
             (
                 free_first and k["free"] is None,
@@ -219,6 +234,10 @@ def ara(read: Read, q: str, asama: str = "", kind: str = "", ucretsiz: bool = Fa
         )
     skor.sort(key=lambda t: t[:7])
     sonuc = [t[-1] for t in skor[: max(1, min(EN_COK, limit))]]
+    sonuc = [
+        {**k, "past_runs": {"runs": o["n"], "worked": o["basarili"]}} if (o := ogrenme.get(k["id"])) else k
+        for k in sonuc
+    ]
     return {"query": q, "free_only": ucretsiz, "count": len(skor), "cards": sonuc}
 
 
@@ -346,17 +365,37 @@ CATEGORY = {
     "arastirma": r"\bscrape|\bcrawl|firecrawl|crawl4ai|yt-dlp|hizli tarama|sayfa okuyucu",
     "tablo": r"\bexcel\b|\bsheets\b|\bcsv\b|spreadsheet|elektronik tablo",
     "web": r"\blanding\b|web sitesi|\bfrontend\b|\bwebsite\b",
+    "pazarlama": r"\bmarketing\b|\bpazarlama\b|\bcopywriting\b|satis metni|reklam metni",
+    "yazi": r"\bhumanizer\b|yapay zeka izi",
+    "belge": r"belge okuma|\bmarkitdown\b",
+    "deneme": r"site denemesi",
+    "tasarim": r"tasarim (denetimi|kurallari|sistemi)|design system|\bui ux\b|\bdiyagram\b",
 }
 CATEGORY_RX = {k: re.compile(v) for k, v in CATEGORY.items()}
 # shelf tags (a whole shelf of the catalog: "muzik" holds whisper and Demucs too), never a category on their own
 SHELF = frozenset(
     {"ses-muzik", "muzik", "ses", "edit-araclari", "kurgu", "video-uretim", "gorsel-3d", "motion-kod", "ajan-model"}
-    | {"kisa-video-edit"}
+    | {"kisa-video-edit", "pazarlama-urun"}
 )
 PRICE_CATEGORY = (  # a template item's price id names what it makes
     ("gemini_gorsel", "gorsel"), ("gorsel", "gorsel"), ("veo", "video"), ("kling", "video"), ("video", "video"),
     ("elevenlabs", "ses"), ("tts", "ses"), ("muzik", "muzik"), ("capcut", "kurgu"), ("kurgu", "kurgu"),
 )  # fmt: skip
+# An agent's own step that did not say what it makes (yapar), by its words: word patterns have no meaning (31 Oct: a
+# scene list got a voice tool from its stage's name), so they are only the fallback for an agent that left it out.
+STEP_RX = {k: re.compile(v) for k, v in {
+    "arastirma": r"\barastir|\breferans (topla|bul)|\bkaynak (tara|topla|bul)",
+    "kurgu": r"\bkurgu|\bmontaj|\bkesim|\baltyazi|\bedit\b",
+    "muzik": r"\bmuzik",
+    "ses": r"\bseslendir|\bses (kayd|duzen|miks|temiz)|\bdublaj",
+    "video": r"\b(video|klip|animasyon) (uret|olustur)",
+    "gorsel": r"\b(gorsel|afis|kapak|logo|illustrasyon) (uret|olustur|tasarla|hazirla)",
+    "pazarlama": r"\bpazarlama|\bkampanya (plan|hazirla|kur)|\breklam metni|\bsatis metni",
+    "tablo": r"\bexcel|\bxlsx\b|\btablo (duzenle|hazirla|kur|yap)|\bformul",
+    "belge": r"\b(belge|pdf|docx)\w* (oku|cevir)",
+    "tasarim": r"\btasarim (denet|sistem|kural)|\bdiyagram",
+    "deneme": r"\bsite\w* (dene|test)|\btarayicida (dene|ac)",
+}.items()}  # fmt: skip
 MIN_SCORE = 2.0  # below this a match is not confident: connected, learned or evidence A/B is needed
 EN_COK_ARAC = 2
 
@@ -374,6 +413,15 @@ def step_categories(kalem: dict[str, Any], asama: str = "") -> set[str]:
     for on, c in PRICE_CATEGORY:
         if on in f:
             return {c}
+    if kalem.get("yapar") == "yok":
+        return set()
+    if kalem.get("yapar") in CATEGORY_RX:  # the agent that wrote the step said what it makes
+        return {kalem["yapar"]}
+    if kalem.get("asama_ad"):  # the agent wrote this step and did not say: its stage's words and its own
+        t = yetenek.anahtar(
+            " ".join([str(kalem["asama_ad"]), str(kalem.get("ne") or ""), str(kalem.get("cikti") or "")])
+        )
+        return {c for c, rx in STEP_RX.items() if rx.search(t)}
     if asama == "arastirma":
         return {"arastirma"}
     if asama == "uretim" or kalem.get("uretim"):
@@ -386,10 +434,11 @@ def step_categories(kalem: dict[str, Any], asama: str = "") -> set[str]:
 
 def tool_score(k: dict[str, Any], connected_: set[str], ogrenme: dict[str, Any]) -> float:
     """Connected / mine first (5), then what the run log taught (rota_shared.kosu.ogren ayar, -4..4), then evidence
-    A 3 / B 2 / C 1 and verified 1, then free 0.5."""
+    A 3 / B 2 / C 1, verified 1 and a quality gate 1, then free 0.5."""
     p = 5.0 if (k.get("mine") or k["id"] in connected_) else 0.0
     p += float((ogrenme.get(k["id"]) or {}).get("ayar") or 0)
     p += {"A": 3, "B": 2, "C": 1}.get(k.get("evidence") or "", 0) + (1 if k.get("verified") else 0)
+    p += 1 if k.get("quality_gate") else 0  # Y14: a tool that measures its own output goes before one that does not
     return p + (0.5 if k.get("free") is True else 0)
 
 
@@ -527,8 +576,11 @@ def handle(
         except ValueError:
             limit = 10
         q = str(req.get("q") or req.get("query") or "")[:300]
+        from pano_core import kosu  # noqa: PLC0415 - kosu reads the card core
+
+        ogr = kosu.ogrenme_oku(read, str(req.get("proje") or "") or None)
         return 200, zarf(
-            ara(read, q, str(req.get("asama") or ""), str(req.get("tur") or ""), _flag(req.get("ucretsiz")), limit)
+            ara(read, q, str(req.get("asama") or ""), str(req.get("tur") or ""), _flag(req.get("ucretsiz")), limit, ogr)
         )
     if actor.get("kind") != "human":  # the face's lists and every write are the person's (ADR 0003)
         return 403, {"ok": False, "hata": "insan"}

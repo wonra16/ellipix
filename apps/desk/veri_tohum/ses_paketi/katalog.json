@@ -1,0 +1,2302 @@
+[
+{
+"id": "kenney-impact-footstep_carpet_000",
+"ad": "footstep carpet 000",
+"yol": "kenney-impact/footstep_carpet_000.ogg",
+"kategori": "efekt",
+"sure": 0.145,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-footstep_carpet_001",
+"ad": "footstep carpet 001",
+"yol": "kenney-impact/footstep_carpet_001.ogg",
+"kategori": "efekt",
+"sure": 0.145,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-footstep_carpet_002",
+"ad": "footstep carpet 002",
+"yol": "kenney-impact/footstep_carpet_002.ogg",
+"kategori": "efekt",
+"sure": 0.145,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-footstep_carpet_003",
+"ad": "footstep carpet 003",
+"yol": "kenney-impact/footstep_carpet_003.ogg",
+"kategori": "efekt",
+"sure": 0.145,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-footstep_carpet_004",
+"ad": "footstep carpet 004",
+"yol": "kenney-impact/footstep_carpet_004.ogg",
+"kategori": "efekt",
+"sure": 0.145,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-footstep_concrete_000",
+"ad": "footstep concrete 000",
+"yol": "kenney-impact/footstep_concrete_000.ogg",
+"kategori": "efekt",
+"sure": 0.106,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-footstep_concrete_001",
+"ad": "footstep concrete 001",
+"yol": "kenney-impact/footstep_concrete_001.ogg",
+"kategori": "efekt",
+"sure": 0.108,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-footstep_concrete_002",
+"ad": "footstep concrete 002",
+"yol": "kenney-impact/footstep_concrete_002.ogg",
+"kategori": "efekt",
+"sure": 0.113,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-footstep_concrete_003",
+"ad": "footstep concrete 003",
+"yol": "kenney-impact/footstep_concrete_003.ogg",
+"kategori": "efekt",
+"sure": 0.11,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-footstep_concrete_004",
+"ad": "footstep concrete 004",
+"yol": "kenney-impact/footstep_concrete_004.ogg",
+"kategori": "efekt",
+"sure": 0.114,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-footstep_grass_000",
+"ad": "footstep grass 000",
+"yol": "kenney-impact/footstep_grass_000.ogg",
+"kategori": "efekt",
+"sure": 0.778,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-footstep_grass_001",
+"ad": "footstep grass 001",
+"yol": "kenney-impact/footstep_grass_001.ogg",
+"kategori": "efekt",
+"sure": 0.674,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-footstep_grass_002",
+"ad": "footstep grass 002",
+"yol": "kenney-impact/footstep_grass_002.ogg",
+"kategori": "efekt",
+"sure": 0.692,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-footstep_grass_003",
+"ad": "footstep grass 003",
+"yol": "kenney-impact/footstep_grass_003.ogg",
+"kategori": "efekt",
+"sure": 0.669,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-footstep_grass_004",
+"ad": "footstep grass 004",
+"yol": "kenney-impact/footstep_grass_004.ogg",
+"kategori": "efekt",
+"sure": 0.59,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-footstep_snow_000",
+"ad": "footstep snow 000",
+"yol": "kenney-impact/footstep_snow_000.ogg",
+"kategori": "efekt",
+"sure": 0.374,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-footstep_snow_001",
+"ad": "footstep snow 001",
+"yol": "kenney-impact/footstep_snow_001.ogg",
+"kategori": "efekt",
+"sure": 0.374,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-footstep_snow_002",
+"ad": "footstep snow 002",
+"yol": "kenney-impact/footstep_snow_002.ogg",
+"kategori": "efekt",
+"sure": 0.374,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-footstep_snow_003",
+"ad": "footstep snow 003",
+"yol": "kenney-impact/footstep_snow_003.ogg",
+"kategori": "efekt",
+"sure": 0.374,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-footstep_snow_004",
+"ad": "footstep snow 004",
+"yol": "kenney-impact/footstep_snow_004.ogg",
+"kategori": "efekt",
+"sure": 0.374,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-footstep_wood_000",
+"ad": "footstep wood 000",
+"yol": "kenney-impact/footstep_wood_000.ogg",
+"kategori": "efekt",
+"sure": 0.25,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-footstep_wood_001",
+"ad": "footstep wood 001",
+"yol": "kenney-impact/footstep_wood_001.ogg",
+"kategori": "efekt",
+"sure": 0.252,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-footstep_wood_002",
+"ad": "footstep wood 002",
+"yol": "kenney-impact/footstep_wood_002.ogg",
+"kategori": "efekt",
+"sure": 0.251,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-footstep_wood_003",
+"ad": "footstep wood 003",
+"yol": "kenney-impact/footstep_wood_003.ogg",
+"kategori": "efekt",
+"sure": 0.252,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-footstep_wood_004",
+"ad": "footstep wood 004",
+"yol": "kenney-impact/footstep_wood_004.ogg",
+"kategori": "efekt",
+"sure": 0.248,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactBell_heavy_000",
+"ad": "impactBell heavy 000",
+"yol": "kenney-impact/impactBell_heavy_000.ogg",
+"kategori": "efekt",
+"sure": 1.48,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactBell_heavy_001",
+"ad": "impactBell heavy 001",
+"yol": "kenney-impact/impactBell_heavy_001.ogg",
+"kategori": "efekt",
+"sure": 1.741,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactBell_heavy_002",
+"ad": "impactBell heavy 002",
+"yol": "kenney-impact/impactBell_heavy_002.ogg",
+"kategori": "efekt",
+"sure": 0.697,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactBell_heavy_003",
+"ad": "impactBell heavy 003",
+"yol": "kenney-impact/impactBell_heavy_003.ogg",
+"kategori": "efekt",
+"sure": 0.654,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactBell_heavy_004",
+"ad": "impactBell heavy 004",
+"yol": "kenney-impact/impactBell_heavy_004.ogg",
+"kategori": "efekt",
+"sure": 0.301,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactGeneric_light_000",
+"ad": "impactGeneric light 000",
+"yol": "kenney-impact/impactGeneric_light_000.ogg",
+"kategori": "efekt",
+"sure": 0.139,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactGeneric_light_001",
+"ad": "impactGeneric light 001",
+"yol": "kenney-impact/impactGeneric_light_001.ogg",
+"kategori": "efekt",
+"sure": 0.118,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactGeneric_light_002",
+"ad": "impactGeneric light 002",
+"yol": "kenney-impact/impactGeneric_light_002.ogg",
+"kategori": "efekt",
+"sure": 0.14,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactGeneric_light_003",
+"ad": "impactGeneric light 003",
+"yol": "kenney-impact/impactGeneric_light_003.ogg",
+"kategori": "efekt",
+"sure": 0.138,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactGeneric_light_004",
+"ad": "impactGeneric light 004",
+"yol": "kenney-impact/impactGeneric_light_004.ogg",
+"kategori": "efekt",
+"sure": 0.14,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactGlass_heavy_000",
+"ad": "impactGlass heavy 000",
+"yol": "kenney-impact/impactGlass_heavy_000.ogg",
+"kategori": "efekt",
+"sure": 0.241,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactGlass_heavy_001",
+"ad": "impactGlass heavy 001",
+"yol": "kenney-impact/impactGlass_heavy_001.ogg",
+"kategori": "efekt",
+"sure": 0.429,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactGlass_heavy_002",
+"ad": "impactGlass heavy 002",
+"yol": "kenney-impact/impactGlass_heavy_002.ogg",
+"kategori": "efekt",
+"sure": 0.247,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactGlass_heavy_003",
+"ad": "impactGlass heavy 003",
+"yol": "kenney-impact/impactGlass_heavy_003.ogg",
+"kategori": "efekt",
+"sure": 0.172,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactGlass_heavy_004",
+"ad": "impactGlass heavy 004",
+"yol": "kenney-impact/impactGlass_heavy_004.ogg",
+"kategori": "efekt",
+"sure": 0.399,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactGlass_light_000",
+"ad": "impactGlass light 000",
+"yol": "kenney-impact/impactGlass_light_000.ogg",
+"kategori": "efekt",
+"sure": 0.21,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactGlass_light_001",
+"ad": "impactGlass light 001",
+"yol": "kenney-impact/impactGlass_light_001.ogg",
+"kategori": "efekt",
+"sure": 0.21,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactGlass_light_002",
+"ad": "impactGlass light 002",
+"yol": "kenney-impact/impactGlass_light_002.ogg",
+"kategori": "efekt",
+"sure": 0.21,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactGlass_light_003",
+"ad": "impactGlass light 003",
+"yol": "kenney-impact/impactGlass_light_003.ogg",
+"kategori": "efekt",
+"sure": 0.21,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactGlass_light_004",
+"ad": "impactGlass light 004",
+"yol": "kenney-impact/impactGlass_light_004.ogg",
+"kategori": "efekt",
+"sure": 0.21,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactGlass_medium_000",
+"ad": "impactGlass medium 000",
+"yol": "kenney-impact/impactGlass_medium_000.ogg",
+"kategori": "efekt",
+"sure": 0.543,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactGlass_medium_001",
+"ad": "impactGlass medium 001",
+"yol": "kenney-impact/impactGlass_medium_001.ogg",
+"kategori": "efekt",
+"sure": 0.543,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactGlass_medium_002",
+"ad": "impactGlass medium 002",
+"yol": "kenney-impact/impactGlass_medium_002.ogg",
+"kategori": "efekt",
+"sure": 0.543,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactGlass_medium_003",
+"ad": "impactGlass medium 003",
+"yol": "kenney-impact/impactGlass_medium_003.ogg",
+"kategori": "efekt",
+"sure": 0.543,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactGlass_medium_004",
+"ad": "impactGlass medium 004",
+"yol": "kenney-impact/impactGlass_medium_004.ogg",
+"kategori": "efekt",
+"sure": 0.543,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactMetal_heavy_000",
+"ad": "impactMetal heavy 000",
+"yol": "kenney-impact/impactMetal_heavy_000.ogg",
+"kategori": "efekt",
+"sure": 0.168,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactMetal_heavy_001",
+"ad": "impactMetal heavy 001",
+"yol": "kenney-impact/impactMetal_heavy_001.ogg",
+"kategori": "efekt",
+"sure": 0.359,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactMetal_heavy_002",
+"ad": "impactMetal heavy 002",
+"yol": "kenney-impact/impactMetal_heavy_002.ogg",
+"kategori": "efekt",
+"sure": 0.117,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactMetal_heavy_003",
+"ad": "impactMetal heavy 003",
+"yol": "kenney-impact/impactMetal_heavy_003.ogg",
+"kategori": "efekt",
+"sure": 0.207,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactMetal_heavy_004",
+"ad": "impactMetal heavy 004",
+"yol": "kenney-impact/impactMetal_heavy_004.ogg",
+"kategori": "efekt",
+"sure": 0.134,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactMetal_light_000",
+"ad": "impactMetal light 000",
+"yol": "kenney-impact/impactMetal_light_000.ogg",
+"kategori": "efekt",
+"sure": 0.351,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactMetal_light_001",
+"ad": "impactMetal light 001",
+"yol": "kenney-impact/impactMetal_light_001.ogg",
+"kategori": "efekt",
+"sure": 0.252,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactMetal_light_002",
+"ad": "impactMetal light 002",
+"yol": "kenney-impact/impactMetal_light_002.ogg",
+"kategori": "efekt",
+"sure": 0.236,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactMetal_light_003",
+"ad": "impactMetal light 003",
+"yol": "kenney-impact/impactMetal_light_003.ogg",
+"kategori": "efekt",
+"sure": 0.482,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactMetal_light_004",
+"ad": "impactMetal light 004",
+"yol": "kenney-impact/impactMetal_light_004.ogg",
+"kategori": "efekt",
+"sure": 0.213,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactMetal_medium_000",
+"ad": "impactMetal medium 000",
+"yol": "kenney-impact/impactMetal_medium_000.ogg",
+"kategori": "efekt",
+"sure": 0.272,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactMetal_medium_001",
+"ad": "impactMetal medium 001",
+"yol": "kenney-impact/impactMetal_medium_001.ogg",
+"kategori": "efekt",
+"sure": 0.143,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactMetal_medium_002",
+"ad": "impactMetal medium 002",
+"yol": "kenney-impact/impactMetal_medium_002.ogg",
+"kategori": "efekt",
+"sure": 0.119,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactMetal_medium_003",
+"ad": "impactMetal medium 003",
+"yol": "kenney-impact/impactMetal_medium_003.ogg",
+"kategori": "efekt",
+"sure": 0.254,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactMetal_medium_004",
+"ad": "impactMetal medium 004",
+"yol": "kenney-impact/impactMetal_medium_004.ogg",
+"kategori": "efekt",
+"sure": 0.109,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactMining_000",
+"ad": "impactMining 000",
+"yol": "kenney-impact/impactMining_000.ogg",
+"kategori": "efekt",
+"sure": 0.937,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactMining_001",
+"ad": "impactMining 001",
+"yol": "kenney-impact/impactMining_001.ogg",
+"kategori": "efekt",
+"sure": 0.869,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactMining_002",
+"ad": "impactMining 002",
+"yol": "kenney-impact/impactMining_002.ogg",
+"kategori": "efekt",
+"sure": 0.805,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactMining_003",
+"ad": "impactMining 003",
+"yol": "kenney-impact/impactMining_003.ogg",
+"kategori": "efekt",
+"sure": 0.992,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactMining_004",
+"ad": "impactMining 004",
+"yol": "kenney-impact/impactMining_004.ogg",
+"kategori": "efekt",
+"sure": 0.83,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactPlank_medium_000",
+"ad": "impactPlank medium 000",
+"yol": "kenney-impact/impactPlank_medium_000.ogg",
+"kategori": "efekt",
+"sure": 0.779,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactPlank_medium_001",
+"ad": "impactPlank medium 001",
+"yol": "kenney-impact/impactPlank_medium_001.ogg",
+"kategori": "efekt",
+"sure": 0.779,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactPlank_medium_002",
+"ad": "impactPlank medium 002",
+"yol": "kenney-impact/impactPlank_medium_002.ogg",
+"kategori": "efekt",
+"sure": 0.779,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactPlank_medium_003",
+"ad": "impactPlank medium 003",
+"yol": "kenney-impact/impactPlank_medium_003.ogg",
+"kategori": "efekt",
+"sure": 0.779,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactPlank_medium_004",
+"ad": "impactPlank medium 004",
+"yol": "kenney-impact/impactPlank_medium_004.ogg",
+"kategori": "efekt",
+"sure": 0.779,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactPlate_heavy_000",
+"ad": "impactPlate heavy 000",
+"yol": "kenney-impact/impactPlate_heavy_000.ogg",
+"kategori": "efekt",
+"sure": 0.489,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactPlate_heavy_001",
+"ad": "impactPlate heavy 001",
+"yol": "kenney-impact/impactPlate_heavy_001.ogg",
+"kategori": "efekt",
+"sure": 0.352,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactPlate_heavy_002",
+"ad": "impactPlate heavy 002",
+"yol": "kenney-impact/impactPlate_heavy_002.ogg",
+"kategori": "efekt",
+"sure": 0.494,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactPlate_heavy_003",
+"ad": "impactPlate heavy 003",
+"yol": "kenney-impact/impactPlate_heavy_003.ogg",
+"kategori": "efekt",
+"sure": 0.347,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactPlate_heavy_004",
+"ad": "impactPlate heavy 004",
+"yol": "kenney-impact/impactPlate_heavy_004.ogg",
+"kategori": "efekt",
+"sure": 0.559,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactPlate_light_000",
+"ad": "impactPlate light 000",
+"yol": "kenney-impact/impactPlate_light_000.ogg",
+"kategori": "efekt",
+"sure": 0.542,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactPlate_light_001",
+"ad": "impactPlate light 001",
+"yol": "kenney-impact/impactPlate_light_001.ogg",
+"kategori": "efekt",
+"sure": 0.655,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactPlate_light_002",
+"ad": "impactPlate light 002",
+"yol": "kenney-impact/impactPlate_light_002.ogg",
+"kategori": "efekt",
+"sure": 0.489,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactPlate_light_003",
+"ad": "impactPlate light 003",
+"yol": "kenney-impact/impactPlate_light_003.ogg",
+"kategori": "efekt",
+"sure": 0.528,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactPlate_light_004",
+"ad": "impactPlate light 004",
+"yol": "kenney-impact/impactPlate_light_004.ogg",
+"kategori": "efekt",
+"sure": 0.657,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactPlate_medium_000",
+"ad": "impactPlate medium 000",
+"yol": "kenney-impact/impactPlate_medium_000.ogg",
+"kategori": "efekt",
+"sure": 0.609,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactPlate_medium_001",
+"ad": "impactPlate medium 001",
+"yol": "kenney-impact/impactPlate_medium_001.ogg",
+"kategori": "efekt",
+"sure": 0.616,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactPlate_medium_002",
+"ad": "impactPlate medium 002",
+"yol": "kenney-impact/impactPlate_medium_002.ogg",
+"kategori": "efekt",
+"sure": 0.515,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactPlate_medium_003",
+"ad": "impactPlate medium 003",
+"yol": "kenney-impact/impactPlate_medium_003.ogg",
+"kategori": "efekt",
+"sure": 0.654,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactPlate_medium_004",
+"ad": "impactPlate medium 004",
+"yol": "kenney-impact/impactPlate_medium_004.ogg",
+"kategori": "efekt",
+"sure": 0.534,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactPunch_heavy_000",
+"ad": "impactPunch heavy 000",
+"yol": "kenney-impact/impactPunch_heavy_000.ogg",
+"kategori": "efekt",
+"sure": 0.649,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactPunch_heavy_001",
+"ad": "impactPunch heavy 001",
+"yol": "kenney-impact/impactPunch_heavy_001.ogg",
+"kategori": "efekt",
+"sure": 0.536,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactPunch_heavy_002",
+"ad": "impactPunch heavy 002",
+"yol": "kenney-impact/impactPunch_heavy_002.ogg",
+"kategori": "efekt",
+"sure": 0.457,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactPunch_heavy_003",
+"ad": "impactPunch heavy 003",
+"yol": "kenney-impact/impactPunch_heavy_003.ogg",
+"kategori": "efekt",
+"sure": 0.474,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactPunch_heavy_004",
+"ad": "impactPunch heavy 004",
+"yol": "kenney-impact/impactPunch_heavy_004.ogg",
+"kategori": "efekt",
+"sure": 0.536,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactPunch_medium_000",
+"ad": "impactPunch medium 000",
+"yol": "kenney-impact/impactPunch_medium_000.ogg",
+"kategori": "efekt",
+"sure": 0.431,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactPunch_medium_001",
+"ad": "impactPunch medium 001",
+"yol": "kenney-impact/impactPunch_medium_001.ogg",
+"kategori": "efekt",
+"sure": 0.405,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactPunch_medium_002",
+"ad": "impactPunch medium 002",
+"yol": "kenney-impact/impactPunch_medium_002.ogg",
+"kategori": "efekt",
+"sure": 0.541,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactPunch_medium_003",
+"ad": "impactPunch medium 003",
+"yol": "kenney-impact/impactPunch_medium_003.ogg",
+"kategori": "efekt",
+"sure": 0.455,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactPunch_medium_004",
+"ad": "impactPunch medium 004",
+"yol": "kenney-impact/impactPunch_medium_004.ogg",
+"kategori": "efekt",
+"sure": 0.543,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactSoft_heavy_000",
+"ad": "impactSoft heavy 000",
+"yol": "kenney-impact/impactSoft_heavy_000.ogg",
+"kategori": "efekt",
+"sure": 0.505,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactSoft_heavy_001",
+"ad": "impactSoft heavy 001",
+"yol": "kenney-impact/impactSoft_heavy_001.ogg",
+"kategori": "efekt",
+"sure": 0.572,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactSoft_heavy_002",
+"ad": "impactSoft heavy 002",
+"yol": "kenney-impact/impactSoft_heavy_002.ogg",
+"kategori": "efekt",
+"sure": 0.572,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactSoft_heavy_003",
+"ad": "impactSoft heavy 003",
+"yol": "kenney-impact/impactSoft_heavy_003.ogg",
+"kategori": "efekt",
+"sure": 0.544,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactSoft_heavy_004",
+"ad": "impactSoft heavy 004",
+"yol": "kenney-impact/impactSoft_heavy_004.ogg",
+"kategori": "efekt",
+"sure": 0.501,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactSoft_medium_000",
+"ad": "impactSoft medium 000",
+"yol": "kenney-impact/impactSoft_medium_000.ogg",
+"kategori": "efekt",
+"sure": 0.118,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactSoft_medium_001",
+"ad": "impactSoft medium 001",
+"yol": "kenney-impact/impactSoft_medium_001.ogg",
+"kategori": "efekt",
+"sure": 0.183,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactSoft_medium_002",
+"ad": "impactSoft medium 002",
+"yol": "kenney-impact/impactSoft_medium_002.ogg",
+"kategori": "efekt",
+"sure": 0.135,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactSoft_medium_003",
+"ad": "impactSoft medium 003",
+"yol": "kenney-impact/impactSoft_medium_003.ogg",
+"kategori": "efekt",
+"sure": 0.14,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactSoft_medium_004",
+"ad": "impactSoft medium 004",
+"yol": "kenney-impact/impactSoft_medium_004.ogg",
+"kategori": "efekt",
+"sure": 0.147,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactTin_medium_000",
+"ad": "impactTin medium 000",
+"yol": "kenney-impact/impactTin_medium_000.ogg",
+"kategori": "efekt",
+"sure": 0.159,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactTin_medium_001",
+"ad": "impactTin medium 001",
+"yol": "kenney-impact/impactTin_medium_001.ogg",
+"kategori": "efekt",
+"sure": 0.174,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactTin_medium_002",
+"ad": "impactTin medium 002",
+"yol": "kenney-impact/impactTin_medium_002.ogg",
+"kategori": "efekt",
+"sure": 0.134,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactTin_medium_003",
+"ad": "impactTin medium 003",
+"yol": "kenney-impact/impactTin_medium_003.ogg",
+"kategori": "efekt",
+"sure": 0.215,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactTin_medium_004",
+"ad": "impactTin medium 004",
+"yol": "kenney-impact/impactTin_medium_004.ogg",
+"kategori": "efekt",
+"sure": 0.179,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactWood_heavy_000",
+"ad": "impactWood heavy 000",
+"yol": "kenney-impact/impactWood_heavy_000.ogg",
+"kategori": "efekt",
+"sure": 0.313,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactWood_heavy_001",
+"ad": "impactWood heavy 001",
+"yol": "kenney-impact/impactWood_heavy_001.ogg",
+"kategori": "efekt",
+"sure": 0.313,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactWood_heavy_002",
+"ad": "impactWood heavy 002",
+"yol": "kenney-impact/impactWood_heavy_002.ogg",
+"kategori": "efekt",
+"sure": 0.313,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactWood_heavy_003",
+"ad": "impactWood heavy 003",
+"yol": "kenney-impact/impactWood_heavy_003.ogg",
+"kategori": "efekt",
+"sure": 0.313,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactWood_heavy_004",
+"ad": "impactWood heavy 004",
+"yol": "kenney-impact/impactWood_heavy_004.ogg",
+"kategori": "efekt",
+"sure": 0.313,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactWood_light_000",
+"ad": "impactWood light 000",
+"yol": "kenney-impact/impactWood_light_000.ogg",
+"kategori": "efekt",
+"sure": 0.266,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactWood_light_001",
+"ad": "impactWood light 001",
+"yol": "kenney-impact/impactWood_light_001.ogg",
+"kategori": "efekt",
+"sure": 0.266,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactWood_light_002",
+"ad": "impactWood light 002",
+"yol": "kenney-impact/impactWood_light_002.ogg",
+"kategori": "efekt",
+"sure": 0.266,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactWood_light_003",
+"ad": "impactWood light 003",
+"yol": "kenney-impact/impactWood_light_003.ogg",
+"kategori": "efekt",
+"sure": 0.266,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactWood_light_004",
+"ad": "impactWood light 004",
+"yol": "kenney-impact/impactWood_light_004.ogg",
+"kategori": "efekt",
+"sure": 0.266,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactWood_medium_000",
+"ad": "impactWood medium 000",
+"yol": "kenney-impact/impactWood_medium_000.ogg",
+"kategori": "efekt",
+"sure": 0.333,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactWood_medium_001",
+"ad": "impactWood medium 001",
+"yol": "kenney-impact/impactWood_medium_001.ogg",
+"kategori": "efekt",
+"sure": 0.333,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactWood_medium_002",
+"ad": "impactWood medium 002",
+"yol": "kenney-impact/impactWood_medium_002.ogg",
+"kategori": "efekt",
+"sure": 0.333,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactWood_medium_003",
+"ad": "impactWood medium 003",
+"yol": "kenney-impact/impactWood_medium_003.ogg",
+"kategori": "efekt",
+"sure": 0.333,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-impact-impactWood_medium_004",
+"ad": "impactWood medium 004",
+"yol": "kenney-impact/impactWood_medium_004.ogg",
+"kategori": "efekt",
+"sure": 0.333,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Impact Sounds 1.0",
+"kaynak_link": "https://kenney.nl/assets/impact-sounds"
+},
+{
+"id": "kenney-interface-back_001",
+"ad": "back 001",
+"yol": "kenney-interface/back_001.ogg",
+"kategori": "efekt",
+"sure": 0.064,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-back_002",
+"ad": "back 002",
+"yol": "kenney-interface/back_002.ogg",
+"kategori": "efekt",
+"sure": 0.07,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-back_003",
+"ad": "back 003",
+"yol": "kenney-interface/back_003.ogg",
+"kategori": "efekt",
+"sure": 0.093,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-back_004",
+"ad": "back 004",
+"yol": "kenney-interface/back_004.ogg",
+"kategori": "efekt",
+"sure": 0.073,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-bong_001",
+"ad": "bong 001",
+"yol": "kenney-interface/bong_001.ogg",
+"kategori": "efekt",
+"sure": 0.123,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-click_001",
+"ad": "click 001",
+"yol": "kenney-interface/click_001.ogg",
+"kategori": "efekt",
+"sure": 0.1,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-click_002",
+"ad": "click 002",
+"yol": "kenney-interface/click_002.ogg",
+"kategori": "efekt",
+"sure": 0.01,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-click_003",
+"ad": "click 003",
+"yol": "kenney-interface/click_003.ogg",
+"kategori": "efekt",
+"sure": 0.01,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-click_004",
+"ad": "click 004",
+"yol": "kenney-interface/click_004.ogg",
+"kategori": "efekt",
+"sure": 0.01,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-click_005",
+"ad": "click 005",
+"yol": "kenney-interface/click_005.ogg",
+"kategori": "efekt",
+"sure": 0.01,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-close_001",
+"ad": "close 001",
+"yol": "kenney-interface/close_001.ogg",
+"kategori": "efekt",
+"sure": 0.148,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-close_002",
+"ad": "close 002",
+"yol": "kenney-interface/close_002.ogg",
+"kategori": "efekt",
+"sure": 0.314,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-close_003",
+"ad": "close 003",
+"yol": "kenney-interface/close_003.ogg",
+"kategori": "efekt",
+"sure": 0.314,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-close_004",
+"ad": "close 004",
+"yol": "kenney-interface/close_004.ogg",
+"kategori": "efekt",
+"sure": 0.323,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-confirmation_001",
+"ad": "confirmation 001",
+"yol": "kenney-interface/confirmation_001.ogg",
+"kategori": "efekt",
+"sure": 0.29,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-confirmation_002",
+"ad": "confirmation 002",
+"yol": "kenney-interface/confirmation_002.ogg",
+"kategori": "efekt",
+"sure": 0.539,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-confirmation_003",
+"ad": "confirmation 003",
+"yol": "kenney-interface/confirmation_003.ogg",
+"kategori": "efekt",
+"sure": 0.322,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-confirmation_004",
+"ad": "confirmation 004",
+"yol": "kenney-interface/confirmation_004.ogg",
+"kategori": "efekt",
+"sure": 0.49,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-drop_001",
+"ad": "drop 001",
+"yol": "kenney-interface/drop_001.ogg",
+"kategori": "efekt",
+"sure": 0.11,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-drop_002",
+"ad": "drop 002",
+"yol": "kenney-interface/drop_002.ogg",
+"kategori": "efekt",
+"sure": 0.191,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-drop_003",
+"ad": "drop 003",
+"yol": "kenney-interface/drop_003.ogg",
+"kategori": "efekt",
+"sure": 0.191,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-drop_004",
+"ad": "drop 004",
+"yol": "kenney-interface/drop_004.ogg",
+"kategori": "efekt",
+"sure": 0.287,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-error_001",
+"ad": "error 001",
+"yol": "kenney-interface/error_001.ogg",
+"kategori": "efekt",
+"sure": 0.165,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-error_002",
+"ad": "error 002",
+"yol": "kenney-interface/error_002.ogg",
+"kategori": "efekt",
+"sure": 0.165,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-error_003",
+"ad": "error 003",
+"yol": "kenney-interface/error_003.ogg",
+"kategori": "efekt",
+"sure": 0.533,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-error_004",
+"ad": "error 004",
+"yol": "kenney-interface/error_004.ogg",
+"kategori": "efekt",
+"sure": 0.103,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-error_005",
+"ad": "error 005",
+"yol": "kenney-interface/error_005.ogg",
+"kategori": "efekt",
+"sure": 0.5,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-error_006",
+"ad": "error 006",
+"yol": "kenney-interface/error_006.ogg",
+"kategori": "efekt",
+"sure": 0.5,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-error_007",
+"ad": "error 007",
+"yol": "kenney-interface/error_007.ogg",
+"kategori": "efekt",
+"sure": 0.192,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-error_008",
+"ad": "error 008",
+"yol": "kenney-interface/error_008.ogg",
+"kategori": "efekt",
+"sure": 0.139,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-glass_001",
+"ad": "glass 001",
+"yol": "kenney-interface/glass_001.ogg",
+"kategori": "efekt",
+"sure": 0.278,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-glass_002",
+"ad": "glass 002",
+"yol": "kenney-interface/glass_002.ogg",
+"kategori": "efekt",
+"sure": 0.125,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-glass_003",
+"ad": "glass 003",
+"yol": "kenney-interface/glass_003.ogg",
+"kategori": "efekt",
+"sure": 0.124,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-glass_004",
+"ad": "glass 004",
+"yol": "kenney-interface/glass_004.ogg",
+"kategori": "efekt",
+"sure": 0.692,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-glass_005",
+"ad": "glass 005",
+"yol": "kenney-interface/glass_005.ogg",
+"kategori": "efekt",
+"sure": 0.111,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-glass_006",
+"ad": "glass 006",
+"yol": "kenney-interface/glass_006.ogg",
+"kategori": "efekt",
+"sure": 0.111,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-glitch_001",
+"ad": "glitch 001",
+"yol": "kenney-interface/glitch_001.ogg",
+"kategori": "efekt",
+"sure": 0.02,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-glitch_002",
+"ad": "glitch 002",
+"yol": "kenney-interface/glitch_002.ogg",
+"kategori": "efekt",
+"sure": 0.03,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-glitch_003",
+"ad": "glitch 003",
+"yol": "kenney-interface/glitch_003.ogg",
+"kategori": "efekt",
+"sure": 0.01,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-glitch_004",
+"ad": "glitch 004",
+"yol": "kenney-interface/glitch_004.ogg",
+"kategori": "efekt",
+"sure": 0.023,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-maximize_001",
+"ad": "maximize 001",
+"yol": "kenney-interface/maximize_001.ogg",
+"kategori": "efekt",
+"sure": 0.258,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-maximize_002",
+"ad": "maximize 002",
+"yol": "kenney-interface/maximize_002.ogg",
+"kategori": "efekt",
+"sure": 0.258,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-maximize_003",
+"ad": "maximize 003",
+"yol": "kenney-interface/maximize_003.ogg",
+"kategori": "efekt",
+"sure": 0.212,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-maximize_004",
+"ad": "maximize 004",
+"yol": "kenney-interface/maximize_004.ogg",
+"kategori": "efekt",
+"sure": 0.418,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-maximize_005",
+"ad": "maximize 005",
+"yol": "kenney-interface/maximize_005.ogg",
+"kategori": "efekt",
+"sure": 0.526,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-maximize_006",
+"ad": "maximize 006",
+"yol": "kenney-interface/maximize_006.ogg",
+"kategori": "efekt",
+"sure": 0.38,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-maximize_007",
+"ad": "maximize 007",
+"yol": "kenney-interface/maximize_007.ogg",
+"kategori": "efekt",
+"sure": 0.186,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-maximize_008",
+"ad": "maximize 008",
+"yol": "kenney-interface/maximize_008.ogg",
+"kategori": "efekt",
+"sure": 0.225,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-maximize_009",
+"ad": "maximize 009",
+"yol": "kenney-interface/maximize_009.ogg",
+"kategori": "efekt",
+"sure": 0.225,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-minimize_001",
+"ad": "minimize 001",
+"yol": "kenney-interface/minimize_001.ogg",
+"kategori": "efekt",
+"sure": 0.258,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-minimize_002",
+"ad": "minimize 002",
+"yol": "kenney-interface/minimize_002.ogg",
+"kategori": "efekt",
+"sure": 0.258,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-minimize_003",
+"ad": "minimize 003",
+"yol": "kenney-interface/minimize_003.ogg",
+"kategori": "efekt",
+"sure": 0.212,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-minimize_004",
+"ad": "minimize 004",
+"yol": "kenney-interface/minimize_004.ogg",
+"kategori": "efekt",
+"sure": 0.418,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-minimize_005",
+"ad": "minimize 005",
+"yol": "kenney-interface/minimize_005.ogg",
+"kategori": "efekt",
+"sure": 0.526,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-minimize_006",
+"ad": "minimize 006",
+"yol": "kenney-interface/minimize_006.ogg",
+"kategori": "efekt",
+"sure": 0.38,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-minimize_007",
+"ad": "minimize 007",
+"yol": "kenney-interface/minimize_007.ogg",
+"kategori": "efekt",
+"sure": 0.186,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-minimize_008",
+"ad": "minimize 008",
+"yol": "kenney-interface/minimize_008.ogg",
+"kategori": "efekt",
+"sure": 0.225,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-minimize_009",
+"ad": "minimize 009",
+"yol": "kenney-interface/minimize_009.ogg",
+"kategori": "efekt",
+"sure": 0.225,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-open_001",
+"ad": "open 001",
+"yol": "kenney-interface/open_001.ogg",
+"kategori": "efekt",
+"sure": 0.148,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-open_002",
+"ad": "open 002",
+"yol": "kenney-interface/open_002.ogg",
+"kategori": "efekt",
+"sure": 0.314,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-open_003",
+"ad": "open 003",
+"yol": "kenney-interface/open_003.ogg",
+"kategori": "efekt",
+"sure": 0.314,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-open_004",
+"ad": "open 004",
+"yol": "kenney-interface/open_004.ogg",
+"kategori": "efekt",
+"sure": 0.323,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-pluck_001",
+"ad": "pluck 001",
+"yol": "kenney-interface/pluck_001.ogg",
+"kategori": "efekt",
+"sure": 0.102,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-pluck_002",
+"ad": "pluck 002",
+"yol": "kenney-interface/pluck_002.ogg",
+"kategori": "efekt",
+"sure": 0.165,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-question_001",
+"ad": "question 001",
+"yol": "kenney-interface/question_001.ogg",
+"kategori": "efekt",
+"sure": 0.491,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-question_002",
+"ad": "question 002",
+"yol": "kenney-interface/question_002.ogg",
+"kategori": "efekt",
+"sure": 0.333,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-question_003",
+"ad": "question 003",
+"yol": "kenney-interface/question_003.ogg",
+"kategori": "efekt",
+"sure": 0.332,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-question_004",
+"ad": "question 004",
+"yol": "kenney-interface/question_004.ogg",
+"kategori": "efekt",
+"sure": 0.332,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-scratch_001",
+"ad": "scratch 001",
+"yol": "kenney-interface/scratch_001.ogg",
+"kategori": "efekt",
+"sure": 0.139,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-scratch_002",
+"ad": "scratch 002",
+"yol": "kenney-interface/scratch_002.ogg",
+"kategori": "efekt",
+"sure": 0.139,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-scratch_003",
+"ad": "scratch 003",
+"yol": "kenney-interface/scratch_003.ogg",
+"kategori": "efekt",
+"sure": 0.123,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-scratch_004",
+"ad": "scratch 004",
+"yol": "kenney-interface/scratch_004.ogg",
+"kategori": "efekt",
+"sure": 0.325,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-scratch_005",
+"ad": "scratch 005",
+"yol": "kenney-interface/scratch_005.ogg",
+"kategori": "efekt",
+"sure": 0.325,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-scroll_001",
+"ad": "scroll 001",
+"yol": "kenney-interface/scroll_001.ogg",
+"kategori": "efekt",
+"sure": 1.0,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-scroll_002",
+"ad": "scroll 002",
+"yol": "kenney-interface/scroll_002.ogg",
+"kategori": "efekt",
+"sure": 1.0,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-scroll_003",
+"ad": "scroll 003",
+"yol": "kenney-interface/scroll_003.ogg",
+"kategori": "efekt",
+"sure": 1.0,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-scroll_004",
+"ad": "scroll 004",
+"yol": "kenney-interface/scroll_004.ogg",
+"kategori": "efekt",
+"sure": 1.0,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-scroll_005",
+"ad": "scroll 005",
+"yol": "kenney-interface/scroll_005.ogg",
+"kategori": "efekt",
+"sure": 1.0,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-select_001",
+"ad": "select 001",
+"yol": "kenney-interface/select_001.ogg",
+"kategori": "efekt",
+"sure": 0.043,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-select_002",
+"ad": "select 002",
+"yol": "kenney-interface/select_002.ogg",
+"kategori": "efekt",
+"sure": 0.043,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-select_003",
+"ad": "select 003",
+"yol": "kenney-interface/select_003.ogg",
+"kategori": "efekt",
+"sure": 0.383,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-select_004",
+"ad": "select 004",
+"yol": "kenney-interface/select_004.ogg",
+"kategori": "efekt",
+"sure": 0.383,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-select_005",
+"ad": "select 005",
+"yol": "kenney-interface/select_005.ogg",
+"kategori": "efekt",
+"sure": 0.383,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-select_006",
+"ad": "select 006",
+"yol": "kenney-interface/select_006.ogg",
+"kategori": "efekt",
+"sure": 1.944,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-select_007",
+"ad": "select 007",
+"yol": "kenney-interface/select_007.ogg",
+"kategori": "efekt",
+"sure": 0.047,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-select_008",
+"ad": "select 008",
+"yol": "kenney-interface/select_008.ogg",
+"kategori": "efekt",
+"sure": 0.047,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-switch_001",
+"ad": "switch 001",
+"yol": "kenney-interface/switch_001.ogg",
+"kategori": "efekt",
+"sure": 0.618,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-switch_002",
+"ad": "switch 002",
+"yol": "kenney-interface/switch_002.ogg",
+"kategori": "efekt",
+"sure": 0.611,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-switch_003",
+"ad": "switch 003",
+"yol": "kenney-interface/switch_003.ogg",
+"kategori": "efekt",
+"sure": 0.5,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-switch_004",
+"ad": "switch 004",
+"yol": "kenney-interface/switch_004.ogg",
+"kategori": "efekt",
+"sure": 0.5,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-switch_005",
+"ad": "switch 005",
+"yol": "kenney-interface/switch_005.ogg",
+"kategori": "efekt",
+"sure": 0.612,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-switch_006",
+"ad": "switch 006",
+"yol": "kenney-interface/switch_006.ogg",
+"kategori": "efekt",
+"sure": 0.611,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-switch_007",
+"ad": "switch 007",
+"yol": "kenney-interface/switch_007.ogg",
+"kategori": "efekt",
+"sure": 0.614,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-tick_001",
+"ad": "tick 001",
+"yol": "kenney-interface/tick_001.ogg",
+"kategori": "efekt",
+"sure": 0.023,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-tick_002",
+"ad": "tick 002",
+"yol": "kenney-interface/tick_002.ogg",
+"kategori": "efekt",
+"sure": 0.023,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-tick_004",
+"ad": "tick 004",
+"yol": "kenney-interface/tick_004.ogg",
+"kategori": "efekt",
+"sure": 0.055,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-toggle_001",
+"ad": "toggle 001",
+"yol": "kenney-interface/toggle_001.ogg",
+"kategori": "efekt",
+"sure": 0.139,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-toggle_002",
+"ad": "toggle 002",
+"yol": "kenney-interface/toggle_002.ogg",
+"kategori": "efekt",
+"sure": 0.139,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-toggle_003",
+"ad": "toggle 003",
+"yol": "kenney-interface/toggle_003.ogg",
+"kategori": "efekt",
+"sure": 0.139,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+},
+{
+"id": "kenney-interface-toggle_004",
+"ad": "toggle 004",
+"yol": "kenney-interface/toggle_004.ogg",
+"kategori": "efekt",
+"sure": 0.066,
+"lisans": "CC0 1.0",
+"kaynak": "Kenney Interface Sounds",
+"kaynak_link": "https://kenney.nl/assets/interface-sounds"
+}
+]

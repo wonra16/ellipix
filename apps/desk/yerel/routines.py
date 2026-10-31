@@ -197,6 +197,9 @@ def view(
             if sc
             else None
         )
+        # the scheduler's clock knows the hour, not the chosen weekdays (G39: a Monday routine said Sunday)
+        while at and at.weekday() not in days(r):
+            at += dt.timedelta(days=1)
         nxt = (
             at.isoformat(timespec="seconds") if at and r.get("aktif") else ""
         )  # just turned on: planned before the next poll
@@ -317,6 +320,12 @@ def _log(r: dict[str, Any], now: str, what: str) -> None:
 Update = Callable[[Callable[[list[dict[str, Any]]], None]], None]
 
 
+def mark_running(rows: list[dict[str, Any]], rid: str) -> None:
+    for x in rows:
+        if x.get("id") == rid:
+            x["kosuyor"] = True
+
+
 def record(update: Update, rid: str, note: str, ok: bool | None, at: str) -> None:
     """A run's note on its card: last run, last note, and (once known) whether it went well."""
 
@@ -327,6 +336,7 @@ def record(update: Update, rid: str, note: str, ok: bool | None, at: str) -> Non
                 if ok is not None:
                     x["last_status"] = "ok" if ok else "hata"
                     x.pop("son_durum", None)
+                    x.pop("kosuyor", None)
                 x["gecmis"] = [*(x.get("gecmis") or []), {"tarih": at, "kim": "Ellipix", "ne": note[:200]}][-30:]
 
     update(put)
@@ -334,7 +344,12 @@ def record(update: Update, rid: str, note: str, ok: bool | None, at: str) -> Non
 
 # ---------------------------------------------------------------- a routine's agent run
 def agent_start(
-    store: Any, r: dict[str, Any], lang: str, done: Callable[[str, str, bool], None], limit: float = RUN_LIMIT_S
+    store: Any,
+    r: dict[str, Any],
+    lang: str,
+    done: Callable[[str, str, bool], None],
+    limit: float = RUN_LIMIT_S,
+    running: Callable[[str], None] | None = None,
 ) -> str:
     """Starts the routine's agent headless (the card's own session path: pano_core.dispatch) and returns at once;
     ``done(id, note, ok)`` gets the agent's answer and end state when it finishes. Raises ValueError when it cannot."""
@@ -348,15 +363,28 @@ def agent_start(
         kim = dispatch._kimlik(store, cli, (dispatch.ayar(store).get("kimlik") or {}).get(cli))
         why = "kimlik" if not kim["hazir"] else "dis_ag" if not dispatch._dis_ag(store) else t["neden"]
         if why != "bagla":
-            raise ValueError(m(lang, "agent_not_ready").format(ajan=t["ad"], neden=why))
+            # the code is not for the person
+            neden = m(lang, "why_" + (why if why in ("kimlik", "dis_ag") else "diger"))
+            raise ValueError(m(lang, "agent_not_ready").format(ajan=t["ad"], neden=neden))
     folder = str(r.get("klasor") or "")
     if folder and not os.path.isdir(folder):
         raise ValueError(m(lang, "folder"))
     prompt = "\n\n".join(x for x in (str(r.get("istem") or r.get("ne") or ""), str(r.get("kapsam") or "")) if x)
     actor = {"kind": "system", "id": "rutin", "ad": "Ellipix"}
-    o = dispatch._baslat(store, actor, t, prompt, gizli=False, rol="rutin", kart="rutin:" + str(r["id"]), cwd=folder)
+    gorunen = {"kod": "rutin", "baslik": str(r.get("ad") or "")[:200]}
+    o = dispatch._baslat(
+        store, actor, t, prompt, gizli=False, rol="rutin", kart="rutin:" + str(r["id"]), cwd=folder, gorunen=gorunen
+    )
 
     def wait() -> None:
+        if running:  # here, not before the thread: "run now" comes under the desk's lock
+            running(str(r["id"]))
+        try:
+            finish()
+        except Exception:  # noqa: BLE001 - a card must never stay "running"
+            done(str(r["id"]), m(lang, "run_diger").format(ajan=t["ad"]), False)
+
+    def finish() -> None:
         end = time.monotonic() + limit
         while not o.bekle(1.0):
             if o.durum == "hazir" or time.monotonic() > end:  # Claude Code waits for a next turn: one turn here
@@ -365,9 +393,11 @@ def agent_start(
                 break
         res = o.sonuc or {}
         ok = bool(res) and not res.get("hata")
-        code = o._proc.returncode if o._proc is not None else None
-        state = o.durum if code is None else f"{o.durum}, exit {code}"
-        done(str(r["id"]), f"[{t['ad']}: {state}] " + str(res.get("metin") or "").strip(), ok)
+        if ok:  # the agent's answer; an error is one plain sentence (the raw text stays on the session screen)
+            note = str(res.get("metin") or "").strip() or m(lang, "run_tamam").format(ajan=t["ad"])
+        else:
+            note = m(lang, "run_" + (dispatch._bitis_kodu(o) or "diger")).format(ajan=t["ad"])
+        done(str(r["id"]), note, ok)
 
     threading.Thread(target=wait, name="routine-agent", daemon=True).start()
     return m(lang, "started").format(ajan=t["ad"], oturum=o.id)
@@ -699,7 +729,15 @@ class Runner:
             self.fire(rid, m(self.lang(), "missed"))
         return ran
 
+    def settle(self) -> None:
+        """At start: a run the closed desk left behind has no one left to end it; its card must not say running."""
+        at = self.sched.clock().isoformat(timespec="seconds")
+        for r in self.read():
+            if r.get("kosuyor"):
+                record(self.update, r["id"], m(self.lang(), "run_yarida"), False, at)
+
     def loop(self) -> None:
+        self.settle()
         self.sync()
         self.catch_up()
         while not self._stop.wait(self.sched.poll):

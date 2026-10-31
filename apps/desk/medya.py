@@ -37,6 +37,7 @@ MIME = {
     ".aif": "audio/aiff",
     ".aiff": "audio/aiff",
     ".md": "text/plain; charset=utf-8",
+    ".pdf": "application/pdf",
     ".txt": "text/plain; charset=utf-8",
     ".json": "text/plain; charset=utf-8",  # shown as text, never run
 }
@@ -74,6 +75,9 @@ def safe_path(base: str, rel: str) -> str:
     if not full.lower().startswith(base.lower() + os.sep):
         raise ValueError("yol")
     return full
+
+
+FILES_ROUTE = "/api/v2/project-files"
 
 
 def folder_key(pid: str) -> str:

@@ -11,7 +11,7 @@ en:{ b_kontrol:'Requests and routines', n_kontrol:'<b>Everything you can steer, 
   isd_bekliyor:'waiting', isd_yapiliyor:'in progress', isd_yapildi:'done', isd_iptal:'cancelled', is_yapildi:'Mark done', is_iptal:'Cancel', is_geri:'Reopen', kanit:'evidence',
   ru_alt:'On/off really switches the scheduled job. Claude routines also check this card first: when off, they do nothing.', ru_senin:'Your routines', ru_sistem:'System jobs',
   ru_xmasa:'X desk morning routine', ru_xmasaNe:'Collects the X posts of the day and prepares the drafts (Radar › X desk).', ru_xmasaAc:'Open the X desk', ru_hergun:'every day',
-  ru_aktif:'On', ru_pasif:'Off', ru_kapat:'Turn off', ru_ac:'Turn on', ru_simdi:'▶ Run now', ru_saat:'Time', ru_kapsam:'Scope note (what to focus on this time)', ru_kaydet:'Save',
+  ru_kuruluDegil:'not on this computer', ru_kosuyor:'Running', ru_aktif:'On', ru_pasif:'Off', ru_kapat:'Turn off', ru_ac:'Turn on', ru_simdi:'▶ Run now', ru_saat:'Time', ru_kapsam:'Scope note (what to focus on this time)', ru_kaydet:'Save',
   ru_son:'Last run', ru_sonraki:'Next', ru_gercek:'Scheduler', ru_bekliyor:'scheduler update pending (applied at next agent session)', ru_kurulacak:'will be set up by the agent', ru_yeni:'+ New routine',
   tb_bas:'Scan watchdog', tb_alt:'Measured from files every night 23:50 (tarama_bekci.py). Target: all three 0.', tb_siz:'cancelled-topic leaks', tb_hata:'routine errors (24 h)', tb_onay:'commands waiting approval', tb_klasor:'started in wrong folder', tb_yok:'Watchdog has not run yet.',
   'b_rutinler':'Routines', 'n_rutinler':'<b>Jobs that run on their own, on time.</b> Turn one on and Ellipix runs it at its time while the app is open. A run missed while Ellipix was closed runs once when you open it again.',
@@ -30,7 +30,7 @@ tr:{ b_kontrol:'İstekler ve rutinler', n_kontrol:'<b>Yönetebildiğin her şey 
   isd_bekliyor:'bekliyor', isd_yapiliyor:'yapılıyor', isd_yapildi:'yapıldı', isd_iptal:'iptal', is_yapildi:'Yapıldı say', is_iptal:'İptal', is_geri:'Yeniden aç', kanit:'sonuç',
   ru_alt:'Aç/kapat zamanlanmış görevi gerçekten açar/kapatır. Claude rutinleri de başlarken bu karta bakar: kapalıysa hiçbir iş yapmaz.', ru_senin:'Senin rutinlerin', ru_sistem:'Sistem görevleri',
   ru_xmasa:'X masası sabah rutini', ru_xmasaNe:'Günün X gönderilerini toplar ve taslakları hazırlar (Radar › X masası).', ru_xmasaAc:'X masasını aç', ru_hergun:'her g\u00fcn',
-  ru_aktif:'Açık', ru_pasif:'Kapalı', ru_kapat:'Kapat', ru_ac:'Aç', ru_simdi:'▶ Şimdi çalıştır', ru_saat:'Saat', ru_kapsam:'Kapsam notu (bu sefer neye odaklansın)', ru_kaydet:'Kaydet',
+  ru_kuruluDegil:'bu bilgisayarda yok', ru_kosuyor:'Çalışıyor', ru_aktif:'Açık', ru_pasif:'Kapalı', ru_kapat:'Kapat', ru_ac:'Aç', ru_simdi:'▶ Şimdi çalıştır', ru_saat:'Saat', ru_kapsam:'Kapsam notu (bu sefer neye odaklansın)', ru_kaydet:'Kaydet',
   ru_son:'Son koşu', ru_sonraki:'Sonraki', ru_gercek:'Zamanlayıcı', ru_bekliyor:'zamanlayıcı güncellemesi bekliyor (ilk ajan oturumunda uygulanır)', ru_kurulacak:'ajan kuracak', ru_yeni:'+ Yeni rutin',
   tb_bas:'Tarama takipçisi', tb_alt:'Her gece 23:50 dosyalardan ölçülür (tarama_bekci.py). Hedef: üçü de 0.', tb_siz:'iptal konu sızıntısı', tb_hata:'rutin hata (24 sa)', tb_onay:'onay bekleyen komut', tb_klasor:'yanlış klasörde başlayan', tb_yok:'Takipçi henüz çalışmadı.',
   ru_haftasonu:'hafta sonu', ru_agent:'Ajan', 
@@ -62,7 +62,10 @@ function fikirler(){
 const acikKart = new Set();
 // yerel/routines.py AGENTS (the agent driver's CLI list): the agent a routine starts headless
 const AJANLAR = {claude_code:'Claude Code', codex:'Codex', opencode:'OpenCode'};
-const agentPick = s => Object.entries(AJANLAR).map(([k,v])=>`<option value="${k}" ${s===k?'selected':''}>${v}</option>`).join('') + (s===undefined?'':`<option value="" ${s?'':'selected'}>${T('ru_noAgent')}</option>`);
+let ruBurada = null;  // agent apps on this computer (null: not read yet, every name is offered)
+const ruKurulu = () => { if(ruBurada === null && typeof post === 'function'){ ruBurada = false; post('/api/v2/agent-connect', {islem:'liste'}).then(b => { ruBurada = b.ajanlar || false; if(ruBurada && typeof ciz === 'function') ciz(); }).catch(()=>{}); } return ruBurada; };
+const ruVar = k => { const B = ruKurulu(); return !B || B.some(a => (a.kurulu||a.bagli) && a.id === (k==='claude_code'?'claude':k)); };
+const agentPick = s => Object.entries(AJANLAR).map(([k,v])=>`<option value="${k}" ${s===k?'selected':''} ${ruVar(k)||s===k?'':'disabled'}>${v}${ruVar(k)?'':' · '+T('ru_kuruluDegil')}</option>`).join('') + (s===undefined?'':`<option value="" ${s?'':'selected'}>${T('ru_noAgent')}</option>`);
 const isCip = d => `<span class="cip kucuk durgun ${d==='yapildi'?'an-c':d==='iptal'?'':d==='yapiliyor'?'sari-c':'kir-c'}">${T('isd_'+d)}</span>`;
 function istekler(){
   const S = {yapiliyor:0, bekliyor:1, yapildi:2, iptal:3}, L = (V.istekler||[]).slice().sort((a,b)=>(S[a.durum]??9)-(S[b.durum]??9) || String(b.tarih).localeCompare(a.tarih));
@@ -95,7 +98,7 @@ function rutinKart(r){
   const agentRow = V.own_desk && r.is !== 'radar' && !r.teklif && r.runs !== undefined;
   const twins = (r.twins||[]).map(o => esc(o.ad || o.id) + (o.group ? ` (${esc(GRUP[o.group] || o.group)})` : '')).join(', ');
   return `<article class="kart" data-rutinkart="${id}" style="${aktif?'':'opacity:.72'}">
-    <div class="ust-sira"><span class="etiket">${esc(frequencyText(r))}${r.saat?' · '+esc(r.saat):''}</span><span class="cip kucuk durgun ${aktif?'an-c':'kir-c'}" data-rudurum="${aktif?'on':'off'}">${aktif?'● '+T('ru_aktif'):'○ '+T('ru_pasif')}</span></div>
+    <div class="ust-sira"><span class="etiket">${esc(frequencyText(r))}${r.saat?' · '+esc(r.saat):''}</span><span class="cip kucuk durgun ${aktif?'an-c':'kir-c'}" data-rudurum="${aktif?'on':'off'}">${r.kosuyor?'◐ '+T('ru_kosuyor'):aktif?'● '+T('ru_aktif'):'○ '+T('ru_pasif')}</span></div>
     <h3 style="font-size:var(--t-5)">${esc(r.ad)}</h3>${r.group?`<div><span class="cip kucuk durgun" data-rugrupcip>${esc(GRUP[r.group]||r.group)}</span></div>`:''}<p class="soluk" style="font-size:var(--t-3)">${esc(r.ne||'')}</p>
     <div style="font-size:var(--t-3)"><b>${T('ru_son')}:</b> ${zaman(r.son_kosu)}${r.son_not?` · ${esc(kisalt(r.son_not,140))}`:''}</div>
     <div style="font-size:var(--t-3);margin-top:2px"><b>${T('ru_gercek')}:</b> ${esc(r.gercek||'—')}${r.sonraki?` · ${T('ru_sonraki')}: ${zaman(r.sonraki)}`:''}</div>

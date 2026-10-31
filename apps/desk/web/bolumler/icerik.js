@@ -5,7 +5,7 @@ sozlukEkle({
 en:{ b_icerik:'Content', n_icerik:'<b>Posts and videos in the pipeline.</b> Ready drafts, what you shared, and how it did after 48 h / 7 days. Publishing is always yours.',
   zn_bas:n=>n?`Content check · ${n} to look at`:'Content check · all clear', zn_kapak:'Cover', zn_kanca:'Hook', zn_takvim:'Calendar', zn_platform:'Platform', zn_otopsi:'Stats', zn_hesap:'Account', zn_story:'Story', zn_isbirligi:'Partnership label', zn_tutma:'Retention', zn_yasakli:'Platform rules',
   ic_masa:'Content desk', ic_fikir:'Ideas', ic_plan:'Plan desk', ic_x:'X account',
-  if_alt:'Content idea cards from Radar ("Make content"). Pick one idea, press Apply: it goes to the content desk.', if_yok:'No idea cards yet: Radar > Strongest finds / Trending now > "Make content with this".',
+  if_alt:'Idea cards from Radar and the content desk ("Make content"). On the one you like press "Open as a job".', if_isAc:'Open as a job', if_acilar:'Ready angles, not written for this topic. The job\'s plan and your agent make them specific.', if_yok:'No idea cards yet: Radar > Strongest finds / Trending now > "Make content with this".',
   if_baglam:'Why now', if_araclar:'Tools we have', if_oneri:'Better tool to add', if_plan:'Short production plan', if_sec:'Pick this idea', if_secili:'✓ Picked (goes with Apply)', if_kanca:'Hook', if_izle:'Why watch', if_paylas:'Why share', if_takip:'Why follow', if_estetik:'Look', if_hazirlaniyor:'Being prepared…', if_masada:'Sent to content desk', if_usta:'Second check',
   it_kendi:'Your own', it_denedim:'Tried it', it_radar:'Radar · new in TR', it_atolye:'Workshop', it_bozuldu:'It broke', it_nasil:'How I made it', it_anket:'Question / poll', it_yanit:'Reply idea', it_takip:'Follow idea',
   masaAlt:(g,e)=>`${g} posts ready · ${e} engagement ideas · refreshed daily at 12:30`, hazirYok:'No ready post right now; the desk prepares them daily at 12:30.',
@@ -22,7 +22,7 @@ en:{ b_icerik:'Content', n_icerik:'<b>Posts and videos in the pipeline.</b> Read
 tr:{ b_icerik:'İçerik', n_icerik:'<b>Hattaki gönderi ve videolar.</b> Hazır taslaklar, paylaştıkların ve 48 sa / 7 gün sonraki sonuçlar. Paylaşım her zaman senin elinde.',
   zn_bas:n=>n?`İçerik kontrolü · ${n} şeye bak`:'İçerik kontrolü · sorun yok', zn_kapak:'Kapak', zn_kanca:'Kanca', zn_takvim:'Takvim', zn_platform:'Platform', zn_otopsi:'İstatistik', zn_hesap:'Hesap', zn_story:'Story', zn_isbirligi:'İş birliği etiketi', zn_tutma:'Tutma', zn_yasakli:'Platform kuralı',
   ic_masa:'İçerik masası', ic_fikir:'Fikirler', ic_plan:'Plan masası', ic_x:'X hesabı',
-  if_alt:'Radar’dan gelen içerik fikri kartları ("Bununla içerik yap"). Bir fikri seç, Uygula’ya bas: İçerik Masası’na geçer.', if_yok:'Henüz fikir kartı yok: Radar > En güçlü bulgular / Gündem > "Bununla içerik yap".',
+  if_alt:'Radar’dan gelen içerik fikri kartları ("Bununla içerik yap"). Beğendiğinde "Bunu iş olarak aç" de.', if_isAc:'Bunu iş olarak aç', if_acilar:'Bunlar hazır açılar, bu konuya özel yazılmadı. Konuya özel hale işin planı ve ajanın getirir.', if_yok:'Henüz fikir kartı yok: Radar > En güçlü bulgular / Gündem > "Bununla içerik yap".',
   if_baglam:'Neden şimdi', if_araclar:'Elimizdeki araçlar', if_oneri:'Eklenecek daha iyi araç', if_plan:'Kısa yapım planı', if_sec:'Bu fikri seç', if_secili:'✓ Seçildi (Uygula ile gider)', if_kanca:'Kanca', if_izle:'Neden izlesin', if_paylas:'Neden paylaşsın', if_takip:'Neden takip etsin', if_estetik:'Görünüm', if_hazirlaniyor:'Hazırlanıyor…', if_masada:'İçerik Masası’na gitti', if_usta:'İkinci kontrol',
   it_kendi:'Senin işin', it_denedim:'Denedim', it_radar:'Radar · TR\'de yeni', it_atolye:'Atölye', it_bozuldu:'Bozuldu', it_nasil:'Nasıl yaptım', it_anket:'Soru/anket', it_yanit:'Yanıt önerisi', it_takip:'Takip önerisi',
   masaAlt:(g,e)=>`Hazır ${g} gönderi · ${e} etkileşim · her gün 12:30'da yenilenir`, hazirYok:'Şu an hazır gönderi yok; İçerik Masası her gün 12:30\'da hazırlar.',
@@ -94,16 +94,16 @@ function fikirler(){
   return `<div class="soluk" style="margin-bottom:12px;font-size:var(--t-4)">${T('if_alt')}</div>` + L.map(x=>{ const f = x.fikir||{}, ad = f.kart_adlari||{}, depo = Object.fromEntries((V.depo||[]).map(d=>[d.id, d.ad]));
     if(x.durum!=='bitti') return `<div class="panel"><b>${esc(x.kaynak_bulgu?.baslik||x.metin)}</b> · <span class="cip kucuk durgun sari-c">${x.durum==='hata'?esc(x.hata||'hata'):T('if_hazirlaniyor')}</span></div>`;
     return `<div class="panel"><div class="ust-sira"><span class="etiket">${saatTarih(x.tarih)}</span>${x.usta&&x.usta.durum?`<span class="cip kucuk durgun ${x.usta.durum==='bekliyor'?'sari-c':'an-c'}" title="${esc(x.usta.not||'')}">${T('if_usta')}: ${esc(x.usta.durum)}</span>`:''}${x.masaya_gitti?`<span class="cip kucuk durgun an-c">${T('if_masada')}</span>`:''}</div>
-      <div class="b-orta" style="font-size:var(--t-6);margin-top:4px">${esc(f.konu||x.metin)}</div>
+      <div class="b-orta" style="font-size:var(--t-6);margin-top:4px" data-ifkaynak>${esc(f.konu||x.metin)}</div>${f.acilar?`<div class="soluk" style="font-size:var(--t-3);margin-top:4px">${T('if_acilar')}</div>`:''}
       ${f.baglam?`<div class="sol-cizgi" style="font-size:var(--t-3);margin-top:8px"><b>${T('if_baglam')}:</b> ${esc(kisalt(f.baglam.neden_simdi||'',600))} ${f.baglam.link?`<a class="cip kucuk" href="${esc(f.baglam.link)}" target="_blank" rel="noopener noreferrer">↗</a>`:''}</div>`:''}
       ${(f.araclar||[]).length?`<div style="margin-top:8px;font-size:var(--t-3)"><b>${T('if_araclar')}:</b> ${f.araclar.map(a=>`<button class="cip kucuk" data-ifkart="${esc(depo[a.kart]||ad[a.kart]||a.kart)}" title="${esc(a.ne_icin||'')}">📌 ${esc(kisalt(depo[a.kart]||ad[a.kart]||a.kart,40))}</button>`).join(' ')}</div>`:''}
       ${f.onerilen&&f.onerilen.ad?`<div style="margin-top:6px;font-size:var(--t-3)"><b>${T('if_oneri')}:</b> ${esc(f.onerilen.ad)} · ${esc(f.onerilen.neden||'')} ${f.onerilen.ucretsiz?`(${esc(f.onerilen.ucretsiz)})`:''}</div>`:''}
       <div class="izgara" style="margin-top:10px">${(f.fikirler||[]).map((z,n)=>`<article class="kart" style="${x.secim===n?'outline:2px solid var(--an, #2bb673)':''}"><div class="ust-sira"><span class="cip kucuk durgun">${esc(z.tur||'')}</span></div>
         <h3 style="font-size:var(--t-5)">${esc(z.baslik||'')}</h3><p style="font-size:var(--t-3)">${esc(z.anlatim||'')}</p>${s('if_kanca', z.kanca)}${s('if_estetik', z.estetik)}${s('if_izle', z.neden_izlesin)}${s('if_paylas', z.neden_paylassin)}${s('if_takip', z.neden_takip)}
-        <div class="alt-sira"><button class="cip kucuk ${x.secim===n?'an-c':''}" data-ifsec="${esc(x.id)}" data-n="${x.secim===n?-1:n}">${x.secim===n?T('if_secili'):T('if_sec')}</button></div></article>`).join('')}</div>
-      ${f.plan?`<div class="sol-cizgi an-c" style="font-size:var(--t-3);margin-top:10px"><b>${T('if_plan')}:</b> ${esc(f.plan.zincir||'')} · ${esc(f.plan.sure||'')} · ${esc(f.plan.maliyet||'')}${f.plan.sahibi?`<div>${esc(f.plan.sahibi)}</div>`:''}</div>`:''}
+        <div class="alt-sira"><button class="dug kucuk" data-ifproje="${esc(JSON.stringify({kaynak:{tur:'radar', id:x.kaynak_id||x.id, baslik:f.konu||x.metin||'', url:(x.kaynak_bulgu||{}).url||(f.baglam||{}).link||'', metin:[(x.kaynak_bulgu||{}).neden, (x.kaynak_bulgu||{}).ozet, (f.baglam||{}).neden_simdi].filter(Boolean).join('\n')}, fikir:{baslik:z.baslik||''}}))}">${T('if_isAc')}</button></div></article>`).join('')}</div>
+      ${f.plan?`<div class="sol-cizgi an-c" style="font-size:var(--t-3);margin-top:10px"><b>${T('if_plan')}:</b> ${esc(f.plan.zincir||'')} · ${esc(f.plan.maliyet||'')}${f.plan.sahibi?`<div>${esc(f.plan.sahibi)}</div>`:''}</div>`:''}
       <div class="dugmeler" style="margin-top:6px">${(f.kaynaklar||[]).slice(0,4).map(u=>`<a class="cip kucuk" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(kisalt(u.replace(/^https?:\/\//,''),40))} ↗</a>`).join('')}</div>
-      ${typeof planDugme==='function' ? `<div class="dugmeler" style="margin-top:8px">${planDugme({baslik:'İçerik fikri: '+(f.konu||x.metin||'')+(x.secim>=0&&(f.fikirler||[])[x.secim]?' · seçilen: '+f.fikirler[x.secim].baslik:''), url:(f.baglam||{}).link||'', id:'icfikir:'+x.id, ozet:(f.baglam||{}).neden_simdi||''})}</div>` : ''}${typeof kartIs==='function' ? kartIs('icfikir:'+x.id, (f.konu||x.metin||'').slice(0,80)) : ''}</div>`; }).join('');
+      ${typeof planDugme==='function' ? `<div class="dugmeler" style="margin-top:8px">${planDugme({baslik:'İçerik fikri: '+(f.konu||x.metin||'')+(x.secim>=0&&(f.fikirler||[])[x.secim]?' · seçilen: '+f.fikirler[x.secim].baslik:''), url:(f.baglam||{}).link||'', id:'icfikir:'+x.id, ozet:(f.baglam||{}).neden_simdi||''})}</div>` : ''}</div>`; }).join('');
 }
 function masa(){
   const L = V.icerik||[], hazir = L.filter(x=>x.durum==='hazir'), dev = L.filter(x=>x.durum==='devam-oneri'), pay = L.filter(x=>x.durum==='paylasildi').slice(-12).reverse();
@@ -136,7 +136,6 @@ BOLUM.icerik = {
   async tikla(e, t){
     const d = t.dataset;
     try{
-      if(d.ifsec){ await post('/api/v2/layout/inner-idea', {id:d.ifsec, sec:+d.n}); tost(T('kaydedildi')); return tazele(true); }
       if(d.ifkart){ window.depoAra = d.ifkart; return git('bilgi', 'kaynaklar'); }
       if(d.medyabuyut) return medyaGorucu(d.medyabuyut);
       if(d.medyaklasor){ const [k, p] = d.medyaklasor.split('|'); await post('/api/v2/folder-open', {k, p}); return; }

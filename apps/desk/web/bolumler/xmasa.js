@@ -2,9 +2,11 @@
    and the tab itself), a Today row. Data: V.radar_xmasa (apps/radar/xmasa.py view). Collecting and counting are code; a model only
    writes drafts. Nothing is shared: "Open in X" only fills X's compose page, the person presses the share button. */
 sozlukEkle({
-en:{ rd_xmasa:'X desk',
+en:{ rd_xmasa:'X desk', xm_icerik:'Make content with this',
+  xm_kaynaklar:'Sources', xm_kaynaklarAlt:'Everything worth sharing lands on this one desk, whatever platform it came from.', xm_kaynakAcik:'On', xm_kaynakKur:'Not set up yet', xm_yok_bagli:'Not connected yet',
+  xm_kaynakAd:{x:'X', reels:'Instagram Reels', tiktok:'TikTok', youtube:'YouTube'}, xm_kaynakNe:{reels:'Needs: reading Reels with your own Instagram session. This version has no such reader.', tiktok:'Needs: reading TikTok with your own session. This version has no such reader.', youtube:'Needs: a YouTube reader with your own Google key. This version has no such reader.'},
   xm_bugun:g=>`Today · ${g}`, xm_skor:'X Score', xm_hedef:(a,b)=>`${a}/${b} hits`, xm_bitti:'DONE', xm_bitmedi:'NOT DONE', xm_saat:t=>`collected ${t}`,
-  xm_maliyet:y=>`collection 0 TL${y === null ? ' · writing: your own key' : ` · writing ${y} TL`}`, xm_hazirla:'Prepare now', xm_hazirlaniyor:'Preparing…', xm_hazirlaGitti:'The desk is being prepared (~5-10 min). It shows here when done.',
+  xm_maliyet:y=>`collection 0 TL${y === null ? ' · writing: your own key' : ` · writing ${y} TL`}`, xm_hazirla:'Prepare now', xm_hazirlaniyor:'Preparing…', xm_hazirlaGitti:'The desk is being prepared. It shows here when done.',
   xm_rapor:'Day report', xm_pdf:'Save as PDF', xm_pdfTamam:p=>`PDF saved: ${p}`, xm_pdfYok:'No Chrome or Edge found for the PDF; use Print › Save as PDF on the report page.', xm_kur:'Set up', xm_duzenle:'Settings',
   xm_rutinAcik:t=>`Morning routine: on, ${t}`, xm_rutinKapali:'Morning routine: off', xm_rutinAc:'Turn on', xm_rutinKapa:'Turn off',
   xm_oturum:{bagli:'X session: connected', bagli_degil:'X session: not connected', bilinmiyor:'X session: not tried yet', kullanilmiyor:'Outside posts: off (watch list only)'},
@@ -30,7 +32,7 @@ en:{ rd_xmasa:'X desk',
   xm_ses:n=>`Your voice: ${n} of your own posts go to the writer as examples.`,
   xm_uyari:{tr_gundemde:'already talked about in Turkey today', uzun_cumle:'a long sentence', ayni_baslangic:'sentences start the same way'}, xm_kapiGecti:'Gates: passed', xm_kapiKaldi:'Gates: refused', xm_deneme:n=>`written ${n}×`,
   xm_gorsel:'Visual plan', xm_gt:{gorsel:'image', video:'video', metin:'text only'}, xm_istem:'Prompt', xm_yol:{elle:'By hand on a free site (Gemini, Bing Image Creator)', yerel:'On your computer (ComfyUI, needs a graphics card)', bulut:'Paid cloud service you connected'},
-  xm_yolFiyat:(tl,dk)=>tl === null ? `price of the service you connected · ~${dk} min` : `${tl} TL · ~${dk} min`, xm_onerilen:'suggested',
+  xm_yolFiyat:tl=>tl === null ? 'price of the service you connected' : `${tl} TL`, xm_onerilen:'suggested',
   xm_kopyala:'Copy', xm_xteAc:'Open in X', xm_xteAcAlt:'Fills X\'s compose page with this text. You press Post yourself.', xm_paylastim:'I posted it', xm_adres:'Your post\'s address on X', xm_kaydet:'Save',
   xm_paylasildi:'Saved: measured at 48 hours and 7 days, a card is in your X content project.', xm_paylasildiEtiket:'posted',
   xm_bekliyorAjan:'Your agent writes these: in Claude Code (or your agent) say "write the drafts on my X desk". It reads them with x_desk_drafts and sends them back with x_desk_prepare.',
@@ -44,9 +46,9 @@ en:{ rd_xmasa:'X desk',
   xm_bugunSatir:(h,t,a,b)=>`X desk ready: ${h} hits, ${t} drafts. Target ${a}/${b}.`, xm_bugunBak:'Could not look at X today.', xm_bugunGir:'Log in to X again', xm_git:'X desk',
   xm_bildirim:t=>`X desk: ${t}`,
   // wizard
-  xm_sihirbaz:'Set up the X desk', xm_sihirbazAlt:'Six steps, about 5 minutes. We never type a password at any step.', xm_adimN:(a,n)=>`Step ${a} of ${n}`,
+  xm_sihirbaz:'Set up X as a source', xm_sihirbazAlt:'Six steps. We never type a password at any step.', xm_adimN:(a,n)=>`Step ${a} of ${n}`,
   xm_a:{hedef:'Your goal', liste:'Watch list', oturum:'X session (once)', kendi:'Your account', model:'Writing model', saat:'Time'},
-  xm_nasil:'How do I do it?', xm_ileri:'Save and continue', xm_geri:'Back', xm_bitir:'Finish: open the X desk', xm_kaydedildi:'Saved.',
+  xm_nasil:'How do I do it?', xm_ileri:'Save and continue', xm_geri:'Back', xm_bitir:'Finish: open the desk', xm_kaydedildi:'Saved.',
   xm_konu:'What do you write about?', xm_konuPh:'e.g. AI tools for video', xm_kitle:'For whom?', xm_kitlePh:'e.g. Turkish content creators', xm_diller:'Languages you post in', xm_dilTr:'Turkish', xm_dilEn:'English',
   xm_hedefNasil:'The watch list is suggested from this answer. Each language gets its own drafts written in that language, not translations.',
   xm_listeAlt:'10-20 accounts. One per line: @name and, after a space, why you watch it.', xm_listePh:'@account why I watch it', xm_oneri:'Suggestions (outside authors whose posts hit)', xm_oneriYok:'Suggestions come after the first collection.', xm_ekle:'Add',
@@ -60,11 +62,13 @@ en:{ rd_xmasa:'X desk',
   xm_mYerelNe:'Free and private: nothing leaves your computer.', xm_uc:'Address', xm_modelAd:'Model name', xm_modelOneri:'Cheapest that is enough: a model on this computer (0 TL) or your agent (your subscription).',
   xm_modelNasil:'For your agent: open the "x" tool set in your agent\'s Ellipix connection, then say "write the drafts on my X desk". For a local model: in Ollama run "ollama serve"; the address is usually http://127.0.0.1:11434/v1.',
   xm_saatAlt:'The desk collects at this time each morning (your computer\'s time) while Ellipix is open.', xm_rutin:'Morning routine on', xm_saatNasil:'You can turn it off any time on the X desk; while it is off nothing runs.',
-  xm_kart:'X content desk', xm_kartNe:'Each morning: what hit in your field, why it hit, and drafts in your languages. Collection is free; a model only writes; you post.', xm_kartKurulu:'Set up', xm_kartKur:'Set up (5 min)'
+  xm_kart:'X content desk', xm_kartNe:'Each morning: what hit in your field, why it hit, and drafts in your languages. Collection is free; a model only writes; you post.', xm_kartKurulu:'Set up', xm_kartKur:'Set up'
 },
-tr:{ rd_xmasa:'X masası',
+tr:{ rd_xmasa:'X masası', xm_icerik:'Bununla içerik yap',
+  xm_kaynaklar:'Kaynaklar', xm_kaynaklarAlt:'Paylaşmaya değer ne varsa hangi platformdan gelirse gelsin bu tek masada toplanır.', xm_kaynakAcik:'Açık', xm_kaynakKur:'Henüz kurulmadı', xm_yok_bagli:'Henüz bağlı değil',
+  xm_kaynakAd:{x:'X', reels:'Instagram Reels', tiktok:'TikTok', youtube:'YouTube'}, xm_kaynakNe:{reels:'Gereken: Reels’i kendi Instagram oturumunla okuyan bir okuyucu. Bu sürümde yok.', tiktok:'Gereken: TikTok’u kendi oturumunla okuyan bir okuyucu. Bu sürümde yok.', youtube:'Gereken: kendi Google anahtarınla çalışan bir YouTube okuyucusu. Bu sürümde yok.'},
   xm_bugun:g=>`Bugün · ${g}`, xm_skor:'X Skoru', xm_hedef:(a,b)=>`${a}/${b} hit`, xm_bitti:'BİTTİ', xm_bitmedi:'BİTMEDİ', xm_saat:t=>`toplama ${t}`,
-  xm_maliyet:y=>`toplama 0 ₺${y === null ? ' · yazım: kendi anahtarın' : ` · yazım ${y} ₺`}`, xm_hazirla:'Şimdi hazırla', xm_hazirlaniyor:'Hazırlanıyor…', xm_hazirlaGitti:'Masa hazırlanıyor (~5-10 dk). Bitince burada görünür.',
+  xm_maliyet:y=>`toplama 0 ₺${y === null ? ' · yazım: kendi anahtarın' : ` · yazım ${y} ₺`}`, xm_hazirla:'Şimdi hazırla', xm_hazirlaniyor:'Hazırlanıyor…', xm_hazirlaGitti:'Masa hazırlanıyor. Bitince burada görünür.',
   xm_rapor:'Günün raporu', xm_pdf:'PDF olarak kaydet', xm_pdfTamam:p=>`PDF kaydedildi: ${p}`, xm_pdfYok:'PDF için Chrome ya da Edge bulunamadı; rapor sayfasında Yazdır › PDF olarak kaydet.', xm_kur:'Kur', xm_duzenle:'Ayarlar',
   xm_rutinAcik:t=>`Sabah rutini: açık, ${t}`, xm_rutinKapali:'Sabah rutini: kapalı', xm_rutinAc:'Aç', xm_rutinKapa:'Kapat',
   xm_oturum:{bagli:'X oturumu: bağlı', bagli_degil:'X oturumu: bağlı değil', bilinmiyor:'X oturumu: henüz denenmedi', kullanilmiyor:'Dış gönderiler: kapalı (yalnız izleme listesi)'},
@@ -90,7 +94,7 @@ tr:{ rd_xmasa:'X masası',
   xm_ses:n=>`Senin sesin: kendi ${n} gönderin yazıcıya örnek olarak gider.`,
   xm_uyari:{tr_gundemde:'Türkiye\'de bugün zaten konuşuluyor', uzun_cumle:'uzun cümle', ayni_baslangic:'cümleler aynı başlıyor'}, xm_kapiGecti:'Kapılar: geçti', xm_kapiKaldi:'Kapılar: düştü', xm_deneme:n=>`${n} kez yazıldı`,
   xm_gorsel:'Görsel planı', xm_gt:{gorsel:'görsel', video:'video', metin:'yalnız metin'}, xm_istem:'İstem', xm_yol:{elle:'Elle, ücretsiz sitede (Gemini, Bing Image Creator)', yerel:'Bilgisayarında (ComfyUI, ekran kartı ister)', bulut:'Bağladığın ücretli bulut hizmeti'},
-  xm_yolFiyat:(tl,dk)=>tl === null ? `bağladığın hizmetin fiyatı · ~${dk} dk` : `${tl} ₺ · ~${dk} dk`, xm_onerilen:'önerilen',
+  xm_yolFiyat:tl=>tl === null ? 'bağladığın hizmetin fiyatı' : `${tl} ₺`, xm_onerilen:'önerilen',
   xm_kopyala:'Kopyala', xm_xteAc:'X\'te aç', xm_xteAcAlt:'X\'in yazma sayfasını bu metinle doldurur. Paylaş düğmesine sen basarsın.', xm_paylastim:'Paylaştım', xm_adres:'Gönderinin X adresi', xm_kaydet:'Kaydet',
   xm_paylasildi:'Kaydedildi: 48 saat ve 7 gün sonra ölçülür, X içerik projende bir kart açıldı.', xm_paylasildiEtiket:'paylaşıldı',
   xm_bekliyorAjan:'Bunları ajanın yazar: Claude Code\'da (ya da kendi ajanında) "X masamdaki taslakları yaz" de. Ajanın x_desk_drafts ile okur, x_desk_prepare ile geri verir.',
@@ -103,9 +107,9 @@ tr:{ rd_xmasa:'X masası',
   xm_hafta:(a,b)=>`Hafta ${a} – ${b}`, xm_haftaNeden:'Haftanın gönderileri neden tuttu', xm_haftaKalip:'Haftanın kalıpları', xm_haftaDene:h=>`Bu hafta dene: ${h}`, xm_yaramayan:l=>`Bu hesaplar bu hafta sana hiç yaramadı: ${l}`,
   xm_bugunSatir:(h,t,a,b)=>`X masası hazır: ${h} hit, ${t} taslak. Hedef ${a}/${b}.`, xm_bugunBak:'X\'e bugün bakılamadı.', xm_bugunGir:'X\'e yeniden gir', xm_git:'X masası',
   xm_bildirim:t=>`X masası: ${t}`,
-  xm_sihirbaz:'X masasını kur', xm_sihirbazAlt:'Altı adım, yaklaşık 5 dakika. Hiçbir adımda şifreni biz girmeyiz.', xm_adimN:(a,n)=>`${n} adımın ${a}. adımı`,
+  xm_sihirbaz:'X kaynağını kur', xm_sihirbazAlt:'Altı adım. Hiçbir adımda şifreni biz girmeyiz.', xm_adimN:(a,n)=>`${n} adımın ${a}. adımı`,
   xm_a:{hedef:'Hedefin', liste:'İzleme listesi', oturum:'X oturumu (bir kez)', kendi:'Kendi hesabın', model:'Yazacak model', saat:'Saat'},
-  xm_nasil:'Nasıl yaparım?', xm_ileri:'Kaydet ve ilerle', xm_geri:'Geri', xm_bitir:'Bitir: X masasını aç', xm_kaydedildi:'Kaydedildi.',
+  xm_nasil:'Nasıl yaparım?', xm_ileri:'Kaydet ve ilerle', xm_geri:'Geri', xm_bitir:'Bitir: masayı aç', xm_kaydedildi:'Kaydedildi.',
   xm_konu:'Hangi konuda yazıyorsun?', xm_konuPh:'ör. video için yapay zekâ araçları', xm_kitle:'Kime yazıyorsun?', xm_kitlePh:'ör. Türk içerik üreticileri', xm_diller:'Paylaştığın diller', xm_dilTr:'Türkçe', xm_dilEn:'İngilizce',
   xm_hedefNasil:'İzleme listesi önerisi bu cevaba göre gelir. Her dil için taslak ayrı yazılır, o dilin kalıbıyla; çeviri değil.',
   xm_listeAlt:'10-20 hesap. Her satıra bir tane: @ad ve bir boşluktan sonra neden izlediğin.', xm_listePh:'@hesap neden izliyorum', xm_oneri:'Öneriler (gönderisi tutan dış yazarlar)', xm_oneriYok:'Öneriler ilk toplamadan sonra gelir.', xm_ekle:'Ekle',
@@ -119,7 +123,7 @@ tr:{ rd_xmasa:'X masası',
   xm_mYerelNe:'Ücretsiz ve gizli: hiçbir şey bilgisayarından çıkmaz.', xm_uc:'Adres', xm_modelAd:'Model adı', xm_modelOneri:'En ucuz yeterli yol: bilgisayarındaki model (0 ₺) ya da ajanın (aboneliğin).',
   xm_modelNasil:'Ajanın için: ajanının Ellipix bağlantısında "x" araç setini aç, sonra "X masamdaki taslakları yaz" de. Yerel model için: Ollama\'da "ollama serve" çalıştır; adres çoğunlukla http://127.0.0.1:11434/v1 olur.',
   xm_saatAlt:'Masa her sabah bu saatte toplar (bilgisayarının saati), Ellipix açıkken.', xm_rutin:'Sabah rutini açık', xm_saatNasil:'X masasından istediğin an kapatabilirsin; kapalıyken hiçbir şey çalışmaz.',
-  xm_kart:'X içerik masası', xm_kartNe:'Her sabah: alanında ne tuttu, neden tuttu ve paylaştığın dillerde taslaklar. Toplama ücretsiz; model yalnız yazar; paylaşan sensin.', xm_kartKurulu:'Kurulu', xm_kartKur:'Kur (5 dk)'
+  xm_kart:'X içerik masası', xm_kartNe:'Her sabah: alanında ne tuttu, neden tuttu ve paylaştığın dillerde taslaklar. Toplama ücretsiz; model yalnız yazar; paylaşan sensin.', xm_kartKurulu:'Kurulu', xm_kartKur:'Kur'
 }});
 (() => {
 const X = () => V.radar_xmasa || {};
@@ -145,13 +149,20 @@ function neYapti(p){
     <div class="dugmeler" style="margin:4px 0 0;gap:4px">${analizCip(p.analiz)}</div></div>`;
 }
 
+const icerikDug = p => `<button class="dug kucuk" data-xmicerik="${esc(JSON.stringify({kaynak:{tur:'x', id:p.id, handle:p.handle, url:p.url, metin:String(p.text||'').slice(0,2500)}}))}">${T('xm_icerik')}</button>`;
+/* One desk (#509): X is the only source with a reader today, so there is nothing to filter yet; when a second reader comes its row becomes a filter button. Others say what they need, no data of theirs is shown. */
+function kaynaklar(v){
+  const sat = (k, durum, ne, on) => `<div class="alt" data-kaynak="${k}" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:6px"><b>${esc(T('xm_kaynakAd')[k])}</b><span class="cip kucuk durgun ${on ? 'on' : ''}">${esc(durum)}</span>${ne ? `<span class="soluk">${esc(ne)}</span>` : ''}</div>`;
+  return `<div class="panel" data-xmkaynaklar style="margin-bottom:10px"><div class="b-kucuk">${T('xm_kaynaklar')}</div><div class="soluk" style="font-size:var(--t-3);margin-top:2px">${T('xm_kaynaklarAlt')}</div>
+    ${sat('x', v.kurulu ? T('xm_kaynakAcik') : T('xm_kaynakKur'), '', v.kurulu)}${['reels','tiktok','youtube'].map(k => sat(k, T('xm_yok_bagli'), T('xm_kaynakNe')[k], false)).join('')}</div>`;
+}
 function gonderi(p){
   const cev = cevrilen[p.id] && p.ceviri;
   return `<div class="satir" style="display:block" data-xmgonderi="${esc(p.id)}">
     <div class="alt" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><b>${esc(p.handle)}</b><span>${sayi(p.views)} ${T('xm_izlenme')}</span>${p.iscilik ? `<span class="cip kucuk" title="${esc((p.iscilik.sinyal||[]).map(x => (T('xm_sinyal')||{})[x] || x).join(', '))}">${esc(T('xm_iscilik', p.iscilik.not))}</span>` : ''}${hCip(p.hukum)}${(p.kaliplar||[]).map(k=>`<span class="cip kucuk durgun">${esc(k)}</span>`).join('')}<span class="etiket">${esc(p.media||'')}</span></div>
     <p dir="auto" lang="${esc(cev ? A.dil : (p.lang||''))}" style="margin:6px 0 0;white-space:pre-line;font-size:var(--t-4)">${esc(kisalt(cev ? p.ceviri : p.text, 420))}</p>
     ${neYapti(p)}
-    <div class="dugmeler" style="margin:6px 0 0;gap:6px">${p.ceviri ? `<button class="cip kucuk" data-xmcevir="${esc(p.id)}" aria-pressed="${cev?'true':'false'}">${cev ? T('xm_orijinal') : T('xm_cevir')}</button>` : ''}${p.url ? `<a class="cip kucuk" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${T('xm_gor')} ↗</a>` : ''}</div></div>`;
+    <div class="dugmeler" style="margin:6px 0 0;gap:6px">${icerikDug(p)}${p.ceviri ? `<button class="cip kucuk" data-xmcevir="${esc(p.id)}" aria-pressed="${cev?'true':'false'}">${cev ? T('xm_orijinal') : T('xm_cevir')}</button>` : ''}${p.url ? `<a class="cip kucuk" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${T('xm_gor')} ↗</a>` : ''}</div></div>`;
 }
 
 function kapiSatir(k){
@@ -179,14 +190,14 @@ function gorselPlan(g){
   if(!g || g.tur === 'metin') return g ? `<div class="alt soluk">${T('xm_gorsel')}: ${T('xm_gt').metin}</div>` : '';
   return `<details style="margin-top:6px" data-xmgorsel><summary class="etiket">${T('xm_gorsel')}: ${esc(T('xm_gt')[g.tur]||g.tur)}</summary>
     ${g.istem ? `<div style="margin-top:6px;font-size:var(--t-3)"><b>${T('xm_istem')}:</b> <span lang="en">${esc(g.istem)}</span> <button class="cip kucuk" data-xmkopya="${esc(g.istem)}">${T('xm_kopyala')}</button></div>` : ''}
-    <ul style="margin:6px 0 0;padding-left:18px;font-size:var(--t-3)">${(g.yollar||[]).map(y=>`<li data-xmyol="${esc(y.yol)}">${esc(T('xm_yol')[y.yol]||y.yol)} · ${esc(T('xm_yolFiyat', y.tl, y.dk))}${y.yol === g.onerilen ? ` <span class="cip kucuk">${T('xm_onerilen')}</span>` : ''}</li>`).join('')}</ul></details>`;
+    <ul style="margin:6px 0 0;padding-left:18px;font-size:var(--t-3)">${(g.yollar||[]).map(y=>`<li data-xmyol="${esc(y.yol)}">${esc(T('xm_yol')[y.yol]||y.yol)} · ${esc(T('xm_yolFiyat', y.tl))}${y.yol === g.onerilen ? ` <span class="cip kucuk">${T('xm_onerilen')}</span>` : ''}</li>`).join('')}</ul></details>`;
 }
 
 function taslak(d){
   const k = d.kaynak || {}, id = esc(d.id), yazili = ['hazir','elle_bak'].includes(d.durum);
   return `<div class="satir" style="display:block" data-xmtaslak="${id}" data-durum="${esc(d.durum)}">
     <div class="alt" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span class="cip kucuk">${esc(String(d.dil).toUpperCase())}</span><span class="cip kucuk ${d.durum==='hazir'?'':'durgun'} ${d.durum==='elle_bak'?'sari-c':''}">${esc(T('xm_d')[d.durum]||d.durum)}</span>${hCip(d.hukum)}<span class="etiket">${T('xm_kaynak')}: ${esc(k.handle||'')} · ${sayi(k.views)} ${T('xm_izlenme')}</span>${d.deneme > 1 ? `<span class="etiket">${T('xm_deneme', d.deneme)}</span>` : ''}${d.paylasildi ? `<span class="cip kucuk">✓ ${T('xm_paylasildiEtiket')}</span>` : ''}</div>
-    <p class="soluk" dir="auto" style="margin:6px 0 0;font-size:var(--t-3)">${esc(kisalt(k.text||'', 160))}${k.url ? ` <a href="${esc(k.url)}" target="_blank" rel="noopener noreferrer">↗</a>` : ''}</p>
+    <p class="soluk" dir="auto" style="margin:6px 0 0;font-size:var(--t-3)">${esc(kisalt(k.text||'', 160))}${k.url ? ` <a href="${esc(k.url)}" target="_blank" rel="noopener noreferrer">↗</a>` : ''}</p>${k.id ? `<div class="dugmeler" style="margin:6px 0 0">${icerikDug(k)}</div>` : ''}
     ${neYapti(k)}${d.neden_sec ? `<div class="alt" style="margin-top:4px" data-xmneden="${id}">${esc(d.neden_sec)}</div>` : ''}
     ${yazili ? `<textarea id="xm-t-${id}" data-xmmetin="${id}" lang="${esc(d.dil)}" rows="4" style="width:100%;box-sizing:border-box;margin-top:6px" aria-label="${esc(T('xm_b').taslaklar)} ${esc(d.dil)}">${esc(d.taslak)}</textarea>${kapiSatir(d.kapi)}${paylasimPlani(d)}${gorselPlan(d.gorsel)}
       <div class="dugmeler" style="margin:8px 0 0;gap:6px"><button class="dug ikinci kucuk" data-xmkopyaid="${id}">${T('xm_kopyala')}</button><a class="dug ikinci kucuk" data-xmac="${id}" href="${esc(niyet(d.taslak))}" target="_blank" rel="noopener noreferrer" title="${esc(T('xm_xteAcAlt'))}">${T('xm_xteAc')} ↗</a>${d.paylasildi ? '' : `<button class="dug ikinci kucuk" data-xmpaylas="${id}" aria-expanded="${paylas[d.id]?'true':'false'}">${T('xm_paylastim')}</button>`}</div>
@@ -262,7 +273,7 @@ function ust(v){
 function masa(){
   const v = X();
   if(v.paket === false) return `<div class="bos">${T('xm_paketYok')}</div>`;
-  if(!v.kurulu || sihirbazAcik) return sihirbaz();
+  if(!v.kurulu || sihirbazAcik) return kaynaklar(v) + sihirbaz();
   const oturumUyari = v.oturum === 'bagli_degil' ? `<div class="sol-cizgi sari-c" style="font-size:var(--t-3);margin:10px 0">${T('xm_oturumYok')} <button class="metin-dug alti-cizili" data-xmadim="2">${T('xm_a').oturum}</button></div>` : '';
   const govde = v.durum === 'bakilamadi' ? `<div class="bos" data-xmbakilamadi>${T('xm_bakilamadi')}</div>`
     : v.durum !== 'hazir' ? `<div class="bos">${v.durum === 'calisiyor' ? T('xm_hazirlaGitti') : T('xm_yok')}</div>`
@@ -272,7 +283,7 @@ function masa(){
         : bolum === 'disaridan' ? `<div class="liste">${(v.disaridan||[]).map(gonderi).join('') || `<div class="bos">—</div>`}</div>`
         : bolum === 'cevher' ? `<p class="soluk" style="font-size:var(--t-3)">${esc(T('xm_cevherAlt'))}</p><div class="liste">${(v.cevher||[]).map(gonderi).join('') || `<div class="bos">—</div>`}</div>`
         : bolum === 'anahtar' ? anahtar(v) : bolum === 'senin' ? senin(v) : bolum === 'haftalik' ? haftalik(v) : taslaklar(v)}</div>`;
-  return `<div data-xmasa>${ust(v)}${oturumUyari}${govde}</div>`;
+  return `<div data-xmasa>${kaynaklar(v)}${ust(v)}${oturumUyari}${govde}</div>`;
 }
 
 /* ---------------- 6-step wizard (design 4): every step has its "How do I do it?" box; no password at any step */

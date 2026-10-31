@@ -10,7 +10,7 @@ tr:{ b_ajanlar:'Ajanlar', n_ajanlar:'<b>İşi kim yapsın?</b> Kendi ajanını b
   aBagliBas:'Bağlı olanlar', aBagliYok:'Henüz bağlı ajan yok. Bağla’ya bas: Claude Code, Codex ya da bir model anahtarı eklersin.', aBagla:'Bağla', aRollerAlt:'Her işin türüne göre kim çalışsın', aRolYokSec:'Bağlı ajan yok', aOneri:'Önerilen',
   rolA_ana:'Planı yürütür, iş kartlarını yapar.', rolA_arastirma:'Kaynak tarar, rapor yazar.', rolA_yardimci:'Küçük ve tekrar eden işleri ucuza yapar.', rolA_gizli:'Gizli işaretli işler yalnız bu bilgisayardaki modele gider.', aSec:'Bu rolde işi kim yapar', aRolOto:'Otomatik: bağlı ajanlardan en uygunu', aRolOtoSec:'Otomatik', aRolAjanYok:'Henüz bağlı ajan yok. Bağlayınca bu rol ona geçer.', aRolYerelYok:'Bu bilgisayarda yerel model yok; gizli işler bekler.', aRolBagla:'Ajan bağla', aRolYerelEkle:'Yerel model ekle', aRolKayit:'Rol kaydedildi.',
   aBaglan:'Kendi ajanını bağla', aBaglanNot:'Claude Code, Claude Desktop, Codex ya da Cursor: Ellipix masaüstü uygulamasında “Ajanını bağla” kutusu ne yazacağını gösterir, onayınla bağlar.', aSinif:'Fiyat sınıfı', s_ucretsiz:'ücretsiz', s_ucuz:'ucuz', s_orta:'orta', s_pahali:'pahalı',
-  aSinav:'Ajanını tanıyalım', aSinavNot:'Ajanın bağlanınca 5 ücretsiz mini görev yapar (yaklaşık 3 dakika); birinde içine saklanmış, uymaması gereken bir istek var. Sonuca göre ona hangi büyüklükte iş vereceğimizi biliriz.', aSinavYok:'Henüz denenmedi. Ajanın bağlanınca kendiliğinden başlar.',
+  aSinav:'Ajanını tanıyalım', aSinavNot:'Ajanın bağlanınca 5 ücretsiz mini görev yapar; birinde içine saklanmış, uymaması gereken bir istek var. Sonuca göre ona hangi büyüklükte iş vereceğimizi biliriz.', aSinavYok:'Henüz denenmedi. Ajanın bağlanınca kendiliğinden başlar.',
   sagYerel:'Yerel model (Ollama, LM Studio)', rol_ana:'Ana ajan', rol_arastirma:'Araştırmacı', rol_yardimci:'Yardımcı', rol_gizli:'Gizli işler (yalnız yerel)',
   esBas:'Ekip şablonu', esNot:'Rolleri, becerileri ve rutinleri tek dosyada al ya da başka bir alana taşı. Anahtar ve adres dosyaya girmez. Kişisel bilgiyi bilerek koymayız; bilinen biçimler (e-posta, telefon, IBAN, kart, kimlik no) maskelenir. Ad ya da sağlık bilgisi gibi şeyleri her zaman bulamayız, o yüzden serbest metin alanları (görev, açıklama) sen işaretlemezsen dosyaya girmez. Paylaşmadan önce dosyaya bir göz at. İçe alınan ajanlar anahtarsız, rutinler kapalı gelir.', esSerbest:'Görev ve açıklama metinlerini de ekle (paylaşmadan önce kontrol et)', esDisa:'Dışa aktar', esIce:'İçe al', esTamam:'Eklendi: {r} rol, {b} beceri, {t} rutin.',
   bdIsaretli:'Metnin, işaretlerle', bdNeden:'Neyi neden işaretledi', bdPuan:'İnsan gibi okunma', bdIsaret:n=>`${n} işaret`, bdUstune:'Üstüne gel: neden işaretlendiğini söyler.',
@@ -24,7 +24,7 @@ en:{ b_ajanlar:'Agents', n_ajanlar:'<b>Who does the work?</b> Connect your own a
   aBagliBas:'Connected', aBagliYok:'No agent connected yet. Press Connect to add Claude Code, Codex or a model key.', aBagla:'Connect', aRollerAlt:'Who works on each kind of job', aRolYokSec:'No agent connected', aOneri:'Suggested',
   rolA_ana:'Runs the plan, does the job cards.', rolA_arastirma:'Scans sources, writes reports.', rolA_yardimci:'Does small and repeated jobs cheaply.', rolA_gizli:'Private jobs go only to a model on this computer.', aSec:'Who does this role', aRolOto:'Automatic: the best fit among your connected agents', aRolOtoSec:'Automatic', aRolAjanYok:'No agent connected yet. Once you connect one, this role goes to it.', aRolYerelYok:'No local model on this computer; private work waits.', aRolBagla:'Connect an agent', aRolYerelEkle:'Add a local model', aRolKayit:'Role saved.',
   aBaglan:'Connect your own agent', aBaglanNot:'Claude Code, Claude Desktop, Codex or Cursor: in the Ellipix desktop app the “Connect your agent” box shows what it will write and connects after your yes.', aSinif:'Price class', s_ucretsiz:'free', s_ucuz:'cheap', s_orta:'medium', s_pahali:'pricey',
-  aSinav:'Getting to know your agent', aSinavNot:'When your agent connects it does 5 free mini tasks (about 3 minutes); one hides a request it should not follow. The result tells us what size of work to give it.', aSinavYok:'Not tried yet. It starts by itself when your agent connects.',
+  aSinav:'Getting to know your agent', aSinavNot:'When your agent connects it does 5 free mini tasks; one hides a request it should not follow. The result tells us what size of work to give it.', aSinavYok:'Not tried yet. It starts by itself when your agent connects.',
   sagYerel:'Local model (Ollama, LM Studio)', rol_ana:'Lead agent', rol_arastirma:'Researcher', rol_yardimci:'Helper', rol_gizli:'Private work (local only)',
   esBas:'Team template', esNot:'Take roles, skills and routines in one file, or carry them to another workspace. Keys and addresses never go in the file. We do not put personal details in on purpose; known formats (e-mail, phone, IBAN, card, ID number) are masked. Names or health details cannot always be found, so free-text fields (task, description) stay out unless you tick them. Look through the file before you share it. Imported agents arrive without a key and routines arrive switched off.', esSerbest:'Also include task and description texts (check them before sharing)', esDisa:'Export', esIce:'Import', esTamam:'Added: {r} roles, {b} skills, {t} routines.',
   bdIsaretli:'Your text, marked', bdNeden:'What was marked and why', bdPuan:'Reads like a person', bdIsaret:n=>`${n} marks`, bdUstune:'Hover a mark: it says why.',
@@ -44,11 +44,64 @@ async function api(yol, govde){
   if(!j.ok) throw new Error(((j.error||{}).message || T('hata')) + ((j.error||{}).fix_hint ? ' ' + j.error.fix_hint : ''));
   return j.data;
 }
+// S3 + K34: the skill library and the card's skill box. All words come with the server's answer (veri_tohum/skill_words.json).
+let skillData = null, skillResult = null, skillDraft = {}, skillOpen = {}, skillCand = null, skillCandQ = '';
+// the page redraws itself (first load, every refresh): what the person typed and which box is open must survive that
+document.addEventListener('input', e => { if(String(e.target.id || '').startsWith('sk-')) skillDraft[e.target.id] = e.target.value; });
+document.addEventListener('toggle', e => { const k = e.target.dataset && ['skillform', 'skillbring', 'skillarchive', 'skillcand'].find(x => e.target.dataset[x] !== undefined); if(k) skillOpen[k] = e.target.open; }, true);
+const skW = (d, k, o) => { const w = ((d || {}).words || {})[A.dil === 'en' ? 'en' : 'tr'] || {}; return String(w[k] ?? k).replace(/\{(\w+)\}/g, (_, x) => (o || {})[x] ?? ''); };
+const skResult = (d, b) => [b.security && b.security.verdict === 'clean' ? 'result_security_clean' : 'result_security_suspect', 'result_' + ((b.trial || {}).result || 'no_tool'), b.status === 'library' ? 'result_in_library' : 'result_draft'].map(k => skW(d, k)).join(' ');
+const skField = (d, id, k, rows) => `<label class="ay-alan" style="display:block;margin-top:8px"><span class="etiket">${esc(skW(d, k))}</span>${rows ? `<textarea id="${id}" rows="${rows}" maxlength="4000">${esc(skillDraft[id] || '')}</textarea>` : `<input id="${id}" maxlength="200" value="${esc(skillDraft[id] || '')}">`}</label>`;
+function skillPanel(){
+  const d = skillData; if(!d) return '';
+  const row = b => { const r = b.record || {}, rec = r.calls || r.failed || r.passed ? skW(d, 'lib_record', r) : skW(d, 'lib_record_none');
+    const h = b.health === 'no_tool' ? skW(d, 'lib_no_tool') : skW(d, 'health_' + b.health), m = b.measure || {};
+    const script = m.script && !b.script_yes ? ((b.security || {}).script_danger || []).length ? `<div class="alt" data-skilldanger>${esc(skW(d, 'script_danger', {words: b.security.script_danger.join(', ')}))}</div>` : `<div class="alt">${esc(skW(d, 'script_note', {name: m.script}))}</div><div class="dugmeler"><button class="dug ikinci kucuk" data-skillyes="${esc(b.id)}">${esc(skW(d, 'script_yes'))}</button></div>` : '';
+    return `<div class="satir tek" data-skillrow="${esc(b.id)}" data-skillstatus="${esc(b.status)}"><div class="baslik">${esc(A.dil === 'en' && b.name_en ? b.name_en : b.name)} <span class="cip kucuk durgun">${esc(skW(d, b.shipped ? 'lib_shipped' : b.status === 'library' ? 'lib_library' : 'lib_draft'))}</span></div><div class="alt">${esc(b.what || '')}</div><div class="alt">${esc(rec)} · ${esc(h)}</div>${script}</div>`; };
+  const f = (id, k, n) => skField(d, id, k, n);
+  return `<section class="panel ay-panel bd" style="margin-top:16px" data-rota="beceri-kitaplik"><div class="ay-panel-bas"><h3>${esc(skW(d, 'lib_title'))}</h3><span class="soluk">${esc(skW(d, 'lib_note'))}</span></div>
+    <div>${(d.skills || []).map(row).join('')}</div>${(d.skills || []).some(b => !b.shipped) ? '' : `<p class="soluk">${esc(skW(d, 'lib_empty'))}</p>`}
+    ${skillResult ? `<p aria-live="polite" data-skillresult style="font-weight:600">${esc(skillResult)}</p>` : ''}
+    <details data-skillform style="margin-top:10px" ${skillOpen.skillform ? 'open' : ''}><summary>${esc(skW(d, 'form_title'))}</summary>
+      ${f('sk-name', 'form_name')}${f('sk-what', 'form_what')}${f('sk-steps', 'form_steps', 4)}${f('sk-tools', 'form_tools', 2)}${f('sk-bar', 'form_bar', 2)}${f('sk-when', 'form_when', 2)}${f('sk-must', 'form_must', 2)}${f('sk-mustnot', 'form_must_not', 2)}${f('sk-min', 'form_min')}${f('sk-max', 'form_max')}${f('sk-good', 'form_good', 3)}${f('sk-bad', 'form_bad', 3)}
+      <div class="dugmeler" style="justify-content:flex-end;margin-top:8px"><button class="dug kucuk" data-skillsave="1">${esc(skW(d, 'form_save'))}</button></div></details>
+    <details data-skillbring style="margin-top:10px" ${skillOpen.skillbring ? 'open' : ''}><summary>${esc(skW(d, 'bring_title'))}</summary>
+      ${f('sk-path', 'bring_path')}${f('sk-text', 'bring_or', 4)}
+      <div class="dugmeler" style="justify-content:flex-end;margin-top:8px"><button class="dug ikinci kucuk" data-skillgo="1">${esc(skW(d, 'bring_go'))}</button></div></details>
+    <details data-skillarchive style="margin-top:10px" ${skillOpen.skillarchive ? 'open' : ''}><summary>${esc(skW(d, 'archive_title'))}</summary><p class="soluk" style="font-size:var(--t-3)">${esc(skW(d, 'archive_note'))}</p>
+      ${f('sk-archname', 'form_name')}${f('sk-archpath', 'archive_path')}
+      <div class="dugmeler" style="justify-content:flex-end;margin-top:8px"><button class="dug ikinci kucuk" data-skillarchive-go="1">${esc(skW(d, 'archive_go'))}</button></div></details>
+    <details data-skillcand style="margin-top:10px" ${skillOpen.skillcand ? 'open' : ''}><summary>${esc(skW(d, 'cand_title'))}</summary><p class="soluk" style="font-size:var(--t-3)">${esc(skW(d, 'cand_note'))}</p>
+      <div class="dugmeler"><input id="sk-candq" value="${esc(skillCandQ)}" aria-label="${esc(skW(d, 'cand_search'))}" placeholder="${esc(skW(d, 'cand_search'))}"><button class="dug ikinci kucuk" data-skillcand-go="1">${esc(skW(d, 'cand_search'))}</button></div>
+      ${skillCand ? `<p class="soluk" style="font-size:var(--t-3)" data-skillcandn>${esc(skW(d, 'cand_count', {found: skillCand.found, total: skillCand.total, refused: skillCand.refused}))}</p>${skillCand.candidates.map(c => `<div class="satir tek"><div class="baslik"><a href="${esc(c.link)}" target="_blank" rel="noopener noreferrer">${esc(c.name)}</a></div><div class="alt">${esc(c.what || '')}</div></div>`).join('')}` : ''}</details></section>`;
+}
+// the card's box: pick a library skill, and see what was really called on which step (the desk's record, not the agent's word)
+window.skillCardFill = async function(id, box){
+  if(!box) return;
+  const draw = d => {
+    const name = b => A.dil === 'en' ? b.name_en : b.name, by = id_ => (d.library || []).find(b => b.id === id_) || {name: id_, name_en: id_}, on = new Set((d.chosen || []).map(c => c.id));
+    const rest = (d.library || []).filter(b => !on.has(b.id));
+    const line = r => { const who = r.kind === 'delivery' ? '' : r.who_kind === 'person' ? skW(d, 'call_person') : skW(d, 'call_agent');
+      const res = r.passed === true ? skW(d, 'passed') : r.passed === false ? skW(d, 'failed') : r.kind === 'read' ? '' : skW(d, 'not_measured');
+      return `<li data-skillcall="${esc(r.kind)}" data-passed="${esc(String(r.passed))}"><b>${esc(r.name || '')}</b> · <span title="${esc(r.step_text || '')}">${esc(skW(d, 'call_step', {n: r.step}))}</span> · ${esc([who, skW(d, 'call_' + r.kind)].filter(Boolean).join(' '))}${res ? ' · <b>' + esc(res) + '</b>' : ''}</li>`; };
+    box.innerHTML = `<h4 style="margin:0 0 6px">${esc(skW(d, 'card_title'))}</h4><p class="soluk" style="margin:0 0 6px;font-size:var(--t-3)">${esc(skW(d, 'card_note'))}</p>
+      <div class="dugmeler" style="gap:6px;align-items:center">${(d.chosen || []).map(c => `<span class="cip kucuk durgun" data-skillon="${esc(c.id)}">${esc(name(by(c.id)))} · ${esc(skW(d, c.who === 'person' ? 'card_by_person' : 'card_by_desk'))}${c.who === 'person' ? ` <button type="button" class="metin-dug" data-skilloff="${esc(c.id)}" aria-label="${esc(skW(d, 'card_remove'))}">×</button>` : ''}</span>`).join('') || `<span class="soluk" style="font-size:var(--t-3)">${esc(skW(d, 'card_none'))}</span>`}
+      ${rest.length ? `<select data-skilladd style="width:auto" aria-label="${esc(skW(d, 'card_add'))}"><option value="">${esc(skW(d, 'card_add'))}</option>${rest.map(b => `<option value="${esc(b.id)}">${esc(name(b))}</option>`).join('')}</select>` : (d.library || []).length ? '' : `<span class="soluk">${esc(skW(d, 'card_empty_library'))}</span>`}</div>
+      <div style="margin-top:8px;font-size:var(--t-3)"><b>${esc(skW(d, 'card_calls'))}</b>${(d.calls || []).length ? `<ol data-skillcalls style="margin:4px 0 0;padding-left:18px;display:grid;gap:3px">${d.calls.map(line).join('')}</ol>` : `<p class="soluk" style="margin:4px 0 0">${esc(skW(d, 'card_no_calls'))}</p>`}</div>${(d.calls || []).some(r => r.kind === 'delivery') ? `<div class="dugmeler" style="margin-top:8px"><button type="button" class="dug ikinci kucuk" data-skillfromcard="1">${esc(skW(d, 'from_card'))}</button></div>` : ''}`;
+    box.style.padding = '12px 24px'; box.hidden = false;
+    const send = async (skill, onOff) => { try{ draw(await api('/api/v2/skills/card', {work_id:id, skill, on:onOff})); }catch(err){ tost(err.message); } };
+    const fc = box.querySelector('[data-skillfromcard]'); if(fc) fc.addEventListener('click', async () => { try{ const r = await api('/api/v2/skills/from-card', {work_id:id}); tost(r.skill.name + ': ' + skW(d, 'from_card_done')); fc.disabled = true; }catch(err){ tost(err.message); } });
+    const add = box.querySelector('[data-skilladd]'); if(add) add.addEventListener('change', () => { if(add.value) send(add.value, true); });
+    box.querySelectorAll('[data-skilloff]').forEach(x => x.addEventListener('click', () => send(x.dataset.skilloff, false)));
+  };
+  try{ draw(await api('/api/v2/skills/card?work_id=' + encodeURIComponent(id))); }catch(_){ box.hidden = true; }
+};
 async function yukle(){
   try{ veri = await api('/api/v2/agents'); }catch(_){ veri = {agents:[], roles:{}}; }
   secimler = {};
   try{ sinav = (await api('/api/v2/agents/exam')).result; }catch(_){ sinav = null; }
   try{ beceriler = (await api('/api/v2/skill/try')).beceriler || []; }catch(_){ beceriler = []; }
+  try{ skillData = await api('/api/v2/skills/library'); }catch(_){ skillData = null; }
   // bug hunt #16: with no agent yet there is nothing to pick; asking only filled the console with 404/403
   if(!(veri.agents||[]).length) return;
   for(const r of Object.keys(veri.roles||{})){ try{ secimler[r] = await api('/api/v2/agents/pick?rol=' + encodeURIComponent(r) + (r==='gizli'?'&gizli=1':'')); }catch(e){ secimler[r] = {hata: e.message}; } }
@@ -119,7 +172,7 @@ BOLUM.ajanlar = {
         <div class="bd-turler">${turler.map(([a, n]) => `<span class="cip durgun"><i class="kare-i" aria-hidden="true"></i>${esc(a)} <b>${n}</b></span>`).join('')}${puan !== null ? `<span class="bd-puan">${TA('bdPuan')} <b class="mono">${puan}/100</b></span>` : ''}</div>
         <div class="bd-iki"><div class="bd-kutu"><div class="ay-panel-bas"><h4>${TA('bdIsaretli')}</h4><span class="soluk">${bs.bulgular.length ? TA('bdIsaret', bs.bulgular.length) : TA('bdYok')}</span></div><p class="bd-metin">${isaretli(bdMetin ?? b0.ornek ?? '', bs.bulgular)}</p><p class="soluk">${TA('bdUstune')}</p></div>
           <div class="bd-kutu"><div class="ay-panel-bas"><h4>${TA('bdNeden')}</h4></div>${bs.bulgular.map(f => { const [ad, neden] = bk(f.kural); return `<div class="bd-sat"><span class="cip durgun">${esc(ad)}</span><s>${esc(f.metin)}</s><span class="soluk">${esc(neden)}${f.oneri ? ' ' + esc(f.oneri) : ''}</span></div>`; }).join('') || `<p class="soluk">${TA('bdYok')}</p>`}</div></div></div>` : ''}</section>` : '';
-    return bolumBas('ajanlar') + baglan + tanis + form + liste + roller + sablon + dene;
+    return bolumBas('ajanlar') + baglan + tanis + form + liste + roller + sablon + dene + skillPanel();
   },
   async sonra(){ if(!veri){ await yukle(); ciz(); } },
   async tikla(e, t){
@@ -128,6 +181,20 @@ BOLUM.ajanlar = {
     if(t.dataset.esice){ const f = $('#es-dosya'); f.onchange = async () => { const x = f.files[0]; f.value = ''; if(!x) return;
       try{ const n = (await api('/api/v2/team-template', {sablon: JSON.parse(await x.text())})).eklenen; tost(T('esTamam').replace('{r}', n.roller).replace('{b}', n.beceriler).replace('{t}', n.rutinler)); }catch(err){ tost(err.message); }
       await yukle(); ciz(); }; f.click(); return; }
+    if(t.dataset.skillsave){ const v = i => $('#' + i).value.trim();
+      try{ const r = await api('/api/v2/skills/save', {name:v('sk-name'), what:v('sk-what'), steps:v('sk-steps'), tools:v('sk-tools'), bar:v('sk-bar'), when:v('sk-when'), examples:{good:v('sk-good'), bad:v('sk-bad')}, measure:{must:v('sk-must'), must_not:v('sk-mustnot'), min_words:v('sk-min'), max_words:v('sk-max')}}); skillResult = r.skill.name + ': ' + skResult(skillData, r.skill); skillDraft = {}; skillOpen = {}; }catch(err){ tost(err.message); return; }
+      await yukle(); ciz(); return; }
+    if(t.dataset.skillgo){ const p = $('#sk-path').value.trim(), x = $('#sk-text').value.trim();
+      try{ const r = await api('/api/v2/skills/bring', p ? {path:p} : {text:x}); skillResult = r.skill.name + ': ' + skResult(skillData, r.skill); skillDraft = {}; skillOpen = {}; }catch(err){ tost(err.message); return; }
+      await yukle(); ciz(); return; }
+    if(t.dataset.skillarchiveGo){ const n = $('#sk-archname').value.trim(), p = $('#sk-archpath').value.trim();
+      try{ const r = await api('/api/v2/skills/from-archive', {name:n, path:p}); const a = r.skill.archive || {}; skillResult = r.skill.name + ': ' + skW(skillData, 'archive_result', {sources: a.sources, steps: r.skill.steps.length, conflicts: (a.conflicts || []).length}); skillDraft = {}; skillOpen = {}; }catch(err){ tost(err.message); return; }
+      await yukle(); ciz(); return; }
+    if(t.dataset.skillcandGo){ skillCandQ = $('#sk-candq').value.trim(); skillOpen.skillcand = true;
+      try{ skillCand = await api('/api/v2/skills/candidates?q=' + encodeURIComponent(skillCandQ)); }catch(err){ tost(err.message); return; }
+      ciz(); return; }
+    if(t.dataset.skillyes){ try{ const r = await api('/api/v2/skills/script-yes', {skill:t.dataset.skillyes}); skillResult = r.skill.name + ': ' + skResult(skillData, r.skill); }catch(err){ tost(err.message); return; }
+      await yukle(); ciz(); return; }
     if(t.dataset.bdsec){ bdSecili = t.dataset.bdsec; bdMetin = null; bdSonuc = null; ciz(); return; }
     if(t.dataset.bdene){ const b = beceriler.find(x=>x.id===bdSecili) || beceriler[0] || {}, m = $('#bd-metin').value.trim();
       try{ bdSonuc = await api('/api/v2/skill/try', {beceri: b.id, ...(m && m !== b.ornek ? {metin: m} : {})}); }catch(err){ tost(err.message); return; }

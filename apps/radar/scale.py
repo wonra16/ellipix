@@ -76,6 +76,61 @@ def matches(word: str, folded_text: str) -> bool:
     return bool(word.strip()) and bool(_term(word).search(folded_text))
 
 
+def query_terms(words: str, r: dict[str, Any] | None = None) -> dict[str, Any]:
+    """A question as search words, without a model (G31: a long sentence sent as it is found nothing). English-only
+    sources cannot read Turkish, so the words also come as English: {yerel, en, kisa, terimler, adlar}. terimler: what
+    a find must speak of, each as [its words, their English]; adlar: names and foreign terms kept as they are.
+    shortcut: the dictionary (rules.json sorgu_sozluk) covers common research words only, a word it lacks stays out of
+    the English query; brain.expand does this properly when a local model answers. Upgrade: the person's agent."""
+    r = r or paths.rules()
+    dolgu = {fold(w) for w in r.get("sorgu_dolgu") or []}
+    genel = {fold(w) for w in r.get("sorgu_genel") or []}
+    soz = {fold(k): v for k, v in (r.get("sorgu_sozluk") or {}).items()}
+    toks = [t.split("'")[0].split("\u2019")[0].strip('.,:;!?()[]"') for t in str(words).split()]
+    toks = [t for t in toks if t]
+    i, yerel, en, terms, adlar = 0, [], [], [], []
+    while i < len(toks):
+        hit, n = "", 1
+        for n in (3, 2, 1):
+            part = " ".join(toks[i : i + n])
+            hit = next((k for k in soz if len(k.split()) == n and _term(k).fullmatch(fold(part))), "")
+            if hit:
+                break
+        if hit:
+            yerel.append(part)
+            en.append(soz[hit])
+            if fold(soz[hit]) not in genel:
+                terms.append([part, soz[hit]])
+            i += n
+            continue
+        tok, i = toks[i], i + 1
+        if fold(tok) in dolgu:
+            continue
+        yerel.append(tok)
+        if tok.isascii():
+            en.append(tok)
+            terms.append([tok, tok])
+            if not tok.replace(".", "").isdigit():  # a year or a version narrows; it does not name the subject
+                adlar.append(tok)
+        else:
+            terms.append([tok, ""])
+    rest = [t[1] for t in terms if t[1] and t[1] not in adlar]  # the short query: the names, or the two main subjects
+    kisa = adlar[:3] or rest[:2]
+    return {"yerel": " ".join(yerel[:9]), "en": " ".join(en[:8]), "kisa": " ".join(kisa), "terimler": terms,
+            "adlar": adlar}  # fmt: skip
+
+
+def topic_hits(item: dict[str, Any], q: dict[str, Any]) -> int:
+    """How many asked things this find speaks of; 0 when it is off topic: one of the names is a must when there are
+    names, and most of the words (at most 3) when more were asked. One shared word is how a thyroid paper answered a
+    question about TikTok hooks."""
+    text = fold(" ".join(str(item.get(k) or "") for k in ("baslik", "metin")))
+    if q["adlar"] and not any(matches(a, text) for a in q["adlar"]):
+        return 0
+    hits = sum(any(w and matches(w, text) for w in t) for t in q["terimler"])
+    return hits if hits >= min(3, math.ceil(0.6 * len(q["terimler"]))) else 0
+
+
 def recipe(niyet: str, r: dict[str, Any]) -> dict[str, Any]:
     """The recipe of an intent; an unknown or neutral-marked intent gets _varsayilan (its own fields on top)."""
     table = r.get("niyet") or {}

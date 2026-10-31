@@ -41,7 +41,8 @@ window.onamIste = async () => {
   let pen = document.getElementById('onamPen');
   if (!pen) { pen = document.createElement('dialog'); pen.id = 'onamPen'; document.body.appendChild(pen); }
   pen.setAttribute('aria-labelledby', 'onamBaslik');
-  pen.style.cssText = 'border:1px solid var(--cizgi2);background:var(--lac2);color:var(--kemik);width:min(560px,calc(100vw - 32px));max-height:88vh;padding:0;box-sizing:border-box';
+  // margin:auto: ortak.css resets every margin, and a dialog is centered only by its default one
+  pen.style.cssText = 'margin:auto;border:1px solid var(--cizgi2);background:var(--lac2);color:var(--kemik);width:min(560px,calc(100vw - 32px));max-height:88vh;padding:0;box-sizing:border-box';
   pen.innerHTML = `<form method="dialog" style="padding:20px 18px;overflow:auto;max-height:88vh;box-sizing:border-box">
     <h2 id="onamBaslik" style="font:650 var(--t-6)/1.1 var(--baslik);margin:0 0 6px">${e(m.baslik)}</h2>
     <p style="margin:0 0 12px;color:var(--gri2);font-size:var(--t-4)">${e(m.alt)}</p>

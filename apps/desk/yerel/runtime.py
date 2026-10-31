@@ -12,6 +12,7 @@ the desk.
 
 from __future__ import annotations
 
+import contextlib
 import datetime as dt
 import hashlib
 import importlib.util
@@ -27,6 +28,8 @@ import time
 import urllib.error
 import urllib.request
 import zipfile
+from collections.abc import Iterator
+from contextlib import contextmanager
 from pathlib import Path
 from typing import Any
 
@@ -40,6 +43,8 @@ LEGACY_STATE_FILE = "rotahq-calisiyor.json"  # the same note from a desk of befo
 BACKUP_DIR = "yedekler"
 MCP_PORT = 7798  # packages/connect DEFAULT_LOCAL
 START_TRIES = 3  # a desk that lost its picked port to another starting desk tries the next free one
+START_LOCK = ".baslatiliyor"
+START_LOCK_WAIT = 90.0  # longer than a whole start: the desk's and the MCP server's waits, every try
 # A file name in platform_home(), never in a data folder (backups and exports carry those). Tur 2a: a new file, so the
 # key Tur 1 wrote into agent settings files is dead (401); the new one never leaves Ellipix's own processes.
 TOKEN_FILE = "yerel-ajan-anahtari-2"  # noqa: S105
@@ -52,6 +57,8 @@ MOVED_FILE = "TASINDI.json"  # left in the old folder by move_home(): where ever
 
 
 def _home(name: str) -> Path:
+    if os.environ.get("ELLIPIX_HOME"):  # tests, a sandbox: as for the agents' folders (ajan_bagla._home), nothing real
+        return Path(os.environ["ELLIPIX_HOME"]) / name
     if sys.platform == "win32":
         base = os.environ.get("LOCALAPPDATA") or str(Path.home() / "AppData" / "Local")
         return Path(base) / name
@@ -180,6 +187,8 @@ def local_token() -> str:
 
 def documents_dir() -> Path:
     """The person's Documents folder: Windows' known folder (it follows a OneDrive move), else ~/Documents."""
+    if os.environ.get("ELLIPIX_HOME"):  # tests, a sandbox: nothing real
+        return Path(os.environ["ELLIPIX_HOME"]) / "Documents"
     if sys.platform == "win32":
         try:
             import ctypes  # noqa: PLC0415 - Windows only
@@ -225,7 +234,7 @@ def data_dir(override: str | None = None) -> Path:
         return old  # an install that already has its data keeps it where it is (owner, 28 Eki: never moved)
     # a new Windows install: the work lives where the person finds it (Documents\Ellipix, projects in projeler\),
     # remembered once so the desk, the launcher and `connect` (cfg.data_dir) agree from now on
-    new = Path.home() / "Documents" / HOME_NAME
+    new = (documents_dir() if os.environ.get("ELLIPIX_HOME") else Path.home() / "Documents") / HOME_NAME
     save_config(data_dir=str(new))
     return new
 
@@ -297,7 +306,7 @@ def ensure_data(data: Path, sample: bool = False) -> bool:
     if mark.is_file():
         _own(mark)
         return False
-    if data.exists() and any(data.iterdir()):
+    if data.exists() and any(p.name != START_LOCK for p in data.iterdir()):  # the start's own lock is not their file
         raise DataProblem(data, last_whole(data))
     if sample:
         shutil.copytree(SAMPLE, data, dirs_exist_ok=True)
@@ -316,10 +325,14 @@ def memory_dir(data: Path) -> Path:
     return data / "hafiza"
 
 
+def old_memory_dir() -> Path:
+    return Path(dot_path(Path(os.environ.get("ELLIPIX_HOME") or Path.home()), "memory"))
+
+
 def move_old_memory(data: Path) -> bool:
     """Once: the memory the hooks kept in ~/.ellipix/memory (~/.rotahq/memory before the rename) before #271 is copied
     in. Nothing is deleted there, and a file already in the data folder is never overwritten. True if it copied."""
-    new, old = memory_dir(data), Path(dot_path(Path.home(), "memory"))
+    new, old = memory_dir(data), old_memory_dir()
     mark = new / ".tasindi.json"
     if mark.is_file() or not old.is_dir() or old.resolve() == new.resolve():
         return False
@@ -394,6 +407,15 @@ def _state(data: Path) -> dict[str, Any]:
     return {}
 
 
+def note_running(data: Path, port: int) -> None:
+    """A desk notes itself once its port is bound, however it was started: `running` reads this note, and without it
+    "Bagla" opened a second desk over the same data folder (G7, G34; seen by real click 31 Oct)."""
+    if running(data):
+        return  # the first desk on this folder stays the one others find
+    info = {"pid": os.getpid(), "port": port, "url": url_of(port), "started": dt.datetime.now().isoformat()}
+    (data / STATE_FILE).write_text(json.dumps(info), encoding="utf-8")
+
+
 def pid_alive(pid: int) -> bool:
     """Is this process still running (Windows: not exited; elsewhere: signal 0)."""
     if sys.platform == "win32":
@@ -448,12 +470,51 @@ def running(data: Path) -> dict[str, Any] | None:
     return st if st.get("port") and alive(int(st["port"])) and ours(int(st["port"]), data) else None
 
 
+@contextmanager
+def _one_at_a_time(data: Path) -> Iterator[None]:
+    """One start or stop per data folder. The desk notes itself before its MCP server is up: a second caller stopping
+    it there made the first start it again, and two desks and two MCP servers stayed behind; the state file named one,
+    so an update could not move the program files (31 Oct). A lock left by a crash, or a long wait, never blocks."""
+    lock = data / START_LOCK
+    end = time.monotonic() + START_LOCK_WAIT
+    held = False
+    while data.is_dir() and time.monotonic() < end:
+        try:
+            os.close(os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY))
+            held = True
+            break
+        except (FileExistsError, PermissionError):  # Windows says PermissionError while the holder is letting go
+            try:
+                if time.time() - lock.stat().st_mtime > START_LOCK_WAIT:
+                    lock.unlink(missing_ok=True)
+                    continue
+            except FileNotFoundError:  # no holder to wait for: a folder we may not write, or the holder just left
+                end = min(end, time.monotonic() + 2)
+            except OSError:
+                pass
+            time.sleep(0.2)
+        except OSError:  # a full disk: the start's own error says it better
+            break
+    try:
+        yield
+    finally:
+        if held:
+            with contextlib.suppress(OSError):  # a virus scan holding it must not fail a start that worked
+                lock.unlink(missing_ok=True)
+
+
 def start(
     data: Path, port: int | None = None, wait: float = 20.0, sample: bool = False, mcp: bool = True, kapi: str = ""
 ) -> dict[str, Any]:
     """Start the desk server in the background (or return the one already running on this data folder).
 
     ``kapi`` = who opened it ("masaustu" = the app window, which stops it when it closes; "" = `ellipix start`)."""
+    data.mkdir(parents=True, exist_ok=True)
+    with _one_at_a_time(data):
+        return _start(data, port, wait, sample, mcp, kapi)
+
+
+def _start(data: Path, port: int | None, wait: float, sample: bool, mcp: bool, kapi: str) -> dict[str, Any]:
     current = running(data)
     if current:
         return {**current, **(_ensure_mcp(data, current) if mcp else {}), "already": True}
@@ -609,7 +670,7 @@ def _spawn_mcp(data: Path, desk_port: int) -> tuple[subprocess.Popen[bytes], int
             # Tur 1: the agent sees every tool of the local desk (canvas proposals, person card, notes, new work),
             # and both ways carry the local key (agent -> MCP, MCP -> desk)
             "ROTA_TOOLSETS": "pano,ag",  # ag: the MCP network tools (#386)
-            "ROTA_TOOLS_LAZY": "1",  # the agent first sees the frequent tools + tools_find (#386 sec. 4)
+            "ROTA_TOOLS_LAZY": "0",  # the launcher says the list never changes: a tool left off it stays uncallable
             "ROTA_TOKEN": local_token(),
             "ROTA_HTTP_TOKEN": local_token(),
             "ROTA_ANAHTARLAR": str(platform_home() / KEYS_DIR),  # Tur 2a: each agent connection's own key
@@ -620,22 +681,30 @@ def _spawn_mcp(data: Path, desk_port: int) -> tuple[subprocess.Popen[bytes], int
     return proc, port
 
 
+def _stop_mcp(mcp: dict[str, Any]) -> None:
+    try:
+        os.kill(int(mcp["mcp_pid"]), signal.SIGTERM)
+    except (OSError, ValueError, KeyError):
+        pass
+    for _ in range(25):
+        if not _listening(int(mcp.get("mcp_port") or 0)):
+            break
+        time.sleep(0.2)
+
+
 def _ensure_mcp(
     data: Path, info: dict[str, Any], early: tuple[subprocess.Popen[bytes], int] | None = None, wait: float = 20.0
 ) -> dict[str, Any]:
     """The MCP server next to the desk (same lifetime); saves the state file. Nothing when it is not installed."""
     mcp = {k: info[k] for k in ("mcp_pid", "mcp_port", "mcp_url", "mcp_anahtar") if k in info}
     if mcp and not info.get("mcp_anahtar"):  # started by an older version without the local key: replace it
-        try:
-            os.kill(int(mcp["mcp_pid"]), signal.SIGTERM)
-        except (OSError, ValueError, KeyError):
-            pass
-        for _ in range(25):
-            if not _listening(int(mcp.get("mcp_port") or 0)):
-                break
-            time.sleep(0.2)
+        _stop_mcp(mcp)
         mcp = {}
-    if not early and not (mcp and wait_mcp(mcp, 5)):  # already running: give a starting server a moment
+    # a cold start is slow: a second server beside it lost the first one's address, and the first ran on with no one
+    # to stop it (the state file names only the last); one that never answers is replaced, not joined
+    if not early and not (mcp and wait_mcp(mcp, wait)):
+        if mcp:
+            _stop_mcp(mcp)
         early = _spawn_mcp(data, int(info["port"]))
     if not early:
         _save_state(data, {**info, **mcp})
@@ -692,22 +761,23 @@ def wait_mcp(info: dict[str, Any], wait: float = 60.0) -> bool:
 def stop(data: Path) -> bool:
     if data.resolve() != sample_dir().resolve():
         stop(sample_dir())  # the sample desk runs from the same program files (the updater swaps them)
-    st = _state(data)
-    pid = st.get("pid")
-    if not pid:
-        return False
-    for p in (pid, st.get("mcp_pid")):
-        try:
-            if p:
-                os.kill(int(p), signal.SIGTERM)  # TerminateProcess on Windows
-        except OSError:
-            pass
-    for _ in range(25):
-        if not alive(int(st["port"])) and not (st.get("mcp_port") and _listening(int(st["mcp_port"]))):
-            break
-        time.sleep(0.2)
-    (data / STATE_FILE).unlink(missing_ok=True)
-    (data / LEGACY_STATE_FILE).unlink(missing_ok=True)
+    with _one_at_a_time(data):
+        st = _state(data)
+        pid = st.get("pid")
+        if not pid:
+            return False
+        for p in (pid, st.get("mcp_pid")):
+            try:
+                if p:
+                    os.kill(int(p), signal.SIGTERM)  # TerminateProcess on Windows
+            except OSError:
+                pass
+        for _ in range(25):
+            if not alive(int(st["port"])) and not (st.get("mcp_port") and _listening(int(st["mcp_port"]))):
+                break
+            time.sleep(0.2)
+        (data / STATE_FILE).unlink(missing_ok=True)
+        (data / LEGACY_STATE_FILE).unlink(missing_ok=True)
     return True
 
 
@@ -716,7 +786,7 @@ def backup(data: Path, dest: Path | None = None) -> Path:
     dest = dest or data / BACKUP_DIR
     dest.mkdir(parents=True, exist_ok=True)
     out = dest / f"ellipix-{dt.datetime.now():%Y%m%d-%H%M%S}.zip"
-    skip = {BACKUP_DIR, STATE_FILE, LEGACY_STATE_FILE, "ellipix-sunucu.log", "rotahq-sunucu.log"}
+    skip = {BACKUP_DIR, STATE_FILE, LEGACY_STATE_FILE, START_LOCK, "ellipix-sunucu.log", "rotahq-sunucu.log"}
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
         for p in sorted(data.rglob("*")):
             rel = p.relative_to(data)

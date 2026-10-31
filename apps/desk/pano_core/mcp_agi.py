@@ -242,16 +242,27 @@ def gerekenler(k: dict[str, Any]) -> list[tuple[str, str]]:
 
 def oner_kart(store: Any, k: dict[str, Any]) -> dict[str, Any]:
     """The proposal for one card: rows in the plan-approval shape plus one sentence, and what has no connection."""
+    from pano_core import uretici_yuvalari  # noqa: PLC0415 - uretici_yuvalari imports this module
+
     bagli = [x for x in kayitlar(store) if x.get("durum", "bagli") == "bagli"]
     rows, eksik, parcalar = [], [], []
     for cap, erisim in gerekenler(k):
-        uyan = [x for x in bagli if cap in KATALOG.get(str(x.get("katalog")), {}).get("yetenek", ())]
-        if not uyan:
-            eksik.append(cap)
-            continue
-        # this computer first, then the free one, then the paid one
-        x = sorted(uyan, key=lambda r: (not KATALOG[r["katalog"]].get("yerel"), KATALOG[r["katalog"]]["ucretli"]))[0]
-        ad = str(x.get("ad") or KATALOG[x["katalog"]]["ad"])
+        if cap in uretici_yuvalari.YUVALAR:  # who makes it is the person's order, the same one the job will run
+            zincir = uretici_yuvalari.zincir(store, cap)
+            if not zincir:
+                eksik.append(cap)
+                continue
+            ad = str(zincir[0].get("ad") or zincir[0]["id"])
+        else:
+            uyan = [x for x in bagli if cap in KATALOG.get(str(x.get("katalog")), {}).get("yetenek", ())]
+            if not uyan:
+                eksik.append(cap)
+                continue
+            # this computer first, then the free one, then the paid one
+            x = sorted(uyan, key=lambda r: (not KATALOG[r["katalog"]].get("yerel"), KATALOG[r["katalog"]]["ucretli"]))[
+                0
+            ]
+            ad = str(x.get("ad") or KATALOG[x["katalog"]]["ad"])
         row = {"name": ad, "access": erisim, "what": NE[cap]}
         if row not in rows:
             rows.append(row)

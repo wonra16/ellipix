@@ -75,7 +75,7 @@ def set_limits(daily: int, gap: int) -> dict[str, int]:
 # (a local model or a cloud API with the person's own key, from Settings > Agents).
 SCAN_AGENTS = {"gece": "ellipix", "hizli": "ellipix", "oturum": "claude", "derin": "claude", "icerik": "claude"}
 RADAR_ALONE = ("gece", "hizli")
-AGENT_CHOICES = ("ellipix", "claude", "claude-desktop", "codex", "cursor")
+AGENT_CHOICES = ("ellipix", "claude", "claude-desktop", "codex", "cursor", "opencode")
 MODEL_REF = re.compile(r"model:agt_[A-Za-z0-9_]{1,40}")
 
 
@@ -173,7 +173,7 @@ def _ensure_card(host: str, why: str, waiting: int, lang: str = "tr") -> None:
         decided = str(c.get("karar_tarih", ""))[:10]
         if decided and decided >= (date.today() - timedelta(days=REASK_DAYS)).isoformat():
             return  # a no is respected: asked again at most once a month
-    cards = _cards()
+    cards = paths.read_for_write(paths.veri("onaylar_v2.json"), [])
     stamp = paths.now()
     cards.append(
         {

@@ -28,7 +28,7 @@ import scale
 import session
 
 Fetch = Callable[[str], bytes]
-URL_RE = re.compile(r"https?://[^\s<>\"')\]]+")
+URL_RE = re.compile(r"https?://[^\s<>\"'\]]+")
 DATE_RE = re.compile(r"(20\d{2})[-/.](0[1-9]|1[0-2])[-/.](0[1-9]|[12]\d|3[01])")
 URL_DATE_RE = re.compile(r"/(20\d{2})/(0[1-9]|1[0-2])/(0[1-9]|[12]\d|3[01])/")
 META_RE = re.compile(
@@ -43,7 +43,10 @@ TRACKING = re.compile(r"^(utm_|fbclid|gclid|ref$|ref_src|s$|t$)")
 
 
 def clean_url(u: str) -> str:
-    p = urllib.parse.urlparse(u.strip().rstrip(".,;"))
+    u = u.strip().rstrip(".,;")
+    while u.endswith(")") and u.count(")") > u.count("("):  # a bracket around the address is not part of it
+        u = u[:-1].rstrip(".,;")
+    p = urllib.parse.urlparse(u)
     q = [(k, v) for k, v in urllib.parse.parse_qsl(p.query) if not TRACKING.match(k)]
     return urllib.parse.urlunparse(p._replace(query=urllib.parse.urlencode(q), fragment=""))
 

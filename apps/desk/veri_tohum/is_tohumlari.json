@@ -1,0 +1,597 @@
+{
+ "not": "Ev isi tohumlari: kisa bir cumleden (ajan bagli olmasa da) o meslegin kendi plani. tetik: yetenek.anahtar ile sadelesmis metinde aranir, sira onemli. Sayi ve iddia yok; olcutler disaridan bakilabilir.",
+ "baslangic_kartlari": ["tanitim", "reels_fikri", "logo", "icerik_uretimi", "site", "pazarlama", "teklif", "davetiye", "rapor", "dilekce", "ders_plani", "butce", "tablo", "ozet", "readme"],
+ "kim_kurallari": [
+  {"tetik": "dukkan|kafe|kahve|restoran|berber|kuafor|magaza|firin|pastane|lokanta|isletme|mahalle", "kim": "Mahallendeki müşterilerin ve seni henüz tanımayan yakın çevre"},
+  {"tetik": "ogluma|kizima|cocug|ogrenci|sinif", "kim": "Dersi alacak çocuk ya da öğrenci"},
+  {"tetik": "musteri", "kim": "Müşterin"},
+  {"tetik": "yatirimci", "kim": "Yatırımcılar"},
+  {"tetik": "ekip|sirket", "kim": "Ekibin"}
+ ],
+ "tur_cikti": {
+  "video": "Bitmiş video dosyası (MP4, ses dahil), telefonda izlenebilir",
+  "yazilim": "Çalışan uygulama ve kurulum tarifi"
+ },
+ "hat_tohum": {
+  "son_cikti": "{sn} saniyelik tanıtım filmi (MP4, ses dahil), telefonda izlenebilir",
+  "his": "Buraya gidip denemek istiyorum",
+  "yerel_h3": "Telefonla çekim listesi: hangi kare, nasıl",
+  "kisi": {
+   "h2": {"ne": "Stil yönünü ve ilk kareleri onayla", "kim": "sen", "cikti": "Seçilen stil", "olcut": "Bir stil seçildi, kareler onaylandı", "nasil": ["Stil önerilerine bak", "Birini seç", "Değişecek yeri kartta yaz"]},
+   "h3_yerel": {"ne": "Yeri telefonla çek", "kim": "sen", "cikti": "Ham çekimler", "olcut": "Çekimler teslim/gelen içinde ya da 'çekim yok' notu var", "nasil": ["Çekim listesini aç", "Gün ışığında, yatay çek", "Dosyaları teslim/gelen içine koy"]},
+   "h3": {"ne": "Adresi ve tarihi doğrula", "kim": "sen", "cikti": "Doğrulanmış bilgi", "olcut": "Adres ve tarih kartta yazılı", "nasil": ["Filmde geçecek bilgileri oku", "Yanlışı düzelt", "Kartta onayla"]},
+   "h4": {"ne": "Müziği dinle, seç", "kim": "sen", "cikti": "Seçilen müzik", "olcut": "Bir parça seçildi", "nasil": ["Önerilen parçaları dinle", "Birini seç", "Beğenmediğini kartta yaz"]}
+  },
+  "olcu":{"ne": "Filmden sonra kaç yeni kişi geldi ya da yazdı", "ne_zaman": ["48sa", "7g"]},
+  "teknik": [
+   {"ad": "Önce müzik", "ne": "Müzik ve vuruşlar kurgudan önce seçilir; kesimler vuruşa oturur."},
+   {"ad": "Gerçek malzeme", "ne": "Filmin en az %40'ı gerçek yer ve gerçek ürün görüntüsüdür; üretilen görüntü olursa söylenir."},
+   {"ad": "Ölçüm kapısı", "ne": "Bitmiş dosyanın sesi, ritmi ve donuk anları masada ölçülür; altında kalan teslim edilmez."},
+   {"ad": "Hareket tarifi", "ne": "Her sahnenin hareketi denenmiş bir tariften gelir; süresi, eğrisi ve zamanları sayıyla yazılır, her numara bir kez ana oyuncu olur."},
+   {"ad": "Kare numaralı denetim", "ne": "Filmi yapan kendi işini denetlemez: işi görmemiş bir göz bakar, her bulguyu kare numarasıyla yazar."}
+  ],
+  "cita": ["Ses seviyesi ve tepe sınırı ölçülmüş", "Sahne, süre ve metin sayıları birbirini tutuyor", "Kelimeler kapalıyken kareler hikâyeyi anlatıyor"]
+ },
+ "genel": {
+  "teknik": [
+   {"ad": "Önce gerçek örnek", "ne": "Bu işin iyi yapılmış gerçek örnekleri açılır, neden iyi olduğu yazılır."},
+   {"ad": "Tek ölçü", "ne": "İşin bitti sayılacağı tek ölçü baştan yazılır, dışarıdan kontrol edilir."},
+   {"ad": "Kanıtla teslim", "ne": "Her adım bir dosya ya da karar bırakır; bakılabilmeyen iş bitti sayılmaz."}
+  ],
+  "cita": ["Her adım bir dosya ya da karar bırakıyor", "Bitti ölçütü dışarıdan kontrol edilebiliyor", "Kişinin vermediği bilgi yazılmamış"]
+ },
+ "aday_soru": {"soru": "Bunlardan hangisine yakın?", "yok": "Hiçbiri, kendi cümlemle devam", "neden": "Doğru işin kendi adımlarıyla başlarız."},
+ "tohumlar": [
+  {
+   "id": "reels_fikri",
+   "baslik": "Fikir listesi",
+   "alt": "Reels, TikTok, kanal fikirleri",
+   "ornek": "Kahve dükkanım için 10 Reels fikri",
+   "tetik": "(reels?|shorts?|tiktok|youtube|kanal|video|icerik|gonderi|post).{0,30}(fikir|fikr|konu)|(fikir|fikr|konu).{0,30}(reels?|shorts?|tiktok|youtube|video|icerik)",
+   "tur": "genel",
+   "netlesme": "{hayal}: 10 somut fikir, her biri kanca cümlesi ve nasıl çekileceğiyle; en iyi 3'ü işaretli",
+   "kim_icin": "Hesabını takip eden ve seni henüz tanımayan kişiler",
+   "son_cikti": "10 fikirlik liste, en iyi 3'ünün çekim notu",
+   "his": "Bunu hemen çekebilirim",
+   "yonler": ["Dükkanın hikâyesi", "Komik ve gündelik", "Öğreten, ipucu veren"],
+   "olcu": {"ne": "Çektiğin fikirlerden en çok izleneni hangisi", "ne_zaman": ["7g"]},
+   "sorular": [
+    {"id": "t1", "alan": "kitle", "hatirla": "isletme", "soru": "Hesap ne hakkında, kime sesleniyor?", "secenekler": ["Sonra söylerim, genel yaz", "Dükkanım ve müşterilerim", "Kişisel hesabım"], "onerilen": 0, "neden": "Fikirler kitleye göre değişir."},
+    {"id": "t2", "alan": "his", "soru": "Fikirler nasıl hissettirsin?", "secenekler": ["Samimi ve gündelik", "Komik", "Öğretici", "Merak uyandıran"], "onerilen": 0, "neden": "Aynı konu farklı üslupla bambaşka video olur."},
+    {"id": "t3", "alan": "cikti", "soru": "Kim çekecek, elinde ne var?", "secenekler": ["Telefonla ben çekerim", "Çekim yok, elimdeki görsellerle", "Henüz bilmiyorum"], "onerilen": 0, "neden": "Çekilemeyecek fikir listeye girmez."}
+   ],
+   "teknik": [
+    {"ad": "Kanca önce", "ne": "Her fikrin ilk cümlesi yazılır; ilk 3 saniyede ne olduğu söylenemiyorsa fikir elenir."},
+    {"ad": "Tek fikir tek video", "ne": "Bir videoda tek söz; ikinci söz ayrı fikir olur."},
+    {"ad": "Çekilebilirlik", "ne": "Her fikir telefon ve elindeki malzemeyle çekilebilir mi diye işaretlenir."}
+   ],
+   "cita": ["10 fikrin her birinde kanca cümlesi ve çekim notu var", "Aynı kalıp iki kez geçmiyor", "En iyi 3 fikir nedeniyle işaretli"],
+   "asamalar": [
+    {"ad": "Ön araştırma", "asama": "arastirma", "kalemler": [
+     {"ne": "Bu konuda son dönemde tutmuş 5 gerçek video: kancası ve neden tuttuğu", "kim": "ajan", "yapar": "arastirma", "cikti": "ornekler.md", "olcut": "5 bağlantı, her birinde kanca cümlesi ve bir sayı ya da 'ölçülmedi' notu"}]},
+    {"ad": "Fikirler", "asama": "plan", "kalemler": [
+     {"ne": "10 fikir: kanca cümlesi, ne gösterilecek, kaç çekim", "kim": "ajan", "yapar": "yok", "cikti": "fikirler.md", "olcut": "10 satır, her satırda kanca ve çekim notu var"},
+     {"ne": "En iyi 3 fikri nedeniyle işaretle", "kim": "ajan", "yapar": "yok", "cikti": "fikirler.md", "olcut": "3 fikir işaretli, her birinin nedeni tek cümle"}]},
+    {"ad": "Senin seçimin", "asama": "plan", "kalemler": [
+     {"ne": "Listeyi oku, çekeceklerini seç", "kim": "sen", "cikti": "Seçtiğin fikirler", "olcut": "En az 1 fikir seçildi ya da 'yeniden yaz' notu var", "nasil": ["fikirler.md dosyasını aç", "Çekeceklerinin yanına işaret koy", "Beğenmediklerini kısaca yaz"]}]},
+    {"ad": "Çekim notu", "asama": "uretim", "kalemler": [
+     {"ne": "Seçilen fikirler için çekim listesi ve altyazı metni", "kim": "ajan", "yapar": "yok", "cikti": "cekim-notu.md", "olcut": "Seçilen her fikir için çekim sırası ve altyazı metni var"}]}
+   ]
+  },
+  {
+   "id": "dilekce",
+   "baslik": "Dilekçe",
+   "alt": "Mahkemeye, kuruma, resmî yazı",
+   "ornek": "Avukatım, kira uyuşmazlığı için dilekçe lazım",
+   "tetik": "dilekce|ihtarname|itiraz yaz|sozlesme (taslak|yaz)|avukat",
+   "tur": "genel",
+   "netlesme": "{hayal}: olayları, talebi ve dayanakları düzenleyen, imzaya hazır dilekçe taslağı; hukukçu kontrolüne gidecek açık noktalar işaretli",
+   "kim_icin": "Dilekçeyi okuyacak merci (mahkeme ya da kurum) ve müvekkil",
+   "son_cikti": "Düzenlenebilir dilekçe taslağı (.docx) ve kontrol listesi",
+   "his": "Düzenli ve inandırıcı",
+   "yonler": ["Dava dilekçesi", "İtiraz ya da cevap", "İhtarname"],
+   "olcu": {"ne": "Dilekçe kabul edildi mi, geri döndü mü, ek istendi mi", "ne_zaman": ["7g"]},
+   "sorular": [
+    {"id": "t1", "alan": "kitle", "soru": "Hangi mercie gidecek?", "secenekler": ["Henüz bilmiyorum, önersin", "Asliye hukuk ya da sulh hukuk", "İş mahkemesi", "Bir kurum ya da noter"], "onerilen": 0, "neden": "Görevli merci başlığı ve dili belirler."},
+    {"id": "t2", "alan": "cikti", "soru": "Konu ne?", "secenekler": ["Sonra anlatırım, taslakta boş bırak", "Kira", "İşçi alacağı", "Tüketici", "Boşanma"], "onerilen": 0, "neden": "Dayanaklar konuya göre değişir."},
+    {"id": "t3", "alan": "malzeme", "soru": "Elinde ne var?", "secenekler": ["Yalnız olayı anlatırım", "Sözleşme ve yazışmalar var", "Önceki bir dilekçe var"], "onerilen": 0, "neden": "Delil listesi buradan çıkar."}
+   ],
+   "teknik": [
+    {"ad": "Olay-dayanak-talep sırası", "ne": "Önce tarihli olaylar, sonra hukuki sebep, en sonda açık ve tek tek sayılmış talep."},
+    {"ad": "Her iddiaya delil", "ne": "Her olay cümlesinin yanına hangi belgeyle kanıtlandığı yazılır; belgesiz olan işaretlenir."},
+    {"ad": "Kaynağı doğrula", "ne": "Kanun maddesi ve karar numarası resmî kaynaktan açılır; açılamayan cümle 'doğrulanmadı' diye işaretlenir."}
+   ],
+   "cita": ["Taraflar, konu, olaylar, hukuki sebepler, deliller ve talep bölümlerinin hepsi var", "Her kanun ve karar atfının kaynağı açılmış ya da 'doğrulanmadı' yazıyor", "Eksik bilgi köşeli parantezle işaretli, uydurma isim ya da tarih yok", "İlk satırda \"Taslak: avukat incelemeden kullanılmaz\" yazıyor"],
+   "asamalar": [
+    {"ad": "Ön araştırma", "asama": "arastirma", "kalemler": [
+     {"ne": "Konuyla ilgili yürürlükteki maddeler ve örnek kararlar: resmî kaynaktan, kaynak notlu", "kim": "ajan", "yapar": "arastirma", "cikti": "dayanak-notu.md", "olcut": "Her dayanağın bağlantısı ve A-D notu var; açılamayan yazılı"}]},
+    {"ad": "Malzeme", "asama": "plan", "kalemler": [
+     {"ne": "Olayları ve belgeleri ver: tarihler, taraf adları, sözleşme", "kim": "sen", "cikti": "Olay özeti ve belgeler", "olcut": "Belgeler teslim/gelen klasöründe ya da 'belge yok' notu var", "nasil": ["Olayı tarih sırasıyla birkaç cümleyle yaz", "Belgeleri proje klasöründe teslim/gelen içine koy", "Bilmediğin yeri 'bilmiyorum' diye bırak"]},
+     {"ne": "Olay kronolojisi ve eksik bilgi listesi", "kim": "ajan", "yapar": "yok", "cikti": "kronoloji.md", "olcut": "Her olayın tarihi ve belgesi yazılı; eksikler ayrı listede"}]},
+    {"ad": "Taslak", "asama": "uretim", "kalemler": [
+     {"ne": "Dilekçe taslağı: başlık, taraflar, olaylar, hukuki sebepler, deliller, talep", "kim": "ajan", "yapar": "yok", "cikti": "dilekce-taslak.docx", "olcut": "Altı bölüm de var; eksik bilgi köşeli parantezle işaretli"}]},
+    {"ad": "Kontrol", "asama": "teslim", "kalemler": [
+     {"ne": "Madde madde kontrol: atıflar, tarihler, süre sınırları", "kim": "ajan", "yapar": "yok", "cikti": "kontrol-listesi.md", "olcut": "Her atıf ve tarih için doğrulandı ya da doğrulanmadı yazıyor"},
+     {"ne": "Hukukçu gözüyle oku, imzala, sun", "kim": "sen", "cikti": "İmzalı dilekçe", "olcut": "Son halini onayladın; sunma senin elinde", "nasil": ["Taslağı ve kontrol listesini oku", "Köşeli parantezleri doldur", "Doğruysa imzala ve sun"]}]}
+   ]
+  },
+  {
+   "id": "ders_plani",
+   "baslik": "Ders planı",
+   "alt": "Çocuğa, öğrenciye, sınıfa",
+   "ornek": "Oğluma kesirler için ders planı",
+   "tetik": "ders plan|ders notu|ders hazirla|mufredat|ogretmen|ogrenciye|ogluma|kizima|cocuguma|calisma plani",
+   "tur": "genel",
+   "netlesme": "{hayal}: öğrencinin seviyesine göre, ne öğreneceği baştan belli, alıştırmalı ve kısa ölçümlü ders planı",
+   "kim_icin": "Dersi alacak çocuk ya da öğrenci",
+   "son_cikti": "Yazdırılabilir ders planı, alıştırma kâğıdı ve cevap anahtarı",
+   "his": "Anladım, yapabiliyorum",
+   "yonler": ["Oyunla", "Okul konusunu pekiştir", "Sınava hazırlık"],
+   "olcu": {"ne": "Çocuk son soruları kendi başına çözebildi mi", "ne_zaman": ["7g"]},
+   "sorular": [
+    {"id": "t1", "alan": "kitle", "soru": "Kaçıncı sınıf ya da yaş?", "secenekler": ["Sonra söylerim, ilkokul varsay", "İlkokul", "Ortaokul", "Lise"], "onerilen": 0, "neden": "Dil ve örnekler yaşa göre değişir."},
+    {"id": "t2", "alan": "cikti", "soru": "Konu ne, nerede takılıyor?", "secenekler": ["Sonra söylerim", "Matematik", "Türkçe ya da okuma", "Fen", "Yabancı dil"], "onerilen": 0, "neden": "Takıldığı yerden başlanır."},
+    {"id": "t3", "alan": "his", "soru": "Ders nasıl geçsin?", "secenekler": ["Oyunlu ve kısa", "Sakin, adım adım", "Yarışmalı"], "onerilen": 0, "neden": "Çocuğun dikkatine göre bölünür."}
+   ],
+   "teknik": [
+    {"ad": "Geriye doğru tasarım", "ne": "Önce dersin sonunda çözeceği soru yazılır, sonra ona götüren adımlar."},
+    {"ad": "Göster, birlikte yap, kendi yap", "ne": "Her kazanımda önce örnek, sonra birlikte, en sonda tek başına alıştırma."},
+    {"ad": "Giriş ve çıkış sorusu", "ne": "Ders başında ve sonunda aynı zorlukta soru: öğrenildiği böyle görülür."}
+   ],
+   "cita": ["Kazanım tek cümleyle yazılı ve son soruyla ölçülüyor", "Her bölümde göster, birlikte yap, kendi yap sırası var", "Alıştırmaların cevap anahtarı var ve çözülerek doğrulanmış"],
+   "asamalar": [
+    {"ad": "Ön araştırma", "asama": "arastirma", "kalemler": [
+     {"ne": "Bu sınıfta bu konunun kazanımları ve sık yapılan yanlışlar", "kim": "ajan", "yapar": "arastirma", "cikti": "kazanim-notu.md", "olcut": "Kazanımlar kaynak notlu; en az 3 sık yanlış yazılı"}]},
+    {"ad": "Plan", "asama": "plan", "kalemler": [
+     {"ne": "Dersin bölümleri: açılış, örnek, birlikte, kendi başına, çıkış sorusu", "kim": "ajan", "yapar": "yok", "cikti": "ders-plani.md", "olcut": "Beş bölüm de yazılı; her bölümde ne yapılacağı belli"}]},
+    {"ad": "Malzeme", "asama": "uretim", "kalemler": [
+     {"ne": "Alıştırma kâğıdı ve cevap anahtarı", "kim": "ajan", "yapar": "yok", "cikti": "alistirma.pdf", "olcut": "Sorular kolaydan zora sıralı; cevap anahtarı çözülerek kontrol edildi"}]},
+    {"ad": "Ders", "asama": "teslim", "kalemler": [
+     {"ne": "Dersi yap, çıkış sorusunun sonucunu yaz", "kim": "sen", "cikti": "Kısa not", "olcut": "Çıkış sorusu çözüldü mü yazıldı", "nasil": ["Planı yazdır ya da ekrandan aç", "Sırayla ilerle", "Çıkış sorusunu tek başına çözdür, sonucu not et"]},
+     {"ne": "Sonuca göre ikinci dersin planı", "kim": "ajan", "yapar": "yok", "cikti": "ikinci-ders.md", "olcut": "Takıldığı yer temel alınmış; yeni soru seti var"}]}
+   ]
+  },
+  {
+   "id": "butce",
+   "baslik": "Bütçe",
+   "alt": "Tadilat, etkinlik, proje hesabı",
+   "ornek": "Dükkan tadilatı bütçesi",
+   "tetik": "butce|maliyet (hesab|tablo)|tadilat|renovasyon|masraf (hesab|plan)",
+   "tur": "genel",
+   "netlesme": "{hayal}: kalem kalem, güncel fiyatlı ve kaynak notlu bütçe tablosu; öncelik sırası ve beklenmeyen gider payıyla",
+   "kim_icin": "Karar verecek sen ve işi yapacak ekip",
+   "son_cikti": "Formüllü bütçe tablosu (.xlsx) ve ekibe sorulacak liste",
+   "his": "Paramı neye harcayacağımı biliyorum",
+   "yonler": ["En az masrafla", "Orta kalite", "Uzun ömürlü malzeme"],
+   "olcu": {"ne": "Gerçekleşen tutar bütçeden ne kadar saptı", "ne_zaman": ["7g"]},
+   "sorular": [
+    {"id": "t1", "alan": "cikti", "soru": "Ne yapılacak?", "secenekler": ["Sonra söylerim, genel kalem listesi", "Boya ve zemin", "Mutfak ya da tezgâh", "Tesisat ve elektrik dahil tam tadilat"], "onerilen": 0, "neden": "Kalem listesi işin kapsamına bağlı."},
+    {"id": "t2", "alan": "malzeme", "soru": "Ölçü ve teklif var mı?", "secenekler": ["Yok, ölçüyü sonra veririm", "Metrekareyi biliyorum", "Teklif aldım"], "onerilen": 0, "neden": "Miktar olmadan tutar tahmindir ve öyle yazılır."},
+    {"id": "t3", "alan": "kitle", "soru": "Üst sınırın var mı?", "secenekler": ["Önce ne tutar görelim", "Belli bir üst sınırım var", "Aşamalı yaparım"], "onerilen": 0, "neden": "Öncelik sırası buna göre kurulur."}
+   ],
+   "teknik": [
+    {"ad": "Miktar × birim fiyat", "ne": "Her kalem miktar ve birim fiyata ayrılır; miktarı olmayan kalem tahmin olarak işaretlenir."},
+    {"ad": "Fiyatın tarihi ve kaynağı", "ne": "Her fiyatın yanında nereden, hangi tarihte alındığı yazılır."},
+    {"ad": "Beklenmeyen gider payı", "ne": "Toplamın üstüne ayrı satırda pay konur; gizlenmez, nedeni yazılır."}
+   ],
+   "cita": ["Her kalemde miktar, birim fiyat, tutar ve fiyat kaynağı var", "Toplam formülle hesaplanıyor, elle yazılmış sayı yok", "Tahmin olan kalemler işaretli"],
+   "asamalar": [
+    {"ad": "Ön araştırma", "asama": "arastirma", "kalemler": [
+     {"ne": "Kalemlerin güncel piyasa fiyatları: en az iki kaynak, tarihli", "kim": "ajan", "yapar": "arastirma", "cikti": "fiyat-notu.md", "olcut": "Her fiyatın kaynağı ve tarihi yazılı; bulunamayan belirtilmiş"}]},
+    {"ad": "Ölçü", "asama": "plan", "kalemler": [
+     {"ne": "Yeri ölç, fotoğraf çek, gelen teklifleri ekle", "kim": "sen", "cikti": "Ölçüler ve fotoğraflar", "olcut": "Ölçüler teslim/gelen klasöründe ya da 'ölçü yok' notu var", "nasil": ["Metreyle en, boy, yüksekliği ölç", "Telefonla her duvarı çek", "Dosyaları teslim/gelen içine koy"]}]},
+    {"ad": "Tablo", "asama": "uretim", "kalemler": [
+     {"ne": "Bütçe tablosu: kalem, miktar, birim fiyat, tutar, kaynak", "kim": "ajan", "yapar": "tablo", "cikti": "butce.xlsx", "olcut": "Toplamlar formülle; tablo dosyası açılıp yeniden hesaplanarak denendi"},
+     {"ne": "Üç senaryo: en az masraf, orta, uzun ömürlü", "kim": "ajan", "yapar": "yok", "cikti": "butce.xlsx", "olcut": "Üç sütun ve farkların nedeni yazılı"}]},
+    {"ad": "Karar", "asama": "teslim", "kalemler": [
+     {"ne": "Ekibe sorulacak liste ve öncelik sırası", "kim": "ajan", "yapar": "yok", "cikti": "ekibe-sorular.md", "olcut": "Fiyatı belirsiz her kalem için soru var"},
+     {"ne": "Senaryoyu seç", "kim": "sen", "cikti": "Seçilen senaryo", "olcut": "Bir senaryo seçildi", "nasil": ["Tabloyu aç", "Üç senaryoya bak", "Birini seç ve kartta yaz"]}]}
+   ]
+  },
+  {
+   "id": "readme",
+   "baslik": "README ve belge",
+   "alt": "Yazılım projesi belgesi",
+   "ornek": "Yazılım projem için README",
+   "tetik": "readme|benioku|proje belgesi|api belgesi|dokumantasyon",
+   "tur": "yazilim",
+   "netlesme": "{hayal}: projeyi okuyarak yazılmış, ilk bakışta ne işe yaradığını söyleyen, kurulum komutları gerçekten denenmiş README",
+   "kim_icin": "Projeyi ilk kez gören geliştirici",
+   "son_cikti": "README.md ve denenmiş kurulum komutları",
+   "his": "Üç dakikada çalıştırdım",
+   "yonler": ["Kütüphane", "Uygulama", "İç ekip belgesi"],
+   "olcu": {"ne": "Yabancı biri belgeyle projeyi çalıştırabildi mi", "ne_zaman": ["7g"]},
+   "sorular": [
+    {"id": "t1", "alan": "malzeme", "soru": "Proje nerede?", "secenekler": ["Klasörü sonra göstereceğim", "Bu proje klasörüne kopyaladım", "Açık bir depoda, bağlantısını vereceğim"], "onerilen": 0, "neden": "Belge kodu okuyarak yazılır, tahminle değil."},
+    {"id": "t2", "alan": "kitle", "soru": "Kim okuyacak?", "secenekler": ["Dışarıdan gelen geliştirici", "Ekip arkadaşım", "Kod bilmeyen kullanıcı"], "onerilen": 0, "neden": "Dil ve ayrıntı buna göre değişir."},
+    {"id": "t3", "alan": "cikti", "soru": "Dil?", "secenekler": ["İngilizce", "Türkçe", "İkisi de"], "onerilen": 0, "neden": "Depoda hangi dille duracağı."}
+   ],
+   "teknik": [
+    {"ad": "İlk ekranda ne ve neden", "ne": "Ne yaptığı, kim için olduğu ve çalışan bir örnek kaydırmadan görülür."},
+    {"ad": "Komutu dene", "ne": "Belgedeki her komut temiz klasörde çalıştırılır; çalışmayan belgeye girmez."},
+    {"ad": "Bakılmış örnekler", "ne": "Benzer projelerin iyi README'leri okunur, yapısı alınır, metni alınmaz."}
+   ],
+   "cita": ["Kurulum komutları temiz klasörde denendi ve çıktısı kayıtlı", "İlk ekranda ne işe yaradığı ve bir örnek var", "Koddaki gerçek ad ve komutlarla uyumlu, uydurma özellik yok"],
+   "asamalar": [
+    {"ad": "Ön araştırma", "asama": "arastirma", "kalemler": [
+     {"ne": "Benzer 3 projenin iyi README'si: yapısı ve neden iyi", "kim": "ajan", "yapar": "arastirma", "cikti": "ornekler.md", "olcut": "3 bağlantı, her biri için neyin alınacağı yazılı"},
+     {"ne": "Kodu oku: giriş noktası, komutlar, bağımlılıklar", "kim": "ajan", "yapar": "yok", "cikti": "kod-notu.md", "olcut": "Dosya adı ve satırla gösterilen gerçek komutlar listesi"}]},
+    {"ad": "Taslak", "asama": "uretim", "kalemler": [
+     {"ne": "README taslağı: ne yapar, kurulum, ilk çalıştırma, ayarlar, katkı", "kim": "ajan", "yapar": "yok", "cikti": "README.md", "olcut": "Beş bölüm var; her komut kod notuyla uyumlu"}]},
+    {"ad": "Deneme", "asama": "teslim", "kalemler": [
+     {"ne": "Komutları temiz klasörde çalıştır, çıktıyı kaydet", "kim": "ajan", "yapar": "yok", "cikti": "deneme-kaydi.txt", "olcut": "Her komutun çıkış kodu kayıtlı; çalışmayan düzeltildi"},
+     {"ne": "Oku, depoya koy", "kim": "sen", "cikti": "Depoda README", "olcut": "Onayladın; depoya gönderme senin elinde", "nasil": ["README'yi oku", "Yanlış yeri kartta yaz", "Doğruysa depoya gönder"]}]}
+   ]
+  },
+  {
+   "id": "rapor",
+   "baslik": "Araştırma raporu",
+   "alt": "Sorudan kaynaklı rapora",
+   "ornek": "Araştırma raporu: Türkiye'de kahve zincirleri",
+   "tetik": "arastirma rapor|rapor yaz|rapor hazirla|pazar arastirma|rakip analiz|^arastirma|karsilastir",
+   "tur": "genel",
+   "netlesme": "{hayal}: tek soruya cevap veren, her iddiası kaynak notlu, tek sayfa özeti olan rapor",
+   "kim_icin": "Raporla karar verecek kişi",
+   "son_cikti": "Rapor (.docx ya da .pdf), tek sayfa özet ve kaynak listesi",
+   "his": "Artık karar verebilirim",
+   "yonler": ["Karar için kısa rapor", "Derin inceleme", "Rakip karşılaştırması"],
+   "olcu": {"ne": "Rapor bir karar verdirdi mi", "ne_zaman": ["7g"]},
+   "sorular": [
+    {"id": "t1", "alan": "cikti", "soru": "Rapor hangi soruya cevap versin?", "secenekler": ["Sonra yazarım, konuyu genel tara", "Şunu yapmalı mıyım?", "Hangisi daha iyi?", "Durum nedir, nereye gidiyor?"], "onerilen": 0, "neden": "Tek soru, raporu dağılmaktan korur."},
+    {"id": "t2", "alan": "kitle", "soru": "Kim okuyacak?", "secenekler": ["Ben", "Ekibim", "Müşteri ya da yatırımcı"], "onerilen": 0, "neden": "Uzunluk ve dil buna bağlı."},
+    {"id": "t3", "alan": "bitti", "soru": "Ne kadar derin?", "secenekler": ["Tek sayfa + kaynaklar", "Birkaç sayfa", "Tam inceleme"], "onerilen": 0, "neden": "Derinlik kaynak sayısını belirler."}
+   ],
+   "teknik": [
+    {"ad": "Önce soru, sonra arama", "ne": "Rapor tek soruya bağlanır; soruya hizmet etmeyen bulgu eke gider."},
+    {"ad": "A-D kaynak notu", "ne": "Her iddia birincil kaynak ve ikinci bağımsız kaynakla notlanır; karar yalnız A ve B üstüne kurulur."},
+    {"ad": "Karşı arama", "ne": "Çıkan sonucun tersini savunan kaynak bilerek aranır ve yazılır."}
+   ],
+   "cita": ["Her iddianın yanında kaynak ve A-D notu var", "Okunamayan yerler 'boşluk' olarak yazılı", "İlk sayfa tek başına kararı söylüyor"],
+   "asamalar": [
+    {"ad": "Ön araştırma", "asama": "arastirma", "kalemler": [
+     {"ne": "Soruyu netleştir, arama planı çıkar", "kim": "ajan", "yapar": "yok", "cikti": "soru.md", "olcut": "Tek cümlelik soru ve aranacak kaynak türleri yazılı"},
+     {"ne": "Birincil kaynakları oku: en az 8 kaynak, notlu", "kim": "ajan", "yapar": "arastirma", "cikti": "kaynaklar.md", "olcut": "En az 8 açılmış kaynak, her birinde A-D notu ve tarih"}]},
+    {"ad": "Karşı arama", "asama": "plan", "kalemler": [
+     {"ne": "Sonucun tersini savunan kaynakları ara", "kim": "ajan", "yapar": "arastirma", "cikti": "karsi-gorus.md", "olcut": "En az 2 karşı kaynak ya da 'bulunamadı, şuralara bakıldı' notu"}]},
+    {"ad": "Rapor", "asama": "uretim", "kalemler": [
+     {"ne": "Tek sayfa özet ve rapor", "kim": "ajan", "yapar": "yok", "cikti": "rapor.docx", "olcut": "İlk sayfa kararı söylüyor; her iddia kaynaklı"}]},
+    {"ad": "Karar", "asama": "teslim", "kalemler": [
+     {"ne": "Raporu oku, kararını yaz", "kim": "sen", "cikti": "Kararın", "olcut": "Karar kartta yazılı", "nasil": ["İlk sayfayı oku", "Şüphelendiğin iddianın kaynağına bak", "Kararını kartta yaz"]}]}
+   ]
+  },
+  {
+   "id": "davetiye",
+   "baslik": "Davetiye",
+   "alt": "Düğün, nişan, açılış",
+   "ornek": "Düğün davetiyesi",
+   "tetik": "davetiye|davet karti|save the date",
+   "tur": "genel",
+   "netlesme": "{hayal}: isimler, tarih ve yer doğrulanmış; baskıya ve telefona hazır davetiye tasarımı",
+   "kim_icin": "Davetliler",
+   "son_cikti": "Baskı dosyası (PDF) ve telefonla gönderilecek görsel",
+   "his": "Bizim gibi, özenli",
+   "yonler": ["Sade ve şık", "Çiçekli, romantik", "Modern ve eğlenceli"],
+   "olcu": {"ne": "Davetliler bilgileri doğru anladı mı, geri dönüş geldi mi", "ne_zaman": ["7g"]},
+   "sorular": [
+    {"id": "t1", "alan": "malzeme", "soru": "İsimler, tarih ve yer belli mi?", "secenekler": ["Sonra yazarım, yer tutucu kalsın", "Evet, kartta yazacağım"], "onerilen": 0, "neden": "Bu bilgilerde hata baskıda geri dönmez."},
+    {"id": "t2", "alan": "his", "soru": "Hangi hava?", "secenekler": ["Sade ve şık", "Çiçekli, romantik", "Modern ve eğlenceli", "Geleneksel"], "onerilen": 0, "neden": "Yazı tipi ve renk buna göre seçilir."},
+    {"id": "t3", "alan": "cikti", "soru": "Nasıl dağıtılacak?", "secenekler": ["Hem baskı hem telefon", "Yalnız telefon", "Yalnız baskı"], "onerilen": 0, "neden": "Baskı için kesim payı ve çözünürlük gerekir."}
+   ],
+   "teknik": [
+    {"ad": "Bilgi hiyerarşisi", "ne": "İsimler, tarih, yer; göz bu sırayla gezer, süs bunun önüne geçmez."},
+    {"ad": "Baskıya hazır dosya", "ne": "Kesim payı, yeterli çözünürlük, gömülü yazı tipi; ayrıca telefon için ayrı görsel."},
+    {"ad": "Harf harf kontrol", "ne": "İsim, tarih, gün adı ve adres kaynakla tek tek karşılaştırılır; gün adı takvimden doğrulanır."}
+   ],
+   "cita": ["Tarih ile gün adı takvimle uyuşuyor", "İsim ve adres kişinin yazdığıyla harf harf aynı", "Baskı PDF'inde kesim payı var, telefon görseli ayrı"],
+   "asamalar": [
+    {"ad": "Ön araştırma", "asama": "arastirma", "kalemler": [
+     {"ne": "Seçilen havada 5 gerçek davetiye örneği: yazı tipi ve düzen notu", "kim": "ajan", "yapar": "arastirma", "cikti": "ornekler.md", "olcut": "5 örnek, her birinden alınacak şey yazılı"}]},
+    {"ad": "Metin", "asama": "plan", "kalemler": [
+     {"ne": "İsimleri, tarihi, yeri ve notunu yaz", "kim": "sen", "cikti": "Davetiye bilgileri", "olcut": "Bilgiler kartta yazılı", "nasil": ["İsimleri olması gerektiği gibi yaz", "Tarih, saat, adres ekle", "Eklemek istediğin cümleyi yaz"]},
+     {"ne": "Üç metin önerisi", "kim": "ajan", "yapar": "yok", "cikti": "metin.md", "olcut": "Üç üslupta metin; bilgiler kişinin yazdığıyla aynı"}]},
+    {"ad": "Tasarım", "asama": "uretim", "kalemler": [
+     {"ne": "Üç tasarım yönü: tek sayfa önizleme", "kim": "ajan", "yapar": "gorsel", "cikti": "yon-1.png, yon-2.png, yon-3.png", "olcut": "Üç ayrı önizleme; metin okunaklı"},
+     {"ne": "Seçilen yönün son hali: baskı PDF ve telefon görseli", "kim": "ajan", "yapar": "yok", "cikti": "davetiye.pdf, davetiye.png", "olcut": "PDF'te kesim payı var; görsel telefonda okunuyor"}]},
+    {"ad": "Son kontrol", "asama": "teslim", "kalemler": [
+     {"ne": "Harf harf kontrol ve gün adı doğrulaması", "kim": "ajan", "yapar": "yok", "cikti": "kontrol.md", "olcut": "Her bilgi için aynı ya da farklı yazıyor"},
+     {"ne": "Son halini onayla, baskıya ver ya da gönder", "kim": "sen", "cikti": "Basılmış ya da gönderilmiş davetiye", "olcut": "Onayladın; gönderme ve baskı senin elinde", "nasil": ["Dosyayı aç, isimleri oku", "Bir kişiye daha okut", "Matbaaya ver ya da gönder"]}]}
+   ]
+  },
+  {
+   "id": "logo",
+   "baslik": "Logo",
+   "alt": "Dükkan, marka, ikon",
+   "ornek": "Dükkanım için logo",
+   "tetik": "\\blogo|amblem|marka kimli",
+   "tur": "genel",
+   "netlesme": "{hayal}: işletmenin adı ve kişiliğine uygun, küçük boyutta da okunan logo; üç yön, seçilenin bütün dosyaları",
+   "kim_icin": "Müşterilerin; tabelada, pakette, telefonda görecekler",
+   "son_cikti": "Logo dosyaları (SVG, PNG, tek renk) ve kullanım notu",
+   "his": "Akılda kalan, bize ait",
+   "yonler": ["Yalnız yazı", "Yazı ve simge", "Rozet ya da mühür"],
+   "olcu": {"ne": "Logo tabelada ve telefonda okunuyor mu", "ne_zaman": ["7g"]},
+   "sorular": [
+    {"id": "t1", "alan": "kitle", "hatirla": "isletme", "soru": "İşletmenin adı ne, ne satıyorsun?", "secenekler": ["Sonra yazarım"], "onerilen": 0, "neden": "Logo adın üstüne kurulur."},
+    {"id": "t2", "alan": "his", "soru": "Nasıl görünsün?", "secenekler": ["Sıcak, el yapımı", "Sade, modern", "Klasik, köklü", "Eğlenceli"], "onerilen": 0, "neden": "Yazı tipi ve şekil buna göre seçilir."},
+    {"id": "t3", "alan": "cikti", "soru": "En çok nerede duracak?", "secenekler": ["Tabela ve paket", "Sosyal medya", "Hepsi"], "onerilen": 0, "neden": "Küçük boyut ve tek renk testi buna göre yapılır."}
+   ],
+   "teknik": [
+    {"ad": "16 piksel testi", "ne": "Logo en küçük boyutta denenir; okunmuyorsa sadeleştirilir."},
+    {"ad": "Tek renk testi", "ne": "Siyah beyaz ve ters zeminde çalışmıyorsa renge güvenilmez."},
+    {"ad": "Raf testi", "ne": "Rakiplerin logoları yanına konur; ayırt edilmiyorsa yeniden çizilir."}
+   ],
+   "cita": ["Küçük boyut, tek renk ve ters zemin denemeleri dosyada", "Rakiplerle yan yana kare var", "SVG vektör, metin eğriye çevrilmiş"],
+   "asamalar": [
+    {"ad": "Ön araştırma", "asama": "arastirma", "kalemler": [
+     {"ne": "Sektördeki 5-8 rakip logosu ve boş kalan alan", "kim": "ajan", "yapar": "arastirma", "cikti": "rakipler.md", "olcut": "Rakipler bağlantılı; ortak kalıp ve boşluk yazılı"}]},
+    {"ad": "Yön", "asama": "plan", "kalemler": [
+     {"ne": "Üç yön: yazı, yazı + simge, rozet", "kim": "ajan", "yapar": "gorsel", "cikti": "yon-1.png, yon-2.png, yon-3.png", "olcut": "Üç ayrı önizleme; her birinin fikri tek cümle"},
+     {"ne": "Yönlerden birini seç", "kim": "sen", "cikti": "Seçilen yön", "olcut": "Bir yön seçildi", "nasil": ["Üç önizlemeye bak", "Birini seç", "Değişmesini istediğini yaz"]}]},
+    {"ad": "Çizim", "asama": "uretim", "kalemler": [
+     {"ne": "Seçilen yönü vektör olarak çiz", "kim": "ajan", "yapar": "yok", "cikti": "logo.svg", "olcut": "SVG açılıyor; metin eğriye çevrilmiş"}]},
+    {"ad": "Test ve teslim", "asama": "teslim", "kalemler": [
+     {"ne": "Küçük boyut, tek renk, ters zemin ve rakiplerle yan yana denemeler", "kim": "ajan", "yapar": "tasarim", "cikti": "testler.png", "olcut": "Dört deneme tek karede; sonuç yazılı"},
+     {"ne": "Dosya paketi: SVG, PNG, tek renk, favicon, kullanım notu", "kim": "ajan", "yapar": "yok", "cikti": "logo-paketi.zip", "olcut": "Paket açılıyor; her boyut var"}]}
+   ]
+  },
+  {
+   "id": "teklif",
+   "baslik": "Teklif",
+   "alt": "Müşteriye fiyat teklifi",
+   "ornek": "Müşteriye teklif yaz",
+   "tetik": "teklif|proforma|fiyat listesi",
+   "tur": "genel",
+   "netlesme": "{hayal}: müşterinin sorununa cevap veren, kapsamı ve fiyatı net, tek bakışta karar verdiren teklif",
+   "kim_icin": "Teklifi alacak müşteri",
+   "son_cikti": "Gönderilmeye hazır teklif (PDF) ve e-posta metni",
+   "his": "Bu iş belli ellerde",
+   "yonler": ["Tek fiyat", "Üç paket", "Aşamalı ödeme"],
+   "olcu": {"ne": "Müşteri teklife ne dedi", "ne_zaman": ["7g"]},
+   "sorular": [
+    {"id": "t1", "alan": "kitle", "soru": "Müşteri kim, ne istiyor?", "secenekler": ["Sonra yazarım, yer tutucu kalsın", "Kartta anlatacağım"], "onerilen": 0, "neden": "Teklif müşterinin sorunuyla başlar."},
+    {"id": "t2", "alan": "cikti", "soru": "Fiyatı biliyor musun?", "secenekler": ["Hesaplamaya yardım etsin", "Fiyatım belli", "Üç paket olsun"], "onerilen": 0, "neden": "Fiyatı sen verirsin; hesap yardımı isteğe bağlı."},
+    {"id": "t3", "alan": "malzeme", "soru": "Elinde örnek var mı?", "secenekler": ["Yok", "Eski bir teklifim var", "Referans işlerim var"], "onerilen": 0, "neden": "Kendi dilinle yazılır."}
+   ],
+   "teknik": [
+    {"ad": "Önce müşterinin sorunu", "ne": "İlk paragraf müşterinin sorununu kendi sözüyle söyler; hakkımızda bölümü en sona gider."},
+    {"ad": "Kapsam ve kapsam dışı", "ne": "Neyin dahil, neyin dahil olmadığı ayrı listede yazılır."},
+    {"ad": "Tek sonraki adım", "ne": "Teklif tek ve açık bir adımla biter: kim, neyi, ne yapacak."}
+   ],
+   "cita": ["Kapsam, kapsam dışı, fiyat, ödeme, geçerlilik bölümleri var", "Müşteri adı ve fiyat kişinin verdiğiyle aynı, uydurma yok", "Tek bir sonraki adımla bitiyor"],
+   "asamalar": [
+    {"ad": "Ön araştırma", "asama": "arastirma", "kalemler": [
+     {"ne": "Müşteriyi ve benzer işlerin piyasa aralığını araştır", "kim": "ajan", "yapar": "arastirma", "cikti": "musteri-notu.md", "olcut": "Kaynak notlu; bulunamayan 'bulunamadı' diye yazılı"}]},
+    {"ad": "Bilgi", "asama": "plan", "kalemler": [
+     {"ne": "Fiyatı, süreci ve müşterinin adını yaz", "kim": "sen", "cikti": "Teklif bilgileri", "olcut": "Fiyat kartta yazılı", "nasil": ["Müşterinin adını yaz", "Fiyatını yaz", "Neyin dahil olmadığını söyle"]}]},
+    {"ad": "Teklif", "asama": "uretim", "kalemler": [
+     {"ne": "Teklif metni: sorun, çözüm, kapsam, kapsam dışı, fiyat, ödeme, sonraki adım", "kim": "ajan", "yapar": "yok", "cikti": "teklif.docx", "olcut": "Yedi bölüm var; fiyat kişinin verdiğiyle aynı"},
+     {"ne": "PDF ve e-posta metni", "kim": "ajan", "yapar": "yok", "cikti": "teklif.pdf, eposta.md", "olcut": "PDF açılıyor; e-posta en çok 5 cümle"}]},
+    {"ad": "Gönderim", "asama": "teslim", "kalemler": [
+     {"ne": "Teklifi oku ve müşteriye gönder", "kim": "sen", "cikti": "Gönderilmiş teklif", "olcut": "Gönderdin; sonucu ölçüm kartında yaz", "nasil": ["PDF'i oku", "Yanlış yeri kartta yaz", "Müşteriye sen gönder"]}]}
+   ]
+  },
+  {
+   "id": "site",
+   "baslik": "Vitrin sitesi",
+   "alt": "Dükkan için tek sayfa",
+   "ornek": "Sabunlarım için site lazım",
+   "tetik": "(icin|bir|tek sayfa(lik)?) .{0,20}site\\b|\\bsite (lazim|yap|istiyorum)|landing|vitrin|urun sayfasi",
+   "tur": "yazilim",
+   "netlesme": "{hayal}: ürünlerini, fiyatları ve ulaşma yolunu gösteren, telefonda rahat açılan tek sayfalık site",
+   "kim_icin": "Seni arayan ve ürünlerine bakan müşteriler",
+   "son_cikti": "Yayına hazır tek sayfalık site dosyaları ve yayın tarifi",
+   "his": "Bundan alabilirim",
+   "yonler": ["Ürün vitrini", "Sipariş formu", "Randevu"],
+   "olcu": {"ne": "Siteden kaç kişi ulaştı ya da sipariş verdi", "ne_zaman": ["7g"]},
+   "sorular": [
+    {"id": "t1", "alan": "kitle", "hatirla": "isletme", "soru": "Dükkanının adı ne, ne satıyorsun?", "secenekler": ["Sonra yazarım"], "onerilen": 0, "neden": "Sayfanın ilk cümlesi bu."},
+    {"id": "t2", "alan": "cikti", "soru": "Ziyaretçi ne yapsın?", "secenekler": ["WhatsApp'tan yazsın", "Sipariş formu doldursun", "Yalnız ürünlere baksın", "Randevu alsın"], "onerilen": 0, "neden": "Sayfa tek bir eyleme götürür."},
+    {"id": "t3", "alan": "malzeme", "soru": "Elinde fotoğraf var mı?", "secenekler": ["Telefonla çekerim", "Var, yüklerim", "Yok, görsel üretilsin"], "onerilen": 0, "neden": "Gerçek fotoğraf güven verir; üretilen görsel kartta söylenir."}
+   ],
+   "teknik": [
+    {"ad": "Tek eylem", "ne": "Sayfanın her bölümü aynı düğmeye götürür."},
+    {"ad": "Önce telefon", "ne": "Tasarım 360 piksel genişlikte kurulur, sonra büyütülür."},
+    {"ad": "Gerçek içerik", "ne": "Yer tutucu metin yok; fiyat ve iletişim kişinin verdiğidir."}
+   ],
+   "cita": ["360 piksel telefon karesinde taşma yok", "Sayfa kurulumsuz açılıyor, bağlantıların hepsi çalışıyor", "Fiyat ve iletişim kişinin verdiğiyle aynı"],
+   "asamalar": [
+    {"ad": "Ön araştırma", "asama": "arastirma", "kalemler": [
+     {"ne": "Sektörde iyi 5 tek sayfalık site: düzen ve eylem notu", "kim": "ajan", "yapar": "arastirma", "cikti": "ornekler.md", "olcut": "5 bağlantı, her birinden alınacak şey yazılı"}]},
+    {"ad": "Malzeme", "asama": "plan", "kalemler": [
+     {"ne": "Ürün listesi, fiyatlar, iletişim ve fotoğrafları ver", "kim": "sen", "cikti": "Malzeme", "olcut": "Dosyalar teslim/gelen içinde ya da 'yok' notu var", "nasil": ["Ürünleri ve fiyatları yaz", "Telefonla ürün fotoğrafı çek", "Dosyaları teslim/gelen içine koy"]}]},
+    {"ad": "Yapım", "asama": "uretim", "kalemler": [
+     {"ne": "Sayfa metni: başlık, ürünler, güven, iletişim", "kim": "ajan", "yapar": "yok", "cikti": "metin.md", "olcut": "Dört bölüm yazılı; yer tutucu yok"},
+     {"ne": "Tek sayfalık site", "kim": "ajan", "yapar": "web", "cikti": "site/index.html", "olcut": "Dosya kurulumsuz açılıyor; bütün bağlantılar çalışıyor"}]},
+    {"ad": "Kontrol", "asama": "teslim", "kalemler": [
+     {"ne": "Telefon ve bilgisayar karesi, bağlantı denemesi", "kim": "ajan", "yapar": "deneme", "cikti": "kareler/", "olcut": "360 ve 1280 piksel kareleri var; taşma yok"},
+     {"ne": "Yayınla", "kim": "sen", "cikti": "Yayındaki adres", "olcut": "Adres kartta yazılı", "nasil": ["Yayın tarifini aç", "Hesabınla siteyi yükle", "Adresi kartta yaz"]}]}
+   ]
+  },
+  {
+   "id": "tablo",
+   "baslik": "Tablo düzenleme",
+   "alt": "Muhasebe, Excel, liste",
+   "ornek": "Muhasebe tablosu düzenle",
+   "tetik": "muhasebe|excel|tablo (duzenle|hazirla|yap)|gelir gider|\\bkdv\\b",
+   "tur": "genel",
+   "netlesme": "{hayal}: mevcut dosya bozulmadan, formülleri denetlenmiş ve toplamları tutan temiz tablo",
+   "kim_icin": "Tabloyu kullanacak sen ve muhasebecin",
+   "son_cikti": "Düzenlenmiş tablo (.xlsx) ve değişiklik listesi",
+   "his": "Toplamlar tutuyor, güveniyorum",
+   "yonler": ["Temizle ve düzenle", "Formül kur", "Aylık özet çıkar"],
+   "olcu": {"ne": "Toplamlar muhasebecinin rakamıyla tutuyor mu", "ne_zaman": ["7g"]},
+   "sorular": [
+    {"id": "t1", "alan": "malzeme", "soru": "Dosya nerede?", "secenekler": ["Proje klasörüne koyacağım", "Henüz yok, sıfırdan kurulsun"], "onerilen": 0, "neden": "Asıl dosyanın kopyasıyla çalışılır."},
+    {"id": "t2", "alan": "cikti", "soru": "Ne istiyorsun?", "secenekler": ["Temizle ve düzenle", "Formül ekle", "Aylık özet çıkar"], "onerilen": 0, "neden": "Ne değişeceği baştan belli olur."},
+    {"id": "t3", "alan": "kitle", "soru": "Kim kullanacak?", "secenekler": ["Ben", "Muhasebecim", "Ekip"], "onerilen": 0, "neden": "Sütun adları ve özet buna göre."}
+   ],
+   "teknik": [
+    {"ad": "Asıl dosyaya dokunma", "ne": "Kopyada çalışılır; asıl dosya yerinde kalır."},
+    {"ad": "Toplam karşılaştırması", "ne": "Düzenlemeden önceki ve sonraki toplamlar yan yana yazılır."},
+    {"ad": "Değişiklik listesi", "ne": "Her düzeltilen hücre neden değiştiğiyle listelenir."}
+   ],
+   "cita": ["Önceki ve sonraki toplamlar yan yana ve tutuyor", "Elle yazılmış toplam yok, hepsi formül", "Değişiklik listesi var; asıl dosya duruyor", "Vergi ve beyan rakamında \"Taslak: mali müşavir inceleyecek\" yazıyor"],
+   "asamalar": [
+    {"ad": "Malzeme", "asama": "arastirma", "kalemler": [
+     {"ne": "Dosyayı proje klasörüne koy", "kim": "sen", "cikti": "Asıl tablo", "olcut": "Dosya teslim/gelen içinde ya da 'sıfırdan' notu var", "nasil": ["Tabloyu kopyala", "Proje klasöründe teslim/gelen içine koy", "Neyin yanlış olduğunu kartta yaz"]},
+     {"ne": "Tabloyu incele: sütunlar, hatalar, tutmayan toplamlar", "kim": "ajan", "yapar": "tablo", "cikti": "inceleme.md", "olcut": "Her sorun sayfa ve hücreyle yazılı"}]},
+    {"ad": "Düzenleme", "asama": "uretim", "kalemler": [
+     {"ne": "Kopyada düzenle, formülleri kur", "kim": "ajan", "yapar": "tablo", "cikti": "duzenlenmis.xlsx", "olcut": "Toplamlar formülle; dosya yeniden hesaplanarak açıldı"}]},
+    {"ad": "Kontrol", "asama": "teslim", "kalemler": [
+     {"ne": "Önce-sonra toplam karşılaştırması ve değişiklik listesi", "kim": "ajan", "yapar": "yok", "cikti": "degisiklikler.md", "olcut": "Her toplam yan yana; fark varsa nedeni yazılı"},
+     {"ne": "Sonucu gözden geçir", "kim": "sen", "cikti": "Onay", "olcut": "Onayladın ya da düzeltme yazdın", "nasil": ["Dosyayı aç", "Bildiğin bir toplamı kontrol et", "Onayla ya da düzelt"]}]}
+   ]
+  },
+  {
+   "id": "ozet",
+   "baslik": "Özet",
+   "alt": "Tez, makale, belge",
+   "ornek": "Tezimin özetini çıkar",
+   "tetik": "\\bozet|\\bozetle|tez\\b|tezim|makale",
+   "tur": "genel",
+   "netlesme": "{hayal}: asıl metne sadık, her önemli iddianın yerini gösteren, istenen uzunlukta özet",
+   "kim_icin": "Özeti okuyacak kişi ya da kurum",
+   "son_cikti": "Özet (.docx) ve metinle karşılaştırma notu",
+   "his": "Tam olarak ne dediğimi söylüyor",
+   "yonler": ["Akademik özet", "Sade dille anlatım", "Tek sayfa yönetici özeti"],
+   "olcu": {"ne": "Okuyan kişi ana fikri doğru anlattı mı", "ne_zaman": ["7g"]},
+   "sorular": [
+    {"id": "t1", "alan": "malzeme", "soru": "Metin nerede?", "secenekler": ["Proje klasörüne koyacağım", "Bağlantısını vereceğim"], "onerilen": 0, "neden": "Özet metni okuyarak yazılır."},
+    {"id": "t2", "alan": "cikti", "soru": "Ne uzunlukta?", "secenekler": ["Tek sayfa", "250 kelime", "Yarım sayfa"], "onerilen": 0, "neden": "Akademik yerlerde kelime sınırı vardır."},
+    {"id": "t3", "alan": "kitle", "soru": "Kim okuyacak?", "secenekler": ["Akademik kurul", "Genel okur", "Yönetici"], "onerilen": 0, "neden": "Dil ve ayrıntı buna göre."}
+   ],
+   "teknik": [
+    {"ad": "Amaç-yöntem-bulgu-sonuç", "ne": "Özet bu dört soruya sırayla cevap verir."},
+    {"ad": "Sadakat kontrolü", "ne": "Her cümlenin metindeki yeri yazılır; yeri bulunmayan cümle silinir."},
+    {"ad": "Sayı kontrolü", "ne": "Özetteki her sayı asıl metinle tek tek karşılaştırılır."}
+   ],
+   "cita": ["Her cümlenin metindeki yeri not edilmiş", "Sayılar asıl metinle aynı", "İstenen uzunluk aşılmamış, kelime sayısı yazılı"],
+   "asamalar": [
+    {"ad": "Malzeme", "asama": "arastirma", "kalemler": [
+     {"ne": "Metni proje klasörüne koy", "kim": "sen", "cikti": "Asıl metin", "olcut": "Dosya teslim/gelen içinde", "nasil": ["Dosyayı bul", "Proje klasöründe teslim/gelen içine koy", "Kurumun kuralı varsa kartta yaz"]},
+     {"ne": "Metni oku: amaç, yöntem, bulgular, sonuç notu", "kim": "ajan", "yapar": "yok", "cikti": "okuma-notu.md", "olcut": "Dört başlık, her biri sayfa numaralı"}]},
+    {"ad": "Özet", "asama": "uretim", "kalemler": [
+     {"ne": "Özet metni", "kim": "ajan", "yapar": "yok", "cikti": "ozet.docx", "olcut": "İstenen uzunlukta; kelime sayısı yazılı"}]},
+    {"ad": "Kontrol", "asama": "teslim", "kalemler": [
+     {"ne": "Sadakat ve sayı kontrolü", "kim": "ajan", "yapar": "yok", "cikti": "kontrol.md", "olcut": "Her cümlenin yeri ve her sayının karşılığı yazılı"},
+     {"ne": "Oku, onayla", "kim": "sen", "cikti": "Onay", "olcut": "Onayladın ya da düzeltme yazdın", "nasil": ["Özeti oku", "Yanlış anlaşılan yeri kartta yaz", "Onayla"]}]}
+   ]
+  },
+  {
+   "id": "pazarlama",
+   "baslik": "Pazarlama",
+   "alt": "Müşteri bulma, kampanya, satış metni",
+   "ornek": "İşimin pazarlamasını yap",
+   "tetik": "pazarlama|marketing|musteri (bul|kazan|cek)|satis(lari|larimi|imi)? artir|daha cok sat|reklam metni|satis metni",
+   "tur": "genel",
+   "netlesme": "{hayal}: tek hedef, tek mesaj; seçilen kanallara hazır metinler ve neyin işe yaradığını gösteren ölçüm tablosu",
+   "kim_icin": "Ürününe ihtiyacı olan ama seni henüz tanımayan kişiler",
+   "son_cikti": "Pazarlama planı (.docx), kanallara hazır metinler ve ölçüm tablosu (.xlsx)",
+   "his": "Ne yapacağımı biliyorum, sonucu da göreceğim",
+   "yonler": ["Yeni müşteri bul", "Eski müşteriyi geri getir", "Tek ürünü öne çıkar"],
+   "olcu": {"ne": "Kaç yeni kişi yazdı ya da satın aldı, hangi kanaldan", "ne_zaman": ["7g"]},
+   "sorular": [
+    {"id": "t1", "alan": "kitle", "hatirla": "isletme", "soru": "Ne satıyorsun, kime?", "secenekler": ["Sonra yazarım"], "onerilen": 0, "neden": "Mesaj, satın alacak kişinin derdinden başlar."},
+    {"id": "t2", "alan": "cikti", "soru": "Önce ne olsun?", "secenekler": ["Yeni müşteri bul", "Eski müşteriyi geri getir", "Tek ürünü öne çıkar"], "onerilen": 0, "neden": "Tek hedef olmadan ölçüm yapılamaz."},
+    {"id": "t3", "alan": "malzeme", "soru": "Elinde ne var?", "secenekler": ["Müşteri yorumları ve satış rakamları", "Yalnız ürün bilgisi", "Hiçbir şey yok"], "onerilen": 1, "neden": "Gerçek rakam ve yorum en güçlü malzemedir; olmayan rakam yazılmaz."}
+   ],
+   "teknik": [
+    {"ad": "Tek hedef, tek mesaj", "ne": "Her parça tek hedefe bağlanır; hedefin sayısı baştan yazılır."},
+    {"ad": "Kaynaklı iddia", "ne": "Sayı ya da üstünlük söyleyen her cümlenin kaynağı yazılır; kaynak yoksa cümle çıkar."},
+    {"ad": "Kanal başına ölçüm", "ne": "Her kanala ayrı bağlantı ya da kod verilir; hangisinin getirdiği görülür."}
+   ],
+   "cita": ["Hedef sayıyla yazılı, her metin aynı tek mesajı söylüyor", "Sayı ve üstünlük iddiasının kaynağı var, kişinin vermediği bilgi yok", "Her metin tek eyleme götürüyor; ölçüm tablosu formüllü ve açılıyor"],
+   "asamalar": [
+    {"ad": "Ön araştırma", "asama": "arastirma", "kalemler": [
+     {"ne": "5 rakibin mesajı ve müşterinin kendi sözleri", "kim": "ajan", "yapar": "arastirma", "cikti": "rakipler.md", "olcut": "5 bağlantı; her birinde tek mesaj ve bir müşteri sözü"}]},
+    {"ad": "Plan", "asama": "plan", "kalemler": [
+     {"ne": "Pazarlama planı: hedef, kitle, tek mesaj, üç kanal", "kim": "ajan", "yapar": "pazarlama", "cikti": "plan.docx", "olcut": "Hedef sayıyla; üç kanal seçilmiş, nedeni yazılı"},
+     {"ne": "Hedefi ve mesajı onayla", "kim": "sen", "cikti": "Onay", "olcut": "Mesaj seçildi; hedef kartta", "nasil": ["Planı aç", "Mesajı seç", "Hedefi kartta yaz"]}]},
+    {"ad": "Üretim", "asama": "uretim", "kalemler": [
+     {"ne": "Üç kanal için pazarlama metinleri: başlık, gövde, tek eylem", "kim": "ajan", "yapar": "pazarlama", "cikti": "metinler.md", "olcut": "Kanal başına 3 metin; her iddianın kaynağı yazılı"},
+     {"ne": "Metinlerde yapay zekâ izini temizle", "kim": "ajan", "yapar": "yazi", "cikti": "metinler.md", "olcut": "Yazı denetimi temiz; değişen cümleler listede"},
+     {"ne": "Ölçüm tablosu: kanal, harcama, gelen kişi, satış", "kim": "ajan", "yapar": "tablo", "cikti": "olcum.xlsx", "olcut": "Dosya açılıyor; toplamlar formülle"}]},
+    {"ad": "Teslim", "asama": "teslim", "kalemler": [
+     {"ne": "Dosyaları aç, iddiaları ve bağlantıları denetle", "kim": "ajan", "yapar": "yok", "cikti": "kontrol.md", "olcut": "Dosyalar açıldı; kaynaksız iddia yok"},
+     {"ne": "Yayınla", "kim": "sen", "cikti": "Yayın bağlantısı", "olcut": "Bağlantılar ölçüm tablosunda", "nasil": ["Metni kendi hesabına koy", "Bağlantıyı tabloya yaz", "Kartı kapat"]}]}
+   ]
+  },
+  {
+   "id": "icerik_uretimi",
+   "baslik": "İçerik üretimi",
+   "alt": "Sosyal medya, takvim, gönderi",
+   "ornek": "Hesabım için bir aylık içerik hazırla",
+   "tetik": "icerik (takvim|plan|uret|lazim|yap|hazirla|strateji)|haftalik icerik|aylik icerik|sosyal medya|gonderi (takvim|plan)",
+   "tur": "genel",
+   "netlesme": "{hayal}: kitleye uygun konu sütunları, tarihli takvim ve yayına hazır gönderiler",
+   "kim_icin": "Hesabını takip eden ve henüz seni tanımayan kişiler",
+   "son_cikti": "İçerik takvimi (.xlsx) ve yayına hazır gönderi metinleri",
+   "his": "Bu ay ne paylaşacağım belli, yetişiyorum",
+   "yonler": ["Bir aylık takvim", "Haftalık seri", "Tek kampanya dönemi"],
+   "olcu": {"ne": "Hangi konu en çok kaydedildi ya da paylaşıldı", "ne_zaman": ["7g"]},
+   "sorular": [
+    {"id": "t1", "alan": "kitle", "hatirla": "isletme", "soru": "Hesap ne hakkında, kimin için?", "secenekler": ["Sonra yazarım"], "onerilen": 0, "neden": "Konu sütunları buna göre seçilir."},
+    {"id": "t2", "alan": "cikti", "soru": "Hangi kanal?", "secenekler": ["Instagram", "LinkedIn", "X", "YouTube ve kısa video"], "onerilen": 0, "neden": "Uzunluk ve biçim kanala göre değişir."},
+    {"id": "t3", "alan": "malzeme", "soru": "Elinde ne var?", "secenekler": ["Fotoğraf ve videolarım var", "Yalnız fikirlerim var", "Hiçbir şey yok"], "onerilen": 1, "neden": "Gerçek malzeme önce kullanılır."}
+   ],
+   "teknik": [
+    {"ad": "Konu sütunları", "ne": "Üç dört sütun seçilir; her gönderi birine bağlanır."},
+    {"ad": "Kanca önce", "ne": "Her gönderinin ilk cümlesi ayrı yazılır; aynı kanca iki kez geçmez."},
+    {"ad": "Üret ve ölç", "ne": "Hangi sütunun tuttuğu tabloya işlenir; sonraki takvim buna göre değişir."}
+   ],
+   "cita": ["Takvimde tarih, kanal, sütun, kanca ve durum var; dosya açılıyor", "Aynı kanca iki kez geçmiyor", "Kişinin vermediği bilgi yazılmamış, yapay zekâ izi temiz"],
+   "asamalar": [
+    {"ad": "Ön araştırma", "asama": "arastirma", "kalemler": [
+     {"ne": "Bu alanda iyi giden 10 gönderi: kanca ve biçim", "kim": "ajan", "yapar": "arastirma", "cikti": "ornekler.md", "olcut": "10 bağlantı; her birinde kanca ve bir sayı ya da 'ölçülmedi' notu"}]},
+    {"ad": "Plan", "asama": "plan", "kalemler": [
+     {"ne": "Konu sütunları ve tarihli içerik takvimi", "kim": "ajan", "yapar": "tablo", "cikti": "takvim.xlsx", "olcut": "Dosya açılıyor; her satırda tarih, kanal, sütun, kanca"},
+     {"ne": "Takvimi onayla", "kim": "sen", "cikti": "Onay", "olcut": "Onayladın ya da düzeltme yazdın", "nasil": ["Takvimi aç", "Değişecek satırı işaretle", "Onayla"]}]},
+    {"ad": "Üretim", "asama": "uretim", "kalemler": [
+     {"ne": "Gönderi metinleri: kanca, gövde, tek eylem", "kim": "ajan", "yapar": "pazarlama", "cikti": "gonderiler.md", "olcut": "Takvimdeki her satırın metni var"},
+     {"ne": "Metinlerde yapay zekâ izini temizle", "kim": "ajan", "yapar": "yazi", "cikti": "gonderiler.md", "olcut": "Yazı denetimi temiz; değişen cümleler listede"}]},
+    {"ad": "Teslim", "asama": "teslim", "kalemler": [
+     {"ne": "Takvim ile metinleri karşılaştır", "kim": "ajan", "yapar": "yok", "cikti": "kontrol.md", "olcut": "Eksik satır yok; tekrar eden kanca yok"},
+     {"ne": "Paylaş", "kim": "sen", "cikti": "Yayın bağlantıları", "olcut": "Bağlantılar takvimde", "nasil": ["Metni kendi hesabına koy", "Bağlantıyı takvime yaz", "Kartı kapat"]}]}
+   ]
+  },
+  {
+   "id": "tanitim",
+   "baslik": "Tanıtım",
+   "alt": "Dükkan, kafe, küçük işletme",
+   "ornek": "Kahve dükkanım için tanıtım",
+   "tetik": "tanitim|reklam|kampanya|instagram|dukkan|kafe|kafem",
+   "tur": "genel",
+   "netlesme": "{hayal}: işletmenin kendine özgü yanını söyleyen tek mesaj; mahalleye ve sosyal medyaya hazır tanıtım kiti (metin, görsel, çekim listesi)",
+   "kim_icin": "Mahalledeki müşterilerin ve seni henüz tanımayan yakın çevre",
+   "son_cikti": "Tanıtım kiti: tek mesaj, 3 gönderi, kısa çekim listesi, afiş metni",
+   "his": "Gidip denemek istiyorum",
+   "yonler": ["Sıcak, mahalle dükkanı", "Yeni açılış", "Kampanya"],
+   "olcu": {"ne": "Tanıtımdan sonra kaç yeni kişi geldi ya da yazdı", "ne_zaman": ["7g"]},
+   "sorular": [
+    {"id": "t1", "alan": "kitle", "hatirla": "isletme", "soru": "Dükkanının adı ne, seni farklı yapan ne?", "secenekler": ["Sonra yazarım"], "onerilen": 0, "neden": "Tanıtım ayırt eden tek şey üstüne kurulur."},
+    {"id": "t2", "alan": "cikti", "soru": "Ne biçimde olsun?", "secenekler": ["Gönderi ve afiş kiti", "Kısa tanıtım filmi", "Hepsi"], "onerilen": 0, "neden": "Film işi kendi yapım hattıyla ilerler."},
+    {"id": "t3", "alan": "malzeme", "soru": "Elinde ne var?", "secenekler": ["Telefonla çekebilirim", "Fotoğraflarım var", "Hiçbir şey yok"], "onerilen": 0, "neden": "Gerçek görüntü güven verir; üretilen görsel kartta söylenir."}
+   ],
+   "teknik": [
+    {"ad": "Tek ayırt edici söz", "ne": "Bütün parçalar tek cümleye bağlanır: seni mahalledeki öteki dükkanlardan ayıran şey."},
+    {"ad": "Gerçek yer, gerçek insan", "ne": "Önce dükkanın kendi fotoğrafı; üretilen görsel olursa açıkça söylenir."},
+    {"ad": "Sonraki adım", "ne": "Her parça tek eyleme götürür: adres, saat, mesaj."}
+   ],
+   "cita": ["Bütün parçalar aynı tek mesajı söylüyor", "Her parçada adres ya da iletişim var", "Kişinin vermediği bilgi yazılmamış"],
+   "asamalar": [
+    {"ad": "Ön araştırma", "asama": "arastirma", "kalemler": [
+     {"ne": "Benzer 5 işletmenin iyi tanıtımı: ne söylüyor, neden işliyor", "kim": "ajan", "yapar": "arastirma", "cikti": "ornekler.md", "olcut": "5 bağlantı, her birinde tek söz ve bir sayı ya da 'ölçülmedi' notu"}]},
+    {"ad": "Mesaj", "asama": "plan", "kalemler": [
+     {"ne": "Üç mesaj önerisi: seni ayıran tek söz", "kim": "ajan", "yapar": "yok", "cikti": "mesaj.md", "olcut": "Üç seçenek; her biri tek cümle ve nedeni yazılı"},
+     {"ne": "Mesajı seç, adres ve saatleri doğrula", "kim": "sen", "cikti": "Seçilen mesaj", "olcut": "Mesaj seçildi; adres ve saatler kartta", "nasil": ["Üç mesajı oku", "Birini seç", "Adres ve saatleri yaz"]}]},
+    {"ad": "Kit", "asama": "uretim", "kalemler": [
+     {"ne": "3 gönderi metni ve afiş metni", "kim": "ajan", "yapar": "yazi", "cikti": "gonderiler.md, afis.md", "olcut": "Dört metin var; hepsinde tek mesaj ve adres"},
+     {"ne": "Telefonla çekim listesi: 6 kare, nasıl çekileceği", "kim": "ajan", "yapar": "yok", "cikti": "cekim-listesi.md", "olcut": "6 kare; her biri tek cümleyle tarif edilmiş"},
+     {"ne": "Dükkanı telefonla çek", "kim": "sen", "cikti": "Fotoğraflar", "olcut": "Fotoğraflar teslim/gelen içinde ya da 'çekim yok' notu var", "nasil": ["Listeyi aç", "Gün ışığında çek", "Dosyaları teslim/gelen içine koy"]}]},
+    {"ad": "Teslim", "asama": "teslim", "kalemler": [
+     {"ne": "Gönderi görselleri: fotoğraf ve metin bir arada", "kim": "ajan", "yapar": "gorsel", "cikti": "gonderi-1.png, gonderi-2.png, gonderi-3.png", "olcut": "Üç görsel, telefonda okunuyor; üretilmiş görüntü varsa yazılı"},
+     {"ne": "Paylaş", "kim": "sen", "cikti": "Yayındaki gönderiler", "olcut": "Paylaştın; sonucu ölçüm kartında yaz", "nasil": ["Görselleri telefona al", "Metinleri kopyala", "Sen paylaş"]}]}
+   ]
+  }
+ ]
+}

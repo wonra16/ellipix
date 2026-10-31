@@ -56,6 +56,7 @@ from pano_core.kart import (
     metin,
     oku,
     olay,
+    sha256_json,
     yeni_kart,
     zaman,
     zarf,
@@ -916,6 +917,44 @@ def tarif_yeri(store: Any, plan: dict[str, Any]) -> str:
     return " \u00b7 ".join([adlar[i] for i in kalem.get("yetenekler") or [] if adlar.get(i)][:3])
 
 
+def teslim_filmi(kartlar: list[dict[str, Any]], klasor: Path) -> str:
+    """The film a card of this plan delivered and that is on disk. A code step's cut is not one: the video pack's own
+    line takes its shots' frames from that cut, so the shots are still the work (test_kod_adim_video_uctan). Nor is a
+    research or check card's clip: a reference is not the delivery."""
+    from pano_core import work_rules  # noqa: PLC0415 - work_rules reads the card core
+
+    for c in kartlar:
+        if c.get("durum") not in ("kabul_bekliyor", "bitti") or c.get("olcum") or c.get("kod_adim"):
+            continue
+        if work_rules.tur(c) != "uretim":
+            continue
+        for e in c.get("kanitlar") or []:
+            v = str(e.get("value") or "")
+            film = e.get("type") == "file" and re.search(r"\.(mp4|webm|mov|m4v)$", v, re.I)
+            icimizden = Path(v).name == "onizleme.mp4" or v.startswith(("kontrol/", ARSIV))
+            if film and not icimizden and (klasor / v).is_file():
+                return v
+    return ""
+
+
+def _masa_imzasi(p: dict[str, Any]) -> str:
+    """A shot as the desk opened it; what the desk itself adds later (the recipe's place and ratio) is not a change."""
+    tarif = {a: v for a, v in (p.get("tarif") or {}).items() if a not in ("nerede", "oran")}
+    return sha256_json({**{a: v for a, v in p.items() if a != "masa_imza"}, "tarif": tarif})
+
+
+def _masanin_bos_plani(p: dict[str, Any], teslim: Path) -> bool:
+    """A shot this desk opened by itself (below), still as it opened it, with no file dropped for it. Only that one
+    can go: a person's shot never does, and one with no mark (older files) stays (audit K4)."""
+    if not p.get("masa_imza") or p["masa_imza"] != _masa_imzasi(p):
+        return False
+    ad = str(p.get("id")).lower()
+    return not any(
+        f.is_file() and (f.stem.lower() == ad or f.stem.lower().startswith(ad + "-"))
+        for g in (teslim / "gelen", teslim.parent / "gelen") if g.is_dir() for f in g.iterdir()
+    )  # fmt: skip
+
+
 def yapim_kur(store: Any, plan: dict[str, Any], paket: dict[str, Any], klasor: Path) -> Path:
     """<project>/teslim/yapim.json from what the project already has, when the folder has none: the plan's credits,
     one shot per scene or section of the root record (with its recipe and drop place), the cards and their
@@ -931,7 +970,11 @@ def yapim_kur(store: Any, plan: dict[str, Any], paket: dict[str, Any], klasor: P
     kok = kok_harita.oku(store, str(plan.get("proje") or "")).get("kok") or {}
     ref = str(kok.get("kok_referans") or "")
     yer = tarif_yeri(store, plan)
-    if not y.get("planlar"):
+    kartlar = [c for c in oku(store, "kartlar", []) if c.get("plan_id") == plan.get("id")]
+    film = teslim_filmi(kartlar, klasor)
+    if film:  # a finished film asks for no picture: only a shot someone wrote stays, and it asks for what it names
+        y["planlar"] = [p for p in y.get("planlar") or [] if not _masanin_bos_plani(p, t)]
+    elif not y.get("planlar"):
         birimler = kok.get("sahneler") or kok.get("bolumler") or [{"id": "p1", "ad": plan.get("baslik")}]
         y["planlar"] = [
             {
@@ -948,8 +991,12 @@ def yapim_kur(store: Any, plan: dict[str, Any], paket: dict[str, Any], klasor: P
             }
             for n, b in enumerate(birimler, 1)
         ]
-    kartlar = [c for c in oku(store, "kartlar", []) if c.get("plan_id") == plan.get("id")]
+        for p in y["planlar"]:
+            p["masa_imza"] = _masa_imzasi(p)
     teslim = dict(paket.get("teslim") or {"bolumler": ["kunye", "planlar", "tablolar"], "gorsel_zorunlu": False})
+    if film:  # the film is the delivery: a section with nothing to say is no gap, and no frame is owed
+        teslim.update(gorsel_zorunlu=False, film=film)
+        teslim["bolumler"] = [b for b in teslim.get("bolumler") or [] if b in ("kunye", "tablolar") or y.get(b)]
     # credits and tables a person or an agent wrote are kept (28 Oct: a rebuild replaced the Nosferatu credits with
     # an inner plan id); ours are merged in by name, and the cards table only when the package asks for tables
     bizim = [
@@ -1225,13 +1272,20 @@ def _yedekle(k: dict[str, Any], klasor: Path) -> tuple[Path | None, dict[str, st
     return (yer if out else None), out
 
 
+def _sirada(k: dict[str, Any]) -> bool:
+    """Waiting for the plan's order. The mark stays on a card the person archived; that card is removed, not waiting."""
+    return bool(k.get("bag_kilit")) and k.get("durum") == "kilitli"
+
+
 def kos(store: Any, actor: dict[str, Any], wid: str) -> dict[str, Any]:
     """Run one code step card; write what happened on the card (and, when it passed, its file evidence)."""
     k = kart_bul(oku(store, "kartlar", []), wid)
     ka = k.get("kod_adim")
     if not isinstance(ka, dict) or ka.get("kosucu") not in KOSUCULAR:
         raise Hata("INVALID_INPUT", "This card is not a code step.", field="work_id")
-    if not kosabilir(k):
+    if not kosabilir(k) and not (_sirada(k) and actor.get("kind") == "human"):
+        # the person's run reaches a step the plan's order still holds: its gate is its input files, and what comes
+        # after it waits for the whole chain (kart.bag_kilidi_ac); an agent never takes it (kart.work_claim)
         raise Hata("INVALID_INPUT", f"This card is {k.get('durum')}; only an open card runs.", field="work_id")
     if k.get("kira"):  # an agent holds it: the desk does not run the same step beside it
         raise Hata("SCOPE_LOCKED", "An agent is working on this card.", field="work_id")
@@ -1255,6 +1309,8 @@ def kos(store: Any, actor: dict[str, Any], wid: str) -> dict[str, Any]:
     r["klasor"] = klasor.name if klasor else ""  # projeler/<this>: where the card's files open for a preview (T17)
     kanitlar = _kanitlar(k, r, klasor) if r["durum"] == "gecti" and r["dosyalar"] else []
 
+    from pano_core import kart as kart_core  # noqa: PLC0415 - only a delivery needs the chain's lock
+
     def fn(L: list[dict[str, Any]]) -> None:
         c = kart_bul(L, wid)
         c["kod_kosu"] = {x: v for x, v in r.items() if x != "kontrol"}
@@ -1273,8 +1329,12 @@ def kos(store: Any, actor: dict[str, Any], wid: str) -> dict[str, Any]:
             }
             if r.get("kontrol"):
                 c["teslim"]["kontrol"] = [r["kontrol"]]
-            c["durum"] = "kabul_bekliyor"
+            c["durum"], c["kilit"] = "kabul_bekliyor", ""
+            c.pop("bag_kilit", None)
+            c["onay_kapisi"] = c["id"] in kart_core.onay_kapilari(store)  # as work_submit: the person's gate holds
             c.pop("eskidi", None)  # a fresh run is the answer to a root change
+            kart_core.bag_uyari_temizle(L, wid)
+            kart_core.bag_kilidi_ac(L, oku(store, "bagimliliklar", []))  # delivered: the chain goes on (test_zincir)
         elif c["durum"] in (
             "kabul_bekliyor",
             "bitti",
@@ -1288,6 +1348,7 @@ def kos(store: Any, actor: dict[str, Any], wid: str) -> dict[str, Any]:
                 {**eski, "durum": c["durum"], "kaldirildi": zaman(), "neden": f"{ka['kosucu']}: {r['durum']}"}
             )
             c["durum"] = "hazir"
+            kart_core.sirasina_don(c, L, oku(store, "bagimliliklar", []))
 
     degistir(store, "kartlar", [], fn)
     if yedek_yeri and r["durum"] == "gecti" and kanitlar:  # a new delivery replaced it: the copy was ours, not kept
@@ -1311,7 +1372,7 @@ def plan_calistir(store: Any, actor: dict[str, Any], req: dict[str, Any]) -> dic
         for c in oku(store, "kartlar", [])
         if c.get("plan_id") == pid
         and isinstance(c.get("kod_adim"), dict)
-        and (c.get("durum") in ACIK or (c.get("eskidi") and kosabilir(c)))
+        and (c.get("durum") in ACIK or _sirada(c) or (c.get("eskidi") and kosabilir(c)))
     ]
     return zarf({"plan_id": pid, "sonuclar": [{"work_id": c["id"], **kos(store, actor, c["id"])} for c in sira]})
 

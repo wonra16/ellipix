@@ -26,7 +26,7 @@ from typing import Any
 from rota_shared import kosu as kosu_bicimi
 from rota_shared import paket
 
-from pano_core import yapim
+from pano_core import belge_ac, teslim_dene, yapim
 from pano_core.kart import m
 
 SONRA = ("olcum",)  # stages that follow the delivery
@@ -39,6 +39,11 @@ def _gercek_tur(f: Path, tur: str) -> bool:
     """The file's bytes are the kind it claims: magic bytes for pictures and video, UTF-8 text, parseable JSON."""
     if tur in yapim.TURLER or tur == "svg":
         return yapim.icerik_turu(f) == tur
+    if tur in ("docx", "xlsx", "pptx", "ses"):  # G19: the file really opens, whatever its name says
+        bilgi = belge_ac.ac(f)
+        return bilgi["tur"] == tur and bilgi["acildi"] and not belge_ac.bos_mu(bilgi)
+    if tur == "pdf":
+        return bool(teslim_dene.pdf_sayfalari(f.read_bytes()))
     try:
         metin = f.read_text(encoding="utf-8")
     except (OSError, UnicodeDecodeError):
@@ -73,8 +78,9 @@ def _parca_sorun(p: dict[str, Any], a: dict[str, Any], klasor: Path | None) -> s
 def kapi(adimlar: list[dict[str, Any]], parcalar: list[dict[str, Any]], klasor: Path | None = None) -> dict[str, Any]:
     klasor = klasor.resolve() if klasor is not None else None
     son: dict[str, dict[str, Any]] = {}
+    asil = {str(x["id"]).lower(): str(x["id"]) for x in adimlar}  # a run row writes its step id lower case
     for p in parcalar:  # the log is in time order: the latest record of a step wins
-        son[str(p.get("adim"))] = p
+        son[asil.get(str(p.get("adim")).lower(), str(p.get("adim")))] = p
     plan_ids = {str(a["id"]) for a in adimlar}
     satirlar, sorunlar, bekliyor = [], [], []
     for a in adimlar:
@@ -105,11 +111,14 @@ def kapi(adimlar: list[dict[str, Any]], parcalar: list[dict[str, Any]], klasor: 
                 sorunlar.append(sorun)
         satirlar.append(satir)
     sorunlar += [m("birlestir_fazla", adim=s) for s in son if s not in plan_ids]
+    adlar = {str(a["id"]): str(a.get("ne") or a["id"]) for a in adimlar}  # what a person reads for a step or a shot
     if klasor is not None and (klasor / yapim.YAPIM).is_file():
         y = yapim.oku(klasor)
         bekliyor += [str(p["id"]) for p in yapim.bekleyenler(y) if str(p["id"]) not in bekliyor]
+        adlar |= {str(p["id"]): str(p.get("ne_olur") or p.get("kadraj") or p["id"]) for p in yapim.bekleyenler(y)}
         sorunlar += yapim.kapi(klasor, y)
     out = {"tamam": not (sorunlar or bekliyor), "adimlar": satirlar, "bekliyor": bekliyor, "sorunlar": sorunlar}
+    out["adlar"] = adlar
     out |= kullanilmayan(adimlar, son, satirlar, klasor)
     out["tavsiyeler"] += kanit_tavsiyeleri(adimlar, satirlar, klasor)
     return out

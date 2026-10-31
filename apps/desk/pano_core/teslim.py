@@ -138,7 +138,7 @@ def aday(store: Any, depo: kural.Depo, klasor: Callable[[str], str], pid: str) -
             x["neden"] = "anahtar"
         x["secili"] = (
             durum != "sir"
-            and x["tur"] in ("video", "gorsel", "pdf", "web")
+            and x["tur"] in ("video", "gorsel", "pdf", "web", "belge")
             and any(p_ in CIKTI_KLASOR for p_ in x["ad"].lower().split("/")[:-1])
         )
     paketler = []

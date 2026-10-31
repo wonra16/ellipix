@@ -5,11 +5,15 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import os
 import sys
+import threading
+import time
 import urllib.error
 import urllib.request
 import zipfile
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -549,3 +553,124 @@ def test_doctor_sees_a_server_reachable_from_the_network(tmp_path: Path, monkeyp
         ok, detail = doctor.loopback_only([port])
         assert not ok and str(port) in detail
     assert {c["ad"] for c in doctor.run_checks(tmp_path)} >= {"listen_loopback"}
+
+
+def test_a_newcomer_with_no_work_folder_gets_the_suggested_one(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """G17 (29 Oct): with no folder picked the first agent card failed with "No work folder is set"."""
+    from yerel import ajan_bagla
+
+    ph, yeni = runtime.platform_home(), tmp_path / "Ellipix"
+    ph.mkdir(parents=True, exist_ok=True)
+    (ph / "config.json").write_text("{}", encoding="utf-8")
+    monkeypatch.setattr(ajan_bagla, "new_empty_folder", lambda: yeni)
+    assert ajan_bagla._work_folder() == str(yeni) and yeni.is_dir()
+    assert runtime.read_config()["work_folder"] == str(yeni)  # kept: the next card uses the same folder
+    runtime.save_config(work_folder=str(tmp_path / "takili-disk-yok"))
+    assert ajan_bagla._work_folder() == ""  # a chosen folder that is gone is never swapped silently
+
+
+def test_a_desk_started_directly_is_known_so_connecting_never_opens_a_second_one(data: Path) -> None:
+    """31 Oct, real click: "Bagla" on a desk started without `start` found no state note, so runtime.start opened a
+    second desk on 7861 over the same data folder (G7, G34). Any desk notes itself when it binds its port."""
+    import subprocess
+    import time
+
+    runtime.ensure_data(data, False)
+    port = _bos_port()
+    proc = subprocess.Popen(  # noqa: S603 - our own server
+        [
+            sys.executable,
+            "-I",
+            str(DESK / "server.py"),
+            "--data",
+            str(data),
+            "--port",
+            str(port),
+            "--host",
+            "127.0.0.1",
+        ],
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+    )
+    try:
+        end = time.monotonic() + 30
+        while time.monotonic() < end and not runtime.ours(port, data):
+            time.sleep(0.2)
+        assert runtime.ours(port, data), "the desk did not come up"
+        st = runtime.running(data)
+        assert st and st["port"] == port  # no pid check: on Windows the venv python is a launcher with a child
+        again = runtime.start(data, mcp=False)
+        assert again["already"] is True and again["port"] == port
+    finally:
+        runtime.stop(data)  # the note's pid, the real server: terminating the launcher alone would leave it running
+        proc.terminate()
+        proc.wait(10)
+
+
+def _slow_mcp(monkeypatch: pytest.MonkeyPatch, answers_after: float) -> tuple[list[int], list[int]]:
+    """A recorded MCP server that answers after a while on a fake clock; returns (spawned, killed)."""
+    clock = {"now": 0.0}
+    fake = SimpleNamespace(
+        monotonic=lambda: clock["now"], sleep=lambda s: clock.__setitem__("now", clock["now"] + max(s, 1))
+    )
+    spawned: list[int] = []
+    killed: list[int] = []
+    monkeypatch.setattr(runtime, "time", fake)
+    monkeypatch.setattr(runtime, "_listening", lambda _p: clock["now"] >= answers_after)
+    monkeypatch.setattr(runtime, "_spawn_mcp", lambda _d, _p: spawned.append(1))
+    monkeypatch.setattr(runtime.os, "kill", lambda pid, _s: killed.append(pid))
+    monkeypatch.setattr(runtime, "_save_state", lambda *_a: None)
+    return spawned, killed
+
+
+def test_a_slow_mcp_server_gets_no_second_one_beside_it(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """31 Oct, packaged desk: a cold server not up in 5 s got a second one on the same port; that one exited and the
+    state file lost the address (the agent's bridge "gone"), or it took the next port and the first ran on for ever."""
+    spawned, killed = _slow_mcp(monkeypatch, answers_after=10)
+    info = {"port": 7861, "mcp_pid": 11, "mcp_port": 7798, "mcp_url": "u", "mcp_anahtar": True}
+    assert runtime._ensure_mcp(tmp_path, info)["mcp_port"] == 7798
+    assert not spawned and not killed
+
+
+def test_a_server_that_never_answers_is_replaced_not_joined(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    spawned, killed = _slow_mcp(monkeypatch, answers_after=10_000)
+    info = {"port": 7861, "mcp_pid": 11, "mcp_port": 7798, "mcp_url": "u", "mcp_anahtar": True}
+    runtime._ensure_mcp(tmp_path, info)
+    assert killed == [11] and spawned == [1]
+
+
+def test_a_stop_waits_for_a_start_on_the_same_folder(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """31 Oct: a stop in the middle of a start left two desks and two MCP servers; an update could not move the files."""
+    monkeypatch.setattr(runtime, "sample_dir", lambda: tmp_path)  # no sample desk in this test
+    bitti = threading.Event()
+    with runtime._one_at_a_time(tmp_path):  # noqa: SLF001 - a start in progress
+        t = threading.Thread(target=lambda: (runtime.stop(tmp_path), bitti.set()))
+        t.start()
+        assert not bitti.wait(1.0)
+    assert bitti.wait(10.0)
+    t.join()
+    assert not (tmp_path / runtime.START_LOCK).exists()
+
+
+def test_a_lock_left_by_a_crash_does_not_hold_the_desk(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    lock = tmp_path / runtime.START_LOCK
+    lock.write_text("", encoding="utf-8")
+    eski = time.time() - runtime.START_LOCK_WAIT - 5
+    os.utime(lock, (eski, eski))
+    with runtime._one_at_a_time(tmp_path):  # noqa: SLF001
+        assert lock.exists()
+    assert not lock.exists()
+    assert runtime.START_LOCK not in {i.filename for i in zipfile.ZipFile(runtime.backup(tmp_path)).infolist()}
+
+
+def test_a_folder_we_may_not_write_does_not_hold_the_start(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """No lock file to wait for: Windows and Linux both say PermissionError, and the start waited the whole 90 s."""
+
+    def denied(*_a: object, **_k: object) -> int:
+        raise PermissionError
+
+    monkeypatch.setattr(runtime.os, "open", denied)
+    t0 = time.monotonic()
+    with runtime._one_at_a_time(tmp_path):  # noqa: SLF001
+        pass
+    assert time.monotonic() - t0 < 10

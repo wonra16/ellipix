@@ -16,7 +16,7 @@ from typing import Any
 import anyio
 from mcp.server.stdio import stdio_server
 
-from rota_mcp.server import build_server
+from rota_mcp.server import build_server, note_client
 
 
 async def _run_stdio() -> None:
@@ -43,7 +43,7 @@ def main(argv: list[str] | None = None) -> None:
     key = os.environ.get("ROTA_HTTP_TOKEN", "")
     keys = os.environ.get("ROTA_ANAHTARLAR", "")  # Tur 2a: <platform home>/anahtarlar, one key per connection
     guard = keyed(app, key, Path(keys) if keys else None) if key else app
-    uvicorn.run(guard, host=host or "127.0.0.1", port=int(port or 7796), log_level="warning")
+    uvicorn.run(named(guard), host=host or "127.0.0.1", port=int(port or 7796), log_level="warning")
 
 
 # Tur 1 (audit 1c): the desktop install starts this server with the local agent key; a caller without
@@ -80,6 +80,29 @@ def connection_of(given: str, keys_dir: Path | None) -> str:
         except OSError:
             continue
     return ""
+
+
+def named(app: Any) -> Any:
+    """Passes every request on untouched and shows its body to note_client (Y19: the name given at initialize)."""
+
+    async def seen(scope: dict[str, Any], receive: Any, send: Any) -> None:
+        if scope.get("type") != "http":
+            await app(scope, receive, send)
+            return
+        ua = dict(scope.get("headers") or []).get(b"user-agent", b"").decode("latin-1")
+        body = bytearray()
+
+        async def listen() -> Any:
+            m = await receive()
+            if m.get("type") == "http.request" and len(body) < 65536:
+                body.extend(m.get("body") or b"")
+                if not m.get("more_body"):
+                    note_client(bytes(body), ua)
+            return m
+
+        await app(scope, listen, send)
+
+    return seen
 
 
 def keyed(app: Any, key: str, keys_dir: Path | None = None) -> Any:

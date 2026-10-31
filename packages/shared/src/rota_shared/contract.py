@@ -15,7 +15,7 @@ from typing import Any
 from rota_shared.envelope import ENVELOPE_SCHEMA
 from rota_shared.i18n import t as translate
 
-CONTRACT_VERSION = "0.3.1"
+CONTRACT_VERSION = "0.3.2"
 
 # What Claude connectors accept (one bad name rejects the whole server): MCP-MIMARISI-v2 sec. 0 D1.
 CLIENT_NAME_RE = re.compile(r"^[a-zA-Z0-9_-]{1,64}$")
@@ -109,7 +109,7 @@ CORE_TOOLS: tuple[ToolSpec, ...] = (
         True,
         {
             "scope": {"enum": ["mine", "project", "projects"], "default": "mine"},
-            "project_id": _ID,
+            "project_id": {"type": "string", "minLength": 1, "maxLength": 80},
             "status": {"enum": ["active", "waiting", "done", "cancelled"]},
             "limit": {"type": "integer", "minimum": 1, "maximum": 50, "default": 10},
             "cursor": {"type": "string", "maxLength": 200},
@@ -139,7 +139,8 @@ CORE_TOOLS: tuple[ToolSpec, ...] = (
         {
             "intent": {"type": "string", "minLength": 10, "maxLength": 300},
             "guide_id": _ID,
-            "open_card": {"type": "boolean", "default": True},
+            "open_card": {"type": "boolean", "default": False},
+            "project_id": {"type": "string", "minLength": 1, "maxLength": 80},
         },
         (),
         ({"required": ["intent"]}, {"required": ["guide_id"]}),
@@ -231,7 +232,8 @@ CORE_TOOLS: tuple[ToolSpec, ...] = (
     ),
     ToolSpec(
         "work_submit",
-        "Deliver finished work with one piece of evidence per acceptance criterion. Without evidence it is not done.",
+        "Deliver finished work with one evidence item per acceptance criterion: met (type + value; a file needs only "
+        "its path), or state not_met / not_applicable with reason. Without it the work is not done.",
         "work:run",
         False,
         {
@@ -244,12 +246,15 @@ CORE_TOOLS: tuple[ToolSpec, ...] = (
                 "items": {
                     "type": "object",
                     "additionalProperties": False,
-                    "required": ["criterion_id", "type", "value"],
+                    "required": ["criterion_id"],
+                    "anyOf": [{"required": ["type", "value"]}, {"required": ["state", "reason"]}],
                     "properties": {
                         "criterion_id": {"type": "string", "maxLength": 40},
                         "type": {"enum": ["link", "file", "test", "frame", "screenshot", "text"]},
                         "value": {"type": "string", "maxLength": 2000},
                         "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+                        "state": {"enum": ["met", "not_met", "not_applicable"], "default": "met"},
+                        "reason": {"type": "string", "maxLength": 500},
                     },
                 },
             },
@@ -294,6 +299,9 @@ CORE_TOOLS: tuple[ToolSpec, ...] = (
                     },
                     "recommended": {"type": "integer", "minimum": 0, "maximum": 3},
                     "blocking": {"type": "boolean", "default": False},
+                    # a choice that can be taken back: go on with recommended, the question stays open
+                    "go_on_if_unanswered": {"type": "boolean", "default": False},
+                    "reversible": {"type": "boolean", "default": False},
                 },
             },
             "approval": {

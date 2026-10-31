@@ -28,6 +28,7 @@ import os
 import re
 import secrets
 import shutil
+import signal
 import subprocess
 import sys
 import threading
@@ -56,6 +57,14 @@ CLILER: dict[str, dict[str, Any]] = {
         # OPENCODE_DISABLE_CLAUDE_CODE: opencode otherwise reads ~/.claude/CLAUDE.md and skills (clean-run test)
         "ortam": ("OPENCODE_CONFIG_DIR", "OPENCODE_CONFIG", "OPENCODE_DISABLE_CLAUDE_CODE"),
     },
+    # its npm package runs from bundle/gemini.js (giris); sign-in is its own, read from its own folder
+    "gemini_cli": {
+        "ikili": "gemini",
+        "ad": "Gemini CLI",
+        "npm": "@google/gemini-cli",
+        "giris": "bundle/gemini.js",
+        "ortam": ("GEMINI_CLI_HOME",),
+    },
 }
 # What a CLI may inherit (ohmygame environment.ts SHARED): paths, locale, temp, proxies, certificates, Windows'
 # profile variables. No *_API_KEY, no *_TOKEN: a key the person did not pick for this session never moves it to
@@ -74,10 +83,70 @@ SURUM = re.compile(r"(\d+)\.(\d+)\.(\d+)")
 OKUR = frozenset({"Read", "Glob", "Grep", "LS", "NotebookRead", "TodoWrite", "WebSearch", "Task", "Agent", "Skill"})
 BIZIM_MCP = "mcp__rota__"  # our tools: the desk's MCP server gates each call itself (baglantilar.kapi)
 OLAY_TAVAN = 4000  # events kept per session (the screen pages by number)
+# first words of the agent's check run (asistan.FIRST_ANSWER)
+CONNECTION_CHECK = "This is the connection check of Ellipix"
+# a provider refusing the run (no quota, no sign-in): the CLI often logs it and waits forever (tam tur 29 Oct, B E3:
+# OpenCode logged "Free usage limit reached" and the desk said "working" for 50 min); the session ends at once instead
+RED = (
+    (
+        "kota",
+        re.compile(
+            r"usage limit|rate.?limit|quota|insufficient_quota|credit balance|insufficient account funds|hit your limit"
+            r"|\b429\b",
+            re.I,
+        ),
+    ),
+    ("giris", re.compile(r"\b401\b|unauthori[sz]ed|invalid.{0,12}api.?key|not logged in|please run /login", re.I)),
+    ("model", re.compile(r"(model|provider).{0,40}(not found|not supported|does not exist)|unknown model", re.I)),
+)
+# passes by itself; a CLI retries these on its own, so a stderr line never ends a run; a run that ended with one retries
+GECICI = re.compile(
+    r"overloaded|\b50[234]\b|\b529\b|ECONN|ETIMEDOUT|timed? ?out|fetch failed|network error|hang up", re.I
+)
+SESSIZ_SN, DONMUS_SN = 180, 900  # no event this long while working: a warning on the screen, then the session ends
+BEKCI_SN, OLDUR_SN = 15.0, 5.0  # how often the guard looks; how long a process gets to end by itself
+# the answer came but the process stays up (a free model, 31 Oct audit: open for 15 min after finishing): it is closed
+KAPANIS_SN, TESLIM_KAPANIS_SN = 20.0, 120.0  # after its final answer; after a delivery through the tools, then silence
 NO_WINDOW = 0x0800_0000 if sys.platform == "win32" else 0  # no console window (as the data folder module does)
 WIN = sys.platform == "win32"
 
 Karar = Callable[[str, dict[str, Any], Callable[[], bool]], tuple[bool, str]]  # (tool, input, stopped) -> (ok, why)
+
+
+def hata_sinifi(metin: str) -> str:
+    """kota | giris | model | ag | '' : why a run failed, in one word, whichever CLI said it (E5-10)."""
+    kod = next((k for k, rx in RED if rx.search(metin or "")), "")
+    return kod or ("ag" if GECICI.search(metin or "") else "")
+
+
+def satir_red(satir: str) -> str:
+    """A stderr log line that refuses the run. OpenCode's small title model has its own line (small=true, seen live on
+    31 Oct: "Insufficient account funds") while the run itself goes on: that one is not the run's."""
+    return "" if "small=true" in satir else next((k for k, rx in RED if rx.search(satir)), "")
+
+
+# delete, pay, send outside: asked in every approval mode (#477)
+RISK_KOMUT = re.compile(
+    r"(^|[\s;&|(])(rm|rmdir|del|erase|rd|remove-item|shred|git\s+push|npm\s+publish|twine\s+upload"
+    r"|gh\s+(pr|release|issue)\s+create|curl|wget|invoke-webrequest|invoke-restmethod|scp|rsync|ssh)\b",
+    re.I,
+)
+RISK_ARAC = re.compile(
+    r"delete|remove|destroy|trash|purge|payment|purchase|checkout|charge|refund|transfer|send|publish|tweet|email", re.I
+)
+KABUK = frozenset({"Bash", "PowerShell"})
+# shortcut: names, not sandboxing, so a script that deletes goes unseen; upgrade with the agent run sandbox (B-lane
+# BORC)
+RISK_BASH = ("rm *", "rmdir *", "del *", "erase *", "rd *", "Remove-Item *", "git push*", "npm publish*",
+    "gh pr create*",
+             "gh release create*", "curl *", "wget *", "scp *", "rsync *", "ssh *")  # fmt: skip
+
+
+def riskli(arac: str, girdi: dict[str, Any]) -> bool:
+    """Would this tool call delete, pay or send outside? MCP tools by their name, the shell by its command."""
+    if arac in KABUK:
+        return bool(RISK_KOMUT.search(str(girdi.get("command") or "")))
+    return arac.startswith("mcp__") and bool(RISK_ARAC.search(arac))
 
 
 # ---------------------------------------------------------------- discovery (d10)
@@ -92,7 +161,7 @@ def _shim_coz(yol: str, tanim: dict[str, Any]) -> list[str] | None:
     if not re.search(r"\.(cmd|bat|ps1)$", yol, re.I):
         return [yol]
     paket = Path(yol).parent / "node_modules" / tanim["npm"]
-    js = paket / "cli.js"
+    js = paket / tanim.get("giris", "cli.js")
     if js.is_file():
         node = shutil.which("node")
         return [node, str(js)] if node else None
@@ -154,6 +223,8 @@ def ortam(cli: str, kimlik: dict[str, str], kaynak: dict[str, str] | None = None
     if cli == "claude_code":
         # a background task would report after the turn's result, with no turn to receive it (ohmygame)
         env.update(CLAUDE_CODE_DISABLE_BACKGROUND_TASKS="1", CLAUDE_CODE_DISABLE_CRON="1")
+    if cli == "gemini_cli":
+        env["GEMINI_CLI_TRUST_WORKSPACE"] = "true"  # a headless run refuses an untrusted folder; ours is the job's own
     for k, v in kimlik.items():
         if k not in KIMLIK_ADLARI:
             raise ValueError(f"kimlik: {k} is not a credential name a session may get")
@@ -202,6 +273,7 @@ class Oturum:
         self.kota: list[dict[str, Any]] = []
         self.sonuc: dict[str, Any] | None = None
         self.bitince: list[Callable[[Oturum], None]] = []  # when the process ends
+        self.olay_kanca: list[Callable[[dict[str, Any]], None]] = []  # called outside the lock, with each new event
         self.bitince_tur: list[Callable[[Oturum], None]] = []  # when a Claude Code turn ends (card delivery)
         self._kilit = threading.Lock()
         self._proc: subprocess.Popen[str] | None = None
@@ -209,10 +281,19 @@ class Oturum:
         self._bitti = threading.Event()
         self._istek = 0
         self._delta = False  # text came as partial deltas for the current message
+        self.son = time.time()  # the last sign of life (any event)
+        self._teslim_arac: Any = None  # the id of a running work_submit call
+        self.teslim_goruldu = False  # the agent delivered through the tools
+        self.stopped_by_all = False  # ended by "stop all" (dispatch: the card says it goes on from there)
         self.karar: Karar = lambda arac, girdi, dur: (False, "no gate")
 
     # -- events
     def ekle(self, tur: str, **k: Any) -> None:
+        self.son = time.time()
+        if tur == "arac" and str(k.get("ad") or "").endswith("work_submit"):
+            self._teslim_arac = k.get("id")
+        elif tur == "arac_sonuc" and self._teslim_arac is not None and k.get("id") == self._teslim_arac:
+            self.teslim_goruldu = not k.get("hata") and not re.search(r'"ok"\s*:\s*false', str(k.get("ozet") or ""))
         with self._kilit:
             if tur == "metin" and self.olaylar and self.olaylar[-1]["tur"] == "metin" and self.olaylar[-1].get("acik"):
                 self.olaylar[-1]["metin"] += k.get("metin", "")
@@ -221,6 +302,8 @@ class Oturum:
             if len(self.olaylar) > OLAY_TAVAN:
                 del self.olaylar[:500]
                 self.ilk += 500
+        for f in self.olay_kanca:
+            f({"tur": tur, **k})
 
     def metni_kapat(self) -> None:
         with self._kilit:
@@ -287,6 +370,7 @@ class Oturum:
         self._hata_satir: list[str] = []
         threading.Thread(target=self._oku, args=(isle,), daemon=True).start()
         threading.Thread(target=self._stderr, daemon=True).start()
+        threading.Thread(target=self._bekci, daemon=True).start()
         for m in girdi or []:
             self.yaz(m)
         if okuyucu is not None and self._proc.stdin:  # codex / opencode take the prompt in argv: no more input
@@ -305,6 +389,48 @@ class Oturum:
         p = self._proc
         for line in p.stderr if p and p.stderr else []:
             self._hata_satir = (self._hata_satir + [line.rstrip()])[-20:]
+            kod = satir_red(line)
+            if kod and self.sonuc is None and not self._bitti.is_set():
+                self.reddet(kod, line)
+
+    def reddet(self, kod: str, satir: str) -> None:
+        """The provider refused (kota / giris): said on the screen with its own words, the process ended."""
+        m = re.search(r'error(?:\.error)?="?([^"]{8,400})', satir)
+        metin = (m.group(1) if m else satir).strip()[:400]
+        self.sonuc = {"metin": metin, "hata": True, "kod": kod}
+        self.ekle("hata", kod=kod, metin=metin)
+        self.durdur(neden=kod)
+
+    def _bekci(self) -> None:
+        """The silence guard: a working session with no event for SESSIZ_SN says so; at DONMUS_SN it ends."""
+        uyardi = False
+        while not self._bitti.wait(BEKCI_SN):
+            if self.durum != "calisiyor":
+                uyardi = False
+                continue
+            sessiz = time.time() - self.son
+            if self.sonuc is None and self.teslim_goruldu and sessiz >= TESLIM_KAPANIS_SN:
+                son = next((e["metin"] for e in reversed(self.olaylar) if e["tur"] == "metin"), "")
+                self.sonuc = {"metin": son, "hata": False}
+                self.durdur(neden="bitti")
+                return
+            if (
+                self.cli != "claude_code"
+                and self.sonuc is not None
+                and not self.sonuc.get("hata")
+                and sessiz >= KAPANIS_SN
+            ):
+                self.durdur(neden="bitti")  # its answer is in, the process just never ended
+                return
+            if sessiz >= DONMUS_SN:
+                metin = "\n".join(self._hata_satir[-3:])[:400]
+                self.sonuc = {"metin": metin, "hata": True, "kod": "donmus"}
+                self.ekle("hata", kod="donmus", sn=int(sessiz), metin=metin)
+                self.durdur(neden="donmus")
+                return
+            if sessiz >= SESSIZ_SN and not uyardi:
+                uyardi = True
+                self.ekle("uyari", kod="sessiz", sn=int(sessiz))
 
     def _oku(self, isle: Callable[[dict[str, Any]], None]) -> None:
         p = self._proc
@@ -346,11 +472,23 @@ class Oturum:
             }
         )
 
-    def durdur(self) -> None:
-        """Interrupt the turn (Claude Code's own interrupt), then end the process tree if it does not stop."""
-        self._durdu.set()
+    def durdur(self, neden: str = "", at_once: bool = False) -> None:
+        """Interrupt the turn (Claude Code's own interrupt), then end the process tree if it does not stop.
+        neden: the desk ended it (kota / giris / donmus): the end is an error, not the person's stop.
+        at_once: "stop all": no grace, the tree goes while its parent lives (a dead parent's children cannot be
+        found)."""
+        if not neden:
+            self._durdu.set()
         p = self._proc
         if p is None or p.poll() is not None:
+            self._bitir("durdu")
+            return
+        if at_once:
+            self._kill_tree(p)
+            try:
+                p.wait(OLDUR_SN)
+            except subprocess.TimeoutExpired:
+                p.kill()
             self._bitir("durdu")
             return
         if self.cli == "claude_code":
@@ -372,22 +510,30 @@ class Oturum:
                 except OSError:
                     pass
         try:
-            p.wait(5)
+            p.wait(OLDUR_SN)
         except subprocess.TimeoutExpired:
-            if WIN:  # the whole tree: a running shell command of the agent stops too
-                subprocess.run(  # noqa: S603, S607 - fixed argv, system tool
-                    ["taskkill", "/PID", str(p.pid), "/T", "/F"],  # noqa: S607
-                    capture_output=True,
-                    check=False,
-                    creationflags=NO_WINDOW,
-                    env=ortam_kurali.temiz(),  # d9: the child gets no key of the desk
-                )
-            else:
-                try:
-                    os.killpg(p.pid, 15)
-                except OSError:
-                    p.kill()
-        self._bitir("durdu")
+            self._kill_tree(p)
+        if self.sonuc and self.sonuc.get("kod"):
+            self._bitir("hata")
+        else:
+            self._bitir("bitti" if self.sonuc and not self.sonuc.get("hata") else "durdu")
+
+    @staticmethod
+    def _kill_tree(p: subprocess.Popen[str]) -> None:
+        """The whole tree: a running shell command of the agent stops too."""
+        if WIN:
+            subprocess.run(  # noqa: S603, S607 - fixed argv, system tool
+                ["taskkill", "/PID", str(p.pid), "/T", "/F"],  # noqa: S607
+                capture_output=True,
+                check=False,
+                creationflags=NO_WINDOW,
+                env=ortam_kurali.temiz(),  # d9: the child gets no key of the desk
+            )
+        else:
+            try:
+                os.killpg(p.pid, signal.SIGKILL)
+            except OSError:
+                p.kill()
 
     # -- Claude Code stream-json + control protocol
     def _kontrol(self, istek: dict[str, Any]) -> None:
@@ -458,6 +604,10 @@ class Oturum:
         if t == "result":
             self.metni_kapat()
             hata = bool(msg.get("is_error")) or msg.get("subtype") not in (None, "success")
+            kod = hata_sinifi(str(msg.get("result") or "")) if hata else ""
+            if kod in ("kota", "giris", "model"):  # the same one sentence and the same ladder as the other CLIs
+                self.reddet(kod, str(msg.get("result") or ""))
+                return
             self.sonuc = {
                 "metin": str(msg.get("result") or ""),
                 "hata": hata,
@@ -494,10 +644,10 @@ def girdi_ozeti(g: Any) -> str:
     """The one readable line of a tool call: its command, path or query (never the whole file text)."""
     if not isinstance(g, dict):
         return ""
-    for k in ("command", "file_path", "path", "pattern", "url", "query", "description", "prompt"):
+    for k in ("command", "file_path", "filePath", "path", "pattern", "url", "query", "description", "prompt"):
         if isinstance(g.get(k), str) and g[k].strip():
             return g[k].strip()[:300]
-    return json.dumps(g, ensure_ascii=False)[:300]
+    return ""  # never a JSON line on the person's screen (G35)
 
 
 def sonuc_ozeti(c: Any) -> str:
@@ -535,14 +685,18 @@ def codex_okuyucu(o: Oturum) -> Callable[[dict[str, Any]], None]:
             o.sonuc = {"metin": son, "hata": False, "kullanim": m.get("usage")}
             o.ekle("sonuc", **o.sonuc)
         elif t in ("turn.failed", "error"):
-            o.sonuc = {"metin": str((m.get("error") or {}).get("message") or m.get("message") or t)[:600], "hata": True}
-            o.ekle("hata", metin=o.sonuc["metin"])
+            metin = str((m.get("error") or {}).get("message") or m.get("message") or t)[:600]
+            kod = hata_sinifi(metin)
+            if kod in ("kota", "giris", "model"):
+                o.reddet(kod, metin)
+            else:  # exec also reports its own reconnects as "error": only the turn's failure is the end
+                o.sonuc = {"metin": metin, "hata": True, **({"kod": kod} if kod else {})}
+                o.ekle("hata", metin=metin, **({"kod": kod} if kod else {}))
 
     return isle
 
 
 def opencode_okuyucu(o: Oturum) -> Callable[[dict[str, Any]], None]:
-    # shortcut: event shapes from the OpenCode docs, not yet checked against a live run; at the first live run
     def isle(m: dict[str, Any]) -> None:
         t, part = str(m.get("type") or ""), m.get("part") or {}
         if t == "text":
@@ -562,15 +716,47 @@ def opencode_okuyucu(o: Oturum) -> Callable[[dict[str, Any]], None]:
                     hata=st.get("status") == "error",
                     ozet=sonuc_ozeti(st.get("output") or st.get("error")),
                 )
-        elif t == "step_finish" or t == "session.idle":
+        elif t == "session.idle" or (t == "step_finish" and part.get("reason") not in ("tool-calls", "tool_calls")):
+            # shortcut: shape from the docs and the test double, no live finishing run yet; check at the first
             son = next((e["metin"] for e in reversed(o.olaylar) if e["tur"] == "metin"), "")
             o.sonuc = {"metin": son, "hata": False}
-        elif t == "error":
-            o.sonuc = {
-                "metin": str((m.get("error") or {}).get("data", {}).get("message") or m.get("error") or t)[:600],
-                "hata": True,
-            }
-            o.ekle("hata", metin=o.sonuc["metin"])
+        elif t == "error":  # it stays up after this (live 31 Oct): the run ends here, in the one list of reasons
+            hata = m.get("error") if isinstance(m.get("error"), dict) else {}
+            metin = str((hata.get("data") or {}).get("message") or hata.get("name") or m.get("error") or t)[:600]
+            o.reddet(hata_sinifi(metin) or "diger", metin)
+
+    return isle
+
+
+def gemini_okuyucu(o: Oturum) -> Callable[[dict[str, Any]], None]:
+    """`gemini --output-format stream-json`: its answer comes in pieces (delta), its prompt comes back as a message."""
+    parca: list[str] = []
+
+    def isle(m: dict[str, Any]) -> None:
+        t = str(m.get("type") or "")
+        if t == "init":
+            o.ekle("basla", model=str(m.get("model") or ""), mcp=[], surum="")
+        elif t == "message" and m.get("role") == "assistant":
+            parca.append(str(m.get("content") or ""))
+        elif t == "tool_use":
+            o.ekle("arac", id=m.get("tool_id"), ad=str(m.get("tool_name") or ""), ozet=girdi_ozeti(m.get("parameters")))
+        elif t == "tool_result":
+            hata = m.get("status") == "error"
+            o.ekle(
+                "arac_sonuc",
+                id=m.get("tool_id"),
+                hata=hata,
+                ozet=sonuc_ozeti(m.get("error") if hata else m.get("output")),
+            )
+        elif t == "result" and m.get("status") == "success":
+            metin = "".join(parca).strip()
+            if metin:
+                o.ekle("metin", metin=metin)
+            o.sonuc = {"metin": metin, "hata": False}
+        elif t == "result" or (t == "error" and m.get("severity") == "error"):
+            e = m.get("error") if isinstance(m.get("error"), dict) else {}
+            metin = str(e.get("message") or m.get("message") or t)[:600]
+            o.reddet(hata_sinifi(metin) or "diger", metin)
 
     return isle
 
@@ -621,17 +807,33 @@ def argv(
                 f"mcp_servers.rota.args={json.dumps(mcp['args'])}",
             ]
         return a + (["--model", model] if model else []) + ["--", istem]
-    a = [*komut, "run", "--format", "json"]
+    if cli == "gemini_cli":
+        # cannot ask mid-run either: never "yolo" (it would delete and send without asking). Our tools live in the entry
+        # "Bagla" wrote to its settings, and the desk's gate answers each of their calls.
+        # shortcut: --allowed-tools is deprecated in 0.63 for its policy files, move when the flag goes.
+        yaz = izin.get("yaz") == "izin"
+        a = [*komut, "-o", "stream-json", "--approval-mode", "auto_edit" if yaz else "default"]
+        if yaz:  # allowed to work: the same local making tools OpenCode gets
+            a += ["--allowed-tools", *(f"run_shell_command({x.removesuffix(' *')})" for x in YEREL_ARACLAR)]
+        return a + (["--model", model] if model else []) + ["--prompt", istem]
+    a = [*komut, "run", "--format", "json", "--print-logs", "--log-level", "ERROR"]  # its refusals reach stderr
     return a + (["--model", model] if model else []) + ["--", istem]
+
+
+YEREL_ARACLAR = ("ffmpeg *", "ffprobe *", "hyperframes *", "npx hyperframes *")
 
 
 def opencode_yapilandirma(mcp: dict[str, Any] | None, izin: dict[str, str]) -> str:
     """OPENCODE_CONFIG_CONTENT (runtime override): `run` cannot ask, so edit/bash are allowed only on "allow"."""
     yaz = "allow" if izin.get("yaz") == "izin" else "deny"
+    # allowed to work but not to reach out: the local making tools only, or a video job can never make its file (31 Oct)
+    # shortcut: names, not sandboxing, so ffmpeg given a URL still reads the web; upgrade with the sandbox of B-lane.
+    yerel = {"*": "deny", **dict.fromkeys(YEREL_ARACLAR, "allow")} if yaz == "allow" else "deny"
     cfg: dict[str, Any] = {
         "permission": {
             "edit": yaz,
-            "bash": "allow" if izin.get("dis") == "izin" else "deny",
+            # `run` cannot ask: what every approval mode asks about (#477) is refused here, the run goes on without it
+            "bash": {"*": "allow", **dict.fromkeys(RISK_BASH, "deny")} if izin.get("dis") == "izin" else yerel,
             "webfetch": "allow" if izin.get("dis") == "izin" else "deny",
         }
     }
@@ -645,6 +847,9 @@ OTURUMLAR: dict[str, Oturum] = {}
 _KAYIT_KILIT = threading.Lock()
 
 
+DRY_RUNS: dict[str, Oturum] = {}  # the agent's own plan for "try first": nobody's work, so no screen lists it as a run
+
+
 def kaydet(o: Oturum) -> Oturum:
     with _KAYIT_KILIT:
         canli = [x for x in OTURUMLAR.values() if not x._bitti.is_set()]
@@ -656,10 +861,13 @@ def kaydet(o: Oturum) -> Oturum:
     return o
 
 
-def hepsini_durdur() -> None:
-    for o in list(OTURUMLAR.values()):
-        if not o._bitti.is_set():
-            o.durdur()
+def hepsini_durdur() -> list[Oturum]:
+    """Stop all: every live session ends now, with its whole process tree. Returns the ones it stopped."""
+    live = [o for o in [*OTURUMLAR.values(), *DRY_RUNS.values()] if not o._bitti.is_set()]
+    for o in live:
+        o.stopped_by_all = True  # its card waits to go on; it does not silently go back to the queue
+        o.durdur(at_once=True)
+    return live
 
 
 def baslat_cli(
@@ -671,16 +879,23 @@ def baslat_cli(
     izin: dict[str, str],
     mcp: dict[str, Any] | None,
     model: str = "",
+    gorunen: dict[str, Any] | None = None,
 ) -> Oturum:
+    """gorunen: what the person reads instead of the agent's own brief ({kod, baslik}, G35); the brief stays under
+    "ic" for the screen's Details and never goes to disk. None: the prompt is the person's own words."""
     env = ortam(o.cli, kimlik)
     if o.cli == "opencode":
         env["OPENCODE_CONFIG_CONTENT"] = opencode_yapilandirma(mcp, izin)
     a = argv(o.cli, komut, istem, mcp, izin, model)
-    o.ekle("kisi", metin=istem)
+    if gorunen:
+        o.ekle("is_ozet", **gorunen, ic=istem)
+    else:
+        o.ekle("kisi", metin=istem)
     if o.cli == "claude_code":
         o.baslat(a, cwd, env, o.claude_ilk(istem))
     else:
-        o.baslat(a, cwd, env, None, (codex_okuyucu if o.cli == "codex" else opencode_okuyucu)(o))
+        okuyucu = {"codex": codex_okuyucu, "gemini_cli": gemini_okuyucu}.get(o.cli, opencode_okuyucu)
+        o.baslat(a, cwd, env, None, okuyucu(o))
     return kaydet(o)
 
 

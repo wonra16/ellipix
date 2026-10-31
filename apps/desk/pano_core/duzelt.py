@@ -32,6 +32,7 @@ from pano_core.kart import (
     metin,
     oku,
     olay,
+    sirasina_don,
     yeni_id,
     zaman,
     zarf,
@@ -140,22 +141,24 @@ def iste(store: Any, actor: dict[str, Any], req: dict[str, Any]) -> dict[str, An
     if yer_kare is not None and kare is not None:  # the screenshot lives with the critique frames of this work
         rec["kare"], rec["kare_sha256"] = yer_kare.as_posix(), hashlib.sha256(kare[1]).hexdigest()
 
-    def fn(L: list[dict[str, Any]]) -> None:
+    def fn(L: list[dict[str, Any]]) -> Any:
         k = kart_bul(L, wid)
         if k.get("durum") not in ("kabul_bekliyor", "review_pending"):
             raise Hata("INVALID_INPUT", "There is no delivery waiting on this work.", field="work_id")
         k.setdefault("duzeltmeler", []).append(rec)
         k["durum"] = "hazir"  # the same way back as "Duzelt" (kart.kabul geri), now bound to one spot
+        sirasina_don(k, L, oku(store, "bagimliliklar", []))
         yer = " \u00b7 ".join(x for x in (rec["plan"], f"{t:g} s" if t is not None else "", oge) if x)
         k.setdefault("notlar", []).append({"tarih": zaman(), "metin": f"[{yer}] {yazi}"[:500], "kim": "sahip"})
+        return k["durum"]
 
-    degistir(store, "kartlar", [], fn)
+    durum = degistir(store, "kartlar", [], fn)
     if yer_kare is not None and klasor is not None and kare is not None:  # written only once the card took it
         (klasor / yer_kare).parent.mkdir(parents=True, exist_ok=True)
         (klasor / yer_kare).write_bytes(kare[1])
     olay(store, actor, "duzelt", wid, f"fix asked on {rec['plan'] or 'the delivery'}", sonuc=ACIK)
     return zarf({"fix_id": rec["id"], "work_id": wid, "plan": rec["plan"], "locked": rec["kilitli"],
-                 "screenshot": rec.get("kare"), "status": "hazir"})  # fmt: skip
+                 "screenshot": rec.get("kare"), "status": durum})  # fmt: skip
 
 
 def acik_istekler(k: dict[str, Any]) -> list[dict[str, Any]]:

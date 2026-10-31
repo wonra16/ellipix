@@ -1,0 +1,3 @@
+Masayla gelen ücretsiz efekt paketi. Lisans: CC0 (her klasörde License.txt). Her dosyanın kaynağı katalog.json içinde.
+Free effects pack that ships with the desk. Licence: CC0 (License.txt in each folder). Each file's source is in katalog.json.
+Buraya yalnız lisansı okunmuş, dağıtılabilir dosya girer. Sahibinin kütüphanesi (Sonniss ve benzeri) buraya konmaz.

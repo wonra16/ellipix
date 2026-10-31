@@ -264,6 +264,12 @@ function applyAll(client, home, project, opts, receipt) {
     receipt.edited.push({ path: p, kind, backup });
   };
 
+  // a skill another agent reading this folder installed: this agent uses it too, so it is on this receipt as well
+  // (undoReceipt takes it out only with the last one)
+  for (const a of actions) {
+    if (a.kind === "skill" && a.status === "skip:exists" && sharers(client, home, rota(home)).some((c) => inReceipt(home, c, rota(home), a.target))) created(a.target);
+  }
+
   const plugged = actions.filter((a) => a.status === "plugin");
   if (plugged.length && !claudePluginInstall(home, plugged, receipt)) {
     for (const a of plugged) Object.assign(a, { target: a.folder, status: fileStatus(a.folder, src(a), receipt), fallback: "folder" });
@@ -453,6 +459,9 @@ export function uninstall(client, home, { dryRun = false } = {}) {
   return { ...now, undone: [...now.undone, ...old.undone] };
 }
 
+const sharers = (client, home, root) => Object.keys(CLIENT_INFO).filter((c) => c !== client && skillsRoot(home, c) === skillsRoot(home, client) && existsSync(receiptPath(home, c, root)));
+const inReceipt = (home, client, root, p) => loadReceipt(home, client, root).created.some((e) => e.path === p);
+
 function undoReceipt(client, home, root, { dryRun = false }) {
   const receipt = loadReceipt(home, client, root);
   const archive = join(root, "archive", stamp());
@@ -467,6 +476,10 @@ function undoReceipt(client, home, root, { dryRun = false }) {
     const p = e.path;
     if (!existsSync(p) || done.some((d) => d.endsWith(p))) continue;
     const kind = e.kind || PART_OF[basename(p)];
+    if (sharers(client, home, root).some((c) => inReceipt(home, c, root, p))) {
+      done.push(`kept (another agent uses it): ${p}`);
+      continue;
+    }
     done.push(`${kind || "file"}: ${p}`);
     if (dryRun) continue;
     let text;

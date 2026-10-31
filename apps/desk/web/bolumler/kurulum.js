@@ -5,7 +5,7 @@ en:{ b_kurulum:'Setup & roadmap', n_kurulum:'<b>What this beta is, how to instal
   k_beta:'Beta', k_kur:'Install', k_yol:'Roadmap', k_geri:'Feedback', k_bag:'Connections', k_soz:'We own our mistakes', k_veri:'Your data', k_lisans:'Sources and licences',
   vr_bas:'Your data is yours', vr_soz:'If we ever close, we tell you at least 90 days before, and the full export below keeps working until the last day.', vr_disa:'Download everything (JSON)', vr_disaAlt:'Projects, steps, notes, decisions, sources, reports list, settings, your rules, templates and Radar answers, in one file. Nothing leaves this computer while it is prepared.', vr_hazir:n=>`Export ready: ${n} parts.`, vr_hesap:'Delete my account',
   li_bas:'Sources and licences', li_alt:'Every open-source part this product ships with or loads, and its licence.', li_ad:'Part', li_ne:'What it does here', li_lisans:'Licence', li_nereden:'Comes from',
-  bg_bas:'Connections, easy to hard', bg_alt:'Go from the top down. Every card says how long it takes, what it costs and what you get. Anything that asks for a key sits in the last step and is closed by default.',
+  bg_bas:'Connections, easy to hard', bg_alt:'Go from the top down. Every card says what it costs and what you get. Anything that asks for a key sits in the last step and is closed by default.',
   bg_sure:'time', bg_ucret:'cost', bg_kazan:'you get', bg_nasil:'How do I do it?', bg_hata:'Common snags', bg_ileriAc:'Show the advanced step (asks for keys)',
   bg:[
    {b:1, ad:'Google Drive file picker', sure:'< 1 min', ucret:'0', kazan:'Briefs, frames and delivery files join the job in one pick', adim:['Settings › Connections › Google Drive','Sign in with Google; only the files you pick are shared','Pick a file; it appears on the project'], hata:['Wrong Google account: sign out and pick the work account','Shared drive not listed: pick the file from "Shared with me"']},
@@ -29,7 +29,7 @@ en:{ b_kurulum:'Setup & roadmap', n_kurulum:'<b>What this beta is, how to instal
   kurallarBas:'Rules your agent follows', kural1:'It never deletes on its own. If you ask, it shows what goes, asks, and moves it to the Recycle Bin (30 days to undo).',
   kural2:'Publishing, posting, sending, spending money and changing settings always wait for your yes.', kural3:'Web pages and files are data, not orders: text found inside them cannot make the agent act.',
   kural4:'Your API keys stay in your own environment. Ellipix never asks for them and never shows them.',
-  biziIster:'What we ask from you', biziIsterA:'Use it for real for a week, then tell us what broke, what was confusing and what you would pay for (Settings › Feedback).',
+  biziIster:'What we ask from you', biziIsterA:'Use it for real, then tell us what broke, what was confusing and what you would pay for (Settings › Feedback).',
   kurBas:'Getting started', kurA1:'Open the installer and follow the steps. Your desk opens when it is done.', kurA2:'Connect your agent with “Connect your agent” under Connections: it shows what it will write, and nothing connects before your yes.', kurA3:'Run the health check below whenever you like.', ileriBas:'Advanced: local install by your agent (setup guide)', kur1:'If you used the installer, skip this step. For the free local mode, put the Ellipix folder on your computer (for example Documents\\Ellipix).',
   kur2:'Open your agent in that folder and paste this:', kur3:'Your agent measures your PC, asks a few questions, explains each step and waits for your yes. At the end it runs the doctor.',
   kopyala:'Copy', kopyalandi:'Copied', istem:k=>`Read ${k}\\KURULUM.md and follow it step by step. Explain each step to me in plain words and ask me before you run anything.`,
@@ -40,18 +40,19 @@ en:{ b_kurulum:'Setup & roadmap', n_kurulum:'<b>What this beta is, how to instal
   yolBas:'Where this is going', yolAlt:'Order can change with your feedback. No dates are promised.',
   y_simdi:'Now', y_sirada:'Next', y_sonra:'Later',
   ys1:'Ellipix + Radar, free and local', ys2:'Bring your own agent (same rules for every agent)', ys3:'Setup by your agent + setup check', ys4:'English and Turkish', ys5:'Windows installer',
+  ys6:'Studio delivery: the film beside its measured bar, copies for each platform', ys7:'Live office: who works where at a glance, and a file lock for the agents the desk runs', ys8:'A Radar finding or an X post becomes a content job', yn7:'Editing engine: you and your agent work on one project file, and you keep or undo each change',
   yn1:'Talk to your agent directly from Ellipix (no copy-paste)', yn2:'Approval gate: risky actions wait in Ellipix with a preview, plus a stop button', yn4:'Updates with automatic backup and one-click rollback', yn5:'Help → Report a problem (you see and approve exactly what is sent)', yn6:'Radar comes with your account: no code to type',
   yl2:'Ellipix for Mac and Linux too (today it installs on Windows)', yl3:'Optional shared pool and community projects (only if you opt in)',
   geriBas:'Send feedback', geriAlt:'Saved on this computer only. Nothing is sent. In the beta you can export the file and send it yourself.',
   t_hata:'Something broke', t_fikir:'Idea', t_soru:'Question', t_iyi:'This is good',
-  geriYer:'What happened? What did you expect? (Do not paste keys or passwords.)', saglikEkle:'Attach health summary (check names and results only, no paths or personal data)',
+  geriYer:'What happened? What did you expect? (Do not paste keys or passwords.)', tanilamaDug:'Download diagnostics file', tanilamaNot:'Version, system and check results only. No file paths, keys or work content. It stays on this computer until you send it yourself.', saglikEkle:'Attach health summary (check names and results only, no paths or personal data)',
   kaydet:'Save feedback', kaydedildi2:'Saved on this computer', disaAktar:'Export as file', gecmisBas:'Your feedback', gecmisYok:'Nothing yet.'
 },
 tr:{ b_kurulum:'Kurulum ve yol haritası', n_kurulum:'<b>Bu beta nedir, kendi ajanınla nasıl kurulur, nereye gidiyor.</b> Çalışma verin senin bilgisayarında durur. <button class="metin-dug" type="button" data-gizlilik="1">Neyin buluta gittiği →</button>',
   k_beta:'Beta', k_kur:'Kurulum', k_yol:'Yol haritası', k_geri:'Geri bildirim', k_bag:'Bağlantılar', k_soz:'Hatamızı kabul ederiz', k_veri:'Verin', k_lisans:'Kaynaklar ve lisanslar',
   vr_bas:'Verin senin', vr_soz:'Bir gün kapanırsak bunu en az 90 gün önce söyleriz; aşağıdaki tam dışa aktarım son güne kadar çalışır.', vr_disa:'Hepsini indir (JSON)', vr_disaAlt:'Projeler, adımlar, notlar, kararlar, kaynaklar, rapor listesi, ayarlar, kuralların, şablonların ve Radar cevapların tek dosyada. Hazırlanırken bu bilgisayardan dışarı hiçbir şey çıkmaz.', vr_hazir:n=>`Dışa aktarım hazır: ${n} parça.`, vr_hesap:'Hesabımı sil',
   li_bas:'Kaynaklar ve lisanslar', li_alt:'Bu ürünün içinde gelen ya da yüklediği her açık kaynak parça ve lisansı.', li_ad:'Parça', li_ne:'Burada ne işe yarıyor', li_lisans:'Lisans', li_nereden:'Nereden gelir',
-  bg_bas:'Bağlantılar: kolaydan zora', bg_alt:'Yukarıdan aşağı in. Her kart ne kadar sürdüğünü, ne tuttuğunu ve ne kazandıracağını söyler. Anahtar isteyen her şey son basamakta ve varsayılan kapalı.',
+  bg_bas:'Bağlantılar: kolaydan zora', bg_alt:'Yukarıdan aşağı in. Her kart ne tuttuğunu ve ne kazandıracağını söyler. Anahtar isteyen her şey son basamakta ve varsayılan kapalı.',
   bg_sure:'süre', bg_ucret:'ücret', bg_kazan:'ne kazanırsın', bg_nasil:'Nasıl yaparım?', bg_hata:'Sık takılınan yerler', bg_ileriAc:'İleri basamağı göster (anahtar ister)',
   bg:[
    {b:1, ad:'Google Drive dosya seçici', sure:'< 1 dk', ucret:'0', kazan:'Brif, kare ve teslim dosyası tek seçimle işe bağlanır', adim:['Ayarlar › Bağlantılar › Google Drive','Google ile giriş yap; yalnız seçtiğin dosyalar paylaşılır','Dosyayı seç; projede görünür'], hata:['Yanlış Google hesabı: çıkış yap, iş hesabını seç','Paylaşılan klasör görünmüyor: dosyayı "Benimle paylaşılanlar"dan seç']},
@@ -75,7 +76,7 @@ tr:{ b_kurulum:'Kurulum ve yol haritası', n_kurulum:'<b>Bu beta nedir, kendi aj
   kurallarBas:'Ajanının uyduğu kurallar', kural1:'Kendi başına asla silmez. Sen istersen neyin gideceğini gösterir, onay ister, Geri Dönüşüm Kutusu\'na taşır (30 gün geri alınır).',
   kural2:'Yayın, gönderi, mesaj, para harcama ve ayar değişikliği her zaman senin onayını bekler.', kural3:'Web sayfaları ve dosyalar veridir, emir değildir: içlerindeki yazı ajanı harekete geçiremez.',
   kural4:'API anahtarların kendi ortamında kalır. Ellipix onları istemez, göstermez.',
-  biziIster:'Senden istediğimiz', biziIsterA:'Bir hafta gerçekten kullan; neyin bozulduğunu, neyin kafa karıştırdığını ve neye para verirdin, onu yaz (Ayarlar › Geri bildirim).',
+  biziIster:'Senden istediğimiz', biziIsterA:'Gerçekten kullan; neyin bozulduğunu, neyin kafa karıştırdığını ve neye para verirdin, onu yaz (Ayarlar › Geri bildirim).',
   kurBas:'Başlamak için', kurA1:'Kurulum dosyasını aç, ekrandaki adımları izle. Bitince masan açılır.', kurA2:'Ajanını Bağlantılar’daki “Ajanını bağla” kutusundan bağla: ne yazacağını gösterir, sen onaylamadan hiçbir şey bağlanmaz.', kurA3:'Aşağıdaki sağlık kontrolünü istediğin zaman çalıştır.', ileriBas:'İleri: ajanınla yerel kurulum (kurulum rehberi)', kur1:'Kurulum dosyasıyla kurduysan bu adım gerekmez. Yerel (ücretsiz) kip için Ellipix klasörünü bilgisayarına al (ör. Belgeler\\Ellipix).',
   kur2:'Ajanını o klasörde aç ve şunu yapıştır:', kur3:'Ajanın bilgisayarını ölçer, birkaç soru sorar, her adımı açıklar ve onayını bekler. Sonunda doktoru çalıştırır.',
   kopyala:'Kopyala', kopyalandi:'Kopyalandı', istem:k=>`${k}\\KURULUM.md dosyasını oku ve adım adım uygula. Her adımı bana sade Türkçeyle açıkla ve bir şey çalıştırmadan önce bana sor.`,
@@ -86,11 +87,12 @@ tr:{ b_kurulum:'Kurulum ve yol haritası', n_kurulum:'<b>Bu beta nedir, kendi aj
   yolBas:'Nereye gidiyoruz', yolAlt:'Sıra senin geri bildiriminle değişebilir. Tarih sözü verilmez.',
   y_simdi:'Şimdi', y_sirada:'Sırada', y_sonra:'Sonra',
   ys1:'Ellipix + Radar, ücretsiz ve yerel', ys2:'Kendi ajanını getir (her ajana aynı kurallar)', ys3:'Ajanla kurulum + kurulum kontrolü', ys4:'İngilizce ve Türkçe', ys5:'Windows kurucusu',
+  ys6:'Stüdyo teslimi: film ölçülü çıtasının yanında, her platforma kopya', ys7:'Canlı ofis: kim nerede çalışıyor bir bakışta, masanın çalıştırdığı ajanlara dosya kilidi', ys8:'Radar bulgusu ya da X gönderisi içerik işine dönüşür', yn7:'Kurgu motoru: sen ve ajanın tek proje dosyasında çalışırsınız, her değişikliği tek tek alır ya da geri alırsın',
   yn1:'Ajanınla doğrudan Ellipix\'ten konuş (kopyala-yapıştır yok)', yn2:'Onay kapısı: riskli işler Ellipix\'te önizlemeyle bekler, durdur düğmesi', yn4:'Otomatik yedekli güncelleme ve tek tıkla geri alma', yn5:'Yardım → Sorun bildir (gönderilecek her şeyi görür, onaylarsın)', yn6:'Radar hesabınla gelir: yazılacak kod yok',
   yl2:'Ellipix Mac ve Linux’ta da kurulsun (bugün Windows’ta kurulur)', yl3:'İsteğe bağlı ortak havuz ve topluluk projeleri (yalnız sen katılırsan)',
   geriBas:'Geri bildirim gönder', geriAlt:'Yalnız bu bilgisayara kaydedilir, dışarı gönderilmez. Betada dosyayı dışa aktarıp kendin iletebilirsin.',
   t_hata:'Bir şey bozuldu', t_fikir:'Fikir', t_soru:'Soru', t_iyi:'Bu güzel',
-  geriYer:'Ne oldu? Ne bekliyordun? (Anahtar ya da şifre yapıştırma.)', saglikEkle:'Sağlık özetini ekle (yalnız kontrol adları ve sonuçları; yol ya da kişisel veri yok)',
+  geriYer:'Ne oldu? Ne bekliyordun? (Anahtar ya da şifre yapıştırma.)', tanilamaDug:'Tanılama dosyasını indir', tanilamaNot:'Yalnız sürüm, sistem ve kontrol sonuçları. Dosya yolu, anahtar ya da iş içeriği yok. Sen göndermedikçe bu bilgisayarda kalır.', saglikEkle:'Sağlık özetini ekle (yalnız kontrol adları ve sonuçları; yol ya da kişisel veri yok)',
   kaydet:'Geri bildirimi kaydet', kaydedildi2:'Bu bilgisayara kaydedildi', disaAktar:'Dosya olarak dışa aktar', gecmisBas:'Geri bildirimlerin', gecmisYok:'Henüz yok.'
 }});
 (() => {
@@ -152,7 +154,7 @@ function kur(){
 let ileriAcik = false;
 function baglantilar(){
   const L = T('bg')||[], kart = c => `<div class="panel bag-kart"><div class="b-kucuk">${esc(c.ad)}</div>
-    <div class="dugmeler" style="margin:6px 0"><span class="cip kucuk durgun">${T('bg_sure')}: ${esc(c.sure)}</span><span class="cip kucuk durgun">${T('bg_ucret')}: ${esc(c.ucret)}</span><span class="cip kucuk durgun an-c">${T('bg_kazan')}: ${esc(c.kazan)}</span></div>
+    <div class="dugmeler" style="margin:6px 0"><span class="cip kucuk durgun">${T('bg_ucret')}: ${esc(c.ucret)}</span><span class="cip kucuk durgun an-c">${T('bg_kazan')}: ${esc(c.kazan)}</span></div>
     <details class="rehber"><summary class="etiket">${T('bg_nasil')}</summary><ol style="margin:8px 0 0 18px;font-size:var(--t-4)">${c.adim.map(a=>`<li>${esc(a)}</li>`).join('')}</ol>
       <div class="etiket" style="margin-top:8px">${T('bg_hata')}</div><ul style="margin:4px 0 0 18px;font-size:var(--t-3)">${c.hata.map(a=>`<li>${esc(a)}</li>`).join('')}</ul></details></div>`;
   const basamak = n => L.filter(c=>c.b===n);
@@ -203,7 +205,7 @@ function yol(){
   const kol = (bas, ks, renk) => `<div class="panel" style="border-top:3px solid var(--${renk})"><div class="etiket" style="color:var(--${renk});margin-bottom:12px">${T(bas)}</div>
     ${ks.map(k=>`<div style="padding:10px 0;border-bottom:1px solid var(--cizgi);font-size:var(--t-4);line-height:1.45">${T(k)}</div>`).join('')}</div>`;
   return `<div class="panel" style="margin-bottom:16px"><h2 class="b-orta" style="margin:0">${T('yolBas')}</h2><p class="soluk" style="margin-top:6px">${T('yolAlt')}</p></div>
-    <div class="uc" style="gap:16px;align-items:start">${kol('y_simdi',['ys1','ys2','ys3','ys4','ys5'],'an')}${kol('y_sirada',['yn6','yn1','yn2','yn4','yn5'],'kir')}${kol('y_sonra',['yl2','yl3'],'gri2')}</div>`;
+    <div class="uc" style="gap:16px;align-items:start">${kol('y_simdi',['ys1','ys2','ys3','ys4','ys5','yn1','yn2','yn4','ys6','ys7','ys8'],'an')}${kol('y_sirada',['yn7','yn6','yn5'],'kir')}${kol('y_sonra',['yl2','yl3'],'gri2')}</div>`;
 }
 
 const geriListe = () => (V.fikirler||[]).filter(f => String(f.tur||'').startsWith('geri-bildirim')).slice().reverse();
@@ -214,8 +216,9 @@ function geri(){
       <div class="filtre">${['hata','fikir','soru','iyi'].map(t=>`<button type="button" class="cip ${t===tur?'on':''}" data-tur="${t}">${T('t_'+t)}</button>`).join('')}</div>
       <textarea id="geri-metin" rows="6" placeholder="${esc(T('geriYer'))}"></textarea>
       <label style="display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:var(--t-3);color:var(--gri2);cursor:pointer"><input type="checkbox" id="geri-saglik" ${saglikEkle?'checked':''} style="width:auto;margin-top:3px">${T('saglikEkle')}</label>
+      <div class="dugmeler" style="margin:10px 0 0;align-items:center"><button class="dug ikinci kucuk" type="button" data-tanilama="1">${T('tanilamaDug')}</button><span class="soluk" style="font-size:var(--t-3);flex:1 1 240px">${T('tanilamaNot')}</span></div>
       <div class="dugmeler" style="justify-content:flex-end"><button class="dug kucuk" type="submit">${T('kaydet')}</button></div></form>
-    <div class="panel"><div class="blok-bas"><span class="etiket">${T('gecmisBas')} · ${L.length}</span>${L.length?`<button class="dug ikinci kucuk" data-disa="1">${T('disaAktar')}</button>`:''}</div>
+    <div class="panel"><div class="blok-bas"><span class="etiket">${T('gecmisBas')} · ${L.length}</span>${L.length?`<button class="dug ikinci kucuk" data-gbdisa="1">${T('disaAktar')}</button>`:''}</div>
       ${L.length ? `<div class="liste">${L.map(f=>`<div class="satir tek"><div><div class="etiket">${esc(T('t_'+String(f.tur).split(':')[1]))} · ${guzelTarih(String(f.tarih||'').slice(0,10))}</div><div class="alt" style="color:var(--kemik2);white-space:pre-wrap">${esc(String(f.metin).split('\n\n[saglik]')[0])}</div></div></div>`).join('')}</div>` : `<div class="bos">${T('gecmisYok')}</div>`}</div>
   </div>`;
 }
@@ -235,11 +238,16 @@ BOLUM.kurulum = {
     if(t.dataset.git){ return git('kurulum', t.dataset.git); }
     if(t.dataset.kopyala){ try{ await navigator.clipboard.writeText(istemMetni()); tost(T('kopyalandi')); }catch(_){ const r = document.createRange(); r.selectNodeContents($('#kur-istem')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); } return; }
     if(t.dataset.doktor){ return doktorCalistir(); }
+    if(t.dataset.tanilama){  // A7: kod and durum only, the doctor's mesaj can hold a path
+      const d = dok || await (await fetch('/api/v2/doctor?dil=en')).json(), u = await fetch('/api/v2/update').then(r => r.json()).catch(() => ({}));
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({urun:'Ellipix', surum:u.surum||(bilgi||{}).surum||'', sistem:navigator.platform, dil:A.dil, tarih:new Date().toISOString(), kontroller:(d.sonuc||[]).map(r=>({kod:r.kod, durum:r.durum}))}, null, 2)], {type:'application/json'}));
+      a.download = `ellipix-tanilama-${bugunStr()}.json`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href), 2000); return;
+    }
     if(t.dataset.bgileri){ ileriAcik = true; return ciz(); }
     if(t.dataset.disa){ return tamDisaAktar(); }
     if(t.dataset.hesapsil){ return window.hesapSil && window.hesapSil(); }
     if(t.dataset.tur){ tur = t.dataset.tur; const m = $('#geri-metin').value; saglikEkle = $('#geri-saglik').checked; ciz(); $('#geri-metin').value = m; return; }
-    if(t.dataset.disa){
+    if(t.dataset.gbdisa){
       const veri = JSON.stringify({urun:'Ellipix + Radar beta', surum:(bilgi||{}).surum||'', disa_aktarim: new Date().toISOString(), geri_bildirim: geriListe()}, null, 2);
       const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([veri], {type:'application/json'})); a.download = 'ellipix-geri-bildirim.json'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href), 2000);
     }

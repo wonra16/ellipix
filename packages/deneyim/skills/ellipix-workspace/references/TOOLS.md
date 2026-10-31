@@ -20,6 +20,7 @@ Core set (always listed). Other sets (board, Radar, person card) appear when the
 | `repair_match` | a command or connection failed | `error_text` (exact), `env`, `context` |
 | `review_recheck` | the user says a result is wrong | `target_id`, `claim`, `user_words`, `reason` |
 | `review_note` | you review another agent's delivered work (never your own: SELF_REVIEW) | `work_id`, `verdict: "gecti" \| "kaldi"`, `note` (what is broken, at which second, how to fix), `reason` |
+| `production_start` | a card needs an image, video, voice, music or a 3D part (in the production set) | `work_id`, `baglanti` (a slot: gorsel, video, ses, muzik, 3d, or a service), `input` `{prompt, aspect_ratio?, negative?, references?}`, `plan`, `reason`. Empty `input` answers how to write the prompt |
 | `fix_apply` | the person pointed at one spot of your delivery (`item_get`, field fix_requests: shot, second, element, screenshot); `work_submit` answers FIX_OPEN until it is applied | `work_id`, `fix_id`, `file` (inside the project folder) or `job_id` (a `production_start` job with `plan` = that shot; other shots are locked), `reason` |
 
 Board set (open in the Ellipix desktop app; `session_info` lists it): `note_add` (a note on a project or work card), `inbox_list` and `inbox_ack` (the user's messages to you), `work_create` and `work_update` (new work, or a change to one), `canvas_propose` (ghost cards on the canvas; only the user applies them), `sketch_read` (the user's drawing as a picture plus its element list, to turn into a plan), `person_card_get` and `person_card_propose` (what the user told you about themselves; the user approves every change).
@@ -28,6 +29,7 @@ More sets (`tools_find` with a `group` or a plain `task` opens them; `session_in
 
 | Tool | Call it when | Arguments that matter |
 |---|---|---|
+| `sound_search` | you need a sound that is already on this computer | `query`; each result names its licence |
 | `tools_find` | you need a tool you do not see | `group` (plan, help, inbox, canvas, radar, production, source, own, x, director) or `task` |
 | `wait_for_event` | you wait for a card, an answer or an approval: never poll | `son` (pass the last one back), `wait_seconds` (up to 15) |
 | `plan_examples_add` | you found real examples for a plan's quality bar (link, source, date, numbers, tools) | `plan_id`, `examples`, `reason`. Adds only; the person approves the plan. |

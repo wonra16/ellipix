@@ -31,7 +31,10 @@ from collections.abc import Callable, Iterator
 from contextlib import contextmanager
 from datetime import UTC, datetime, timedelta
 from functools import lru_cache
+from pathlib import Path
 from typing import Any
+
+from rota_shared import yetenek
 
 from pano_core import geri, route_aliases
 
@@ -84,6 +87,8 @@ STATUS = {
     "BUDGET_CAP": 402,
     "PENDING": 409,
     "SELF_REVIEW": 403,
+    "PERSON_NOT_REVIEWER": 403,
+    "REVIEW_NEEDS_CONNECTION": 403,
     "KONTROL_BEKLIYOR": 409,
     "FIX_OPEN": 409,
 }
@@ -180,6 +185,20 @@ def baglanti_adi(bag: str) -> str:
         return ""
     c = str(bag).split("_")[1]
     return BAG_AD.get(c, c.capitalize())
+
+
+OUTSIDE_TOOL = "outside_tool"  # the screen's word for an agent that gave no name ("Dis arac" / "Outside tool")
+BARE_HTTP_RE = re.compile(
+    r"^(python-urllib|python-requests|python-httpx|httpx|aiohttp|curl|wget|node-fetch|node|undici|axios|got|"
+    r"go-http-client|okhttp|java|libwww-perl|ruby|php|mozilla)\b",
+    re.I,
+)
+
+
+def temas_adi(who: str) -> str:
+    """Y19: who reached Ellipix, for the screen. A connection by its name, a given name as given; a bare HTTP library's
+    default is what the code was written with, never who is there."""
+    return baglanti_adi(who) or (OUTSIDE_TOOL if BARE_HTTP_RE.match(str(who or "")) else str(who or ""))
 
 
 def okunur(output: Any) -> str:
@@ -454,12 +473,125 @@ def yeni_kart(
     return k
 
 
+def gecis_verir(g: dict[str, Any], L: list[dict[str, Any]]) -> bool:
+    """A card lets the ones after it start: done, archived, or an agent's delivery waiting for acceptance (Kahveci run:
+    12 agent cards stood behind one acceptance each). The person's own card, an approval gate and a card that holds a
+    frame lock stay closed until the person closes them. Acceptance itself stays the person's. An agent's archive opens
+    nothing (audit K3), and neither does a delivery that only says a criterion does not apply and shows no file."""
+    if g.get("durum") == "arsiv":
+        return not g.get("arsiv_ajan")
+    if g.get("durum") == "bitti":
+        return True
+    if g.get("durum") != "kabul_bekliyor" or g.get("kim") != "ajan" or g.get("onay_kapisi"):
+        return False
+    ev = g.get("kanitlar") or []
+    if any(kanit_durumu(e) == "not_applicable" for e in ev) and not any(
+        kanit_durumu(e) == "met" and e.get("type") in ("file", "frame", "screenshot") for e in ev
+    ):
+        return False
+    return not any(c.get("kilit_acan") == g.get("id") for c in L)
+
+
+def onay_kapilari(store: Any) -> set[str]:
+    """Cards the person marked "Onay kapisi" on the canvas (node type butce: sormadan baslamaz)."""
+    d = oku(store, "tuval", {})
+    return {
+        str(n["id"])
+        for layer in (d.values() if isinstance(d, dict) else [])
+        if isinstance(layer, dict)
+        for n in (layer.get("durum") or {}).get("dugumler") or []
+        if isinstance(n, dict) and n.get("tur") == "butce" and n.get("id")
+    }
+
+
+def bekledikleri(k: dict[str, Any], L: list[dict[str, Any]], D: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """What a plan-locked card still waits for, in words an agent can act on."""
+    by = {c.get("id"): c for c in L}
+    gelen = [by.get(d.get("kaynak")) for d in D if d.get("hedef") == k.get("id") and not d.get("arsiv")]
+    return [
+        {"work_id": g["id"], "title": g.get("baslik"), "status": g.get("durum"), "owner": g.get("kim")}
+        for g in gelen
+        if g and not gecis_verir(g, L)
+    ]
+
+
+def bag_uyar(L: list[dict[str, Any]], D: list[dict[str, Any]], k: dict[str, Any]) -> list[str]:
+    """A delivery the person sent back: every card built after it hears so in plain words; nothing is deleted, nothing
+    is locked again. The next delivery of that card clears it (bag_uyari_temizle)."""
+    by = {c.get("id"): c for c in L}
+    sira, gorulen, uyarilan = [k.get("id")], {k.get("id")}, []
+    while sira:
+        kaynak = sira.pop()
+        for d in D:
+            h = d.get("hedef")
+            if d.get("kaynak") != kaynak or d.get("arsiv") or h in gorulen or h not in by:
+                continue
+            gorulen.add(h)
+            sira.append(h)
+            if by[h].get("durum") not in ("kilitli", "arsiv"):
+                by[h]["bag_uyari"] = {"kaynak": k.get("id"), "baslik": k.get("baslik"), "tarih": zaman()}
+                uyarilan.append(str(h))
+    return uyarilan
+
+
+def bag_uyari_temizle(L: list[dict[str, Any]], wid: str) -> None:
+    for c in L:
+        if (c.get("bag_uyari") or {}).get("kaynak") == wid:
+            c.pop("bag_uyari", None)
+
+
+def _zincir_gecer(
+    c: dict[str, Any], by: dict[Any, dict[str, Any]], D: list[dict[str, Any]], L: list[dict[str, Any]], yol: set[Any]
+) -> bool:
+    """Everything before this card lets it start, all the way back: a code step the person ran early opens nothing
+    while an earlier card stands open (audit 31 Oct K1). A card seen twice on the way is not a new hold."""
+    yol.add(c.get("id"))
+    for d in D:
+        g = by.get(d.get("kaynak")) if d.get("hedef") == c.get("id") and not d.get("arsiv") else None
+        if g and g.get("id") not in yol and not (gecis_verir(g, L) and _zincir_gecer(g, by, D, L, yol)):
+            return False
+    return True
+
+
+def bag_kilidi_ac(L: list[dict[str, Any]], D: list[dict[str, Any]]) -> list[str]:
+    """Cards locked by the plan's order open once nothing they wait for holds them (gecis_verir, or its link removed).
+    Runs inside a kartlar write; a frame or measure lock is not this one's."""
+    by = {c.get("id"): c for c in L}
+    acilan = []
+    for c in L:
+        if c.get("durum") != "kilitli" or not c.get("bag_kilit"):
+            continue
+        if _zincir_gecer(c, by, D, L, set()):
+            c["durum"], c["kilit"] = "hazir", ""
+            c.pop("bag_kilit", None)
+            acilan.append(str(c["id"]))
+    return acilan
+
+
+def sirasina_don(k: dict[str, Any], L: list[dict[str, Any]], D: list[dict[str, Any]]) -> None:
+    """A code step the person ran early, going back to open, returns under the plan's order while a card before it
+    still holds the chain: no agent walks past the order through it. Other cards are never locked again (bag_uyar)."""
+    if isinstance(k.get("kod_adim"), dict) and not _zincir_gecer(k, {c.get("id"): c for c in L}, D, L, set()):
+        from pano_core.plan import BAG_KILIT  # noqa: PLC0415 - plan imports this module
+
+        k.update(durum="kilitli", kilit=BAG_KILIT, bag_kilit=True)
+
+
+def _bag_uyari_ozet(k: dict[str, Any]) -> dict[str, Any] | None:
+    u = k.get("bag_uyari")
+    if not u:
+        return None
+    from pano_core.hat import soz  # noqa: PLC0415 - hat reads the card core
+
+    uyari = soz("zincir_geri_uyari", baslik=str(u.get("baslik") or ""))
+    return {"work_id": u.get("kaynak"), "title": u.get("baslik"), **uyari}
+
+
 def atanabilir(k: dict[str, Any]) -> tuple[bool, str]:
-    """V-5.6: no acceptance criterion or no due date -> the card cannot be assigned."""
+    """V-5.6: no acceptance criterion -> the card cannot be assigned. A date is only ever the person's (owner 30
+    Oct)."""
     if not k.get("olcutler"):
         return False, "no acceptance criterion"
-    if not k.get("son_tarih"):
-        return False, "no due date"
     return True, ""
 
 
@@ -563,6 +695,18 @@ def work_claim(store: Any, actor: dict[str, Any], req: dict[str, Any]) -> dict[s
                 "The person assigned this item to another agent.",
                 fix_hint="Pick an item from work_list scope=mine.",
             )
+        if k.get("bag_kilit"):  # the flag holds whatever the status says (audit K1)
+            raise Hata(
+                "SCOPE_LOCKED",
+                "Locked until the cards before it are delivered (an agent's) or closed (the person's).",
+                data={
+                    "holder": "person",
+                    "reason": k.get("kilit"),
+                    "waits_for": bekledikleri(k, L, oku(store, "bagimliliklar", [])),
+                },
+                fix_hint="Call next_action; this card opens by itself when those are through.",
+                next_step=adim("next_action", "See what is open now and what waits for the person.", context="idle"),
+            )
         if k.get("durum") == "kilitli":
             raise Hata(
                 "SCOPE_LOCKED",
@@ -575,6 +719,9 @@ def work_claim(store: Any, actor: dict[str, Any], req: dict[str, Any]) -> dict[s
             raise Hata(
                 "SCOPE_DENIED", f"This item cannot be assigned yet: {why}.", fix_hint="Ask the person to add it."
             )
+        if k.get("durum") == "taslak" and not insan(actor):  # audit Y2
+            raise Hata("AGENT_CANNOT_APPROVE", "A draft starts when the person moves it to ready.",
+                       fix_hint="Ask with human_ask if this draft should start.")  # fmt: skip
         if k.get("durum") in ("bitti", "arsiv", "kabul_bekliyor"):
             raise Hata(
                 "SCOPE_DENIED",
@@ -624,8 +771,13 @@ def work_claim(store: Any, actor: dict[str, Any], req: dict[str, Any]) -> dict[s
             k["durum"] = "calisiyor"
             k["deneme_jetonu"] = yeni_id("at", 12)
             out.update(lease_id=kira["lease_id"], lease_expires=kira["bitis"], locked_paths=paths)
+        if k.get("bag_uyari"):
+            out["upstream_warning"] = _bag_uyari_ozet(k)
         out.update(
-            work_id=k["id"], card_id=k["card_id"], step=_adim_nesnesi(k), mode_note="Path lock is advisory locally."
+            work_id=k["id"],
+            card_id=k["card_id"],
+            step=_adim_nesnesi(k),
+            mode_note="Agents the desk runs are held by its file lock; these paths are your own word to the others.",
         )
 
     degistir(store, "kartlar", [], fn)
@@ -639,7 +791,8 @@ def work_claim(store: Any, actor: dict[str, Any], req: dict[str, Any]) -> dict[s
         out["ozen"] = dict(zip(("level", "set_by"), dispatch.ozen_coz(store, wid), strict=True))
         out["project_folder"] = project_place(store, kart_bul(kartlar(store), wid))  # where this work's files go
         st = out["step"]
-        ns = adim("step_submit", "Do the current step and send its output.", card_id=out["card_id"], step_id=st["id"])
+        ns = adim("step_submit", "Do the current step and send its output.", card_id=out["card_id"], step_id=st["id"],
+                  attempt_token=st.get("attempt_token"))  # fmt: skip
         if st.get("done"):
             ns = adim("work_submit", "All steps passed; deliver with evidence.", work_id=wid, lease_id=out["lease_id"])
         return zarf(out, next_step=ns)
@@ -689,6 +842,25 @@ def _denetle(s: dict[str, Any], output: dict[str, Any]) -> tuple[list[dict[str, 
     return checks, fix
 
 
+def _acik_hatali_adim_kapisi(k: dict[str, Any]) -> None:
+    """No delivery over a step that failed and was not fixed (Kahveci run, row 34: s2 was fail and the card still went
+    to the person). A step never sent does not stop it: cards without a step discipline deliver straight."""
+    if k["adim_no"] >= len(k["adimlar"]):
+        return
+    s = k["adimlar"][k["adim_no"]]
+    if not s.get("son_hatali"):
+        return
+    raise Hata(
+        "INVALID_INPUT",
+        f"Step {s['id']} failed and is still open; fix it before delivering.",
+        field="step_id",
+        data={"step_id": s["id"], "fix": s.get("son_duzelt") or [], "expected": _beklenen(s)},
+        fix_hint="Send the corrected output with step_submit, then work_submit.",
+        next_step=adim("step_submit", "Fix the failed step first.", card_id=k["card_id"], step_id=s["id"],
+                       attempt_token=k.get("deneme_jetonu")),
+    )  # fmt: skip
+
+
 def _beklenen(s: dict[str, Any]) -> dict[str, Any]:
     """What a passing output of this step looks like: its fields and one example to copy (no guessing on retry)."""
     spec = s.get("cikti") or {}
@@ -703,6 +875,38 @@ def _beklenen(s: dict[str, Any]) -> dict[str, Any]:
         "patterns": dict(spec.get("desen") or {}),
         "example_output": ornek,
     }
+
+
+YOL_GIBI = re.compile(r"^(?![a-z]+://)[^\s]*\.[A-Za-z0-9]{1,6}$")
+YAZI_UZANTI = {".md", ".txt", ".json", ".html", ".csv", ".yaml", ".yml"}
+
+
+def _yer_denetle(kok: Path | None, k: dict[str, Any], output: dict[str, Any]) -> tuple[list[dict[str, Any]], list[str]]:
+    """When a step's `yer` names a file of the project, the file must be there, and a criterion that names its contents
+    ("his + kitle dolu") is read in it. `yer` in words stays free: a step need not leave a file."""
+    yer = str(output.get("yer") or "").strip()
+    if kok is None or not kok.is_dir() or not YOL_GIBI.match(yer):  # no folder yet: nothing to hold the file to
+        return [], []
+    f = (kok / yer).resolve()
+    if not f.is_relative_to(kok.resolve()):
+        return [{"id": "file:inside", "ok": False}], [f"'yer' ({yer}) is outside the project folder; save it inside."]
+    if not f.is_file() or f.stat().st_size == 0:
+        return [{"id": "file:exists", "ok": False}], [
+            f"'yer' names {yer}, which is missing or empty in the project folder; write it."
+        ]
+    if f.suffix.lower() not in YAZI_UZANTI:
+        return [{"id": "file:exists", "ok": True}], []
+    yazi = yetenek.anahtar(f.read_text(encoding="utf-8", errors="replace"))
+    checks: list[dict[str, Any]] = [{"id": "file:exists", "ok": True}]
+    fix: list[str] = []
+    for o in k.get("olcutler") or []:
+        for a, b in re.findall(r"(\w+) \+ (\w+)", str(o.get("metin") or "")):
+            for s in (a, b):
+                ok = yetenek.anahtar(s) in yazi
+                checks.append({"id": f"criterion:{s}", "ok": ok})
+                if not ok:
+                    fix.append(f"The criterion asks for '{s}' but {yer} does not have it: {o['metin']}")
+    return checks, fix
 
 
 def step_submit(store: Any, actor: dict[str, Any], req: dict[str, Any]) -> dict[str, Any]:
@@ -726,6 +930,8 @@ def step_submit(store: Any, actor: dict[str, Any], req: dict[str, Any]) -> dict[
 
     usage = harcama.temiz(req.get("usage"))
     out: dict[str, Any] = {}
+    yer_ = project_place(store, kart_bul(oku(store, "kartlar", []), cid))
+    kok_ = Path(yer_["path"]) if yer_ and yer_.get("path") else None
 
     def fn(L: list[dict[str, Any]]) -> None:
         k = kart_bul(L, cid)
@@ -753,6 +959,8 @@ def step_submit(store: Any, actor: dict[str, Any], req: dict[str, Any]) -> dict[
                 next_step=adim("work_handoff", "Hand the item over with what you tried.", work_id=k["id"]),
             )
         checks, fix = _denetle(s, output)
+        c2, f2 = _yer_denetle(kok_, k, output)
+        checks, fix = checks + c2, fix + f2
         k.setdefault("ciktilar", []).append(
             {"adim": sid, "tarih": zaman(), "sha256": h, "ozet": json.dumps(output)[:300], "metin": okunur(output)}
         )
@@ -765,6 +973,7 @@ def step_submit(store: Any, actor: dict[str, Any], req: dict[str, Any]) -> dict[
             s["durum"] = "gecti"
             k["ciktilar"][-1]["gecti"] = True
             s.pop("son_hatali", None)
+            s.pop("son_duzelt", None)
             k["adim_no"] += 1
             k["deneme_jetonu"] = yeni_id("at", 12)
             nxt = _adim_nesnesi(k)
@@ -773,6 +982,7 @@ def step_submit(store: Any, actor: dict[str, Any], req: dict[str, Any]) -> dict[
         n = k["deneme"].get(sid, 0) + 1
         k["deneme"][sid] = n
         s["son_hatali"] = h
+        s["son_duzelt"] = fix[:10]  # work_submit gives it back while this step stays failed
         k["deneme_jetonu"] = yeni_id("at", 12)
         if n >= MAX_ATTEMPTS:
             k["durum"] = "takildi"
@@ -824,7 +1034,8 @@ def step_submit(store: Any, actor: dict[str, Any], req: dict[str, Any]) -> dict[
                     lease_id=k["kira"]["lease_id"],
                 ),
             )
-        return zarf(out, next_step=adim("step_submit", "Next step is waiting.", card_id=cid, step_id=nxt["id"]))
+        return zarf(out, next_step=adim("step_submit", "Next step is waiting.", card_id=cid, step_id=nxt["id"],
+                                        attempt_token=nxt.get("attempt_token")))  # fmt: skip
     if out["verdict"] == "escalated":
         return zarf(
             out,
@@ -835,7 +1046,8 @@ def step_submit(store: Any, actor: dict[str, Any], req: dict[str, Any]) -> dict[
                 work_id=out["work_id"],
             ),
         )
-    return zarf(out, next_step=adim("step_submit", "Fix exactly what fix[] says and resend.", card_id=cid, step_id=sid))
+    return zarf(out, next_step=adim("step_submit", "Fix exactly what fix[] says and resend.", card_id=cid, step_id=sid,
+                                    attempt_token=out.get("attempt_token")))  # fmt: skip
 
 
 EVIDENCE_TYPES = ("link", "file", "test", "frame", "screenshot", "text")
@@ -852,7 +1064,25 @@ EVIDENCE_EXAMPLES: dict[str, dict[str, str]] = {
 }
 
 
+KANIT_DURUM = ("met", "not_met", "not_applicable")
+MIN_DURUM_GEREKCE = 10
+# a "met" text that says the opposite (Kahveci run, row 33). The stems are folded by _katla.
+OLUMSUZ_KANIT = re.compile(
+    r"karsilanmadi|karsilanamadi|uygulanamaz|uygulanmaz|\bnot met\b|\bunmet\b|\bnot applicable\b"
+)
+
+
+def kanit_durumu(e: dict[str, Any]) -> str:
+    return str(e.get("state") or "met")
+
+
 def _kanit_gecerli(e: dict[str, Any]) -> str:
+    if kanit_durumu(e) not in KANIT_DURUM:
+        return f"unknown state {e.get('state')}; use one of {', '.join(KANIT_DURUM)}"
+    if kanit_durumu(e) != "met":  # an honest "not met" or "does not apply" holds by its why, no keyword asked
+        if len(str(e.get("reason") or "").strip()) < MIN_DURUM_GEREKCE:
+            return f"state {e.get('state')} needs 'reason': why, in at least {MIN_DURUM_GEREKCE} characters"
+        return ""
     t, v = e.get("type"), str(e.get("value", "")).strip()
     if t not in EVIDENCE_TYPES:
         return f"unknown evidence type {t}; use one of {', '.join(EVIDENCE_TYPES)}"
@@ -862,8 +1092,8 @@ def _kanit_gecerli(e: dict[str, Any]) -> str:
         return "a link's value must be only the http(s) address, no other words (put words in a 'text' item)"
     if t in ("file", "frame", "screenshot") and not re.fullmatch(r"[a-f0-9]{64}", str(e.get("sha256", ""))):
         return (
-            f"{t} evidence needs the file's sha256 (64 hex characters) in 'sha256'; "
-            "if you cannot hash the file, send a 'text' item with the file's content instead"
+            f"{t} evidence: {v} was not found in the project folder, so the desk could not hash it; put it there "
+            "(relative path), or send its sha256 (64 hex) in 'sha256', or a 'text' item with its content"
         )
     if t == "test" and not re.search(r"\b(pass(ed)?|ok|ge.ti|green|\d+\s*/\s*\d+)\b", v, re.I):
         return "test evidence must contain the test result line (e.g. '12 passed')"
@@ -871,6 +1101,11 @@ def _kanit_gecerli(e: dict[str, Any]) -> str:
         return "the test output shows failures; fix them before delivering"
     if t == "text" and len(v) < 10:
         return "text evidence is too short (at least 10 characters: the result itself)"
+    if t == "text" and OLUMSUZ_KANIT.search(_katla(v)):
+        return (
+            "the text says this criterion is not met or does not apply: send it as "
+            '{"criterion_id": ..., "state": "not_met" or "not_applicable", "reason": "why"}, the person sees it'
+        )
     return ""
 
 
@@ -945,6 +1180,8 @@ def _kanit_dogrula(
     """'' when the evidence holds against its criterion and the project folder; else why not (shown to the agent).
     bk: the step's done evidence (bitti_kaniti): then only a file that is it holds, the same rule the desk's own
     run of the step meets (pano_core.kod_adim)."""
+    if kanit_durumu(e) != "met":
+        return ""
     t, v = e.get("type"), str(e.get("value", "")).strip()
     if bk and t not in ("file", "frame", "screenshot"):
         return f"this step's done shows as a file ({bk['dosya']}): send it as a file item with its sha256"
@@ -984,6 +1221,22 @@ def _kanit_dogrula(
                 f"(at least {gerek} of: {', '.join(kokler[:8])})"
             )
     return ""
+
+
+def _hash_ekle(kok: Any, ev: list[Any]) -> None:
+    """A file item without a sha256: the desk hashes what is there itself (row 21). A hash the agent sent is still
+    compared with the file; a file that is not there stays refused by _kanit_gecerli."""
+    if kok is None:
+        return
+    from pathlib import Path  # noqa: PLC0415 - only the file path needs it
+
+    base = Path(kok).resolve()
+    for e in ev:
+        if not isinstance(e, dict) or e.get("type") not in ("file", "frame", "screenshot") or e.get("sha256"):
+            continue
+        f = (base / str(e.get("value", "")).strip()).resolve()
+        if f.is_relative_to(base) and f.is_file():
+            e["sha256"] = _sha_file(f)
 
 
 def _teslim_duzelt(k: dict[str, Any], eksik: list[str], red: list[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -1047,14 +1300,29 @@ def work_submit(store: Any, actor: dict[str, Any], req: dict[str, Any], base: An
     # only the lease holder starts ffmpeg and rewrites kontrol/<wid> frames (audit 26 Oct); fn checks again in the lock
     if _sahibi_mi(kart_bul(oku(store, "kartlar", []), wid), actor)["lease_id"] != lease:
         raise Hata("LEASE_LOST", "lease_id does not match your current lease.", field="lease_id")
+    _acik_hatali_adim_kapisi(kart_bul(oku(store, "kartlar", []), wid))
     kok = base if base is not None else _proje_kok(store, wid)  # evidence verification: files are hashed here
     ev = [dict(e) if isinstance(e, dict) else e for e in ev]  # the copy-in rewrites paths; never the caller's list
     alinan = take_from_outside(kok, wid, ev)  # a file the agent wrote outside the project folder comes in as a copy
+    _hash_ekle(kok, ev)
     gor, deneme = _gor_duy(store, wid, ev)  # d3/U1: the desk opens and uses the delivered files (outside the lock)
-    from pano_core import beceri_dene as _bd  # noqa: PLC0415 - that module imports this one
+    from pano_core import work_rules  # noqa: PLC0415 - work_rules imports this module
 
-    look = _bd.look_checklist(ev)  # K9: pictures or video in it -> the AI-look checklist the reviewer marks
+    # PROG-23: a plan's making or check delivery holds when the job has no bar, whatever its file type (a card drawn
+    # by hand has no plan, so no approval that promised one: it would wait forever)
+    k0 = kart_bul(oku(store, "kartlar", []), wid)
+    if k0.get("plan_id"):
+        gor = [*gor, *work_rules.kapi_karti(store, k0, gor)]
+    from pano_core import skill_library  # noqa: PLC0415 - S3: that module imports this one
+
+    gor = [*gor, *skill_library.check_cards(store, k0, ev)]
+    from pano_core import beceri_dene as _bd  # noqa: PLC0415 - that module imports this one
     from pano_core import kosu as _runs  # noqa: PLC0415 - kosu imports this module
+    from pano_core import teslim_masa as _tm  # noqa: PLC0415 - teslim_masa imports this module
+
+    _kok = _runs.proje_klasoru(store, str(k0.get("proje") or ""))
+    # K9: pictures or video in it -> the AI-look checklist the reviewer marks, as far as this job has such things
+    look = _bd.look_checklist(ev, resimsiz=bool(_kok and _tm.resimsiz_film(_kok)))
 
     try:  # K7: the plan's last card with several made parts runs the merge gate first; a gate problem never loses it
         birles = _runs.last_delivery_gate(store, wid)
@@ -1092,7 +1360,10 @@ def work_submit(store: Any, actor: dict[str, Any], req: dict[str, Any], base: An
             elif why:
                 red.append({"criterion_id": e.get("criterion_id"), "type": e.get("type"), "why": why})
             else:
-                kabul.append({k_: e[k_] for k_ in ("criterion_id", "type", "value", "sha256", "kopya") if k_ in e})
+                if kanit_durumu(e) != "met":  # its why is what the card shows
+                    e.update(type="text", value=e["reason"])
+                alanlar = ("criterion_id", "type", "value", "sha256", "kopya", "state", "reason")
+                kabul.append({k_: e[k_] for k_ in alanlar if k_ in e})
         kapsanan = {e["criterion_id"] for e in kabul}
         eksik = [o["id"] for o in k["olcutler"] if o["id"] not in kapsanan]
         k["kanitlar"] = kabul
@@ -1120,6 +1391,14 @@ def work_submit(store: Any, actor: dict[str, Any], req: dict[str, Any], base: An
         # a new delivery is a new check: the separate reviewer's notes (hakem) start empty, and an agent's delivery
         # waits for a reviewer other than its producer (K4: the producer never grades its own work)
         k["teslim"]["hakem"] = []
+        karsilanmayan = [{"id": e["criterion_id"], "metin": olcut_metni.get(e["criterion_id"], ""),
+                          "neden": e["reason"]}
+                         for e in kabul if kanit_durumu(e) == "not_met"]  # fmt: skip
+        if karsilanmayan:  # the acceptance gate holds on it (kontrol_bekliyor); the person sees why
+            k["teslim"]["karsilanmayan"] = karsilanmayan
+            out["not_met"] = [x["id"] for x in karsilanmayan]
+            uyar.append({"code": "CRITERION_NOT_MET", "message": f"Not met: {', '.join(out['not_met'])}. The person "
+                         "sees it and can accept only with a written reason."})  # fmt: skip
         if not insan(actor):
             k["teslim"]["reviewer_needed"] = True
         if gor:
@@ -1132,6 +1411,10 @@ def work_submit(store: Any, actor: dict[str, Any], req: dict[str, Any], base: An
         else:
             k["durum"] = "kabul_bekliyor"
             k.pop("kira", None)
+            k["onay_kapisi"] = k["id"] in onay_kapilari(store)
+            bag_uyari_temizle(L, k["id"])
+            # the chain goes on; acceptance comes later
+            out["opened"] = bag_kilidi_ac(L, oku(store, "bagimliliklar", []))
         k.pop("eskidi", None)  # a new delivery is made against the current root record (#453)
         out.update(work_id=k["id"], status=k["durum"], missing=eksik, rejected=red, accepted=len(kabul), warnings=uyar)
         if eksik:
@@ -1178,7 +1461,14 @@ def work_submit(store: Any, actor: dict[str, Any], req: dict[str, Any], base: An
     if not insan(actor):  # K4: a fresh session of another agent reviews it (files + criteria + bar only)
         from pano_core import dispatch  # noqa: PLC0415 - dispatch imports this module
 
-        out["review"] = dispatch.start_review(store, wid)
+        out["review"] = dispatch.review_answer(store, wid, dispatch.start_review(store, wid))
+        if out["review"]["status"] in ("could_not_run", "no_helper"):
+            warnings.append({"code": "REVIEW_NOT_RUN", "message": out["review"]["message"]})
+            return zarf(out, warnings, adim(
+                "next_action",
+                "The separate check could not run; the delivery says so and the person decides. "
+                "Continue with the next work.",
+                context="idle"))  # fmt: skip
     return zarf(
         out,
         warnings,
@@ -1208,7 +1498,7 @@ MEDIA_SUFFIXES = frozenset(
     ".png .jpg .jpeg .webp .gif .bmp .tif .tiff .mp4 .mov .webm .mkv .m4v .mp3 .wav .m4a .ogg .flac .aac".split()
 )
 # what an agent's outside file may be when the desk copies it in as evidence (no scripts, no keys, no archives)
-OUTSIDE_SUFFIXES = MEDIA_SUFFIXES | frozenset(".pdf .html .htm .txt .md .json .csv .srt .vtt".split())
+OUTSIDE_SUFFIXES = MEDIA_SUFFIXES | frozenset(".pdf .docx .xlsx .pptx .html .htm .txt .md .json .csv .srt .vtt".split())
 OUTSIDE_LIMIT_MB = 300
 MAX_OUTSIDE_FILES = 20  # files copied in by one work_submit
 
@@ -1255,6 +1545,15 @@ def folder_path(kok: Any, k: dict[str, Any] | None = None) -> dict[str, Any] | N
     }
     if k is not None:
         out["outputs"] = str(kok / "kod" / _step_name(k))
+    from pano_core.teslim_masa import kisa_yol  # noqa: PLC0415 - teslim_masa imports this module
+
+    kisa = kisa_yol(kok)
+    if kisa != kok:
+        out["short_path"] = str(kisa)
+        out["short_path_rule"] = (
+            "The project path is long: run tools that make temp folders (hyperframes) in short_path, the same folder "
+            "under a short name."
+        )
     return out
 
 
@@ -1406,15 +1705,17 @@ def kontrol_bekliyor(t: dict[str, Any]) -> list[str]:
         neden.append(
             "merge gate: " + "; ".join(b.get("sorunlar") or [f"waiting: {', '.join(b.get('bekliyor') or [])}"])[:300]
         )
+    neden += [f"criterion {x.get('id')} not met: {x.get('neden')}" for x in t.get("karsilanmayan") or []]
     son = (t.get("hakem") or [None])[-1]
     if son and son.get("karar") == "kaldi":
         neden.append(f"reviewer {son.get('kim')}: {son.get('not') or 'failed'}")
     elif reviewer_needed(t) and not independent_passed(t):
-        neden.append(INDEPENDENT_REVIEW)
+        neden.append(REVIEW_NO_FILES if son and son.get("eksik_kanit") else INDEPENDENT_REVIEW)
     return neden
 
 
-INDEPENDENT_REVIEW = "independent review waiting: look yourself or connect a second agent"
+INDEPENDENT_REVIEW = "separate check waiting: no reviewer's note on this delivery yet"
+REVIEW_NO_FILES = "separate check: the reviewer said it passed but showed no file; that counts as a note only"
 
 
 def look_check(t: dict[str, Any]) -> list[dict[str, Any]]:
@@ -1428,13 +1729,27 @@ def reviewer_needed(t: dict[str, Any]) -> bool:
 
 
 def independent_passed(t: dict[str, Any]) -> bool:
-    """K4: a pass from someone other than the producer (another agent, or the person) is on this delivery."""
-    return any(h.get("karar") == "gecti" and h.get("kim") != t.get("ajan") for h in t.get("hakem") or [])
+    """K4: a pass from a reviewer other than the producer is on this delivery, with a file shown for every criterion
+    (K5; a pass without them stays on the card as a note). Never the person: kontrol_notu refuses them (a note stored
+    before Y29 keeps its pass)."""
+    return any(h.get("karar") == "gecti" and h.get("kim") != t.get("ajan") and not h.get("eksik_kanit")
+               for h in t.get("hakem") or [])  # fmt: skip
 
 
-def kontrol_notu(store: Any, actor: dict[str, Any], req: dict[str, Any]) -> dict[str, Any]:
+def kontrol_notu(
+    store: Any, actor: dict[str, Any], req: dict[str, Any], ek: dict[str, Any] | None = None
+) -> dict[str, Any]:
     """review_note: a separate reviewer's verdict on a delivery (U1). The agent that produced the work cannot review
-    it (Motion Video Kit, huashu-motion, the r/ClaudeAI ocean: the producer does not grade its own work)."""
+    it (Motion Video Kit, huashu-motion, the r/ClaudeAI ocean: the producer does not grade its own work), and the
+    person is not a reviewer: they give the final acceptance (Y29). ek: what the desk's own dispatch adds (the proof
+    per criterion, the session); no route can pass it."""
+    if insan(actor):
+        raise Hata(
+            "PERSON_NOT_REVIEWER",
+            "A separate reviewer checks the work; the person gives the final acceptance.",
+            field="work_id",
+            fix_hint="Run the separate check again from the card, or accept with a written reason.",
+        )
     wid = metin(req, "work_id", 3, 40)
     karar = req.get("karar")
     if karar not in ("gecti", "kaldi"):
@@ -1444,6 +1759,18 @@ def kontrol_notu(store: Any, actor: dict[str, Any], req: dict[str, Any]) -> dict
     if karar == "kaldi" and len(yazi) < 5:
         raise Hata("MISSING_FIELD", "Say what is broken, at which second, and how to fix it.", field="not")
     out: dict[str, Any] = {}
+    if ek is None and not str(actor.get("id") or "").startswith("bag_"):
+        # the route: only a named connection reviews. The desk's shared key names no one and the desk's own reviewer
+        # comes through dispatch with its proof. shortcut: X-Kim can still name a bag_ id with the local key, see BORC
+        raise Hata(
+            "REVIEW_NEEDS_CONNECTION",
+            "A separate check comes from a connected agent with its own key.",
+            field="work_id",
+            fix_hint="Connect the agent under Connections, or leave it for the desk's separate check.",
+        )
+    if ek is None:  # someone through the tool door: the desk checks its rows itself (K5), no route can pass proof
+        ek = _not_kaniti(store, kart_bul(kartlar(store), wid), req.get("rows"), karar)
+    ad = baglanti_adi(str(actor.get("id") or "")) or _baglanti_kayit_adi(store, str(actor.get("id") or ""))
 
     def fn(L: list[dict[str, Any]]) -> None:
         k = kart_bul(L, wid)
@@ -1451,16 +1778,16 @@ def kontrol_notu(store: Any, actor: dict[str, Any], req: dict[str, Any]) -> dict
         if not t or k.get("durum") not in ("kabul_bekliyor", "review_pending"):
             raise Hata("INVALID_INPUT", "There is no delivery waiting on this work.", field="work_id")
         uretici = {t.get("ajan"), (k.get("kira") or {}).get("ajan")} - {None, ""}
-        if not insan(actor) and actor.get("id") in uretici:  # the person's own approval always passes
+        if actor.get("id") in uretici:
             raise Hata(
                 "SELF_REVIEW",
-                "The agent that produced this work cannot review it; another agent or the person checks it.",
+                "The agent that produced this work cannot review it; a separate check does.",
                 field="work_id",
-                fix_hint="Ask the person, or leave it for a different connection to review.",
+                fix_hint="Leave it for the desk's separate check.",
             )
         t.setdefault("hakem", []).append(
-            {"kim": actor.get("id"), "kim_ad": baglanti_adi(str(actor.get("id") or "")), "karar": karar,
-             "not": yazi, "tarih": zaman()}
+            {"kim": actor.get("id"), "kim_ad": ad, "karar": karar,
+             "not": yazi, "tarih": zaman(), **(ek or {})}
         )  # fmt: skip
         for i in look_check(t):  # K9: the reviewer marks the AI-look items it looked at
             if gorsel.get(i["kod"]) in ("temiz", "kirmizi"):
@@ -1470,6 +1797,42 @@ def kontrol_notu(store: Any, actor: dict[str, Any], req: dict[str, Any]) -> dict
     degistir(store, "kartlar", [], fn)
     olay(store, actor, "review_note", wid, str(karar), sonuc=karar, reason=req.get("reason"))
     return zarf(out)
+
+
+def _baglanti_kayit_adi(store: Any, ident: str) -> str:
+    from pano_core import baglantilar  # noqa: PLC0415 - baglantilar reads this module
+
+    return str((baglantilar.bul(store, ident) or {}).get("ad") or "") if ident.startswith("bag_") else ""
+
+
+def _not_kaniti(store: Any, k: dict[str, Any], rows: Any, karar: str) -> dict[str, Any]:
+    """K5 for an outside reviewer: each row names a file that was delivered; the desk reads its hash itself, as it does
+    for its own reviewer. A pass with a criterion unrowed stays on the card as what it is (eksik_kanit)."""
+    from pano_core import dispatch, hakem  # noqa: PLC0415 - both read this module
+
+    if rows is not None and not isinstance(rows, list):
+        raise Hata("INVALID_INPUT", "rows is a list of {criterion_id, result, file, saw}.", field="rows")
+    verilen, olcut = set(hakem.verilenler(k)), {c["id"]: c.get("metin", "") for c in k.get("olcutler") or []}
+    base = dispatch.evidence_base(store, k)
+    kanit = []
+    for r in rows or []:
+        r = r if isinstance(r, dict) else {}
+        rel = str(r.get("file") or "").replace("\\", "/").removeprefix("./")
+        sonuc, cid = str(r.get("result") or "").upper(), str(r.get("criterion_id") or "")
+        if cid not in olcut or sonuc not in ("OK", "RED"):
+            raise Hata("INVALID_INPUT", "Each row needs a criterion_id of this card, and OK or RED.", field="rows")
+        if rel not in verilen or base is None or not (Path(base) / rel).is_file():
+            raise Hata("INVALID_INPUT", f"{rel or 'file'} is not a delivered file of this card.", field="rows",
+                       fix_hint="Name a file from delivery evidence (item_get).")  # fmt: skip
+        if sonuc == "RED" and karar == "gecti":
+            raise Hata("INVALID_INPUT", "A RED row cannot sit under gecti.", field="rows")
+        sha = _sha_file(Path(base) / rel)
+        if hakem.degisen(Path(base), {rel: sha}, k):
+            raise Hata("INVALID_INPUT", f"{rel} changed after it was delivered.", field="rows")
+        kanit.append({"criterion_id": cid, "olcut": olcut[cid], "sonuc": sonuc, "dosya": rel, "sha256": sha,
+                      "gorulen": str(r.get("saw") or "")[:240]})  # fmt: skip
+    eksik = karar == "gecti" and {x["criterion_id"] for x in kanit} != set(olcut)
+    return {**({"kanit": kanit} if kanit else {}), **({"eksik_kanit": True} if eksik else {})}
 
 
 def kabul(store: Any, actor: dict[str, Any], req: dict[str, Any]) -> dict[str, Any]:
@@ -1483,16 +1846,29 @@ def kabul(store: Any, actor: dict[str, Any], req: dict[str, Any]) -> dict[str, A
     if tl is not None and (isinstance(tl, bool) or not isinstance(tl, (int, float)) or not 0 <= tl <= 1_000_000):
         raise Hata("INVALID_INPUT", "tl is what the work cost in TL, a number from 0.", field="tl")
     out: dict[str, Any] = {}
+    secim: dict[str, Any] | None = None
+    if karar == "kabul":  # a card that asks to pick closes with the pick, from what was really made (Y7)
+        from pano_core import teslim_masa  # noqa: PLC0415 - teslim_masa imports this module
+
+        sunulan = teslim_masa.secim(store, kart_bul(kartlar(store), wid)) or {}
+        if sunulan.get("dosyalar"):
+            secilen = str(req.get("secim") or "")
+            if secilen not in {d["rel"] for d in sunulan["dosyalar"]}:
+                raise Hata("MISSING_FIELD", m("secim_yok"), field="secim", data={"kod": "secim"})
+            not_ = str(req.get("not") or "").strip()[:500]
+            secim = {"dosya": secilen, "not": not_, "kim": actor.get("id"), "tarih": zaman()}
 
     def fn(L: list[dict[str, Any]]) -> None:
         k = kart_bul(L, wid)
+        if secim:
+            k["secim"] = secim
         if karar == "kabul":
             # the person's own card is closed by the person (the approving person is the evidence, V-6.1)
             own = k.get("kim") == "sahip" and k.get("durum") in ("hazir", "calisiyor", "review_pending")
             if isinstance(k.get("olcum"), dict):  # a "did it work" card closes with its result (pano_core.olcum)
                 raise Hata(
                     "INVALID_INPUT",
-                    "A measure card closes with its result.",
+                    m("olcum_sonucla_kapanir"),
                     field="work_id",
                     fix_hint="Answer it with POST /api/v2/plan/olcum {work_id, gercek, tuttu}.",
                 )
@@ -1503,6 +1879,15 @@ def kabul(store: Any, actor: dict[str, Any], req: dict[str, Any]) -> dict[str, A
                     field="work_id",
                 )
             bekle = kontrol_bekliyor(k.get("teslim") or {})
+            from pano_core import hakem  # noqa: PLC0415 - hakem reads the card core
+
+            if hakem.suruyor(k.get("teslim") or {}):  # K4: its note is on the way; no reason passes a running check
+                raise Hata(
+                    "KONTROL_BEKLIYOR",
+                    "The separate check is still running; its note comes first.",
+                    field="work_id",
+                    data={"waiting": bekle},
+                )
             gerekce = str(req.get("gerekce", "")).strip()[:500]
             if bekle and len(gerekce) < 5:  # the button says "waiting for the check"; a written reason passes it
                 raise Hata(
@@ -1520,9 +1905,11 @@ def kabul(store: Any, actor: dict[str, Any], req: dict[str, Any]) -> dict[str, A
                 "tarih": zaman(),
             }
             k["durum"] = "bitti"
+            bag_uyari_temizle(L, k["id"])
             for c in L:  # frame lock (V-3.4): accepting the frame card opens the production cards it holds
                 if c.get("durum") == "kilitli" and c.get("kilit_acan") == k["id"]:
                     c["durum"], c["kilit"] = "hazir", ""
+            bag_kilidi_ac(L, oku(store, "bagimliliklar", []))
             if k.get("plan_id") and not k.get("olcum"):  # the plan's last work accepted = delivered: measures start
                 from pano_core import plan  # noqa: PLC0415 - plan imports this module
 
@@ -1533,6 +1920,8 @@ def kabul(store: Any, actor: dict[str, Any], req: dict[str, Any]) -> dict[str, A
             k.setdefault("notlar", []).append(
                 {"tarih": zaman(), "metin": str(req.get("not", ""))[:500], "kim": "sahip"}
             )
+            out["warned"] = bag_uyar(L, oku(store, "bagimliliklar", []), k)
+            sirasina_don(k, L, oku(store, "bagimliliklar", []))
         out.update(work_id=k["id"], status=k["durum"], seal=k.get("muhur"))
 
     degistir(store, "kartlar", [], fn)
@@ -1542,6 +1931,94 @@ def kabul(store: Any, actor: dict[str, Any], req: dict[str, Any]) -> dict[str, A
 
         kosu.karttan(store, actor, kart_bul(kartlar(store), wid), "tamam", tl=tl)
     return zarf(out)
+
+
+def _secim_listesi(store: Any, k: dict[str, Any]) -> dict[str, Any] | None:
+    from pano_core import teslim_masa  # noqa: PLC0415 - teslim_masa imports this module
+
+    return teslim_masa.secim(store, k)
+
+
+def _olcum_ozet(k: dict[str, Any]) -> dict[str, Any] | None:
+    from pano_core import olcum  # noqa: PLC0415 - olcum imports this module
+
+    return olcum.ozet(k) if isinstance(k.get("olcum"), dict) else None
+
+
+def _gozden_satir(store: Any, k: dict[str, Any], P: dict[Any, Any]) -> dict[str, Any]:
+    from pano_core import hakem  # noqa: PLC0415 - hakem reads the card core
+
+    t = k.get("teslim") or {}
+    return {
+        "work_id": k["id"],
+        "title": k.get("baslik"),
+        "project": k.get("proje") or "",
+        "project_title": P.get(k.get("proje")) or "",
+        "by": t.get("ajan_ad") or "",
+        "summary": t.get("ozet") or "",
+        "not_met": t.get("karsilanmayan") or [],
+        "not_applicable": [
+            {"id": e.get("criterion_id"), "neden": e.get("reason")}
+            for e in k.get("kanitlar") or []
+            if kanit_durumu(e) == "not_applicable"
+        ],  # fmt: skip
+        "needs_reason": bool(kontrol_bekliyor(t)),
+        "problem": _sorunlu(t),
+        "reds": [
+            {"tr": f"{c.get('dosya')}: {i.get('tr') or i.get('en')}", "en": f"{c.get('dosya')}: {i.get('en')}"}
+            for c in t.get("kontrol") or []
+            for i in c.get("maddeler") or []
+            if i.get("seviye") == "kirmizi"
+        ],  # fmt: skip
+        "running": hakem.suruyor(t),
+        "review": hakem.ekran(t, kontrol_bekliyor(t), False, hakem.disaridakiler(store, k)),
+        "upstream_warning": _bag_uyari_ozet(k),
+    }
+
+
+def _sorunlu(t: dict[str, Any]) -> bool:
+    """Y10: something is wrong with the delivery itself (a criterion not met, a red, a failing note), not only that
+    nobody checked it yet. Accepting those at once is a thing done on purpose."""
+    return any(x != INDEPENDENT_REVIEW for x in kontrol_bekliyor(t))
+
+
+def review_all(store: Any, actor: dict[str, Any], req: dict[str, Any]) -> dict[str, Any]:
+    """GET /api/v2/card/review-all: "Hepsini gozden gecir", every delivery waiting for the person in plan order."""
+    insan_sart(actor, "review the waiting deliveries")
+    pr = oku(store, "projeler", [])
+    pr = pr.get("projeler", []) if isinstance(pr, dict) else pr
+    P = {p.get("id"): p.get("ad") or p.get("baslik") for p in pr if isinstance(p, dict)}
+    pid = req.get("project") or ""
+    L = [k for k in kartlar(store) if k.get("durum") == "kabul_bekliyor" and (not pid or k.get("proje") == pid)]
+    L.sort(key=lambda k: not _sorunlu(k.get("teslim") or {}))  # Y10: stable; what is wrong comes first
+    return zarf({"items": [_gozden_satir(store, k, P) for k in L], "count": len(L)})
+
+
+def accept_all(store: Any, actor: dict[str, Any], req: dict[str, Any]) -> dict[str, Any]:
+    """POST /api/v2/card/accept-all {work_ids, gerekce?}: the person's one acceptance at the end, over the list they
+    just read. Each card goes through the same kabul; one that kabul holds stays waiting and comes back with its
+    code. Y10: a delivery with a problem also has to be in ticked, the person's tick on that one row."""
+    insan_sart(actor, "accept the deliveries")
+    ids = req.get("work_ids")
+    if not isinstance(ids, list) or not ids or len(ids) > 200:
+        raise Hata("INVALID_INPUT", "work_ids is the list of deliveries to accept.", field="work_ids")
+    accepted: list[str] = []
+    held: list[dict[str, Any]] = []
+    measures: list[Any] = []
+    ticked = {str(x) for x in req.get("ticked") or []} if isinstance(req.get("ticked"), list) else set()
+    for wid in ids:
+        k = next((x for x in kartlar(store) if x.get("id") == str(wid)), None)
+        if k and str(wid) not in ticked and _sorunlu(k.get("teslim") or {}):
+            held.append({"work_id": str(wid), "code": "NEEDS_TICK"})
+            continue
+        try:
+            r = kabul(store, actor, {"work_id": str(wid), "karar": "kabul", "gerekce": req.get("gerekce") or ""})
+        except Hata as e:
+            held.append({"work_id": str(wid), "code": e.code})
+            continue
+        accepted.append(str(wid))
+        measures += r["data"].get("measures_started") or []
+    return zarf({"accepted": accepted, "held": held, "measures_started": measures})
 
 
 def work_handoff(store: Any, actor: dict[str, Any], req: dict[str, Any]) -> dict[str, Any]:
@@ -1554,6 +2031,9 @@ def work_handoff(store: Any, actor: dict[str, Any], req: dict[str, Any]) -> dict
         kira = _aktif_kira(k)
         if kira and kira.get("ajan") != actor.get("id"):
             raise Hata("SCOPE_LOCKED", "Another member holds this item.", data={"holder": kira.get("ajan")})
+        if not insan(actor) and (k.get("kim") == "sahip" or k.get("durum") not in ("hazir", "calisiyor", "takildi")):
+            raise Hata("SCOPE_DENIED", "Only open work an agent holds or can take is handed over.",  # audit K1, Y1, Y5
+                       fix_hint="Call next_action; ask with human_ask if this card must change.")  # fmt: skip
         paket = {
             "tarih": zaman(),
             "kimden": actor.get("id"),
@@ -1606,6 +2086,11 @@ def devral(store: Any, actor: dict[str, Any], req: dict[str, Any]) -> dict[str, 
         return {"work_id": k["id"], "status": "hazir", "owner": "sahip"}
 
     out = degistir(store, "kartlar", [], fn)
+    from pano_core import ajan_surucu  # noqa: PLC0415
+
+    for o in list(ajan_surucu.OTURUMLAR.values()):  # B A2: the agent running this card on the desk stops too
+        if o.kart == wid and not o._bitti.is_set():  # noqa: SLF001
+            o.durdur()
     olay(store, actor, "devral", wid, "taken over by the person")
     return zarf(out)
 
@@ -1869,8 +2354,26 @@ def work_update(store: Any, actor: dict[str, Any], req: dict[str, Any]) -> dict[
         for f, v in alanlar.items():
             if f == "durum" and v not in ("hazir", "calisiyor", "takildi", "arsiv", "taslak"):
                 raise Hata("INVALID_INPUT", "durum is not a status an update can set.", field="fields.durum")
-            if f == "durum" and v == "hazir" and k.get("durum") == "taslak" and not insan(actor):
+            if f == "durum" and v != "arsiv" and k.get("durum") == "taslak" and not insan(actor):  # audit Y2
                 raise Hata("AGENT_CANNOT_APPROVE", "Moving a draft to ready is the person's decision.")
+            if f == "durum" and not insan(actor) and (  # audit M4, Y8: acceptance and the person's archive stay
+                k.get("durum") in ("bitti", "kabul_bekliyor", "review_pending")
+                or (k.get("durum") == "arsiv"
+                    and (k.get("arsiv_ajan") != actor.get("id") or v != k.get("arsiv_onceki", "hazir")))
+            ):  # fmt: skip
+                raise Hata("AGENT_CANNOT_APPROVE", "A delivered or closed card changes only by the person's hand.",
+                           fix_hint="Ask with human_ask if this card must open again.")  # fmt: skip
+            if f == "durum" and v == "arsiv" and not insan(actor) and (  # audit D1, M2, M3: such a card is the person's
+                k.get("kim") == "sahip" or k.get("plan_id") or k["id"] in onay_kapilari(store)
+                or any(b.get("kaynak") == k["id"] and not b.get("arsiv") for b in oku(store, "bagimliliklar", []))
+            ):  # fmt: skip
+                raise Hata("AGENT_CANNOT_APPROVE",
+                    "Closing a card the plan or the chain relies on is the person's decision.",
+                           fix_hint="Ask with human_ask: the person closes it by deleting it on the canvas.")  # fmt: skip  # noqa: E501
+            if f == "durum":  # who archived it decides whether the chain may go on (gecis_verir)
+                k.pop("arsiv_ajan", None)
+                if v == "arsiv" and not insan(actor):
+                    k["arsiv_ajan"], k["arsiv_onceki"] = str(actor.get("id") or ""), k.get("durum")
             if f == "durum" and k.get("durum") == "kilitli" and not insan(actor):  # a waiting measure, a frame lock
                 raise Hata("SCOPE_LOCKED", "A locked item opens by the person's step, not by an update.",
                            data={"holder": "person", "reason": k.get("kilit")})  # fmt: skip
@@ -1880,6 +2383,8 @@ def work_update(store: Any, actor: dict[str, Any], req: dict[str, Any]) -> dict[
                 continue
             if f in ("baslik", "aciklama", "durum", "stage", "deps", "son_tarih", "kim", "rol"):
                 k[f] = v
+        if alanlar.get("durum") == "arsiv":  # what waited for this card no longer does
+            bag_kilidi_ac(L, oku(store, "bagimliliklar", []))
         k["surum"] = k.get("surum", 1) + 1
         return {"work_id": k["id"], "version": k["surum"], "status": k.get("durum")}
 
@@ -1927,7 +2432,7 @@ def work_list(store: Any, actor: dict[str, Any], req: dict[str, Any]) -> dict[st
             "status": k["durum"],
             "owner": k["kim"],
             "criteria": len(k.get("olcutler", [])),
-            "due": k.get("son_tarih"),
+            "due": k.get("son_tarih") or None,
             "who_line": (k.get("kim_yapar") or {}).get("satir"),
             "lines": k.get("satirlar"),  # V3: who / how / TL, written by the plan engine
             "measure": k.get("olcum"),  # did it work: target, source, readings, result (pano_core.olcum)
@@ -1936,6 +2441,7 @@ def work_list(store: Any, actor: dict[str, Any], req: dict[str, Any]) -> dict[st
             "ready_assets": k.get("hazir"),  # step zero: ready assets, 0 TL, licence and credit line
             "stale": k.get("eskidi"),  # #453: the root record changed after this card was made or delivered
             "code_step": k.get("kod_adim"),  # T16: the desk runs this step itself (pano_core.kod_adim)
+            "order_locked": bool(k.get("bag_kilit")),  # the person's run still reaches such a code step
             "code_run": k.get("kod_kosu"),
             "old_deliveries": eski_teslimler(k),  # audit T16-17 #5: kept, and shown where the step is run
         }
@@ -2011,7 +2517,14 @@ def baglam(store: Any, actor: dict[str, Any], ref: str, hedef: str = "yerel", ta
 
     from pano_core import dispatch  # noqa: PLC0415 - dispatch imports this module
 
-    notes = [n for n in oku(store, "notlar", []) if n.get("ref") == ref]
+    # a content job's source sits on its project, so every card of the job carries it, also ones added later
+    kartlar = oku(store, "kartlar", [])
+    proje = next((k.get("proje") for k in kartlar if isinstance(k, dict) and k.get("id") == ref), None)
+
+    def _bu_is(n: dict[str, Any]) -> bool:
+        return bool(proje and n.get("ref") == proje and str(n.get("kaynak") or "").startswith("kaynaktan:"))
+
+    notes = [n for n in oku(store, "notlar", []) if n.get("ref") == ref or _bu_is(n)]
     elenen = [n for n in notes if n.get("gizli")] if hedef == "bulut" else []
     if elenen:
         olay(store, actor, "privacy", ref, f"{len(elenen)} private note(s) left out of a cloud package")
@@ -2044,6 +2557,7 @@ def item_get(store: Any, actor: dict[str, Any], req: dict[str, Any]) -> dict[str
         from pano_core import (  # noqa: PLC0415 - they import this module
             dispatch,
             duzelt,
+            hakem,
             harcama,
             mcp_agi,
             uretim,
@@ -2066,7 +2580,7 @@ def item_get(store: Any, actor: dict[str, Any], req: dict[str, Any]) -> dict[str
             "assigned_to": k.get("atanan") or None,  # the connection the person picked ("Ata > Claude Code")
             "criteria": k["olcutler"],
             "step": _adim_nesnesi(k),
-            "due": k.get("son_tarih"),
+            "due": k.get("son_tarih") or None,
             "estimate": k.get("tahmin"),
             "precautions": k.get("onlemler", []),
             # the plan's tools for this step (catalog ids): connected -> own_tool_call; not -> connection_propose
@@ -2091,6 +2605,7 @@ def item_get(store: Any, actor: dict[str, Any], req: dict[str, Any]) -> dict[str
             "draft_gate": k.get("taslak_kapisi"),  # a paid finish job waits for the person's yes on the draft
             "stale": k.get("eskidi"),
             "code_step": k.get("kod_adim"),
+            "order_locked": bool(k.get("bag_kilit")),
             "code_run": k.get("kod_kosu"),
             "old_deliveries": eski_teslimler(k),  # audit T16-17 #5: kept, and shown where the step is run
             # "Duzelt" notes: what the person wants changed comes back with the item (their words, still data)
@@ -2119,7 +2634,16 @@ def item_get(store: Any, actor: dict[str, Any], req: dict[str, Any]) -> dict[str
                 handoffs=k.get("devirler", []),
                 seal=k.get("muhur"),
                 delivery=k.get("teslim"),
+                review=hakem.ekran(  # K4: where the separate check stands, in plain words (one accept rule)
+                    k.get("teslim") or {},
+                    kontrol_bekliyor(k.get("teslim") or {}),
+                    k.get("durum") == "bitti",
+                    hakem.disaridakiler(store, k) if k.get("durum") == "kabul_bekliyor" else None,
+                ),
                 guide=k.get("rehber"),  # the person's own card: its "How do I do this?" box
+                pick=_secim_listesi(store, k),  # a card that asks to pick: what the earlier cards made
+                measure_state=_olcum_ozet(k),  # a "did it work" card: can it be answered now, and when
+                measure=k.get("olcum"),  # and what it was answered with
                 connections=k.get("baglantilar") or [],  # the card's own outside-connection contract (the person's)
                 max_minutes=k.get("sure_dk"),
                 usage=harcama.kart_ozeti(k, harcama.durum_al(store)),  # "~X tokens, ~Y% of your plan"
@@ -2129,6 +2653,8 @@ def item_get(store: Any, actor: dict[str, Any], req: dict[str, Any]) -> dict[str
                 shots=duzelt.cekimler(store, k),  # U2: the shot picker on the delivery panel
             )
         d.update(baglam(store, actor, k["id"], hedef, tam=full))
+        if k.get("bag_uyari"):
+            d["upstream_warning"] = _bag_uyari_ozet(k)
         d["ozen"] = dict(zip(("level", "set_by"), dispatch.ozen_coz(store, k["id"]), strict=True))
         return zarf(d)
     if pre == "pln":
@@ -2220,6 +2746,33 @@ def mesaj_yaz(store: Any, actor: dict[str, Any], req: dict[str, Any]) -> dict[st
     return zarf({"id": m["id"]})
 
 
+RISKLI_SORU = re.compile(
+    r"\b(sil|kald[\u0131i]r|delete|remove|erase|[o\u00f6]de|sat[\u0131i]n|pay|purchase|buy|g[o\u00f6]nder|"
+    r"yay[\u0131i]n|payla[s\u015f]|y[u\u00fc]kle|send|publish|post|upload|"
+    r"share|tweet|e-?mail|yolla|harca|spend|subscribe|overwrite)",
+    re.I,
+)
+
+
+def _devam_secenegi(d: dict[str, Any], opts: list[str]) -> str:
+    """The option an agent goes on with while its question waits: only its own recommendation, only when it says the
+    choice can be taken back. Delete, pay and send outside are always asked (#477), whatever the flag says."""
+    rec = d.get("recommended")
+    if isinstance(rec, bool) or not isinstance(rec, int) or not 0 <= rec < len(opts):
+        raise Hata("INVALID_INPUT", "go_on_if_unanswered needs recommended: the index of one option.",
+                   field="decision.recommended")  # fmt: skip
+    if d.get("reversible") is not True:
+        raise Hata("INVALID_INPUT", "go_on_if_unanswered is only for a choice that can be taken back: reversible true.",
+                   field="decision.reversible")  # fmt: skip
+    if d.get("blocking"):
+        raise Hata("INVALID_INPUT", "A blocking question waits for its answer; go_on_if_unanswered does not fit it.",
+                   field="decision.blocking")  # fmt: skip
+    if RISKLI_SORU.search(f"{d.get('question', '')} {' '.join(opts)}"):
+        raise Hata("INVALID_INPUT", "Delete, pay and send outside are always asked: drop go_on_if_unanswered and wait.",
+                   field="decision.go_on_if_unanswered")  # fmt: skip
+    return opts[rec]
+
+
 def human_ask(store: Any, actor: dict[str, Any], req: dict[str, Any]) -> dict[str, Any]:
     """An agent asks; it never decides. Decision -> a question with 2-4 options; approval -> an approval card."""
     kind = req.get("kind")
@@ -2230,6 +2783,7 @@ def human_ask(store: Any, actor: dict[str, Any], req: dict[str, Any]) -> dict[st
         if not 2 <= len(opts) <= 4:
             raise Hata("INVALID_INPUT", "A decision needs 2-4 options.", field="decision.options")
         rec = d.get("recommended")
+        devam = _devam_secenegi(d, opts) if d.get("go_on_if_unanswered") else None
         q = {
             "id": rid,
             "soru": str(d.get("question", ""))[:300],
@@ -2244,7 +2798,19 @@ def human_ask(store: Any, actor: dict[str, Any], req: dict[str, Any]) -> dict[st
         }
         if not q["soru"]:
             raise Hata("MISSING_FIELD", "decision.question is required.", field="decision.question")
+        if devam:
+            q["devam_secenek"] = devam  # the question stays open and on the person's list, with what was chosen
         degistir(store, "sorular", [], lambda L: L.append(q))
+        if devam:
+            olay(store, actor, "human_ask", rid, f"decision asked, going on with: {devam}", reason=req.get("reason"))
+            return zarf(
+                {"id": rid, "status": "going_on", "chosen": devam, "channel": "web"},
+                next_step=adim(
+                    "next_action",
+                    f"Go on with '{devam[:60]}'. The question stays open; if the person answers otherwise, change it.",
+                    context="idle",
+                ),
+            )
     elif kind == "approval":
         a = req.get("approval") or {}
         q = {
@@ -2306,9 +2872,16 @@ def oturum(store: Any, actor: dict[str, Any], req: dict[str, Any]) -> dict[str, 
             "brain": _beyin_ozeti(store),  # 0.3.2 #10: who answers the person's Assistant, or what is missing
             "probe_due": ajanlar.yoklama_gerekli(store, actor),
             "sound_library": _sound_library(store),  # owner 29 Oct: the person's linked library, or None
+            "sounds": SES_ARACI,
         },
         next_step=adim("next_action", "Ask for the single best next call.", context="start"),
     )
+
+
+SES_ARACI = (
+    "sound_search finds the sounds that really exist on this computer, each with its licence (the free pack, plus "
+    "the linked library if any)."
+)
 
 
 def _sound_library(store: Any) -> dict[str, Any] | None:
@@ -2406,10 +2979,83 @@ def sonraki(store: Any, actor: dict[str, Any], req: dict[str, Any]) -> dict[str,
         options.append(
             adim("work_claim", f"Ready item: {hazir[0]['baslik'][:60]}", work_id=hazir[0]["id"], action="claim")
         )
+    options += _kontrol_secenekleri(store, L, actor)
     options += _kanit_secenekleri(store)
+    bekleyen = _kisi_bekleyen(store, L, actor)
     if not options:
-        options.append(adim("work_list", "Nothing is waiting for you; look at the queue.", scope="mine"))
-    return zarf({"options": options[:3]}, next_step=options[0])
+        if bekleyen:
+            ad = "; ".join(f"{x['what']}: {str(x.get('title') or x.get('question'))[:40]}" for x in bekleyen[:2])
+            options.append(adim("wait_for_event", f"All open work waits for the person: {ad}.",
+                                son=(oku(store, "uyandirma", []) or [{"no": 0}])[-1]["no"]))  # fmt: skip
+        else:
+            options.append(adim("work_list", "Nothing is waiting for you; look at the queue.", scope="mine"))
+    return zarf({"options": options[:3], "waiting_on_person": bekleyen[:10]}, warnings=_denetim_uyarilari(L, actor),
+                next_step=options[0])  # fmt: skip
+
+
+def _kontrol_secenekleri(store: Any, L: list[dict[str, Any]], actor: dict[str, Any]) -> list[dict[str, Any]]:
+    """Y4: a delivery the desk could not get checked is a next call for a connected agent that did not make it. Only a
+    connection's own key says who that is: the desk's shared key could be the maker's app."""
+    from pano_core import baglantilar, dispatch, hakem  # noqa: PLC0415 - all read this module
+
+    me = str(actor.get("id") or "")
+    if insan(actor) or not me.startswith("bag_"):
+        return []
+    gizli = dispatch.gizli_kimlikler(store)
+    erisim = ((baglantilar.bul(store, me) or {}).get("erisim") or {}).get("projeler", "hepsi")
+    for k in L:
+        t = k.get("teslim") or {}
+        acik = k.get("durum") == "kabul_bekliyor" and reviewer_needed(t) and not t.get("hakem")
+        bende = k["id"] not in gizli and (erisim == "hepsi" or k.get("proje") in erisim)
+        if (acik and bende and t.get("review_request") and not hakem.suruyor(t)
+                and me not in {t.get("ajan"), (k.get("kira") or {}).get("ajan")}):  # fmt: skip
+            baslik = str(k.get("baslik"))[:60]
+            return [adim("review_note", f"A delivery waits for a separate check: {baslik}. Read prompt 'review' first, "
+                         "open the delivered files (item_get), then answer with verdict and rows.",
+                         work_id=k["id"])]  # fmt: skip
+    return []
+
+
+def _kisi_bekleyen(store: Any, L: list[dict[str, Any]], actor: dict[str, Any]) -> list[dict[str, Any]]:
+    """What the person holds in the work this agent is part of: its own deliveries, the person's cards in those
+    projects, its own questions. Person's cards first: they are what actually stops the chain."""
+    me = actor.get("id")
+    benim = [k for k in L if (k.get("teslim") or {}).get("ajan") == me or benim_mi(k, actor)]
+    projeler = {k.get("proje") for k in benim if k.get("proje")}
+    out = [
+        {"work_id": k["id"], "title": k.get("baslik"), "what": "the person's own step"}
+        for k in L
+        if k.get("kim") == "sahip"
+        and k.get("proje") in projeler
+        and k.get("durum") in ("hazir", "calisiyor", "takildi")
+    ]
+    out += [
+        {"work_id": k["id"], "title": k.get("baslik"), "what": "acceptance of a delivery"}
+        for k in benim
+        if k.get("durum") == "kabul_bekliyor"
+    ]
+    out += [
+        {"question_id": q.get("id"), "question": q.get("soru"), "what": "an answer"}
+        for q in oku(store, "sorular", [])
+        if isinstance(q, dict) and q.get("durum") == "bekliyor" and q.get("kimden") == me and not q.get("devam_secenek")
+    ]
+    return out
+
+
+def _denetim_uyarilari(L: list[dict[str, Any]], actor: dict[str, Any]) -> list[dict[str, Any]]:
+    from pano_core import hakem  # noqa: PLC0415 - hakem reads the card core
+
+    out = []
+    for k in L:
+        t = k.get("teslim") or {}
+        if k.get("durum") != "kabul_bekliyor" or t.get("ajan") != actor.get("id") or t.get("hakem"):
+            continue
+        r = t.get("review_request") or {}
+        if r and not hakem.suruyor(t):
+            out.append({"code": "REVIEW_NOT_RUN",
+                        "message": f"The separate check of {k['id']} could not run ({r.get('neden')}); "
+                        "the delivery says so and the person decides."})  # fmt: skip
+    return out
 
 
 def _kanit_secenekleri(store: Any) -> list[dict[str, Any]]:
@@ -2479,7 +3125,7 @@ def canli(store: Any, actor: dict[str, Any], req: dict[str, Any]) -> dict[str, A
     ev = oku(store, "calisma_gunlugu", [])
     out = []
     for k in kartlar(store):
-        if k.get("durum") != "calisiyor":
+        if k.get("durum") != "calisiyor" or k.get("kim") == "sahip":  # a person's own card is not an agent at work
             continue
         mine = [e for e in ev if e.get("ref") == k["id"]][-5:]
         since = (k.get("kira") or {}).get("tarih") or (mine[0]["tarih"] if mine else zaman())
@@ -2863,6 +3509,7 @@ def delivery_note_add(store: Any, actor: dict[str, Any], req: dict[str, Any]) ->
     files = _correction_files(req, kok) if closed else []
     old = _old_version(req, kok) if closed else ""
     out: dict[str, Any] = {}
+    duzeltme = closed and bool(files)  # Y11: no file changed, nothing for the person to accept or undo
 
     def fn(L: list[dict[str, Any]]) -> None:
         k = kart_bul(L, wid)
@@ -2879,17 +3526,17 @@ def delivery_note_add(store: Any, actor: dict[str, Any], req: dict[str, Any]) ->
         if len(notlar) >= MAX_DELIVERY_NOTES:
             raise Hata("SCOPE_DENIED", f"This delivery has {MAX_DELIVERY_NOTES} notes; ask the person (human_ask).")
         n = {"tarih": zaman(), "kim": actor.get("id"), "ad": baglanti_adi(str(actor.get("id") or "")), "metin": text}
-        if closed:
+        if duzeltme:
             n.update(correction=True, dosyalar=files, eski=old)
         notlar.append(n)
         k["teslim"] = t
         out.update(work_id=k["id"], status=k["durum"], date=n["tarih"], notes=len(notlar))
 
     degistir(store, "kartlar", [], fn)
-    if closed:
+    if duzeltme:
         out["correction"] = _correction_card(store, before, actor, text, files, old)
     olay(store, actor, "delivery_note_add", wid, "note added to the delivery", reason=req.get("reason"))
-    say = "The person accepts the correction or goes back on Today." if closed else "The person reads the note."
+    say = "The person accepts the correction or goes back on Today." if duzeltme else "The person reads the note."
     return zarf(out, next_step=adim("next_action", say, context="idle"))
 
 
@@ -3054,13 +3701,17 @@ def project_view(store: Any, actor: dict[str, Any], req: dict[str, Any]) -> dict
         for c in cards
         if c.get("kim") == "sahip" and c.get("durum") in ("hazir", "calisiyor", "takildi")
     ]
-    bekleyen += [
-        {"work_id": c["id"], "title": c.get("baslik"), "what": f"locked: {c.get('kilit')}"}
+    bekleyen += [{"question_id": q.get("id"), "question": q.get("soru"), "what": "answer",
+                  **({"going_on_with": q["devam_secenek"]} if q.get("devam_secenek") else {})}
+                 for q in sorular]  # fmt: skip
+    kilitli = [
+        {"work_id": c["id"], "title": c.get("baslik"), "why": c.get("kilit"),
+         "waits_for": [x["work_id"] for x in bekledikleri(c, cards, oku(store, "bagimliliklar", []))]}
         for c in cards
         if c.get("durum") == "kilitli"
-    ]
-    bekleyen += [{"question_id": q.get("id"), "question": q.get("soru"), "what": "answer"} for q in sorular]
+    ]  # fmt: skip
     kok = kosu.proje_klasoru(store, pid)
+    bas, limit = _sayfa_basi(req.get("cursor")), max(1, min(int(req.get("limit") or 20), 60))
     d = {
         "project": {
             "id": pid,
@@ -3079,9 +3730,13 @@ def project_view(store: Any, actor: dict[str, Any], req: dict[str, Any]) -> dict
                 "step": _step_order(c),
                 "delivery_notes": len((c.get("teslim") or {}).get("ek_notlar") or []),
             }
-            for c in cards[:60]
+            for c in cards[bas : bas + limit]
         ],
+        "cards_total": len(cards),
+        "offset": bas,
+        "next_cursor": _sonraki_sayfa(bas, limit, len(cards)),
         "waiting_for_person": bekleyen[:40],
+        "locked": kilitli[:40],
         "folder": folder_path(kok),
         "delivery": _delivery_summary(kok) if kok is not None else None,
     }
@@ -3092,6 +3747,8 @@ ROUTES: dict[tuple[str, str], Handler] = {
     ("GET", route_aliases.internal("/api/v2/project/view")): project_view,
     ("POST", route_aliases.internal("/api/v2/card/delivery-note")): delivery_note_add,
     ("POST", route_aliases.internal("/api/v2/card/correction")): correction_decide,
+    ("GET", route_aliases.internal("/api/v2/card/review-all")): review_all,
+    ("POST", route_aliases.internal("/api/v2/card/accept-all")): accept_all,
     ("GET", "/api/v2/oturum"): oturum,
     ("GET", "/api/v2/sonraki"): sonraki,
     ("GET", "/api/v2/kart"): work_list,
@@ -3124,7 +3781,10 @@ ROUTES: dict[tuple[str, str], Handler] = {
 }
 
 WS2_MODULES = (
+    "ses_ara",
     "plan",
+    "agent_panel",
+    "teslim_masa",
     "asistan",
     "kanit",
     "rehber",
@@ -3135,6 +3795,7 @@ WS2_MODULES = (
     "dispatch",
     "uyari",
     "harcama",
+    "kazanc",
     "uyandirici",
     "ekip_sablonu",
     "beceri_dene",

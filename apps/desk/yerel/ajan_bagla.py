@@ -23,6 +23,7 @@ import os
 import re
 import shutil
 import subprocess
+import tempfile
 import time
 from pathlib import Path
 from typing import Any
@@ -61,7 +62,7 @@ def _run(args: list[str], cwd: Path | None = None, timeout: float = 120) -> subp
     node, script = tool
     return subprocess.run(  # noqa: S603 - our own script, fixed argv
         [node, str(script), *args], capture_output=True, text=True, encoding="utf-8", errors="replace",
-        cwd=str(cwd or Path.home()), timeout=timeout, creationflags=NO_WINDOW, check=False,
+        cwd=str(cwd or _home()), timeout=timeout, creationflags=NO_WINDOW, check=False,
         env=ortam.temiz(connect_env(), kendi=True),  # d9: no key of this process reaches it
     )  # fmt: skip
 
@@ -79,11 +80,13 @@ def _mcp_url(data: Path) -> str:
 
 def badge(cid: str = "kopru") -> dict[str, Any]:
     """Our own check of a component (packaging/desktop/dogrula.py), when the package carries it; {} = not checked."""
-    try:
-        m = json.loads((ROOT / "app" / "masaustu" / "bilesenler.json").read_text(encoding="utf-8"))
-        return next(c for c in m["bilesenler"] if c["id"] == cid)
-    except (OSError, ValueError, KeyError, StopIteration):
-        return {}
+    for yol in (ROOT / "app" / "masaustu", ROOT / "packaging" / "desktop"):  # the package's copy, then the repository's
+        try:
+            m = json.loads((yol / "bilesenler.json").read_text(encoding="utf-8"))
+            return next(c for c in m["bilesenler"] if c["id"] == cid)
+        except (OSError, ValueError, KeyError, StopIteration):
+            continue
+    return {}
 
 
 # the name each agent app sends when it opens an MCP session (clientInfo.name), matched by part
@@ -96,6 +99,10 @@ CONTACT = {
     "opencode": "opencode",
 }
 
+
+# agent id here -> ajan_surucu.CLILER
+DRIVEN = {"claude": "claude_code", "codex": "codex", "opencode": "opencode", "gemini": "gemini_cli"}
+MODEL_RE = re.compile(r"\w[\w.-]*/[\w./:@-]+")
 
 QUEUE_ENV = "ROTA_KUYRUK"  # set by runtime.start for the person's own desk: <platform home>/kuyruk
 QUEUE_OPEN = ("hazir", "calisiyor", "takildi")
@@ -418,6 +425,28 @@ def test_connection(agent: str, data: Path) -> dict[str, Any]:
     return {**result, "baglanti": owner[0]} if owner[0] else result
 
 
+def driven(agent: str) -> str:
+    """The session id of an agent app the desk starts itself ("cli:opencode"), '' for one only the person can open:
+    stage 4 of a driven one waits for "Get the first answer", never for the person to reopen the app."""
+    cli = DRIVEN.get(agent, "")
+    return f"cli:{cli}" if cli and _bul(cli).get("bulundu") else ""
+
+
+def opencode_models() -> list[str]:
+    """What this OpenCode can reach with its own sign-ins (BAG-61). The name is all that comes back: never a key."""
+    from pano_core import ajan_surucu  # noqa: PLC0415
+
+    b = _bul("opencode")
+    if not b.get("bulundu"):
+        return []
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as yer:  # never the desk's own folder
+        p = subprocess.run(  # noqa: S603 - the person's own OpenCode, fixed argv
+            [*b["komut"], "models"], capture_output=True, text=True, encoding="utf-8", errors="replace", cwd=yer,
+            timeout=STAGE_SECONDS * 3, creationflags=NO_WINDOW, check=False, env=ajan_surucu.ortam("opencode", {}),
+        )  # fmt: skip
+    return [m for m in p.stdout.split() if MODEL_RE.fullmatch(m)]
+
+
 def _stages(agent: str, data: Path, stages_owner: list[str]) -> dict[str, Any]:
     start, stages = time.monotonic(), []
 
@@ -450,7 +479,7 @@ def _stages(agent: str, data: Path, stages_owner: list[str]) -> dict[str, Any]:
     if stage(4, reached_after_connect(ident), "tekrar"):
         return {"asamalar": stages, "sonuc": "yesil"}
     stages[-1]["durum"] = "bekliyor"  # 1-3 green, the agent has not called yet: yellow "ready, waiting for the agent"
-    return {"asamalar": stages, "sonuc": "sari"}
+    return {"asamalar": stages, "sonuc": "sari", "taki": driven(agent)}
 
 
 def keep_result(data: Path, result: dict[str, Any]) -> None:
@@ -523,6 +552,7 @@ def handle(req: dict[str, Any], data: Path) -> tuple[int, dict[str, Any]]:
 
             for a in agents:  # K8: "Skills: installed 1.1.7 / old / none" on each row (files only, nothing runs)
                 a["beceri"] = skill_install.durum(a.get("id", ""))
+                a["taki"] = driven(a.get("id", ""))
             return 200, {
                 "ok": True,
                 "ajanlar": agents,
@@ -542,6 +572,8 @@ def handle(req: dict[str, Any], data: Path) -> tuple[int, dict[str, Any]]:
             if r.returncode:
                 return 500, {"ok": False, "hata": r.stderr[-400:]}
             return 200, {"ok": True, **json.loads(r.stdout)}
+        if step == "modeller":
+            return 200, {"ok": True, "modeller": opencode_models()}
         agent = str(req.get("ajan", ""))
         if step == "beceri_kur":  # K8: only the person's click reaches here (server.py: human only)
             from pano_core import skill_install  # noqa: PLC0415 - also an agent session's CLI id (claude_code)
@@ -620,7 +652,7 @@ def handle(req: dict[str, Any], data: Path) -> tuple[int, dict[str, Any]]:
 def new_empty_folder() -> Path:
     """#427: the one suggestion is a new empty folder to start in (Documents/Ellipix, or Ellipix 2, 3...). Old folders
     of this computer (Projects, Documents, Desktop) are never offered; they come only when the person types them."""
-    base = Path.home() / "Documents" / "Ellipix"
+    base = _home() / "Documents" / "Ellipix"
     for i in range(1, 100):
         p = base if i == 1 else base.with_name(f"Ellipix {i}")
         if not p.exists() or (p.is_dir() and not any(p.iterdir())):
@@ -668,8 +700,17 @@ def _bul(cli: str) -> dict[str, Any]:
 
 
 def _work_folder() -> str:
+    """G17: a newcomer who never picked a folder still gets one: the new empty folder the screen suggests, made and
+    kept, so the first agent card runs instead of failing with "No work folder is set"."""
     w = str(runtime.read_config().get("work_folder") or "")
-    return w if w and Path(w).is_dir() else ""
+    if w and Path(w).is_dir():
+        return w
+    if w:  # the person's chosen folder is gone (unplugged drive): say so, never swap it silently
+        return ""
+    p = new_empty_folder()
+    p.mkdir(parents=True, exist_ok=True)
+    runtime.save_config(work_folder=str(p))
+    return str(p)
 
 
 def _mcp_entry(bag: str) -> dict[str, Any] | None:
@@ -682,11 +723,19 @@ def _mcp_entry(bag: str) -> dict[str, Any] | None:
     return ajan_surucu.mcp_girdisi(runtime.platform_home(), bag, tool[1], tool[0])
 
 
-def executor_wiring() -> None:
+def executor_wiring(data: Any = None) -> None:
     """The person's own desk offers their CLI agents through the one executor gate (pano_core.dispatch)."""
     import atexit  # noqa: PLC0415
 
     from pano_core import ajan_surucu, dispatch  # noqa: PLC0415
 
     dispatch.CLI_BUL, dispatch.CALISMA_KLASORU, dispatch.MCP_GIRDISI = _bul, _work_folder, _mcp_entry
+    if data is not None:
+        kok = Path(data)
+
+        def bridge_up() -> bool:
+            port = int(runtime._state(kok).get("mcp_port") or 0)  # noqa: SLF001
+            return bool(port) and runtime._listening(port)  # noqa: SLF001
+
+        dispatch.KOPRU_CANLI, dispatch.KOPRU_SAGLA = bridge_up, lambda: runtime.start(kok)
     atexit.register(ajan_surucu.hepsini_durdur)

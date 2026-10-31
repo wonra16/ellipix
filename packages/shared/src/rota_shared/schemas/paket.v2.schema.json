@@ -36,6 +36,7 @@
         "gorsel_zorunlu": { "type": "boolean" }
       }
     },
+    "taslak_etiketi": { "type": "string", "pattern": "\\S" },
     "tr_kapilari": { "type": "array", "items": { "type": "string", "pattern": "\\S" } },
     "sinav": { "type": "string" },
     "lisans_notu": { "type": "string" },
@@ -288,7 +289,7 @@
         "yetenek": { "type": "array", "items": { "type": "string", "pattern": "\\S" } },
         "kabul": { "type": "string", "pattern": "\\S" },
         "kapilar": { "type": "array", "items": { "type": "string" } },
-        "cikti_turu": { "enum": ["gorsel", "video", "svg", "metin", "json"] },
+        "cikti_turu": { "enum": ["gorsel", "video", "svg", "metin", "json", "docx", "xlsx", "pptx", "pdf", "ses"] },
         "bitti_kaniti": { "$ref": "#/$defs/bitti_kaniti" }
       }
     },

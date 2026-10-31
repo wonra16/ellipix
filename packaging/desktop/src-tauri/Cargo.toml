@@ -1,6 +1,6 @@
 [package]
 name = "ellipix-masaustu"
-version = "0.3.7"
+version = "0.3.8"
 description = "Ellipix desktop app: the local desk in its own window"
 edition = "2021"
 publish = false

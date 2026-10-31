@@ -1,0 +1,22 @@
+{
+  "tarih": "2026-10-29",
+  "kaynak_ad": "Armut fiyat rehberi",
+  "not_tr": "Her satır, o hizmet için Armut'ta açılan bir iş talebinin rehber fiyat aralığıdır (Türkiye, 2026). Tahmindir, teklif değildir.",
+  "not_en": "Each row is the guide price range of one job request for that service on Armut (Turkey, 2026). An estimate, not a quote.",
+  "satirlar": [
+    {"id": "reklam_filmi", "ad_tr": "Tanıtım / reklam filmi", "ad_en": "Promo or ad film", "kalip": "tan[ıi]t[ıi]m (film|video)|reklam (film|video)|lansman (film|video)|promo|launch (film|video)|ad film", "min": 2500, "max": 45000, "url": "https://armut.com/fiyatlari/reklam-cekimi_109"},
+    {"id": "animasyon", "ad_tr": "Animasyon", "ad_en": "Animation", "kalip": "animasyon|animation|motion|\\b3d\\b", "min": 1000, "max": 50000, "url": "https://armut.com/fiyatlari/3d-animasyon_1015"},
+    {"id": "logo", "ad_tr": "Logo tasarımı", "ad_en": "Logo design", "kalip": "logo", "min": 500, "max": 14000, "url": "https://armut.com/fiyatlari/logo-tasarim_51"},
+    {"id": "kimlik", "ad_tr": "Kurumsal kimlik", "ad_en": "Brand identity", "kalip": "kurumsal kimlik|marka kit|g[öo]rsel kimlik|brand (kit|identity)", "min": 1250, "max": 30000, "url": "https://armut.com/fiyatlari/kurumsal-kimlik-tasarimi_5526"},
+    {"id": "eticaret", "ad_tr": "E-ticaret sitesi", "ad_en": "Online shop", "kalip": "e-?ticaret|online ma[ğg]aza|online shop|e-?commerce", "min": 5000, "max": 50000, "url": "https://armut.com/fiyatlari/e-ticaret-sitesi-yapimi_59697"},
+    {"id": "web", "ad_tr": "Web sitesi", "ad_en": "Website", "kalip": "web ?site|internet sitesi|landing|a[çc][ıi]l[ıi][şs] sayfas|website", "min": 3500, "max": 111110, "url": "https://armut.com/fiyatlari/web-site-yapimi_271"},
+    {"id": "sunum", "ad_tr": "Sunum hazırlama", "ad_en": "Presentation", "kalip": "sunum|presentation|slayt|slide|\\bdeck\\b", "min": 1000, "max": 5000, "url": "https://armut.com/fiyatlari/sunum-hazirlama_3479"},
+    {"id": "makale", "ad_tr": "Makale / blog yazısı", "ad_en": "Article or blog post", "kalip": "makale|blog|\\bseo\\b|article", "min": 500, "max": 11110, "url": "https://armut.com/fiyatlari/seo-uyumlu-makale-yazimi_1010"},
+    {"id": "takvim", "ad_tr": "Sosyal medya takvimi ve yönetimi", "ad_en": "Social media calendar and management", "kalip": "takvim|sosyal medya y[öo]netim|payla[şs][ıi]m plan|content calendar|social media (plan|management)|calendar", "min": 2500, "max": 20000, "url": "https://armut.com/fiyatlari/instagram-yonetimi_7227"},
+    {"id": "metin", "ad_tr": "Metin yazarlığı", "ad_en": "Copywriting", "kalip": "metin|caption|slogan|e-?posta|b[üu]lten|newsletter|copy|senaryo|script", "min": 500, "max": 40000, "url": "https://armut.com/fiyatlari/metin-yazari_3498"},
+    {"id": "post", "ad_tr": "Sosyal medya görsel tasarımı", "ad_en": "Social media post design", "kalip": "g[öo]rsel|post|story|hikaye|instagram|visual|image", "min": 700, "max": 15000, "url": "https://armut.com/fiyatlari/sosyal-medya-post-tasarimi_45534"},
+    {"id": "video", "ad_tr": "Video kurgu", "ad_en": "Video editing", "kalip": "video|reels?|kurgu|montaj|shorts|tiktok|edit", "min": 500, "max": 7500, "url": "https://armut.com/fiyatlari/video-montaj_8602"},
+    {"id": "grafik", "ad_tr": "Grafik tasarım", "ad_en": "Graphic design", "kalip": "afi[şs]|bro[şs][üu]r|poster|banner|katalog|catalog|grafik|graphic|flyer", "min": 380, "max": 30000, "url": "https://armut.com/fiyatlari/grafik-tasarim_80"},
+    {"id": "sosyal_yonetim", "ad_tr": "Sosyal medya yönetimi", "ad_en": "Social media management", "kalip": "sosyal medya|social media", "min": 2500, "max": 40000, "url": "https://armut.com/fiyatlari/sosyal-medya-yonetimi_8528"}
+  ]
+}

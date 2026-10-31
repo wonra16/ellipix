@@ -13,6 +13,15 @@
    "skip:optional:semantic": "isteğe bağlı (anlamsal hafıza)",
    "plugin": "eklentiyle kurulur",
    "skip:not-bundled": "bu sürümde yok",
+   "skip:optional:akademik": "uzmanlık paketi (seçilirse)",
+   "skip:optional:hukuk": "uzmanlık paketi (seçilirse)",
+   "skip:optional:muhasebe": "uzmanlık paketi (seçilirse)",
+   "skip:optional:video": "uzmanlık paketi (seçilirse)",
+   "skip:optional:animasyon-anlatim": "uzmanlık paketi (seçilirse)",
+   "skip:optional:x-icerik-masasi": "uzmanlık paketi (seçilirse)",
+   "skip:optional:pazarlama": "uzmanlık paketi (seçilirse)",
+   "skip:optional:icerik-uretimi": "uzmanlık paketi (seçilirse)",
+   "skip:optional:tasarim": "uzmanlık paketi (seçilirse)",
    "skip:optional:senaryodan-cekime": "uzmanlık paketi (seçilirse)"
   },
   "en": {
@@ -26,6 +35,15 @@
    "skip:optional:semantic": "optional (semantic memory)",
    "plugin": "install as plugin",
    "skip:not-bundled": "not in this build",
+   "skip:optional:akademik": "expertise pack (when chosen)",
+   "skip:optional:hukuk": "expertise pack (when chosen)",
+   "skip:optional:muhasebe": "expertise pack (when chosen)",
+   "skip:optional:video": "expertise pack (when chosen)",
+   "skip:optional:animasyon-anlatim": "expertise pack (when chosen)",
+   "skip:optional:x-icerik-masasi": "expertise pack (when chosen)",
+   "skip:optional:pazarlama": "expertise pack (when chosen)",
+   "skip:optional:icerik-uretimi": "expertise pack (when chosen)",
+   "skip:optional:tasarim": "expertise pack (when chosen)",
    "skip:optional:senaryodan-cekime": "expertise pack (when chosen)"
   }
  },
@@ -415,6 +433,186 @@
    ],
    "tr": "Uzmanlık paketi: Senaryodan çekime (metni sahne sahne çekime hazırlar). Yalnız seçilirse kurulur: --with senaryodan-cekime.",
    "en": "Expertise pack: Script to shoot (turns a text into a shoot-ready plan, scene by scene). Installs only when chosen: --with senaryodan-cekime."
+  },
+  {
+   "id": "mastery-akademik",
+   "kind": "skill",
+   "source": "kapilar/akademik",
+   "optional": "akademik",
+   "tier": "mastery",
+   "clients": [
+    "claude-code",
+    "codex",
+    "cursor",
+    "vscode",
+    "antigravity",
+    "opencode",
+    "gemini-cli",
+    "windsurf",
+    "hermes-agent"
+   ],
+   "tr": "Uzmanlık paketi: Akademik yazı: kaynak tarama, atıf denetimi, özgünlük. Yalnız seçilirse kurulur: --with akademik.",
+   "en": "Expertise pack: Academic writing: source search, citation check, originality. Installs only when chosen: --with akademik."
+  },
+  {
+   "id": "mastery-hukuk",
+   "kind": "skill",
+   "source": "kapilar/hukuk",
+   "optional": "hukuk",
+   "tier": "mastery",
+   "clients": [
+    "claude-code",
+    "codex",
+    "cursor",
+    "vscode",
+    "antigravity",
+    "opencode",
+    "gemini-cli",
+    "windsurf",
+    "hermes-agent"
+   ],
+   "tr": "Uzmanlık paketi: Hukuk taslağı: resmî kaynak, süre hesabı; avukat inceler. Yalnız seçilirse kurulur: --with hukuk.",
+   "en": "Expertise pack: Legal draft: official sources, deadlines; a lawyer reviews. Installs only when chosen: --with hukuk."
+  },
+  {
+   "id": "mastery-muhasebe",
+   "kind": "skill",
+   "source": "kapilar/muhasebe",
+   "optional": "muhasebe",
+   "tier": "mastery",
+   "clients": [
+    "claude-code",
+    "codex",
+    "cursor",
+    "vscode",
+    "antigravity",
+    "opencode",
+    "gemini-cli",
+    "windsurf",
+    "hermes-agent"
+   ],
+   "tr": "Uzmanlık paketi: Ay sonu ve KDV ön hesabı; mali müşavir onaylar. Yalnız seçilirse kurulur: --with muhasebe.",
+   "en": "Expertise pack: Month end and VAT pre-calculation; an accountant approves. Installs only when chosen: --with muhasebe."
+  },
+  {
+   "id": "mastery-video",
+   "kind": "skill",
+   "source": "kapilar/video",
+   "optional": "video",
+   "tier": "mastery",
+   "clients": [
+    "claude-code",
+    "codex",
+    "cursor",
+    "vscode",
+    "antigravity",
+    "opencode",
+    "gemini-cli",
+    "windsurf",
+    "hermes-agent"
+   ],
+   "tr": "Uzmanlık paketi: Video yapımı: brif, kök referans, kurgu, ölçülü kontrol. Yalnız seçilirse kurulur: --with video.",
+   "en": "Expertise pack: Video production: brief, root reference, cut, measured check. Installs only when chosen: --with video."
+  },
+  {
+   "id": "mastery-animasyon-anlatim",
+   "kind": "skill",
+   "source": "kapilar/animasyon-anlatim",
+   "optional": "animasyon-anlatim",
+   "tier": "mastery",
+   "clients": [
+    "claude-code",
+    "codex",
+    "cursor",
+    "vscode",
+    "antigravity",
+    "opencode",
+    "gemini-cli",
+    "windsurf",
+    "hermes-agent"
+   ],
+   "tr": "Uzmanlık paketi: Anlatımlı animasyon: sayıyla yönetmen kartı. Yalnız seçilirse kurulur: --with animasyon-anlatim.",
+   "en": "Expertise pack: Explainer animation: a director card in numbers. Installs only when chosen: --with animasyon-anlatim."
+  },
+  {
+   "id": "mastery-x-icerik-masasi",
+   "kind": "skill",
+   "source": "kapilar/x-icerik-masasi",
+   "optional": "x-icerik-masasi",
+   "tier": "mastery",
+   "clients": [
+    "claude-code",
+    "codex",
+    "cursor",
+    "vscode",
+    "antigravity",
+    "opencode",
+    "gemini-cli",
+    "windsurf",
+    "hermes-agent"
+   ],
+   "tr": "Uzmanlık paketi: X içerik masası: kalıp çıkarma, taslak, kopya kapısı. Yalnız seçilirse kurulur: --with x-icerik-masasi.",
+   "en": "Expertise pack: X content desk: patterns, drafts, copy gate. Installs only when chosen: --with x-icerik-masasi."
+  },
+  {
+   "id": "mastery-pazarlama",
+   "kind": "skill",
+   "source": "kapilar/pazarlama",
+   "optional": "pazarlama",
+   "tier": "mastery",
+   "clients": [
+    "claude-code",
+    "codex",
+    "cursor",
+    "vscode",
+    "antigravity",
+    "opencode",
+    "gemini-cli",
+    "windsurf",
+    "hermes-agent"
+   ],
+   "tr": "Uzmanlık paketi: Pazarlama: tek hedef, kaynaklı iddia, ölçüm tablosu. Yalnız seçilirse kurulur: --with pazarlama.",
+   "en": "Expertise pack: Marketing: one goal, sourced claims, a measure table. Installs only when chosen: --with pazarlama."
+  },
+  {
+   "id": "mastery-icerik-uretimi",
+   "kind": "skill",
+   "source": "kapilar/icerik-uretimi",
+   "optional": "icerik-uretimi",
+   "tier": "mastery",
+   "clients": [
+    "claude-code",
+    "codex",
+    "cursor",
+    "vscode",
+    "antigravity",
+    "opencode",
+    "gemini-cli",
+    "windsurf",
+    "hermes-agent"
+   ],
+   "tr": "Uzmanlık paketi: İçerik takvimi: sütun, kanca, ölçüm. Yalnız seçilirse kurulur: --with icerik-uretimi.",
+   "en": "Expertise pack: Content calendar: pillars, hooks, measures. Installs only when chosen: --with icerik-uretimi."
+  },
+  {
+   "id": "mastery-tasarim",
+   "kind": "skill",
+   "source": "kapilar/tasarim",
+   "optional": "tasarim",
+   "tier": "mastery",
+   "clients": [
+    "claude-code",
+    "codex",
+    "cursor",
+    "vscode",
+    "antigravity",
+    "opencode",
+    "gemini-cli",
+    "windsurf",
+    "hermes-agent"
+   ],
+   "tr": "Uzmanlık paketi: Marka kiti: ölçülen renk, yazı ve kontrast. Yalnız seçilirse kurulur: --with tasarim.",
+   "en": "Expertise pack: Brand kit: measured colour, type and contrast. Installs only when chosen: --with tasarim."
   },
   {
    "id": "agent-fresh-eyes",

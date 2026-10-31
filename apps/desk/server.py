@@ -43,13 +43,18 @@ if HERE not in sys.path:
 _SHARED = os.path.normpath(os.path.join(HERE, "..", "..", "packages", "shared", "src"))
 if os.path.isdir(_SHARED) and _SHARED not in sys.path:
     sys.path.append(_SHARED)  # the repository layout run by a plain python; the portable package ships rota_shared
+_KURULU = os.path.normpath(os.path.join(HERE, "..", "mcp"))  # an install run by the system python3 (Linux, Mac)
+if os.path.isdir(os.path.join(_KURULU, "rota_shared")) and _KURULU not in sys.path:
+    sys.path.append(_KURULU)
 import medya  # noqa: E402
 from pano_core import (  # noqa: E402
+    agent_panel,
     arac_onay,
     defter,
     ders_devri,
     gecmis,
     guvenlik,
+    icerik_kaynak,
     kart,
     kimlik,
     kurallar,
@@ -57,6 +62,10 @@ from pano_core import (  # noqa: E402
     route_aliases,
     yetenek,
 )
+
+# shortcut: mounted here while the core route list has another lane's edits; upgrade by adding this module to that list
+kart.ROUTES.update(agent_panel.ROUTES)
+kart.ROUTES.update(icerik_kaynak.ROUTES)
 from rota_shared import masada, meta  # noqa: E402
 from store import FileStore, ReadOnly, VersionConflict, atomic_write  # noqa: E402
 
@@ -215,6 +224,27 @@ def w_reveal(req: dict[str, Any]) -> dict[str, Any]:
     from yerel.os_adapters import reveal  # noqa: PLC0415 - own install only
 
     target = CFG["data"]
+    head, _, rest = str(req.get("p") or "").replace("\\", "/").partition("/")
+    own = next((p for p in load("projeler", []) if req.get("k") == "projeler" and isinstance(p, dict)
+                and p.get("klasor") and folder_key(str(p.get("id"))) == head), None)  # fmt: skip
+    if own or (
+        req.get("id")
+        and (
+            own := next(
+                (
+                    p
+                    for p in load("projeler", [])
+                    if isinstance(p, dict) and p.get("id") == req["id"] and p.get("klasor")
+                ),
+                None,
+            )
+        )
+    ):
+        # a project with its own folder (Documents/Ellipix/<name>) lives outside the data folder
+        cand = os.path.join(str(own["klasor"]), rest) if rest else str(own["klasor"])
+        while not os.path.isdir(cand) and len(cand) > len(str(own["klasor"])):
+            cand = os.path.dirname(cand)
+        return {"ok": reveal(Path(cand))}
     rel = "/".join(str(req.get(k) or "") for k in ("k", "p") if req.get(k)) or (
         f"projeler/{folder_key(str(req['id']))}" if req.get("id") else ""  # the folder is the id's key, not the id
     )
@@ -231,8 +261,21 @@ def w_reveal(req: dict[str, Any]) -> dict[str, Any]:
     return {"ok": reveal(Path(target))}
 
 
+def w_content_idea(req: dict[str, Any]) -> dict[str, Any]:
+    """Own install: the idea cards land under Content now; the person's agent also hears of it, when one reads."""
+    bulgu = req.get("bulgu") if isinstance(req.get("bulgu"), dict) else {}
+    note = str(req.get("not") or "")
+    data = load_w("hizli_tarama")
+    row = icerik_kaynak.add_idea(data, icerik_kaynak.idea_row(bulgu, note, lang()))
+    save("hizli_tarama", data)
+    w_to_agent(req, t("ajan_icerik", ne=json.dumps(bulgu, ensure_ascii=False)[:1500], note=note[:500]), "icerik")
+    return {"ok": True, "ajana": True, "fikir": row["id"]}
+
+
 # Own install (kind yerel): these reach the person's own agent instead of being refused (hata avi #6).
 TO_AGENT = {
+    "/api/v2/icerik-fikri": lambda r: w_content_idea(r),
+    "/api/sinyal": lambda r: w_to_agent(r, t("ajan_sinyal"), "sinyal"),
     "/api/v2/sef": lambda r: w_to_agent(
         r, str(r.get("metin") or r.get("is") or ""), str(r.get("etiket") or r.get("is") or "sef")
     ),
@@ -271,8 +314,10 @@ PAGE_SCRIPTS: list[str] = []
 from pano_core import (  # noqa: E402  baglantilar: per-connection switch on every path (Tur 2b, G-01); radar_proje: Radar -> "Projeye cevir"
     ajan_kapisi,  # noqa: E402  (ADR 0003)
     baglantilar,
+    duzen,
     radar_proje,
     takvim_google,  # noqa: E402  (#99: Google Calendar, /api/v2/takvim-google/*)
+    teslim_masa,
     xmasa_proje,  # noqa: E402  (#457 X5: a shared X post -> a card in the X content project)
 )
 from pano_core import ayarlar as my_rules  # noqa: E402  (WS-4: /api/v2/kurallarim)
@@ -341,6 +386,8 @@ class Refused(Exception):
 def configure(data: str, port: int = 7798, origins: tuple[str, ...] = (), masa: bool = True) -> None:
     """``masa=False``: the cloud runs this code for a workspace (apps/api desk_bridge); the person's desk layer
     (sealed approvals from this machine's vault, the canary file) belongs to their own computer only."""
+    if masa and os.environ.get("ROTA_TEST_RUN") and not os.environ.get("ELLIPIX_HOME"):  # G26: never the real home
+        raise SystemExit("a test run starts a desk only with its own ELLIPIX_HOME")
     data = os.path.realpath(data)
     marker = os.path.join(data, "KOPYA.json")
     if not os.path.isfile(marker):
@@ -363,6 +410,7 @@ def configure(data: str, port: int = 7798, origins: tuple[str, ...] = (), masa: 
     CFG["origins"] = {f"http://localhost:{port}", f"http://127.0.0.1:{port}", *[o.rstrip("/") for o in origins if o]}
     if not masa:
         return
+    kimlik.COOKIE = kimlik.cookie_name(port)
     guvenlik.masa_kur(STORE, known_secrets)  # #406: signed approvals, canary, secrets kept from agents
     if not live:
         guvenlik.kanarya_ek(data)
@@ -890,8 +938,20 @@ ELLE = False  # the window key was made by window_link (a desk started by hand),
 TICKET_PAGE = (
     '<!doctype html><meta charset="utf-8"><meta name="color-scheme" content="light dark">'
     '<meta http-equiv="refresh" content="0;url=/v2"><title>Ellipix</title>'
-    '<script>location.replace("/v2")</script>'
+    '<script>location.replace("/v2"+location.hash)</script>'  # a link to a page keeps its page
 )
+
+
+def web_stamp() -> str:
+    """One ?v= for every page file, from their content: files loaded later carry the core's stamp (cekirdek.js vSurum),
+    and a package can hold new content under an old file time; either way a year-long cache kept the old file."""
+    h = hashlib.sha256()
+    for folder in (WEB, os.path.join(WEB, "bolumler")):
+        for name in sorted(os.listdir(folder)) if os.path.isdir(folder) else ():
+            if name.endswith((".js", ".css")):
+                with open(os.path.join(folder, name), "rb") as f:
+                    h.update(name.encode() + b"\0" + f.read())
+    return h.hexdigest()[:16]
 
 
 def window_only_page() -> str:
@@ -1009,6 +1069,21 @@ def agent_reads(messages: list[Any]) -> bool | None:
     return bool(ajan_bagla._contacts())  # the MCP server notes each agent app's last contact
 
 
+def agent_recent(minutes: int = 15) -> str:
+    """Own install: the agent that reached Ellipix lately, whoever connected it (the MCP server notes each call), also
+    one that came with its own key. '' when nobody did; a bad date only makes it say nobody."""
+    if CFG["kind"] not in ("yerel", "local") or CFG["live"]:
+        return ""
+    from yerel import ajan_bagla  # noqa: PLC0415 - local install only
+
+    latest = max(((str(v), str(k)) for k, v in ajan_bagla._contacts().items()), default=("", ""))
+    try:
+        when = datetime.fromisoformat(latest[0].replace("Z", "+00:00"))
+    except ValueError:
+        return ""
+    return kart.temas_adi(latest[1]) if (datetime.now(when.tzinfo) - when).total_seconds() < minutes * 60 else ""
+
+
 def all_data() -> dict[str, Any]:
     d: dict[str, Any] = {name: load(name, []) for name in LISTS}
     d.update({name: load(name, {}) for name in OBJECTS})
@@ -1043,6 +1118,65 @@ def all_data() -> dict[str, Any]:
         sched = ROUTINES.sched if ROUTINES else None
         d["rutinler"] = routines.view(load(routines.NAME, []), d.get("rutinler") or [], lang(), sched)
     d["raporlar"] = reports()
+    cards_ = load("kartlar", [])  # the project list counts what the board shows; "did it work?" cards wait for time
+    d["ajan_temas"] = agent_recent()
+    by_card = {k.get("id"): k for k in cards_ if isinstance(k, dict)}
+    names = {p.get("id"): p.get("ad") for p in d.get("projeler") or []}
+    for s in d.get("sorular") or []:  # an agent's question on a card: Today names the job and opens it
+        c = by_card.get(s.get("is")) if isinstance(s, dict) else None
+        if c:
+            s.update(proje=c.get("proje"), proje_ad=names.get(c.get("proje"), ""), kart=c.get("id"))
+    for p in d.get("projeler") or []:
+        rows = [
+            k
+            for k in cards_
+            if isinstance(k, dict)
+            and k.get("proje") == p.get("id")
+            and k.get("durum") != "arsiv"
+            and not k.get("olcum")
+        ]
+        if rows:
+            nxt = next((k for k in rows if k.get("durum") == "hazir"), None)
+            p["kart_ozet"] = {"toplam": len(rows), "bitti": sum(k.get("durum") == "bitti" for k in rows)}
+            kabul = [
+                {"id": k.get("id"), "baslik": k.get("baslik", "")} for k in rows if k.get("durum") == "kabul_bekliyor"
+            ]
+            if kabul:  # Today lists these first: a delivery waits for the person's yes
+                p["kart_ozet"]["kabul"] = kabul
+            # Y8: the person's own cards of this job; one holds up the work while the job has anything else open
+            acik = [k for k in rows if k.get("durum") not in ("bitti", "arsiv")]
+            p["kart_ozet"]["kisi"] = [
+                {
+                    "id": k.get("id"),
+                    "baslik": k.get("baslik", ""),
+                    "durdurur": any(o.get("kim") != "sahip" for o in acik),
+                }
+                for k in rows
+                if k.get("kim") == "sahip" and k.get("durum") in ("hazir", "calisiyor", "takildi")
+            ]
+            p["kart_ozet"]["son"] = max(
+                (
+                    str(x)
+                    for k in rows
+                    for x in ((k.get("kira") or {}).get("tarih"), (k.get("teslim") or {}).get("tarih"))
+                    if x
+                ),
+                default="",
+            )  # Y8: the job someone is at work on now comes before an older one
+            # Y16
+            p["kart_ozet"]["kabul_tarih"] = [
+                str((k.get("muhur") or {}).get("tarih") or "") for k in rows if k.get("muhur")
+            ]
+            if nxt:
+                p["kart_ozet"]["sira"] = {
+                    "baslik": nxt.get("baslik", ""),
+                    "kim": "sen" if nxt.get("kim") == "sahip" else "ajan",
+                }
+    if STORE is not None:  # Today's one list: the same rows the office counts (agent_panel)
+        d["bekleyen_tarif"] = agent_panel.waiting_recipes(STORE)
+        d["dosya_kararlari"] = [
+            {"id": c.get("id"), "file": c.get("file")} for c in agent_panel.file_lock.conflicts(STORE)
+        ]
     if radar_dil:  # #367: suggestions carry both languages; old one-language records get it on reading, file unchanged
         d["oneriler"] = [radar_dil.oneri_metni(o) if isinstance(o, dict) else o for o in d.get("oneriler") or []]
     d["belgeler"] = [
@@ -1937,6 +2071,42 @@ def w_content(req: dict[str, Any]) -> dict[str, Any]:
     return {"ok": True}
 
 
+def w_source_edit(req: dict[str, Any]) -> dict[str, Any]:
+    """Knowledge > a source card: Edit > Save, archive, merge (the person's own record, no agent needed)."""
+    data, o = find("depo", req["id"])
+    try:
+        duzen.edit_source(data, o, req, now())
+    except KeyError:
+        return {"ok": False, "hata": t("card_target_none")}
+    save("depo", data)
+    log_change("depo", o, "alan")
+    return {"ok": True}
+
+
+def w_step_edit(req: dict[str, Any]) -> dict[str, Any]:
+    """Projects > a step: edit, order, hold, send to the agent, archive, move to another project."""
+    data, p = find("projeler", req["proje"])
+    target = next((x for x in data if x.get("id") == req.get("hedef") and x is not p), None)
+    duzen.edit_step(p, target, req, now())
+    pull_queue(data)
+    save("projeler", data)
+    log_change("projeler", p, "alan")
+    return {"ok": True}
+
+
+def project_files() -> list[dict[str, Any]]:
+    """Knowledge > Files: every open project's folder and what is in it; p opens through /api/v2/dosya."""
+    out = []
+    for r in load("projeler", []):
+        if not isinstance(r, dict) or r.get("durum") == "arsiv":
+            continue
+        key = folder_key(str(r.get("id")))
+        rows = medya.assets_in(project_dir(str(r.get("id"))))[:200]
+        files = [{**f, "ad": os.path.basename(f["p"]), "p": key + "/" + f["p"]} for f in rows]
+        out.append({"id": r.get("id"), "ad": r.get("ad"), "key": key, "dosyalar": files})
+    return out
+
+
 def w_card_note(req: dict[str, Any]) -> dict[str, Any]:
     data, d = find("depo", req["id"])
     d.setdefault("notlar", []).append(
@@ -2094,7 +2264,13 @@ def routine_run(r: dict[str, Any]) -> str:
         key = "radar_already" if res.get("zaten") else "radar_queued" if res.get("sirada") else "radar_started"
         return routines.m(lang(), key)
     if r.get("ajan"):  # the routine's own agent, headless in its folder; its answer lands on the card when it ends
-        return routines.agent_start(STORE, r, lang(), lambda i, n, ok: routines.record(routine_update, i, n, ok, now()))
+        return routines.agent_start(
+            STORE,
+            r,
+            lang(),
+            lambda i, n, ok: routines.record(routine_update, i, n, ok, now()),
+            running=lambda i: routine_update(lambda rows: routines.mark_running(rows, i)),
+        )
     text = "\n".join(x for x in (f"Rutin: {r.get('ad')}", str(r.get("ne") or ""), str(r.get("kapsam") or "")) if x)
     data = load("mesajlar", [])
     msg = {"id": new_id("m"), "tarih": now(), "yazan": "Ellipix", "metin": text, "ekler": [], "etiket": "rutin"}
@@ -2147,6 +2323,8 @@ WRITES = {
     "/api/acil": w_urgent,
     "/api/icerik": w_content,
     "/api/kartnot": w_card_note,
+    duzen.SOURCE_ROUTE: w_source_edit,
+    duzen.STEP_ROUTE: w_step_edit,
     "/api/ses-yildiz": w_star,
     "/api/acildi": lambda r: {"ok": True},
     "/api/v2/geri-al": w_undo,
@@ -2210,7 +2388,7 @@ def sync_rows() -> list[dict[str, Any]]:
         {"kod": "esitleme", "ad": t("doc_sync"), "durum": "bilgi",
          "mesaj": t("doc_sync_app", app=t("app_" + app)) if app else t("doc_sync_none")},
         {"kod": "iki_bilgisayar", "ad": t("doc_two"), "durum": "uyari" if other else "tamam",
-         "mesaj": t("doc_two_on", ad=other["ad"]) if other else t("doc_two_off")},
+         "mesaj": t("doc_two_on", ad=other["ad"]) if other else t("doc_two_off_now")},
         {"kod": "cakisma_kopyasi", "ad": t("doc_copies"), "durum": "uyari" if copies else "tamam",
          "mesaj": t("doc_copies_n", n=len(copies)) if copies else t("doc_copies_none")},
     ]  # fmt: skip
@@ -2444,11 +2622,8 @@ class Handler(BaseHTTPRequestHandler):
                 tag = f'<script src="{src}"></script>\n<script src="/v2/kopya.js'
                 html = html.replace('<script src="/v2/kopya.js', tag, 1)
 
-            def stamp(m: re.Match[str]) -> str:
-                f = os.path.join(WEB, *m.group(2)[4:].split("/"))
-                return f'{m.group(1)}"{m.group(2)}?v={int(os.path.getmtime(f)) if os.path.exists(f) else 0}"'
-
-            html = re.sub(r'((?:src|href)=)"(/v2/(?:bolumler/)?[a-z0-9-]+\.(?:js|css))"', stamp, html)
+            v = web_stamp()
+            html = re.sub(r'((?:src|href)=)"(/v2/(?:bolumler/)?[a-z0-9-]+\.(?:js|css))"', rf'\1"\2?v={v}"', html)
             # the local install and the sample desk it opens (both hold the window key): the cookie came with the
             # window's ticket, or this is not the person; page-load headers can be typed by any program (G-03)
             if AGENT_KEY or PENCERE:
@@ -2465,7 +2640,7 @@ class Handler(BaseHTTPRequestHandler):
             f = os.path.join(WEB, *path[4:].split("/"))
             if os.path.isfile(f):
                 kind = "text/css; charset=utf-8" if f.endswith(".css") else "text/javascript; charset=utf-8"
-                # ?v=<mtime> stamped by /v2: a new file gets a new URL, so the browser may keep this one
+                # ?v=<web_stamp> stamped by /v2: new content gets a new URL, so the browser may keep this one
                 return self.send(200, open(f, "rb").read(), kind, LONG_CACHE if arg("v") else "no-store")
             if path.startswith("/v2/bolumler/") and path.endswith(".js"):  # optional section not on this build
                 return self.send(200, "", "text/javascript; charset=utf-8")
@@ -2478,8 +2653,10 @@ class Handler(BaseHTTPRequestHandler):
         }
         if path in page and os.path.isfile(os.path.join(WEB, page[path])):
             return self.send(200, open(os.path.join(WEB, page[path]), "rb").read(), "text/html; charset=utf-8")
-        if path in ("/manifest.webmanifest", "/sw.js") and os.path.isfile(os.path.join(WEB, path[1:])):
-            kind = "application/manifest+json" if path.endswith("manifest") else "text/javascript; charset=utf-8"
+        if path in ("/manifest.webmanifest", "/sw.js", "/icon.svg") and os.path.isfile(os.path.join(WEB, path[1:])):
+            kind = {"/manifest.webmanifest": "application/manifest+json", "/icon.svg": "image/svg+xml"}.get(
+                path, "text/javascript; charset=utf-8"
+            )
             return self.send(200, open(os.path.join(WEB, path[1:]), "rb").read(), kind)
         if self.stranger(path) or self.connection_refused(path, "GET", {k: v[0] for k, v in q.items()}):
             return
@@ -2614,6 +2791,10 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send(200, canvas_data(arg("id")))
             except KeyError:
                 return self.send(404, {"hata": "yok"})
+        if path == medya.FILES_ROUTE:
+            return self.send(200, {"projeler": project_files()})
+        if path == teslim_masa.GALLERY_ROUTE:
+            return self.send(200, read_json(os.path.join(HERE, "veri_tohum", "style_gallery.json"), {"items": []}))
         if path in ("/api/v2/kucuk", "/api/v2/dosya"):
             return self.media(path.endswith("kucuk"), arg("k", "projeler"), arg("p"))
         if path == "/api/ses":
@@ -2685,8 +2866,17 @@ class Handler(BaseHTTPRequestHandler):
     def data(self) -> None:
         d = all_data()
         if not self.founder():
+            # the person's own feedback stays theirs: Setup > Feedback lists it and exports it
+            me = author()
+            mine = [
+                f
+                for f in d.get("fikirler") or []
+                if str(f.get("tur", "")).startswith("geri-bildirim") and f.get("yazan") == me
+            ]
             for k in FOUNDER_ONLY_DATA:
                 d.pop(k, None)
+            if mine:
+                d["fikirler"] = mine
         d = self.agent_view(d)  # it is sent as text below (ETag), past send()'s own check
         stamp = d.pop("simdi")
         body = json.dumps(d, ensure_ascii=False)
@@ -2717,8 +2907,8 @@ class Handler(BaseHTTPRequestHandler):
             full = medya.safe_path(str(row["klasor"]), rest) if row else medya.safe_path(dpath(root), rel)
         except ValueError:
             return self.send(400, {"hata": "yol"})
-        # .json is no media kind (no gallery card), only a text preview
-        if not os.path.isfile(full) or not (medya.kind_of(full) or full.lower().endswith(".json")):
+        # .json and .pdf are no media kinds (no gallery card), only a preview
+        if not os.path.isfile(full) or not (medya.kind_of(full) or full.lower().endswith((".json", ".pdf"))):
             return self.send(200, PLACEHOLDER, "image/svg+xml", "max-age=3600")
         if thumb:
             small = medya.thumbnail(dpath("kucuk"), full)
@@ -2918,7 +3108,8 @@ class Handler(BaseHTTPRequestHandler):
         if kimlik.is_human(actor) or not AGENT_KEY or not who.startswith("bag_") or not path.startswith("/api/"):
             return False
         keys = connection_keys()
-        gone = keys is not None and not (keys / who).is_file()
+        # the exact name: a file system's own folding must not make `bag_x.` or `bag_X` pass as `bag_x` (audit Y7)
+        gone = keys is not None and not ((keys / who).is_file() and who in {p.name for p in keys.iterdir()})
         if baglantilar is None:  # never open: a desk that cannot read connections refuses every agent connection
             self.send(503, {"ok": False, "kod": "BAGLANTI_DENETIMI_YOK", "hata": t("yabanci")})
             return True
@@ -3165,7 +3356,7 @@ class Handler(BaseHTTPRequestHandler):
             if path in TO_AGENT and CFG["kind"] in ("yerel", "local") and not CFG["live"]:
                 fn = TO_AGENT[path]
             elif (path in DISABLED or path.startswith(("/api/v2/duzen/", "/api/v2/yonetim/"))) and not (
-                path == ROUTINE_ROUTE and own_desk()
+                (path == ROUTINE_ROUTE and own_desk()) or fn in (w_source_edit, w_step_edit)
             ):
                 key = DISABLED.get(path) or ("w_duzen" if "/duzen/" in path else "w_yonetim")
                 raise Refused(off_msg(t(key)))
@@ -3384,11 +3575,18 @@ def main(argv: list[str] | None = None) -> None:
     if CFG["kind"] in ("yerel", "local") and not CFG["live"]:  # not the sample, not a read-only copy
         from yerel import ajan_bagla  # noqa: PLC0415 - local install only
 
-        ajan_bagla.executor_wiring()  # d1: the person's own CLI agents run through the one executor gate
+        ajan_bagla.executor_wiring(CFG["data"])  # d1: the person's own CLI agents run through the one executor gate
+        agent_panel.file_lock.start_watcher(STORE)  # the lock works whether or not the panel is open
         threading.Thread(target=daily_backups, args=(CFG["data"],), daemon=True).start()
         threading.Thread(target=desk_watchdog, daemon=True).start()
         start_routines()  # Radar > Routines run while the desk is open; a run missed while closed runs once now
     srv = Server((a.host, a.port), Handler)
+    if CFG["kind"] in ("yerel", "local") and not CFG["live"]:
+        from pathlib import Path  # noqa: PLC0415
+
+        from yerel import runtime  # noqa: PLC0415 - local install only
+
+        runtime.note_running(Path(CFG["data"]), a.port)
     if STALL_S:
         threading.Thread(target=stall_watch, args=(a.port, STALL_S), daemon=True, name="stall-watch").start()
     print(f"Ellipix desk ({CFG['kind']}) on http://{a.host}:{a.port}/v2", flush=True)

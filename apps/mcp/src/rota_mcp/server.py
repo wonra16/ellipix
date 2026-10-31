@@ -205,6 +205,79 @@ def _drop_legacy(name: str, args: dict[str, Any]) -> tuple[dict[str, Any], list[
     return {k: v for k, v in args.items() if k not in old}, [{"code": "DEPRECATED", "message": note}]
 
 
+def _takes(name: str) -> str:
+    """Names what the tool takes, so a wrong field name does not cost several tries (row 32)."""
+    schema = ALL_SPECS[name].input_schema()
+    alanlar = ", ".join(schema.get("properties") or {})
+    zorunlu = ", ".join(schema.get("required") or [])
+    return f"{name} takes: {alanlar}" + (f" (required: {zorunlu})" if zorunlu else "") + f". See rota://schema/{name}"
+
+
+def _next_step(ns: dict[str, Any]) -> dict[str, Any]:
+    """next_step must work as given or say what is still needed (row 20): a field the tool does not take is dropped,
+    everything else that fails its schema is named in missing_fields for the agent to fill in."""
+    v = _VALIDATORS.get(ns["tool"])
+    if v is None:
+        return ns
+    args = dict(ns["args"])
+    eksik: list[str] = []
+    for e in v.iter_errors(args):
+        if e.validator == "required" and not e.absolute_path:
+            eksik += [r for r in e.validator_value if r not in args]
+        elif e.validator == "additionalProperties" and not e.absolute_path:
+            for k in [k for k in args if k not in (e.schema.get("properties") or {})]:
+                args.pop(k)
+        elif e.absolute_path:
+            eksik.append(str(e.absolute_path[0]))
+    out = {**ns, "args": args}
+    if eksik:
+        out["missing_fields"] = sorted(set(eksik))
+    return out
+
+
+def _kirp(data: dict[str, Any], limit: int, out: dict[str, Any]) -> dict[str, Any]:
+    """Shorten over-budget data so what is left is still useful: lists come down row by row and the first row survives
+    (row 15: a search answered "count 90" with no card at all); plain fields give way before a list does."""
+    data = dict(data)
+
+    def sigar() -> bool:
+        out["data"] = data
+        return envelope.response_units(out) <= limit
+
+    def kes(n: int) -> None:
+        for k, v in list(data.items()):
+            # delivery needs one evidence per criterion, all seen
+            if isinstance(v, list) and len(v) > n and k != "criteria":
+                data[k] = v[:n]
+                if k in ("items", "cards") and isinstance(data.get("offset"), int):  # the next page starts after it
+                    data["next_cursor"] = f"o:{data['offset'] + n}"
+
+    kes(5)
+    for k, v in list(data.items()):
+        if isinstance(v, str) and len(v) > 600:
+            data[k] = v[:600] + "..."
+    for n in (3, 1):
+        if not sigar():
+            kes(n)
+    if not sigar():  # one row is still too long: its long fields give way, its id and name stay
+        for k, v in list(data.items()):
+            if isinstance(v, list):
+                data[k] = [
+                    {a: (b[:160] + "...") if isinstance(b, str) and len(b) > 160 else b for a, b in x.items()}
+                    if isinstance(x, dict)
+                    else x
+                    for x in v
+                ]
+    for k in reversed([k for k, v in data.items() if not isinstance(v, list)]):
+        if sigar():
+            return data
+        if k not in ("count", "next_cursor", "offset"):
+            data.pop(k)
+    while not sigar() and data:
+        data.pop(next(reversed(data)))
+    return data
+
+
 def _invalid(name: str, args: dict[str, Any]) -> dict[str, Any] | None:
     errors = sorted(_VALIDATORS[name].iter_errors(args), key=lambda e: list(e.absolute_path))
     if errors:
@@ -216,7 +289,7 @@ def _invalid(name: str, args: dict[str, Any]) -> dict[str, Any] | None:
             "INVALID_INPUT",
             first.message[:300],
             field=str(field) if field else None,
-            fix_hint="Match the tool's inputSchema; see rota://schema/" + name,
+            fix_hint=_takes(name),
             retryable=True,
         )
     return None
@@ -253,11 +326,13 @@ def normalize(body: dict[str, Any], detail: str = "short") -> dict[str, Any]:
     }
     ns = body.get("next_step")
     if isinstance(ns, dict) and ns.get("tool"):
-        out["next_step"] = {
-            "tool": str(ns["tool"]),
-            "args": ns.get("args") if isinstance(ns.get("args"), dict) else {},
-            "why": str(ns.get("why", ""))[:200],
-        }
+        out["next_step"] = _next_step(
+            {
+                "tool": str(ns["tool"]),
+                "args": ns.get("args") if isinstance(ns.get("args"), dict) else {},
+                "why": str(ns.get("why", ""))[:200],
+            }
+        )
     if not out["ok"]:
         raw_err = body.get("error")
         err: dict[str, Any] = raw_err if isinstance(raw_err, dict) else {}
@@ -273,21 +348,14 @@ def normalize(body: dict[str, Any], detail: str = "short") -> dict[str, Any]:
         out["error"] = e
     limit = envelope.FULL_BUDGET if detail == "full" else envelope.RESPONSE_BUDGET
     if out["data"] and envelope.response_units(out) > limit:
-        data = dict(out["data"])
-        for k, v in list(data.items()):
-            if isinstance(v, list) and len(v) > 5:
-                data[k] = v[:5]
-                if k == "items" and isinstance(data.get("offset"), int):  # a cut page: the next starts after it
-                    data["next_cursor"] = f"o:{data['offset'] + 5}"
-            elif isinstance(v, str) and len(v) > 600:
-                data[k] = v[:600] + "..."
-        out["data"] = data
-        while envelope.response_units(out) > limit and isinstance(out["data"], dict) and out["data"]:
-            out["data"].pop(next(reversed(out["data"])))
+        out["data"] = _kirp(out["data"], limit, out)
+        cursor = out["data"].get("next_cursor") if isinstance(out["data"], dict) else None
         out["warnings"].append(
             {
                 "code": "RESPONSE_TRUNCATED",
-                "message": "The answer was shortened; ask item_get with detail=full for the rest.",
+                "message": f"The answer was shortened; call again with cursor={cursor} for the next rows."
+                if cursor
+                else "The answer was shortened; narrow the question (query, limit), or use detail=full.",
             }
         )
     out["cost"]["response_tokens"] = envelope.response_units(out)
@@ -364,6 +432,22 @@ def connection(ctx: Any) -> str:
     return who if who.startswith("bag_") and len(who) <= 40 else ""
 
 
+GIVEN_NAMES: dict[str, str] = {}  # User-Agent -> the name its initialize gave
+
+
+def note_client(body: bytes, user_agent: str) -> None:
+    """Y19: stateless HTTP forgets initialize, so the name a client gives there is kept for its later calls.
+    shortcut: by User-Agent and in memory; two clients on one library share the last name, a restart forgets until the
+    client initializes again. Upgrade when clients keep a session."""
+    try:
+        m = json.loads(body)
+        name = m["params"]["clientInfo"]["name"] if m.get("method") == "initialize" else ""
+    except (ValueError, KeyError, TypeError, AttributeError):
+        return
+    if isinstance(name, str) and name.strip():
+        GIVEN_NAMES[user_agent[:60]] = name.strip()[:60]
+
+
 def touch(ctx: Any) -> None:
     """#327 connection health: which agent app last reached Ellipix and when (the desk shows it beside "Connected").
     Tur 2a: by connection id when the call came with a connection's own key (no User-Agent guess)."""
@@ -373,9 +457,10 @@ def touch(ctx: Any) -> None:
     params = getattr(getattr(ctx, "session", None), "client_params", None)
     info = getattr(params, "clientInfo", None) or getattr(params, "client_info", None)
     who = connection(ctx) or str(getattr(info, "name", "") or "")[:60]
-    if not who:  # stateless HTTP keeps no initialize: the request's User-Agent names the app instead
+    if not who:  # stateless HTTP keeps no initialize: the name it gave then, else the request's User-Agent
         headers = getattr(getattr(ctx, "request", None), "headers", None) or {}
-        who = str(headers.get("user-agent", "") if hasattr(headers, "get") else "")[:60]
+        ua = str(headers.get("user-agent", "") if hasattr(headers, "get") else "")[:60]
+        who = GIVEN_NAMES.get(ua) or ua
     if not who:
         return
     f = contact_file()
@@ -443,8 +528,7 @@ def build_server(
     open_sets = toolsets.open_sets() if sets is None else sets
     listed = {s.name for s in listed_specs(open_sets)}
     lazy = toolsets.lazy() if lazy is None else lazy
-    if lazy:
-        listed.add(toolsets.TOOLS_FIND.name)
+    listed.add(toolsets.TOOLS_FIND.name)  # skills still name it: with the full list it answers, it just is not listed
     ready = frozenset(listed) if conn else frozenset(real) or REAL_TOOLS
     opened: dict[str, set[str]] = {}  # connection id -> groups it opened with tools_find (this process only)
 
@@ -464,7 +548,7 @@ def build_server(
             if n in listed
         ]
         return envelope.ok(
-            {"group": g, "tools": tools, "how": "Call these tools by name; they are on your list from now on."}
+            {"group": g, "tools": tools, "how": "Call these tools by name. Unavailable? Start a new session."}
         )
 
     async def run(name: str, args: dict[str, Any], request: Any, who: str = "") -> dict[str, Any]:

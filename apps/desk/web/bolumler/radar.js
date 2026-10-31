@@ -8,9 +8,10 @@ en:{ b_radar:'Radar', n_radar:'New tools and ideas, every day. Scans run only on
   taraAlt:'Scans every layer now without waiting for the night (official blogs, pioneer regional feeds, rising GitHub, Hugging Face, news; Reddit only if you switch it on). Does not overwrite the night report.',
   taraBasladi:'Radar started. The report appears in the list when done (~3-10 min).', sonTarama:t=>`last manual scan: ${t}`, radarYok:'No strong finds tonight.',
   rd_gundem:'Trending now', gd_alt:'What people search and read right now (Google Trends TR/US + top news TR), refreshed every 2 h. Press "Make content" on any item.', gd_yok:'Agenda not loaded yet (refreshes in the background).', gd_alan:l=>`Your field: ${l}. What is outside it waits in the folded box below.`, gd_alanYok:'You have not picked your field yet, so everything is shown except politics, court, sport, betting and accident news.', gd_alanSec:'Pick your field', gd_g_trend:'Trending', gd_g_haber:'News', gd_elenen:n=>`Filtered out (${n})`, gd_elek:{'siyaset':'politics', 'yargı / suç':'court and crime', 'spor':'sport', 'bahis':'betting', 'kaza / ölüm / hava':'accidents and weather', 'ekonomi':'prices and money', 'alan_disi':'outside your field'},
-  icerikYap:'Make content with this', icerikGitti:'Content idea card is being prepared (~3 min): Content > Ideas.', bizde:'we have', bizdeYok:'not in our knowledge', kanit:'evidence', ilkPuan:'first score', nedenPuan:'Why this score', dagilim:'Score spread today', sisti:p=>`${p}% are 9-10: scale inflated, check`, haber:'News', sonGece:'last night scan', sonElle:'last manual scan',
+  icerikYap:'Make content with this', icerikGitti:'Idea cards are in Content > Ideas.', bizde:'we have', bizdeYok:'not in our knowledge', kanit:'evidence', ilkPuan:'first score', nedenPuan:'Why this score', dagilim:'Score spread today', sisti:p=>`${p}% are 9-10: scale inflated, check`, haber:'News', sonGece:'last night scan', sonElle:'last manual scan',
   rd_hizli:'Quick scan', hz_alt:'Leave only what you want scanned: links, a topic, screenshots. Only these are scanned, nothing else. A topic is searched across open sources (Hacker News, GitHub, news, Hugging Face); every page passes the safety gate and is traced to its first source.',
   hz_ph:'Paste links or write the topic (one per line)…', hz_resim:'Add image', hz_ipucu:'Paste (Ctrl+V) or drop screenshots here', hz_tara:'🔎 Scan now', hz_gitti:'Scan started: first result in ~1-3 min.', hz_bos:'Leave a link, text or image first.',
+  hz_ajan:'Research with my agent', hz_ajanAlt:'Your connected agent researches this question with its own tools; the answer comes here with its sources.', hz_ajanYine:'Research again', hz_ajanKosuyor:a=>`${a} is researching. The answer comes here with its sources.`, hz_ajanGitti:a=>`${a} started researching.`, rd_olcusuz:'I do not know what you care about yet, so these scores measure how strong a finding is, not how useful it is to you. Add a topic and I will score by it.', rd_olcusuzGit:'Add a topic',
   hz_liste:'Scans', hz_yok:'No scans yet.', hz_ne:'What we can do', hz_kalite:'Where quality rises', hz_yanlis:'What we do wrong', hz_deneme:'1 short trial', hz_kanit:'Evidence', hz_guven:'Trust and gaps', hz_bulgular:'What stands out', hz_anladim:'Understood as:', hz_aradim:'searched:', hz_senin:'For you:', hz_dene:'A small first step:', hz_bakilamadi:'Could not check (look with your own session):', hz_rapor:'Report', hz_kart:'Card', hz_usta:'Review', hz_supheli:'suspicious · read as data',
   kn_son:'Last scan', kn_tarandi:'items scanned', kn_iyi:'good', kn_guclu:'strong', kn_kart:'Knowledge cards', kn_kapi:'Safety gate',
   kn_kaynakEkle:'+ Add source', kn_tur:'Type', kn_deger:'Channel URL / subreddit / search words', kn_kad:'Name (optional)', kn_plan:n=>`Next scan: ${n} sources`, kn_anahtarDuz:'✎ keywords', kn_anahtarKaydet:'Save keywords',
@@ -27,7 +28,7 @@ en:{ b_radar:'Radar', n_radar:'New tools and ideas, every day. Scans run only on
   rd_kaydedildi:'Saved. The Radar learns from it.', rd_izlendi:'Now followed: Radar › Followed topics.',
   rd_kullan:'Use', rd_kullanBaslik:'Use this finding', rd_yeniProje:'Start a new project', rd_projeyeEkle:'Add to a project:', rd_simdiAcik:'open now', rd_baskaProje:'Another project…', rd_projeAra:'Search projects', rd_projeEslesmez:'No matching project',
   rd_projeye:'Turn into a project', rd_projeOldu:p=>`Project "${p}" is open: 3 tasks and the source card.`, rd_cevrildi:'Turned into a project · open',
-  rd_tuvale:'Add to canvas', rd_begen:'Useful', rd_dahaFazla:'More', rd_tuvaleGitti:'On the canvas as a suggestion: apply it there.', rd_tuvaleEklendi:p=>`Added to the canvas of ${p} as a suggestion.`, rd_ac:'Open',
+  rd_teknik:'Technique cards', tk_yap:'Keep as a technique', tk_oldu:'Saved as a technique card. Plans of matching jobs will use it.', tk_alt:'What is worth keeping from your scans. A card that fits a job enters its plan. A trend goes stale in a month, a method in six months, a principle never.', tk_yok:'No cards yet. Press Keep as a technique on a find in Quick scan.', tk_toplandi:'collected', tk_eskir:'goes stale', tk_eskirYok:'does not go stale', tk_bayat:'Stale: it stays here, but no longer enters plans until it is seen again.', tk_arsiv:'Archive', tk_geri:'Bring back', tk_durum:{goruldu:'Seen',sokuldu:'Taken apart',denendi:'Tried here',olculdu:'Measured',hatta:'In use'}, tk_tur:{trend:'Trend',yontem:'Method',ilke:'Principle'}, rd_tuvale:'Add to canvas', rd_begen:'Useful', rd_dahaFazla:'More', rd_tuvaleGitti:'On the canvas as a suggestion: apply it there.', rd_tuvaleEklendi:p=>`Added to the canvas of ${p} as a suggestion.`, rd_ac:'Open',
   rd_neOlur:'What can you do with this', rd_no_neden:'Why now', rd_no_yollar:'Ways', rd_no_maliyet:'Cost', rd_no_risk:'Risk', rd_no_deneme:'Cheapest trial',
   rd_ivmeAlt:'GitHub stars gained per day', rd_nabiz_parliyor:'shining in its first 48 hours', rd_nabiz_kisa_omurlu:'likely short-lived, wait for day two', rd_nabizAlt:'An attention sign from our first 13 days of data, not a forecast; score and order are unchanged.', rd_olcum:'{h} h: {d} ({v}/h)', rd_olcumAlt:'Measured again at 6, 24 and 48 hours after it was first seen: count, gain per hour.', rd_gunKisa:'day', rd_kacirilan:'not in 3 newsletters', rd_kacirilanAlt:'None of three public AI newsletters (TLDR AI, Ben’s Bites, The Rundown AI) carried this.',
   rd_arsiv:'Archive', rd_yarisma:'Competitions', rd_egriler:'Your topics: 30 and 90 days', rd_egriYok:'Follow a topic to see its curve.', rd_son7:(a,b)=>`last 7 days ${a}, the 7 before ${b}`,
@@ -53,9 +54,10 @@ tr:{ b_radar:'Radar', n_radar:'Her gün yeni araçlar ve fikirler. Taramalar yal
   taraAlt:'Gece taramasını beklemeden bütün katmanları şimdi tarar (resmi bloglar, öncü bölge akışları, GitHub yükselen, Hugging Face, haberler; Reddit yalnız sen açarsan). Gece raporunu ezmez.',
   taraBasladi:'Radar başladı. Bitince rapor listede belirir (~3-10 dk).', sonTarama:t=>`son elle tarama: ${t}`, radarYok:'Bu gece güçlü bulgu yok.',
   rd_gundem:'Gündem', gd_alt:'Şu an aranan ve okunan konular (Google Trends TR/ABD + Türkiye’de en çok okunan haberler), 2 saatte bir tazelenir. Her maddede "Bununla içerik yap".', gd_yok:'Gündem henüz yüklenmedi (arka planda tazeleniyor).', gd_alan:l=>`Senin alanın: ${l}. Dışında kalanlar aşağıda katlı durur.`, gd_alanYok:'Henüz alanını seçmedin; siyaset, mahkeme, spor, bahis ve kaza haberleri dışında her şey gösteriliyor.', gd_alanSec:'Alanını seç', gd_g_trend:'Gündemde', gd_g_haber:'Haberler', gd_elenen:n=>`Elenen (${n})`, gd_elek:{'siyaset':'siyaset', 'yargı / suç':'mahkeme ve suç', 'spor':'spor', 'bahis':'bahis', 'kaza / ölüm / hava':'kaza ve hava', 'ekonomi':'fiyat ve para', 'alan_disi':'alanının dışında'},
-  icerikYap:'Bununla içerik yap', icerikGitti:'İçerik fikri kartı hazırlanıyor (~3 dk): İçerik > Fikirler.', bizde:'bizde', bizdeYok:'bilgimizde yok', kanit:'kaynak', ilkPuan:'ilk puan', nedenPuan:'Neden bu puan', dagilim:'Bugünkü puan dağılımı', sisti:p=>`%${p}'i 9-10: ölçek şişmiş, kontrol et`, haber:'Haber', sonGece:'son gece taraması', sonElle:'son elle tarama',
+  icerikYap:'Bununla içerik yap', icerikGitti:'Fikir kartları İçerik > Fikirler’de.', bizde:'bizde', bizdeYok:'bilgimizde yok', kanit:'kaynak', ilkPuan:'ilk puan', nedenPuan:'Neden bu puan', dagilim:'Bugünkü puan dağılımı', sisti:p=>`%${p}'i 9-10: ölçek şişmiş, kontrol et`, haber:'Haber', sonGece:'son gece taraması', sonElle:'son elle tarama',
   rd_hizli:'Hızlı tarama', hz_alt:'Yalnız taranmasını istediğini bırak: link, konu, ekran görüntüsü. Sadece bunlar taranır, başka hiçbir şey. Konu açık kaynaklarda (Hacker News, GitHub, haberler, Hugging Face) aranır; her sayfa güvenlik kapısından okunur ve ilk kaynağına kadar izlenir.',
   hz_ph:'Linkleri yapıştır ya da konuyu yaz (her satıra bir tane)…', hz_resim:'Görsel ekle', hz_ipucu:'Ekran görüntüsünü yapıştır (Ctrl+V) ya da buraya sürükle', hz_tara:'🔎 Şimdi tara', hz_gitti:'Tarama başladı: ilk sonuç ~1-3 dk.', hz_bos:'Önce link, yazı ya da görsel bırak.',
+  hz_ajan:'Ajanımla araştır', hz_ajanAlt:'Bağlı ajanın bu soruyu kendi araçlarıyla araştırır; cevap kaynaklarıyla buraya gelir.', hz_ajanYine:'Yeniden araştırt', hz_ajanKosuyor:a=>`${a} araştırıyor. Cevap kaynaklarıyla buraya gelecek.`, hz_ajanGitti:a=>`${a} araştırmaya başladı.`, rd_olcusuz:'Neyle ilgilendiğini henüz bilmiyorum; bu puanlar bulgunun gücünü ölçüyor, sana yararını değil. Bir konu ekle, ona göre puanlayayım.', rd_olcusuzGit:'Konu ekle',
   hz_liste:'Taramalar', hz_yok:'Henüz tarama yok.', hz_ne:'Bununla ne yaparız', hz_kalite:'Kalite nereye çıkar', hz_yanlis:'Neyi yanlış yapıyoruz', hz_deneme:'1 kısa deneme', hz_kanit:'Kaynak', hz_guven:'Güven ve eksikler', hz_bulgular:'Öne çıkanlar', hz_anladim:'Şöyle anladım:', hz_aradim:'aradıklarım:', hz_senin:'Senin için:', hz_dene:'Küçük bir ilk adım:', hz_bakilamadi:'Bakılamayanlar (kendi oturumunla bakabilirsin):', hz_rapor:'Rapor', hz_kart:'Kart', hz_usta:'Denetim', hz_supheli:'şüpheli · veri olarak okundu',
   kn_son:'En son tarama', kn_tarandi:'bulgu tarandı', kn_iyi:'iyi', kn_guclu:'güçlü', kn_kart:'Bilgi kartı', kn_kapi:'Güvenlik kapısı',
   kn_kaynakEkle:'+ Kaynak ekle', kn_tur:'Tür', kn_deger:'Kanal adresi / subreddit / arama kelimesi', kn_kad:'Ad (isteğe bağlı)', kn_plan:n=>`Sonraki tarama: ${n} kaynak`, kn_anahtarDuz:'✎ anahtar kelime', kn_anahtarKaydet:'Kelimeleri kaydet',
@@ -72,7 +74,7 @@ tr:{ b_radar:'Radar', n_radar:'Her gün yeni araçlar ve fikirler. Taramalar yal
   rd_kaydedildi:'Kaydedildi. Radar bundan öğrenir.', rd_izlendi:'Takibe alındı: Radar › Takip edilen konular.',
   rd_kullan:'Kullan', rd_kullanBaslik:'Bu bulguyu kullan', rd_yeniProje:'Yeni proje başlat', rd_projeyeEkle:'Projeye ekle:', rd_simdiAcik:'şu an açık', rd_baskaProje:'Başka proje…', rd_projeAra:'Proje ara', rd_projeEslesmez:'Eşleşen proje yok',
   rd_projeye:'Projeye çevir', rd_projeOldu:p=>`"${p}" projesi açıldı: 3 iş ve kaynak kartı.`, rd_cevrildi:'Projeye çevrildi · aç',
-  rd_tuvale:'Tuvale ekle', rd_begen:'İşe yarar', rd_dahaFazla:'Daha fazla', rd_tuvaleGitti:'Tuvalde öneri olarak duruyor: orada uygula.', rd_tuvaleEklendi:p=>`${p} tuvaline öneri olarak eklendi.`, rd_ac:'Aç',
+  rd_teknik:'Teknik kartları', tk_yap:'Teknik olarak sakla', tk_oldu:'Teknik kartı oldu. Uyan işlerin planı bunu kullanır.', tk_alt:'Taramalarından saklamaya değer olanlar. İşe uyan kart o işin planına girer. Akım bir ayda, yöntem altı ayda eskir, ilke eskimez.', tk_yok:'Henüz kart yok. Hızlı taramadaki bir bulguda Teknik olarak sakla düğmesine bas.', tk_toplandi:'toplandı', tk_eskir:'eskir', tk_eskirYok:'eskimez', tk_bayat:'Eskidi: burada durur, yeniden görülene kadar plana girmez.', tk_arsiv:'Arşivle', tk_geri:'Geri al', tk_durum:{goruldu:'Görüldü',sokuldu:'Söküldü',denendi:'Bizde denendi',olculdu:'Ölçüldü',hatta:'Kullanımda'}, tk_tur:{trend:'Akım',yontem:'Yöntem',ilke:'İlke'}, rd_tuvale:'Tuvale ekle', rd_begen:'İşe yarar', rd_dahaFazla:'Daha fazla', rd_tuvaleGitti:'Tuvalde öneri olarak duruyor: orada uygula.', rd_tuvaleEklendi:p=>`${p} tuvaline öneri olarak eklendi.`, rd_ac:'Aç',
   rd_neOlur:'Bununla ne olur', rd_no_neden:'Neden şimdi', rd_no_yollar:'Yollar', rd_no_maliyet:'Maliyet', rd_no_risk:'Risk', rd_no_deneme:'En ucuz deneme',
   rd_ivmeAlt:'GitHub’da günde kazanılan yıldız', rd_nabiz_parliyor:'ilk 48 saatte parlıyor', rd_nabiz_kisa_omurlu:'büyük ihtimal kısa ömürlü, ikinci günü bekle', rd_nabizAlt:'İlk 13 günlük verimizden bir dikkat işareti, tahmin değil; puan ve sıra değişmez.', rd_olcum:'{h} sa: {d} ({v}/sa)', rd_olcumAlt:'İlk görüldükten 6, 24 ve 48 saat sonra yeniden ölçüldü: sayı, saatte kazanç.', rd_gunKisa:'gün', rd_kacirilan:'3 bültende yok', rd_kacirilanAlt:'Üç açık YZ bülteninin (TLDR AI, Ben’s Bites, The Rundown AI) hiçbiri bunu vermedi.',
   rd_arsiv:'Arşiv', rd_yarisma:'Yarışmalar', rd_egriler:'Konuların: 30 ve 90 gün', rd_egriYok:'Eğrisini görmek için bir konuyu takibe al.', rd_son7:(a,b)=>`son 7 gün ${a}, önceki 7 gün ${b}`,
@@ -96,14 +98,14 @@ const RT = ['radar','derin','x'];
 // the extension key is a password for the browser extension: never on screen in full (a screenshot, a shared screen)
 const gizliAnahtar = k => k ? '•'.repeat(8) + esc(String(k).slice(-4)) : '';
 const TARA_T = {  // kept beside taraKutu (not in the big dictionary) so it merges cleanly with the text pass
-  en:{ adim:(a,n,ne)=>`step ${a} of ${n}${ne==='puan'?' · scoring':ne==='rapor'?' · writing the report':ne?' · '+ne:''}`, gecen:d=>`${d} min so far`, kalan:d=>`about ${d} min left` },
-  tr:{ adim:(a,n,ne)=>`${n} adımın ${a}. adımı${ne==='puan'?' · puanlanıyor':ne==='rapor'?' · rapor yazılıyor':ne?' · '+ne:''}`, gecen:d=>`${d} dk oldu`, kalan:d=>`yaklaşık ${d} dk kaldı` } };
+  en:{ adim:(a,n,ne)=>`step ${a} of ${n}${ne==='puan'?' · scoring':ne==='rapor'?' · writing the report':ne?' · '+ne:''}`, gecen:d=>`${d} min so far` },
+  tr:{ adim:(a,n,ne)=>`${n} adımın ${a}. adımı${ne==='puan'?' · puanlanıyor':ne==='rapor'?' · rapor yazılıyor':ne?' · '+ne:''}`, gecen:d=>`${d} dk oldu` } };
 function taraKutu(){
   /* 20 Oct spec F5: the last night scan and the last manual scan are separate and correct */
   const rt = V.radar_tarama||{}, st = (V.konular||{}).son_tarama||{};
   /* bug hunt O9: while it runs, how far it is and about how long is left (the last run's length) */
-  const il = rt.ilerleme, dk = s => Math.max(1, Math.round(s/60)), kalan = il && il.onceki_sure ? il.onceki_sure - (rt.gecen||0) : 0, t = TARA_T[A.dil === 'en' ? 'en' : 'tr'];
-  const ilerleme = rt.calisiyor ? [il ? t.adim(il.adim, il.toplam, il.ne) : '', rt.gecen != null ? t.gecen(dk(rt.gecen)) : '', kalan > 30 ? t.kalan(dk(kalan)) : ''].filter(Boolean).join(' · ') : '';
+  const il = rt.ilerleme, dk = s => Math.max(1, Math.round(s/60)), t = TARA_T[A.dil === 'en' ? 'en' : 'tr'];
+  const ilerleme = rt.calisiyor ? [il ? t.adim(il.adim, il.toplam, il.ne) : '', rt.gecen != null ? t.gecen(dk(rt.gecen)) : ''].filter(Boolean).join(' · ') : '';
   return `<div class="dugmeler" style="margin:0"><button class="dug ikinci" data-radartara="1" ${rt.calisiyor?'disabled':''}>${rt.calisiyor?T('taraniyor'):T('tara')}</button>${ilerleme?`<span class="etiket" data-taraIlerleme="1" role="status">${esc(ilerleme)}</span>`:''}</div>
     ${(()=>{ const S = ((rt.oturum||{}).siteler||[]).filter(x=>x.bekleyen && x.onay!=='reddedildi'); return S.length ? `<div class="sol-cizgi" style="font-size:var(--t-3);margin-top:8px;max-width:380px">${T('rd_oturum_bekliyor', S.reduce((a,x)=>a+x.bekleyen,0), S.map(x=>esc(x.host)).join(', '))}</div>` : ''; })()}
     ${rt.ilk_sor ? `<div class="sol-cizgi sari-c" style="font-size:var(--t-3);margin-top:8px;max-width:380px">${T('ilkSor')} <button class="cip kucuk" data-altsekme="hizli">${T('ilkSorGit')}</button></div>` : ''}
@@ -153,7 +155,9 @@ function kullanIc(x){
     <div class="rd-k-etk">${T('rd_projeyeEkle')}</div>${son.map(p => pb(p)).join('')}
     ${L.length > 3 ? (rdAc.ara[x.id] ? `<input type="search" class="rd-k-ara" data-rdkara="${id}" placeholder="${esc(T('rd_projeAra'))}" aria-label="${esc(T('rd_projeAra'))}">
       <div data-rdksonuc>${L.slice(3).map(p => pb(p, ` data-ad="${esc(String(p.ad || '').toLocaleLowerCase())}"`)).join('')}<div class="soluk rd-k-yok" hidden>${T('rd_projeEslesmez')}</div></div>`
-      : `<button type="button" role="menuitem" class="rd-k-sat" data-rdkbaska="${id}">${T('rd_baskaProje')}</button>`) : ''}</div>`;
+      : `<button type="button" role="menuitem" class="rd-k-sat" data-rdkbaska="${id}">${T('rd_baskaProje')}</button>`) : ''}
+    ${x.baslik ? `<button type="button" role="menuitem" class="rd-k-sat" data-icgonder='${esc(JSON.stringify({id:x.id, baslik:x.baslik, tr_baslik:x.tr_baslik||'', url:x.url||'', neden:x.neden||'', ozet:x.ozet||''}))}'>✨ ${T('icerikYap')}</button>` : ''}
+  </div>`;
 }
 const kullanStil = `<style>.rd-kullan{display:grid;gap:2px;margin:6px 0 0;padding:6px;border:1px solid var(--cizgi);border-radius:10px;background:var(--lac);text-align:left}
   .rd-k-bas{font-weight:600;padding:4px 8px}.rd-k-etk{font-size:var(--t-2);color:var(--gri);padding:6px 8px 2px}
@@ -232,6 +236,7 @@ function onemli(){
   const kartAd = x => { const z = x.bizde; return z ? `<button class="cip kucuk" data-depoac="${esc(z.ad)}">📌 ${T('bizde')}: ${esc(kisalt(z.ad,50))}</button>` : `<span class="cip kucuk durgun">${T('bizdeYok')}</span>`; };
   const secim = s => !s ? '' : `<span class="cip kucuk durgun">${s.startsWith('konu:') ? T('rd_s_konu', s.slice(5)) : T('rd_s_'+s)}</span>`;
   return `<div class="blok-bas"><span class="etiket">${!R.tarih?T('hz_yok'):`${T(R.olcek==='puan3'?'rd_bugun3':'radarBugun', guzelTarih(R.tarih))} · ${bos?`<b>${T('islenmedi', bos)}</b>`:T('hepsiIslendi')}`}</span></div>
+    ${V.radar_olcusuz?`<div class="sol-cizgi sari-c" data-test="olcusuz" style="font-size:var(--t-3);margin-bottom:10px">${T('rd_olcusuz')} <button class="cip kucuk" data-rdolcu="1">${T('rd_olcusuzGit')}</button></div>`:''}
     ${top?`<div class="sol-cizgi ${yuksek/top>0.3?'sari-c':''}" style="font-size:var(--t-3);margin-bottom:10px"><b>${T('dagilim')}:</b> ${esc(dagYaz)}${yuksek/top>0.3?` · <b>${T('sisti', Math.round(yuksek/top*100))}</b>`:''}</div>`:''}
     ${L.length ? `<div class="liste">${L.map((x,i)=>`<div class="satir" data-rdkart="${esc(x.id)}" data-koken="${esc(x.koken||'')}"><div class="puan" style="color:var(--kemik)" title="${esc(T('ilkPuan'))}: ${esc(x.puan??'')}">${x.puan2??''}${x.aralik?`<div class="etiket" title="${T('rd_aralik')}" style="font-size:var(--t-2)">${esc(x.aralik[0])}-${esc(x.aralik[1])}</div>`:''}</div>
       <div><div class="baslik">${esc(x.baslik)}</div>
@@ -261,6 +266,7 @@ function gundem(){
 }
 function raporlar(){
   const L = (V.raporlar||[]).filter(r=>RT.includes(r.tur));
+  if(!L.length) return `<div class="bos">${T('rp_yok')} <button class="cip kucuk" data-git="radar" data-altgit="hizli">${T('rp_tara')}</button></div>`;
   if(!window.radarRapor || !L.some(r=>r.ad===window.radarRapor)) window.radarRapor = (L[0]||{}).ad;
   return `<div class="okuyucu uc"><div class="ok-liste">${L.map(r=>`<button class="${r.ad===window.radarRapor?'on':''}" data-rrapor="${esc(r.ad)}"><span class="l-ad">${esc(r.baslik||r.ad)}</span><span class="etiket">${esc(r.tur)} · ${guzelTarih(r.tarih)}</span></button>`).join('') || `<div class="bos">—</div>`}</div><article class="md" id="radar-md"></article><nav class="toc" id="radar-toc" aria-label="contents"></nav></div>`;
 }
@@ -277,7 +283,7 @@ let hzEk = [], hzMetin = '';
    whose sections follow the intent (s.iskelet), its status (hazir / yok / erisilemedi / bitmedi) and a live scan. */
 sozlukEkle({
 en:{ hz_soru:'What are you looking for?', hz_amac:'What will you do with it?', hz_zaman:'By when, in what form?', hz_zamanPh:'e.g. Friday, one page', hz_bildigin:'What do you already know?', hz_bildiginPh:'what you know, so only the new shows',
-  hz_amacSec:'—', hz_a_karar:'Decide', hz_a_icerik:'Make content', hz_a_ogrenme:'Learn', hz_a_satin_alma:'Buy', hz_a_teslim:'Deliver work',
+  rp_yok:'No reports yet. A Radar scan leaves one here.', rp_tara:'Start a quick scan', hz_amacSec:'—', hz_a_karar:'Decide', hz_a_icerik:'Make content', hz_a_ogrenme:'Learn', hz_a_satin_alma:'Buy', hz_a_teslim:'Deliver work',
   hz_anla:'Understood as:', hz_anlaSor:'Not sure what you need. Which one?', hz_otomatik:'guess from my words', hz_niyetDegis:'Change',
   hz_ilerleme:(a,n)=>`${a} of ${n} lines done`, hz_ilk:'first finds are in; sources are still being traced', hz_bitti:t=>`Scan finished: ${t}`,
   hz_tumu:n=>`All finds (${n})`, hz_denenen:'Paths tried:', hz_kontrol:'Still in force? Check the date in the original text.', hz_kaynakSay:n=>`${n} source${n>1?'s':''}`,
@@ -286,7 +292,7 @@ en:{ hz_soru:'What are you looking for?', hz_amac:'What will you do with it?', h
   tz_saat:'fresh within hours', tz_gun:'daily', tz_hafta:'weekly', tz_ay:'months', tz_yil:'years', tz_zamansiz:'timeless', tz_surum:'current version', tz_iddia:'as of the claim', tz_yururluk:'the text in force', tz_guncel:'current', hz_aynen:'Search as I wrote it', hz_aynenAlt:'Your words exactly as typed (quotes, site:, -word, OR kept), no guess and no rewrite.', ny_aynen:'As written', hz_iz:'Find the first source', hz_izAlt:'Who said it first and when: Hacker News, GitHub and the Wayback Machine, with an archive copy as proof.', hz_ornek:'Try one:', hz_brif:'Copy the brief for your agent', hz_takip:'Next:',
   hz_meslek:'Your field (optional)', hz_m_avukat:'Law', hz_m_doktor:'Medicine', hz_m_arastirmaci:'Research', hz_m_eticaret:'E-commerce', hz_m_kurgucu:'Video editing', hz_m_icerik:'Content (platforms)', hz_meslekPh:'e.g. accountant, architect, video editor', hz_m_yazilimci:'Software', hz_m_ogretmen:'Teaching', hz_m_tasarimci:'Design' },
 tr:{ hz_soru:'Ne arıyorsun?', hz_amac:'Bununla ne yapacaksın?', hz_zaman:'Ne zamana, hangi biçimde?', hz_zamanPh:'ör. cuma, tek sayfa', hz_bildigin:'Zaten bildiğin ne?', hz_bildiginPh:'bildiklerin; yalnız yenisi gelsin',
-  hz_amacSec:'—', hz_a_karar:'Karar vereceğim', hz_a_icerik:'İçerik yapacağım', hz_a_ogrenme:'Öğreneceğim', hz_a_satin_alma:'Satın alacağım', hz_a_teslim:'İş teslim edeceğim',
+  rp_yok:'Henüz rapor yok. Radar taraması bitince buraya düşer.', rp_tara:'Hızlı tarama başlat', hz_amacSec:'—', hz_a_karar:'Karar vereceğim', hz_a_icerik:'İçerik yapacağım', hz_a_ogrenme:'Öğreneceğim', hz_a_satin_alma:'Satın alacağım', hz_a_teslim:'İş teslim edeceğim',
   hz_anla:'Şöyle anladım:', hz_anlaSor:'Tam anlayamadım. Hangisini arıyorsun?', hz_otomatik:'sözlerimden tahmin et', hz_niyetDegis:'Değiştir',
   hz_ilerleme:(a,n)=>`${n} satırın ${a} tanesi bitti`, hz_ilk:'ilk bulgular geldi; kaynak izi sürüyor', hz_bitti:t=>`Tarama bitti: ${t}`,
   hz_tumu:n=>`Tüm bulgular (${n})`, hz_denenen:'Denenen yollar:', hz_kontrol:'Yürürlükte mi? Asıl metinden tarihini kontrol et.', hz_kaynakSay:n=>`${n} kaynak`,
@@ -332,10 +338,11 @@ function hzTeslim(s){
   const d = s.teslim, M = d.maddeler||[], soz = d.sozlesme||{};
   const host = u => { try{ return new URL(u).hostname.replace(/^www\./, ''); }catch(_){ return ''; } };
   const url = m => ((m.kaynaklar||[])[0]||{}).url || '';
-  const bas = m => url(m) ? `<a href="${esc(url(m))}" target="_blank" rel="noopener noreferrer">${esc(kisalt(m.bulgu, 120))}</a>` : esc(kisalt(m.bulgu, 120));
-  const guv = m => `<span class="cip kucuk durgun" title="${esc(m.neden||'')}">${esc(m.guven.not)} · ${esc(T('hz_kaynakSay', m.guven.bagimsiz_kaynak))}</span>`;
+  const cumle = m => !m.alinti || url(m).includes('#') ? url(m) : url(m) + '#:~:text=' + encodeURIComponent(m.alinti.split(/\s+/).slice(0, 8).join(' ')).replace(/-/g, '%2D');
+  const bas = m => url(m) ? `<a href="${esc(cumle(m))}" target="_blank" rel="noopener noreferrer">${esc(kisalt(m.bulgu, 120))}</a>` : esc(kisalt(m.bulgu, 120));
+  const guv = m => `<span class="cip kucuk durgun" title="${esc(m.neden||'')}">${esc(m.guven.not)} · ${esc(T('hz_kaynakSay', m.guven.bagimsiz_kaynak))}</span> <button class="cip kucuk" data-tkyap="${esc(JSON.stringify({ad:m.bulgu||'', ne:m.alinti||m.sana_ne_demek||'', url:url(m), kaynak:host(url(m))}))}">${T('tk_yap')}</button>`;
   const alt = m => [m.sana_ne_demek, m.yenilik].filter(Boolean).map(esc).join(' · ');
-  const altSat = m => alt(m) ? `<div class="soluk" style="font-size:var(--t-3)">${alt(m)}</div>` : '';
+  const altSat = m => (m.alinti ? `<div class="soluk" data-test="alinti" style="font-size:var(--t-3)">“${esc(m.alinti)}”</div>` : '') + (alt(m) ? `<div class="soluk" style="font-size:var(--t-3)">${alt(m)}</div>` : '');
   const satir = (m, on) => `<li style="margin:5px 0">${on||''}${bas(m)} ${guv(m)}${altSat(m)}</li>`;
   const td = 'style="text-align:left;padding:4px;border-bottom:1px solid var(--cizgi)"';
   const yollar = [(d.tried_paths||[]).length ? `${T('hz_denenen')} ${esc(d.tried_paths.slice(0,4).join('; '))}` : '', (s.sonraki_yol||[]).length ? `${T('hz_sonraki')} ${s.sonraki_yol.map(esc).join(' ')}` : '']
@@ -358,16 +365,29 @@ function hzTeslim(s){
   const tumu = kart.length > M.length ? `<details style="margin-top:6px"><summary class="etiket">${T('hz_tumu', kart.length)}</summary><ol style="margin:4px 0 0 18px;font-size:var(--t-3)">${kart.map(c=>`<li><a href="${esc(c.url||'')}" target="_blank" rel="noopener noreferrer">${esc(kisalt(c.baslik||'',110))}</a> <span class="soluk">· ${esc(host(c.url||''))}${typeof c.puan==='number'?' · '+c.puan+'/10':''}</span></li>`).join('')}</ol></details>` : '';
   return `${s.niyet ? `<div class="soluk" style="font-size:var(--t-3)">${T('hz_anla')} ${esc(T('ny_'+s.niyet))}${s.tazelik ? ' · ' + esc(T('tz_'+s.tazelik)) : ''}</div>` : ''}${(s.iskelet||['karar','maddeler','kaynaklar']).map(k=>(B[k]||(()=>''))()).join('')}${yollar}${tumu}`;
 }
+const hzAjanSira = new Set();  // shortcut: the wait lives in the open page, a closed page leaves the button; move it to the scan when scans run unattended
+async function hzAjanBaslat(id){
+  try{ const r = await post('/api/v2/radar-agent', {id, dil:A.dil}), d = r.data||{};
+    tost(d.yok ? d.not : T('hz_ajanGitti', d.ajan)); await tazele(true); }catch(err){ tost(err.message||T('hata')); }
+}
+const hzAjanSat = x => {
+  const a = (V.radar_ajan_durum||{})[x.id];
+  if(a && a.durum === 'calisiyor') return `<div class="etiket" role="status" data-test="ajan-kosuyor" style="margin-top:8px">${T('hz_ajanKosuyor', esc(a.ad))}</div>`;
+  if(['sirada','calisiyor'].includes(x.durum)) return '';
+  const on = a && a.durum === 'olmadi' ? `<div class="sol-cizgi sari-c" data-test="ajan-olmadi" style="margin-top:8px;font-size:var(--t-3)">${esc(a.not)}</div>` : '';
+  return `${on}<div class="dugmeler" style="margin-top:8px"><button class="cip kucuk" data-hzajan="${esc(x.id)}" title="${esc(T('hz_ajanAlt'))}">${T(a ? 'hz_ajanYine' : 'hz_ajan')}</button></div>`;
+};
 function hzBittiMi(){  // a scan that ended while the person looked elsewhere: one notice (4.1-3)
   for(const x of V.hizli||[]){
     const once = hzDurum[x.id]; hzDurum[x.id] = x.durum;
+    if(once && once !== x.durum && hzAjanSira.delete(x.id)) hzAjanBaslat(x.id);
     if(once && once !== x.durum && x.durum === 'bitti'){
       const t = T('hz_bitti', kisalt(x.metin||'', 60)); tost(t);
       try{ if(window.Notification && Notification.permission === 'granted' && document.hidden) new Notification('Ellipix', {body:t}); }catch(_){}
     }
   }
   clearTimeout(hzIzle);
-  if((V.hizli||[]).some(x=>['sirada','calisiyor'].includes(x.durum))) hzIzle = setTimeout(() => tazele(false), 3000);  // stream: poll fast while one runs
+  if((V.hizli||[]).some(x=>['sirada','calisiyor'].includes(x.durum)) || Object.values(V.radar_ajan_durum||{}).some(a=>a.durum==='calisiyor')) hzIzle = setTimeout(() => tazele(false), 3000);  // stream: poll fast while one runs
 }
 const hzCip = d => `<span class="cip kucuk durgun ${d==='bitti'?'an-c':d==='hata'?'kir-c':'sari-c'}">${typeof AT==='function'?AT('d_'+d):d}</span>`;
 function hzEkCiz(){ const k = document.getElementById('hz-ekler'); if(k) k.innerHTML = hzEk.map((v,i)=>`<span style="position:relative;display:inline-block;margin:6px 6px 0 0"><img src="${v}" alt="" style="height:64px;border:1px solid var(--cizgi)"><button data-hzkaldir="${i}" aria-label="x" class="cip kucuk" style="position:absolute;top:-6px;right:-6px">×</button></span>`).join(''); }
@@ -380,22 +400,24 @@ function hizli(){
     <div id="hz-ornek" style="margin-top:6px"></div><div id="hz-anla" style="margin-top:6px"></div><div class="soluk" style="font-size:var(--t-3);margin-top:4px">${T('hz_ipucu')}</div><div id="hz-ekler"></div>${hzHedefKutu()}
     <div class="dugmeler" style="margin-top:10px"><label class="cip kucuk" style="cursor:pointer">🖼 ${T('hz_resim')}<input type="file" accept="image/*" multiple id="hz-dosya" style="display:none"></label><button class="dug" data-hztara="1">${T('hz_tara')}</button><button class="dug ikinci" data-hztara="aynen" title="${esc(T('hz_aynenAlt'))}">${T('hz_aynen')}</button><button class="dug ikinci" data-hztara="iz" title="${esc(T('hz_izAlt'))}">${T('hz_iz')}</button></div></div></div>
   <div class="panel"><div class="b-kucuk">${T('hz_liste')} · ${L.length}</div>
-    ${L.length ? L.map(x=>`<details ${x===L[0]?'open':''} style="margin-top:10px;border-top:1px solid var(--cizgi);padding-top:8px"><summary>${hzCip(x.durum)} <span class="etiket">${saatTarih(x.tarih)}</span> ${esc(kisalt(x.metin||((x.ekler||[]).length+' 🖼'),120))} ${x.usta&&x.usta.durum?`<span class="cip kucuk durgun ${x.usta.durum==='bekliyor'?'sari-c':x.usta.durum==='hata'?'kir-c':'an-c'}">${T('hz_usta')}: ${esc(x.usta.durum)}</span>`:''}</summary>
-      ${hzIlerleme(x)}${x.hata?`<div class="sol-cizgi kir-c">${esc(x.hata)}</div>`:''}
-      ${(x.sonuclar||[]).map(s=>s.engel?`<div class="sol-cizgi sari-c" style="margin-top:8px"><b>${esc(kisalt(s.oge,90))}</b> · ${esc(s.engel)}</div>`:`<div class="sol-cizgi" style="margin-top:10px"><div class="b-kucuk" style="font-size:var(--t-4)">${esc(s.baslik||s.oge)} <span class="cip kucuk durgun ${s.karar==='dene'?'an-c':''}">${esc(s.karar||'')}</span></div>
+    ${L.length ? L.map(x=>`<details ${x===L[0]?'open':''} style="margin-top:10px;border-top:1px solid var(--cizgi);padding-top:8px"><summary>${hzCip(x.durum)} <span class="etiket">${saatTarih(x.tarih)}</span> ${esc(kisalt(x.metin||((x.resim_sayisi||0)+' 🖼'),120))} ${x.usta&&x.usta.durum?`<span class="cip kucuk durgun ${x.usta.durum==='bekliyor'?'sari-c':x.usta.durum==='hata'?'kir-c':'an-c'}">${T('hz_usta')}: ${esc(x.usta.durum)}</span>`:''}</summary>
+      ${hzIlerleme(x)}${x.hata?`<div class="sol-cizgi kir-c">${esc(x.hata)}</div>`:''}${hzAjanSat(x)}
+      <div class="etiket" data-test="toplandi" style="margin-top:6px">${T('tk_toplandi')}: ${guzelTarih(x.tarih)} · ${T('tk_eskir')}: ${guzelTarih(hzEskir(x.tarih))}</div>
+      ${(x.sonuclar||[]).map(s=>s.engel?`<div class="sol-cizgi sari-c" style="margin-top:8px"><b>${esc(kisalt(s.oge,90))}</b> · ${esc(s.engel)}</div>`:`<div class="sol-cizgi" style="margin-top:10px"><div class="b-kucuk" style="font-size:var(--t-4)">${esc(s.baslik||s.oge)} ${s.karar?`<span class="cip kucuk durgun ${s.karar==='dene'?'an-c':''}">${esc(s.karar)}</span>`:''}</div>
         <div class="dugmeler" style="margin:6px 0">${icerikBtn({baslik:s.baslik||s.oge, url:(s.kaynaklar||[])[0]||'', id:(x.id+'-'+esc(String(s.oge||'').length)), tur:'hizli'})}</div>${typeof kartIs==='function' ? kartIs('bulgu:'+x.id+'-'+((x.sonuclar||[]).indexOf(s)+1), s.baslik||s.oge) : ''}
         ${s.teslim ? hzTeslim(s) : hzRapor(s)}${(s.takip||[]).length ? `<div class="dugmeler" style="margin-top:6px"><span class="soluk" style="font-size:var(--t-3)">${T('hz_takip')}</span>${s.takip.map(f=>`<button class="cip kucuk durgun" ${f.mod==='iz' ? `data-hztakipiz="${esc(s.oge||'')}"` : `data-hzornek="${esc(f.metin)}"`}>${esc(f.metin)}</button>`).join('')}</div>` : ''}
-        <div class="dugmeler" style="margin-top:6px">${(s.kaynaklar||[]).slice(0,4).map(u=>`<a class="cip kucuk" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(kisalt(u.replace(/^https?:\/\//,''),40))} ↗</a>`).join('')}${s.kart?`<button class="cip kucuk" data-hzkart="${esc(s.kart)}">${T('hz_kart')} ${esc(s.kart)}</button>`:''}</div></div>`).join('')}
+        <div class="dugmeler" style="margin-top:6px">${(s.kaynaklar||[]).slice(0, s.yol==='ajan' ? 12 : 4).map(u=>`<a class="cip kucuk" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(kisalt(u.replace(/^https?:\/\//,''),40))} ↗</a>`).join('')}${s.kart?`<button class="cip kucuk" data-hzkart="${esc(s.kart)}">${T('hz_kart')} ${esc(s.kart)}</button>`:''}</div></div>`).join('')}
       ${x.usta&&x.usta.not?`<div class="sol-cizgi an-c" style="margin-top:8px;font-size:var(--t-3)"><b>${T('hz_usta')}:</b> ${esc(x.usta.not)}</div>`:''}
       ${x.rapor?`<div class="dugmeler" style="margin-top:8px"><button class="cip kucuk" data-hzrapor="${esc(String(x.rapor).split('/').pop())}">📄 ${T('hz_rapor')}</button></div>`:''}
     </details>`).join('') : `<div class="bos">${T('hz_yok')}</div>`}</div>`;
 }
 /* #325 report for the person, not for us: what we understood -> one-line answer -> 3-5 sourced findings -> what it means
    for you -> trust and gaps (honest) -> sources. No internal headings ("what do we do wrong", reviewer notes). */
+const hzEskir = t => { const d = new Date(String(t||'').slice(0,10)+'T00:00:00'); if(isNaN(d)) return ''; d.setDate(d.getDate()+30); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); };  // = teknik_masa.YARI_OMUR["trend"]
 function hzRapor(s){
   const host = u => { try{ return new URL(u).hostname.replace(/^www\./, ''); }catch(_){ return ''; } };
   const kart = (s.kartlar||[]).slice(0, 5);
-  const bul = kart.length ? `<div class="etiket" style="margin-top:10px">${T('hz_bulgular')}</div><ol style="margin:4px 0 0 18px;font-size:var(--t-4)">${kart.map(c => `<li style="margin:3px 0"><a href="${esc(c.url||'')}" target="_blank" rel="noopener noreferrer">${esc(kisalt(c.baslik||'', 110))}</a> <span class="soluk">· ${esc(host(c.url||''))}${c.tarih ? ' · ' + esc(String(c.tarih).slice(0,10)) : ''}${typeof c.puan === 'number' ? ' · ' + c.puan + '/10' : ''}</span></li>`).join('')}</ol>` : '';
+  const bul = kart.length ? `<div class="etiket" style="margin-top:10px">${T('hz_bulgular')}</div><ol style="margin:4px 0 0 18px;font-size:var(--t-4)">${kart.map(c => `<li style="margin:3px 0"><button class="cip kucuk" data-tkyap="${esc(JSON.stringify({ad:c.baslik||'', ne:c.metin||c.ozet||'', url:c.url||'', kaynak:c.kaynak||''}))}">${T('tk_yap')}</button> <a href="${esc(c.url||'')}" target="_blank" rel="noopener noreferrer">${esc(kisalt(c.baslik||'', 110))}</a> <span class="soluk">· ${esc(host(c.url||''))}${c.tarih ? ' · ' + esc(String(c.tarih).slice(0,10)) : ''}${typeof c.puan === 'number' ? ' · ' + c.puan + '/10' : ''}</span></li>`).join('')}</ol>` : '';
   const anl = s.anlasilan ? `<div class="soluk" style="font-size:var(--t-3);margin-bottom:4px">${T('hz_anladim')} ${esc(s.anlasilan)}${(s.sorgular||[]).length > 1 ? ' · ' + T('hz_aradim') + ' ' + s.sorgular.map(q => `<span class="cip kucuk durgun">${esc(kisalt(q, 40))}</span>`).join(' ') : ''}</div>` : '';
   const sen = s.ne ? `<div style="font-size:var(--t-4);margin-top:8px"><b>${T('hz_senin')}</b> ${esc(s.ne)}</div>` : '';
   const dene = s.deneme ? `<div style="font-size:var(--t-4);margin-top:4px"><b>${T('hz_dene')}</b> ${esc(s.deneme)}</div>` : '';
@@ -467,14 +489,27 @@ document.addEventListener('click', e => {
   if(!k) return;
   post('/api/v2/radar/mark', {tur:'ise_yaradi', kart:k.dataset.rdkart, koken:k.dataset.koken||'', baslik:(k.querySelector('.baslik')||{}).textContent||''}).catch(()=>{});
 }, true);
+// K37: the technique table (pano_core/teknik_masa.py): state, half-life, what enters a plan
+function teknikKartlari(){
+  const L = V.radar_teknik||[], sec = (k, alan, D) => `<select data-tkdegis="${esc(k.id)}" data-alan="${alan}" aria-label="${esc(alan)}">${Object.entries(D).map(([v, ad])=>`<option value="${v}" ${k[alan]===v?'selected':''}>${esc(ad)}</option>`).join('')}</select>`;
+  return `<div class="panel"><div class="soluk" style="font-size:var(--t-4)">${T('tk_alt')}</div></div>
+  ${L.length ? `<div class="liste" data-tkliste>${L.map(k=>`<div class="satir" data-tkkart="${esc(k.id)}" style="grid-template-columns:minmax(0,1fr) auto${k.arsiv?';opacity:.6':''}"><div>
+    <div class="baslik">${k.url?`<a href="${esc(k.url)}" target="_blank" rel="noopener noreferrer">${esc(k.ad)}</a>`:esc(k.ad)}</div>
+    ${k.ne?`<div class="alt">${esc(k.ne)}</div>`:''}
+    <div class="alt">${T('tk_toplandi')}: ${esc(k.toplandi||'')} · ${k.eskir?`${T('tk_eskir')}: ${esc(k.eskir)}`:T('tk_eskirYok')}${k.kaynak?` · ${esc(k.kaynak)}`:''}</div>
+    ${k.bayat?`<div class="sol-cizgi sari-c" style="font-size:var(--t-3);margin-top:4px">${T('tk_bayat')}</div>`:''}</div>
+    <div class="sag" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">${sec(k,'durum',T('tk_durum'))}${sec(k,'tur',T('tk_tur'))}<button class="cip kucuk" data-tkarsiv="${esc(k.id)}" data-deger="${k.arsiv?'0':'1'}">${T(k.arsiv?'tk_geri':'tk_arsiv')}</button></div></div>`).join('')}</div>` : `<div class="bos">${T('tk_yok')}</div>`}`;
+}
+document.addEventListener('change', async e => { const s = e.target.closest && e.target.closest('[data-tkdegis]'); if(!s) return;
+  try{ await post('/api/v2/radar/technique', {id:s.dataset.tkdegis, alan:s.dataset.alan, deger:s.value}); await tazele(true); }catch(err){ tost(err.message||T('hata')); } });
 BOLUM.radar = {
-  alt: [['onemli','rd_onemli'],['gundem','rd_gundem'],['xmasa','rd_xmasa'],['hizli','rd_hizli'],['konular','rd_konular'],['arsiv','rd_arsiv'],['yarisma','rd_yarisma'],['rapor','rd_rapor']],
+  alt: [['onemli','rd_onemli'],['gundem','rd_gundem'],['xmasa','rd_xmasa'],['hizli','rd_hizli'],['teknik','rd_teknik'],['konular','rd_konular'],['arsiv','rd_arsiv'],['yarisma','rd_yarisma'],['rapor','rd_rapor']],
   // Tur 23: few views in sight. 28 Oct: X desk and reports back in sight; quick scan in sight on the person's own desk,
   // where it runs (apps/radar/quick.py: open sources, no key needed); archive and competitions have no data here yet
   get gizli(){ return [...(V && V.own_desk ? [] : ['hizli']), 'arsiv', 'yarisma']; },
   sayac: k => k==='onemli' ? ((V.radar_onemli||{}).liste||[]).length : k==='hizli' ? (V.hizli||[]).filter(x=>['sirada','calisiyor'].includes(x.durum)).length : 0,
   rozet: () => ((V.radar_onemli||{}).liste||[]).filter(x=>!x.akibet).length,
-  ciz(a){ return bolumBas('radar', taraKutu()) + (a==='rapor' ? raporlar() : a==='konular' ? konular() : a==='hizli' ? hizli() : a==='gundem' ? gundem() : a==='xmasa' ? xMasaCiz() : a==='arsiv' ? arsiv() : a==='yarisma' ? yarisma() : onemli()); },
+  ciz(a){ return bolumBas('radar', taraKutu()) + (a==='teknik' ? teknikKartlari() : a==='rapor' ? raporlar() : a==='konular' ? konular() : a==='hizli' ? hizli() : a==='gundem' ? gundem() : a==='xmasa' ? xMasaCiz() : a==='arsiv' ? arsiv() : a==='yarisma' ? yarisma() : onemli()); },
   async sonra(kok, a){
     if(a==='rapor' && window.radarRapor) await okuyucuYukle($('#radar-md'), $('#radar-toc'), '/api/rapor?ad='+encodeURIComponent(window.radarRapor), window.radarRapor);
     if(a==='hizli'){ hzEkCiz(); hzAnlaCiz(); hzBittiMi(); if(!hzAnla && !hzMetin.trim()) hzAnlaSor(); const m = $('#hz-metin'), k = $('#hz-kutu'), d = $('#hz-dosya');
@@ -499,11 +534,14 @@ BOLUM.radar = {
     if(t.dataset.hzbrif){ return kopyala((hzAnla && hzAnla.brif) || ''); }
     if(t.dataset.hztakipiz){ t.disabled = true; try{ await post('/api/v2/quick-scan', {metin:t.dataset.hztakipiz, niyet:'iz'}); tost(T('hz_gitti')); await tazele(true); }catch(err){ tost(err.message||T('hata')); t.disabled = false; } return; }
     if(t.dataset.hzkaldir){ hzEk.splice(+t.dataset.hzkaldir, 1); return hzEkCiz(); }
+    if(t.dataset.hzajan){ t.disabled = true; await hzAjanBaslat(t.dataset.hzajan); return; }
+    if(t.dataset.rdolcu){ return git('radar', 'konular'); }
     if(t.dataset.hztara){
       hzMetin = ($('#hz-metin')||{}).value||''; if(!hzMetin.trim() && !hzEk.length) return tost(T('hz_bos'));
       t.disabled = true;
       try{ if(window.Notification && Notification.permission === 'default') Notification.requestPermission().catch(()=>{});  // to say "done" if the person leaves
-        await post('/api/v2/quick-scan', {metin:hzMetin, ekler:hzEk.map(v=>({veri:v})), niyet:['aynen','iz'].includes(t.dataset.hztara) ? t.dataset.hztara : hzNiyet || (hzAnla && hzAnla.goster ? hzAnla.niyet : ''), hedef:{...hzHedef, ulke:((navigator.language||'').split('-')[1]||'')}});
+        const yeni = await post('/api/v2/quick-scan', {metin:hzMetin, ekler:hzEk.map(v=>({veri:v})), niyet:['aynen','iz'].includes(t.dataset.hztara) ? t.dataset.hztara : hzNiyet || (hzAnla && hzAnla.goster ? hzAnla.niyet : ''), hedef:{...hzHedef, ulke:((navigator.language||'').split('-')[1]||'')}});
+        const kim = (V.radar_tarama_ajanlari||{}).hizli||'ellipix'; if(kim !== 'ellipix' && !kim.startsWith('model:') && yeni.id) hzAjanSira.add(yeni.id);  // the agent chosen in Settings > Radar researches it too
         hzMetin = ''; hzEk = []; hzNiyet = ''; hzAnla = null; hzDiger = false; tost(T('hz_gitti')); await tazele(true); }catch(err){ tost(err.message||T('hata')); t.disabled = false; }
       return;
     }
@@ -521,6 +559,8 @@ BOLUM.radar = {
       try{ const r = await post('/api/v2/radar/to-project', {kart:t.dataset.rdproje, dil:A.dil}); if(!r.ok) throw new Error(r.hata||T('hata'));
         await tazele(true); const ad = ((V.projeler||[]).find(p => p.id === r.proje) || {}).ad || '';
         if(window.tuvalAc) window.tuvalAc(r.proje); tost(T('rd_projeOldu', kisalt(ad, 40))); }catch(err){ tost(err.message||T('hata')); t.disabled = false; } return; }
+    if(t.dataset.tkarsiv){ try{ await post('/api/v2/radar/technique', {id:t.dataset.tkarsiv, alan:'arsiv', deger:t.dataset.deger}); await tazele(true); }catch(err){ tost(err.message||T('hata')); } return; }
+    if(t.dataset.tkyap){ try{ await post('/api/v2/radar/technique', JSON.parse(t.dataset.tkyap)); tost(T('tk_oldu')); await tazele(true); }catch(err){ tost(err.message||T('hata')); } return; }
     if(t.dataset.rdtuval){ rdAc.kullan = {}; try{ const son = window.sonProje && window.sonProje(), r = await post('/api/v2/radar/to-canvas', {kart:t.dataset.rdtuval, proje: t.dataset.proje || (son ? son.id : '')});
       ciz();
       const ad = ((V.projeler||[]).find(p => p.id === r.proje) || {}).ad || '';  // olcum.md, finding 4: the toast names the project and opens it

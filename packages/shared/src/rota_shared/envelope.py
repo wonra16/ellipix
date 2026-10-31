@@ -74,6 +74,7 @@ ENVELOPE_SCHEMA: dict[str, Any] = {
                 "tool": {"type": "string"},
                 "args": {"type": "object"},
                 "why": {"type": "string", "maxLength": 200},
+                "missing_fields": {"type": "array", "items": {"type": "string"}},
             },
         },
         "error": {

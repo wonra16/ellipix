@@ -326,6 +326,7 @@
   "paket.type.string": "{yer}: bir metin olmalı.",
   "paket.type.boolean": "{yer}: true ya da false olmalı.",
   "paket.type.integer": "{yer}: bir tam sayı olmalı.",
+  "paket.taslak_yok": "Hukuk ve muhasebe paketinde taslak_etiketi zorunlu: çıktının ilk satırında ne yazacağını belirt.",
   "paket.enum": "{yer}: şunlardan biri olmalı: {v}.",
   "paket.const": "{yer}: {v} olmalı.",
   "paket.empty": "{yer}: boş bırakılmış.",

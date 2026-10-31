@@ -42,6 +42,7 @@ import session  # noqa: E402
 import stars  # noqa: E402
 import topics  # noqa: E402
 import xmasa  # noqa: E402
+import xtopla  # noqa: E402
 import yardim  # noqa: E402
 from rota_shared import ortam  # noqa: E402
 
@@ -70,6 +71,7 @@ ROUTES = (
     "/api/v2/radar/kanal",
     "/api/v2/radar/arsiv",
     "/api/v2/radar/tuvale",
+    "/api/v2/radar/technique",
     "/api/v2/radar/xmasa/ayar",  # #457 X desk: the wizard's answers
     # #457: prepare today now; the person's agent hands drafts back here (x_desk_prepare)
     "/api/v2/radar/xmasa/hazirla",
@@ -428,6 +430,35 @@ def first_scan(goals: list[str], hayal: str, lang: str) -> str:
     return "ask"
 
 
+_DESK = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "desk"))
+
+
+def _masa() -> Any:
+    if _DESK not in sys.path:
+        sys.path.append(_DESK)  # the desk ships beside the Radar (brain.py reads its agent list the same way)
+    from pano_core import teknik_masa  # noqa: PLC0415
+
+    return teknik_masa
+
+
+def techniques() -> list[dict[str, Any]]:
+    m = _masa()
+    rows = paths.read_json(paths.veri(m.AD + ".json"), [])
+    return [m.goster(k, paths.today()) for k in sorted(rows, key=lambda k: bool(k.get("arsiv")))]
+
+
+def technique(req: dict[str, Any]) -> dict[str, Any]:
+    m = _masa()
+    f = paths.veri(m.AD + ".json")
+    rows = paths.read_json(f, [])
+    if req.get("id"):
+        k = m.degistir(rows, str(req["id"]), str(req.get("alan")), str(req.get("deger")))
+    else:
+        k = m.ekle(rows, req, paths.today())
+    paths.write_json(f, rows)
+    return m.goster(k, paths.today())
+
+
 def views(cfg: dict[str, Any]) -> dict[str, Any]:
     if not active(cfg):
         return {}
@@ -469,8 +500,16 @@ def views(cfg: dict[str, Any]) -> dict[str, Any]:
         "radar_derin": paths.read_json(paths.kok("durum", "derin-isler.json"), [])[-10:],
         "radar_kanal": (paths.read_json(paths.kok("durum", "kanal.json"), []) or [None])[-1],
         "radar_tarama_ajanlari": session.scan_agents(),
-        "radar_erisim": erisim.settings(),  # the session-copy switch (#410) and the optional SearXNG address
+        # the session-copy switch (#410) and the optional SearXNG address
+        "radar_erisim": {**erisim.settings(), "ar_var": os.path.exists(xtopla.agent_reach())},
+        "radar_teknik": techniques(),
         "radar_bildirim": quick.notices(10),  # finished scans: the desk shows a notice on any screen
+        "radar_ajan_durum": {
+            r["id"]: quick.agent_state(r, os.environ.get("RADAR_DIL", "tr"))
+            for r in paths.read_json(quick._file(), [])[-60:]
+            if r.get("ajan")
+        },
+        "radar_olcusuz": not scale.profile_words(paths.read_json(paths.kok("profil.json"), {}), topics.load()),
         "radar_xmasa": xmasa.view(os.environ.get("RADAR_DIL", "tr")),  # #457 Radar > X desk
     }
     depo = paths.read_json(paths.veri("depo.json"), [])
@@ -878,7 +917,8 @@ def handle(
             return 200, {"ok": True, "tarama_ajanlari": session.set_scan_agents(req)}
         if path == "/api/v2/radar/erisim":  # one click: session copy on/off (#410), SearXNG address
             keep = ("oturum_kopyasi", "tarayici", "searxng")  # the Agent Reach command is set on this computer only
-            return 200, {"ok": True, "erisim": erisim.set_settings({k: req[k] for k in keep if k in req})}
+            out = erisim.set_settings({k: req[k] for k in keep if k in req})
+            return 200, {"ok": True, "erisim": {**out, "ar_var": os.path.exists(xtopla.agent_reach())}}
         if path == "/api/v2/radar/oturum/ayar":
             return 200, {"ok": True, **session.set_limits(int(req.get("gunluk", 30)), int(req.get("aralik_sn", 20)))}
         if path == "/api/v2/radar/onizle":
@@ -914,6 +954,8 @@ def handle(
             return 200, {"ok": True, "kanal": insights.channel(cid)}
         if path == "/api/v2/radar/arsiv":
             return 200, {"ok": True, "tarih": req.get("tarih"), "kartlar": archive.open_day(str(req.get("tarih", "")))}
+        if path == "/api/v2/radar/technique":  # K37: a find becomes a technique card; a card's state changes here
+            return 200, {"ok": True, "kart": technique(req)}
         if path == "/api/v2/radar/tuvale":  # #268 "Tuvale ekle": a ghost on the canvas; only the person applies it
             return 200, {"ok": True, **to_canvas(str(req.get("kart", "")), str(req.get("proje", "")))}
         if path.startswith("/api/v2/radar/xmasa/"):
@@ -926,6 +968,7 @@ def handle(
                 req.get("hedef"),
                 req.get("yalniz"),  # #126 "only these sources"
             )
+            quick.save_images(rec["id"], req.get("ekler"))
             _spawn("quick.py", rec["id"])
             return 200, {"ok": True, "id": rec["id"]}
     except PermissionError as e:

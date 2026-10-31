@@ -9,8 +9,14 @@ window.TELEGRAM_ACIK = false;
    brings the new cookie (at most once in 30 s, so it never loops). */
 (() => { const f = window.fetch; if(!f) return;
   window.fetch = async (...a) => { const r = await f(...a);
-    if(r.status === 401 && r.headers.get('X-Rota-Kod') === 'YEREL_ANAHTAR'){ let son = 0; try{ son = +sessionStorage.getItem('rota-yenile') || 0; }catch(_){}
-      if(Date.now() - son > 30000){ try{ sessionStorage.setItem('rota-yenile', String(Date.now())); }catch(_){} location.reload(); } }
+    const yenile = () => { let son = 0; try{ son = +sessionStorage.getItem('rota-yenile') || 0; }catch(_){}
+      if(Date.now() - son > 30000){ try{ sessionStorage.setItem('rota-yenile', String(Date.now())); }catch(_){} location.reload(); } };
+    if(r.status === 401 && r.headers.get('X-Rota-Kod') === 'YEREL_ANAHTAR') yenile();
+    /* 31 Oct: no cookie at all answers the agents' 403 ("... (MCP) ..."). This is a page, so a person: same one reload, and
+       every screen's error reads the person's sentence (the desk's own page decides what comes next) */
+    if(r.status === 403 && (r.headers.get('Content-Type') || '').includes('json')){ const j = await r.clone().json().catch(() => null);
+      if(j && (j.kod === 'AJAN_YOLU_DEGIL' || j.kod === 'insan_karari')){ yenile();
+        return new Response(JSON.stringify({...j, hata: T('oturumDustu')}), {status: 403, headers: {'Content-Type': 'application/json'}}); } }
     /* Tur 15: in the cloud a route of the person's own computer (cloud.DESK_ONLY) answers MASADA; every button that
        reaches one says "runs on this computer" instead of a bare failure */
     if(r.status === 404 && r.headers.get('X-Rota-Kod') === 'MASADA' && window.kapaliGoster){
@@ -19,10 +25,10 @@ window.TELEGRAM_ACIK = false;
 
 /* ================= LANGUAGE (EN default, TR option) ================= */
 const S = {
-en:{ ayarlar:'Setup & settings', diger:'More', g_kurucu:'Founder', g_kullanici:'User view', g_kurucuNot:'Founder mode: everything is visible. Core safeguards stay on.', g_kullaniciNot:'You see what a customer sees. Internal sections are hidden.', tRapor:'Report', tDers:'Lesson', varsayilan:'Default', secenekDil:'Option', acilEt:'URGENT', sure_15:'15 min', sure_1s:'1 h', sure_gun:'1 day', eskiPano:'← Classic Ellipix', fikirGonder:'Send idea', ara:'Search everything: projects, sources, reports, decisions…',
+en:{ errGoThere:p=>`Go there: ${p}`, errNoDesk:'The desk could not be reached. Check that it is open, then try again.', ayarlar:'Setup & settings', diger:'More', g_kurucu:'Founder', g_kullanici:'User view', g_kurucuNot:'Founder mode: everything is visible. Core safeguards stay on.', g_kullaniciNot:'You see what a customer sees. Internal sections are hidden.', tRapor:'Report', tDers:'Lesson', varsayilan:'Default', secenekDil:'Option', acilEt:'URGENT', sure_15:'15 min', sure_1s:'1 h', sure_gun:'1 day', eskiPano:'← Classic Ellipix', fikirGonder:'Send idea', ara:'Search everything: projects, sources, reports, decisions…',
   yaz:n=>`Write to ${n}`, neYapsin:'What should it do?', gonder:'Send', canli:'live', baglantiYok:'no connection', sunucuYok:h=>`Ellipix server is not reachable (${h}).`,
   dkOnce:m=>`${m} min ago`, saOnce:h=>`${h} h ago`, gunOnce:d=>`${d} days ago`,
-  kopyalandi:'Copied.', yukleniyor:'Loading…', acilamadi:'Could not open.', sen:'You', ac:'Open', kapat:'Close', tumu:'All', hepsi:'All', link:'Link',
+  oturumDustu:'Your session ended. Reopening the page.', kopyalandi:'Copied.', yukleniyor:'Loading…', acilamadi:'Could not open.', sen:'You', ac:'Open', kapat:'Close', tumu:'All', hepsi:'All', link:'Link',
   bildir:(n,a)=>`${n} new · notify ${a}`, bildirildi:a=>`${a} notified ✓`,
   acilBas:n=>`We need you · ${n} item${n>1?'s':''} only you can solve`, sendenIstenen:'Needed from you', denediklerimiz:n=>`What we tried (${n})`,
   halletin:'You handled it; the agent will verify and close it.', cevabin:'Your answer or problem (optional)', hallettim:'I handled it',
@@ -33,7 +39,10 @@ en:{ ayarlar:'Setup & settings', diger:'More', g_kurucu:'Founder', g_kullanici:'
   ckDiger:n=>`${n} messages from other projects stay in their own project.`, ckIslendi:'handled', ckCevapsiz:'left unanswered', ckSimdiIsle:'Process now',
   ckPlanAcildi:(n,p)=>`I opened a plan${p?' ('+p+')':''}: ${n} questions are waiting for you.`, ckSorulariAc:'Open the questions', ckDusunuyor:n=>`${n} is working on it…`, ckMcpSira:n=>`Queued for ${n}: it reads it when you open that app.`,
   ckBeyinYok:'No helper is set to answer yet. The plan questions work anyway.', ckBeyinYokGizli:'This project is private and no helper on this computer can answer it yet.',
-  ckKurAbonelik:n=>`Let ${n} answer with my subscription`, ckKurDisAg:n=>`Let ${n} answer`, ckKurNot:'This lets the helper go online with your own sign-in. You can turn it off in Settings.', ckKurBagla:n=>`Connect ${n}`, ckKuruldu:n=>`${n||'Your helper'} answers from now on.`,
+  ckKurAbonelik:n=>`Let ${n} answer with my subscription`, ckKurDisAg:n=>`Let ${n} answer`, ckKurNot:'This lets the helper go online with your own sign-in. You can turn it off at Connections › Agent desk.', ckKurBagla:n=>`Connect ${n}`, ckKuruldu:n=>`${n||'Your helper'} answers from now on.`,
+  ckSoruCevap:n=>`${n} is answering your question…`, ckIsOlarakAc:'Open this as a job', ckCevapGelmedi:n=>`No answer came from ${n}. You can try again.`, ckYenidenDene:'Try again', ckBaskaSec:'Pick another model or agent', ckAyrinti:'Details',
+  ckIslendiAjan:n=>`Sent to ${n}.`, ckIslenemedi:'No agent can read this yet. Connect one and press Process now.',
+  ckHata_kota:n=>`${n} hit its usage limit, so it could not answer. Nothing is lost: try again when the limit opens, or pick another agent in Connections > Agents.`, ckHata_giris:n=>`${n} needs you to sign in. Connect it again in Connections > Agents.`, ckHata_model:n=>`${n} could not find the chosen model. Pick another one in Connections > Agents.`, ckHata_ag:n=>`${n} could not be reached because of a network problem. You can try again.`, ckHata_donmus:n=>`${n} went silent for a long time, so it was stopped. You can try again.`, ckHata_diger:n=>`${n} could not answer. You can try again.`,
   ckBeyinHata:(n,h)=>`${n} could not answer: ${h}`, ckOnar:'Fix the connection', ckBeyinBakiliyor:'checking who answers…', ckBasYok:'no helper answers yet', ckBasMcp:n=>`${n} reads it from its inbox`, ckBasHazir:n=>`${n} answers`,
   ckBekleyen:n=>`${n} waiting`, ckKimCevaplar:'Who answers in this project', ckEnGuclu:'Strongest connected', ckOneriBas:'Where should this go?', ckOneriPaket:p=>`Suggested method: ${p}.`, ckOneriPaketYok:'A general plan will be prepared.', ckProposalPackClosed:p=>`The “${p}” method fits this job, but it is not open on this desk, so a general plan will be prepared. To open it, link your account (Settings › Account).`,
   ckOneriIs:n=>`Add to ${n}`, ckOneriYeni:'Start a new project', ckOneriAd:'Project name', ckOneriBaska:'or another project', ckEkle:'Add',
@@ -64,7 +73,7 @@ en:{ ayarlar:'Setup & settings', diger:'More', g_kurucu:'Founder', g_kullanici:'
 tr:{ ayarlar:'Kurulum ve ayarlar', diger:'Daha', g_kurucu:'Kurucu', g_kullanici:'Kullanıcı gözüyle', g_kurucuNot:'Kurucu modu: her şey görünür. Temel korumalar açık.', g_kullaniciNot:'Müşterinin göreceği yüz. İç bölümler gizli.', tRapor:'Rapor', tDers:'Ders', varsayilan:'Varsayılan', secenekDil:'Seçenek', acilEt:'ACİL', sure_15:'15 dk', sure_1s:'1 saat', sure_gun:'1 gün', eskiPano:'← Klasik Ellipix', fikirGonder:'Fikir gönder', ara:'Her şeyde ara: proje, kaynak, rapor, karar…',
   yaz:n=>`${ek(n,'e')} yaz`, neYapsin:'Ne yapsın?', gonder:'Gönder', canli:'canlı', baglantiYok:'bağlantı yok', sunucuYok:h=>`Ellipix sunucusuna ulaşılamıyor (${h}).`,
   dkOnce:m=>`${m} dk önce`, saOnce:h=>`${h} sa önce`, gunOnce:d=>`${d} gün önce`,
-  kopyalandi:'Kopyalandı.', yukleniyor:'Yükleniyor…', acilamadi:'Açılamadı.', sen:'Sen', ac:'Aç', kapat:'Kapat', tumu:'Hepsi', hepsi:'Hepsi', link:'Link',
+  oturumDustu:'Oturum kapandı. Sayfa yeniden açılıyor.', kopyalandi:'Kopyalandı.', yukleniyor:'Yükleniyor…', acilamadi:'Açılamadı.', sen:'Sen', ac:'Aç', kapat:'Kapat', tumu:'Hepsi', hepsi:'Hepsi', link:'Link',
   bildir:(n,a)=>`${n} yeni · ${ek(a,'e')} bildir`, bildirildi:a=>`${ek(a,'e')} bildirildi ✓`,
   acilBas:n=>`Sana ihtiyacımız var · yalnız senin çözebileceğin ${n} iş`, sendenIstenen:'Senden istenen', denediklerimiz:n=>`Denediklerimiz (${n})`,
   halletin:'Hallettin; ajan kontrol edip kapatacak.', cevabin:'Cevabın ya da sorun (isteğe bağlı)', hallettim:'Hallettim',
@@ -75,7 +84,10 @@ tr:{ ayarlar:'Kurulum ve ayarlar', diger:'Daha', g_kurucu:'Kurucu', g_kullanici:
   ckDiger:n=>`Diğer projelerdeki ${n} mesaj kendi projesinde duruyor.`, ckIslendi:'işlendi', ckCevapsiz:'cevapsız kaldı', ckSimdiIsle:'Şimdi işle',
   ckPlanAcildi:(n,p)=>`Bir plan açtım${p?' ('+p+')':''}: ${n} soru seni bekliyor.`, ckSorulariAc:'Soruları aç', ckDusunuyor:n=>`${n} üzerinde çalışıyor…`, ckMcpSira:n=>`${n} için sıraya alındı: o uygulamayı açınca okur.`,
   ckBeyinYok:'Henüz cevap verecek bir yardımcı yok. Plan soruları yine de çalışır.', ckBeyinYokGizli:'Bu proje gizli ve bu bilgisayarda cevap verebilecek bir yardımcı henüz yok.',
-  ckKurAbonelik:n=>`${n} aboneliğimle cevap versin`, ckKurDisAg:n=>`${n} cevap versin`, ckKurNot:'Bu, yardımcının senin girişinle internete çıkmasına izin verir. Ayarlar’dan kapatabilirsin.', ckKurBagla:n=>`Bağla: ${n}`, ckKuruldu:n=>`Artık ${n||'yardımcın'} cevap veriyor.`,
+  ckKurAbonelik:n=>`${n} aboneliğimle cevap versin`, ckKurDisAg:n=>`${n} cevap versin`, ckKurNot:'Bu, yardımcının senin girişinle internete çıkmasına izin verir. Bağlantılar › Ajan masası’ndan kapatabilirsin.', ckKurBagla:n=>`Bağla: ${n}`, ckKuruldu:n=>`Artık ${n||'yardımcın'} cevap veriyor.`,
+  ckSoruCevap:n=>`${n} sorunu cevaplıyor…`, ckIsOlarakAc:'Bunu iş olarak aç', ckCevapGelmedi:n=>`${n} cevap vermedi. Yeniden deneyebilirsin.`, ckYenidenDene:'Yeniden dene', ckBaskaSec:'Başka model ya da ajan seç', ckAyrinti:'Ayrıntı',
+  ckIslendiAjan:n=>`${n} ajanına gönderildi.`, ckIslenemedi:'Bunu okuyacak bir ajan henüz yok. Bir ajan bağla, sonra Şimdi işle düğmesine bas.',
+  ckHata_kota:n=>`${n} kullanım sınırına takıldı, cevap veremedi. Mesajın duruyor: sınır açılınca yeniden dene ya da Bağlantılar > Ajanlar'dan başka bir ajan seç.`, ckHata_giris:n=>`${n} giriş istiyor. Bağlantılar > Ajanlar'dan yeniden bağlan.`, ckHata_model:n=>`${n} seçili modeli bulamadı. Bağlantılar > Ajanlar'dan başka bir model seç.`, ckHata_ag:n=>`${n} ağ sorunu yüzünden ulaşılamadı. Yeniden deneyebilirsin.`, ckHata_donmus:n=>`${n} uzun süre ses vermedi, durduruldu. Yeniden deneyebilirsin.`, ckHata_diger:n=>`${n} cevap veremedi. Yeniden deneyebilirsin.`,
   ckBeyinHata:(n,h)=>`${n} cevap veremedi: ${h}`, ckOnar:'Bağlantıyı onar', ckBeyinBakiliyor:'kimin cevap vereceğine bakılıyor…', ckBasYok:'cevap veren yardımcı yok', ckBasMcp:n=>`${n} gelen kutusundan okur`, ckBasHazir:n=>`${n} cevaplıyor`,
   ckBekleyen:n=>`${n} istek bekliyor`, ckKimCevaplar:'Bu projede kim cevaplasın', ckEnGuclu:'En güçlü bağlı olan', ckOneriBas:'Bu nereye gitsin?', ckOneriPaket:p=>`Önerilen yöntem: ${p}.`, ckOneriPaketYok:'Genel bir plan hazırlanır.', 
   ckOneriIs:n=>`Şuna ekle: ${n}`, ckOneriYeni:'Yeni proje başlat', ckOneriAd:'Proje adı', ckOneriBaska:'ya da başka bir proje', ckEkle:'Ekle',
@@ -183,12 +195,47 @@ let V = null, sekme = 'bugun';
 function tekBildirim(el){ document.querySelectorAll('#tost.on,#geri-al.on,#kapali-not.on').forEach(x => { if(x !== el){ x.style.transition = 'none'; x.classList.remove('on'); void x.offsetWidth; x.style.transition = ''; } });  // gone at once, no fading twin
   const c = document.getElementById('toast'); if(c && c !== el) c.style.display = 'none'; }
 window.tekBildirim = tekBildirim;
+/* J3: an error says where it is fixed and takes the person there. The place comes from the words, so every message on
+   every screen and from the server gets the same button without its text being rewritten (word files are add-only).
+   First match wins: the narrow places come before the wide ones. Each destination opens a real section and tab. */
+const AGENTS_PLACE = ['baglantilar', 'ajanlar'];
+const ERROR_PLACES = [
+  [/üretici|producer|anahtarını ya da adresini|your key or address/i, ['ureticiler', '']],
+  [/ajan masas|agent desk|[iİ]nternet izni|internet permission/i, ['baglantilar', 'masa']],
+  [/(ayarlar|settings)\s*[›>]\s*(özen|care)\b/i, ['ayarlar', 'ozen']],
+  [/(ayarlar|settings)\s*[›>]\s*(tarama|scans)/i, ['ayarlar', 'radar']],
+  [/(ayarlar|settings)\s*[›>]\s*(hesap|account)\b/i, ['hesap', '']],
+  [/(ayarlar|settings)\s*[›>]\s*(verin|your data)/i, ['ayarlar', 'veri']],
+  [/(ayarlar|settings)\s*[›>]\s*(ajanlar|agents)\b/i, ['ajanlar', '']],
+  [/giriş reddedildi|sign-in was refused/i, ['hesap', '']],
+  [/(bağlantılar|connections)\s*[›>]\s*(dosyalar|files)\b|çalışma klasör|work folder|klasör seçilmedi|klasör bulunamadı|no folder is/i, ['baglantilar', 'dosyalar']],
+  [/bağlantılar|connections\b|giriş istiyor|needs you to sign in|kullanım sınırı|usage limit|api anahtar|api key|dış ağ|outside network|seçili modeli|chosen model|yerel modele ulaşılamadı|local model could not/i, AGENTS_PLACE],
+];
+const placeFor = m => { const hit = ERROR_PLACES.find(([re]) => re.test(String(m || ''))); if(!hit || !BOLUM[hit[1][0]] || !bolumAcik(hit[1][0])) return null; return hit[1]; };
+const placeName = ([b, a]) => { const sub = a && (BOLUM[b].alt || []).find(x => x[0] === a); return T('b_' + b) + (sub ? ' › ' + T(sub[1]) : ''); };
+/* for an error card or line: '' when the message names no place */
+const placeButton = (m, cls = 'metin-dug') => { const p = placeFor(m); return p ? `<button type="button" class="${cls}" data-goplace="${p.join('/')}">${esc(T('errGoThere', placeName(p)))} →</button>` : ''; };
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-goplace]'); if(!b) return;
+  const [s, a] = b.dataset.goplace.split('/'); document.querySelectorAll('#tost.on,#kapali-not.on').forEach(x => x.classList.remove('on'));
+  const pen = b.closest('.ekle-pen.acik'); if(pen) pen._kapat(); git(s, a || undefined); });
+/* raw English never reaches a Turkish screen: a machine's message says plainly what happened, or the general line */
+const RAW_NET = /failed to fetch|networkerror|load failed|timed? ?out|econn|\bhttp \d{3}\b|status \d{3}/i;
+const RAW_CODE = /is not a function|is not defined|cannot read|undefined|unexpected (token|end)|\bjson\b|traceback|exception|^\s*\d+\s*$/i;
+const RAW_ENGLISH = /\b(the|this|that|cannot|could not|must|failed|error|invalid|unknown|missing|no such|already)\b/i;
+const humanError = m => { const s = String(m ?? ''); if(!s) return s;
+  if(RAW_NET.test(s)) return T('errNoDesk');
+  if(RAW_CODE.test(s)) return T('hata');
+  return A.dil === 'tr' && RAW_ENGLISH.test(s) && !/[çğıöşüÇĞİÖŞÜ]/.test(s) ? T('hata') : s; };
+Object.assign(window, {placeFor, placeButton, humanError});
 function tost(m){ if(m && window.kapaliGoster && m === kapaliGoster.son && document.querySelector('#kapali-not.on')) return;  /* the 'off in this copy' card already says it */
   // Tur 3 §3.6: an error notice does not close by itself (it has ✕); the next notice still takes the one slot
-  const t=$('#tost'), hata = !!m && (m === T('hata') || m === tost.sonHata); tekBildirim(t); clearTimeout(tost.z);
+  const ham = m; m = humanError(m);
+  const t=$('#tost'), hata = !!m && (m !== ham || m === T('hata') || m === tost.sonHata), place = m && placeFor(m); tekBildirim(t); clearTimeout(tost.z);
   t.classList.toggle('hata', hata); t.setAttribute('role', hata ? 'alert' : 'status');
-  if(hata){ t.textContent = m + ' '; const x = document.createElement('button'); x.className = 'tost-dug'; x.textContent = '✕'; x.setAttribute('aria-label', T('kapat')); x.onclick = () => t.classList.remove('on'); t.appendChild(x); }
-  else { t.textContent = m; tost.z = setTimeout(()=>t.classList.remove('on'),2600); }
+  t.textContent = m + (hata || place ? ' ' : '');
+  if(place) t.insertAdjacentHTML('beforeend', placeButton(m, 'tost-dug'));
+  if(hata){ const x = document.createElement('button'); x.className = 'tost-dug'; x.textContent = '✕'; x.setAttribute('aria-label', T('kapat')); x.onclick = () => t.classList.remove('on'); t.appendChild(x); }
+  else tost.z = setTimeout(()=>t.classList.remove('on'), place ? 6000 : 2600);
   t.classList.add('on'); }
 /* DATA LAYER · version lock: every write sends the versions it read (V._surumler); a request written over an old version gets 409,
    and a "two answers" card appears on screen (see the current one / save mine again). A successful write's new versions are applied at once. */
@@ -214,7 +261,7 @@ async function post(yol, govde, _tekrar, anahtar){ const ac = new AbortControlle
   if(r.ok && j._surum){ surumKoy({...surumler(), ...j._surum}); }
   if(r.ok) canliDurt();
   if(r.status===409 && j.kod==='VERSION_CONFLICT'){ if(typeof cakismaGoster==='function') cakismaGoster(yol, govde, j); throw new Error(j.hata || T('hata')); }
-  if(!r.ok || j.hata){ if(j.kapali) kapaliGoster(j.hata); throw Object.assign(new Error(tost.sonHata = (A.dil==='tr' || j.kapali) && j.hata ? j.hata : T('hata')), {kapali: !!j.kapali, veri: j}); } return j; }  // tost() keeps this one open
+  if(!r.ok || j.hata){ if(j.kapali) kapaliGoster(j.hata); const w = ((j.data||{}).words||{})[A.dil]; throw Object.assign(new Error(tost.sonHata = w || ((A.dil==='tr' || j.kapali) && j.hata ? humanError(j.hata) : T('hata'))), {kapali: !!j.kapali, veri: j}); } return j; }  // tost() keeps this one open
 post.iptal = () => { const n = _sureniyor.size; for(const ac of [..._sureniyor]) ac.abort(); return n; };
 post.suruyor = () => _sureniyor.size;
 /* duration labels are kept in Turkish in the data ('15 dk', '1 saat', 'gün'); the screen shows them in the chosen language */
@@ -304,7 +351,7 @@ async function tazele(zorla){
     const degisti = iz(v) !== iz(V); V = v;
     canliYaz(true);
     if(zorla || (degisti && !yaziyor() && !$('#pencere').classList.contains('acik'))){ const y = scrollY; menuCiz(); await ciz(); scrollTo({top:y}); }
-    sinyalCiz(); acilCiz();
+    sinyalCiz(); acilCiz(); ckOtoIsle();
   }catch(_){ canliYaz(false); }
 }
 function canliYaz(ok){ const c = $('#canli'); c.textContent = ok ? T('canli') + ' · ' + new Date().toLocaleTimeString(A.dil==='tr'?'tr-TR':'en-GB',{hour:'2-digit',minute:'2-digit'}) : T('baglantiYok'); c.classList.toggle('kir', !ok); }
@@ -472,7 +519,7 @@ async function canliAdimlar(kok){
   e.innerHTML = d.running.length
     ? `<div class="b-kucuk">${CT('calisan')} <span class="rz">${d.running.length}</span></div><div class="ajan-kartlar">${d.running.map(r => { const n = r.steps.length, son = r.steps[n - 1];
       return `<div class="ajan-kart" style="--rc:var(--k-${rol(r)})"><div class="ajan-kart-ust"><span class="kr-kutu" aria-hidden="true">${window.karakter ? window.karakter(rol(r), 26, 'calisiyor') : ''}</span>
-      <div><div class="baslik">${esc(r.title)}</div><div class="alt">${esc(canliKim(r.who))} · ${CT('sn', r.seconds)}${son ? ' · ' + esc(liveStep(son)) : ''}</div></div></div>
+      <div><div class="baslik">${esc(r.title)}</div><div class="alt">${esc(canliKim(r.who))}${son ? ' · ' + esc(liveStep(son)) : ''}</div></div></div>
       <div class="ilerleme" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(Math.min(.9, (n + 1) / 6) * 100)}"><i style="width:${Math.round(Math.min(.9, (n + 1) / 6) * 100)}%"></i></div>
       <ol class="adim-liste">${r.steps.map(x => `<li>${esc(liveStep(x))} <span class="soluk">${saatTarih(x.at)}</span></li>`).join('')}</ol>
       <div class="dugmeler"><button class="dug ikinci kucuk" data-canli-dur="${esc(r.id)}">${CT('dur')}</button>${r.project ? `<button class="metin-dug" data-izleproje="${esc(r.project)}">${CT('izle')}</button>` : ''}<span class="bosluk"></span></div></div>`; }).join('')}</div>`
@@ -484,6 +531,9 @@ $('#icerik').addEventListener('click', async e => {
   const t = e.target.closest('button,[data-git],[data-tikla],[data-projegit]'); if(!t) return;
   if(t.tagName==='A') e.preventDefault();
   if(t.dataset.git){ if(t.dataset.rapor) window.raporSecili = t.dataset.rapor; if(t.dataset.depoara) window.depoAra = t.dataset.depoara; if(t.dataset.kd) window.kdSecili = t.dataset.kd; if(t.dataset.masaproje !== undefined) window.masaProje = t.dataset.masaproje; return git(t.dataset.git, t.dataset.altgit); }
+  if(t.dataset.projegit && t.dataset.kart && window.tuvalAc){ window.tuvalAc(t.dataset.projegit);
+    // shortcut: waits for the board to draw the card, upgrade when the board's address names a card
+    const id = t.dataset.kart; let n = 0; const z = setInterval(() => { const B = window.TV; if(B && B.ayrintiAc && document.querySelector(`#dunya .dugum[data-id="${CSS.escape(id)}"]`)){ clearInterval(z); B.ayrintiAc(id); } else if(++n > 50) clearInterval(z); }, 100); return; }
   if(t.dataset.projegit){ if(window.tuvalAc) return window.tuvalAc(t.dataset.projegit); window.projeOdak = t.dataset.projegit; return git('projeler', 'projeler'); }  // bug hunt: "Open" opens that project's canvas, not an empty Inbox
   if(t.dataset.altbolum && t.dataset.altbolum !== sekme) return git(t.dataset.altbolum, t.dataset.altsekme || undefined);
   if(t.dataset.altsekme){ alt[sekme] = t.dataset.altsekme; yerel.koy('pano2-alt', JSON.stringify(alt)); history.replaceState(null,'','#'+sekme+'/'+alt[sekme]); return ciz(); }
@@ -516,11 +566,11 @@ function aramaHavuzu(){
   (K_.konular||[]).forEach(k=>H.push({tur:'Konu', baslik:k.ad, alt:`${k.durum} · ${(k.anahtar||[]).join(', ')}`, git:'radar', altgit:'konular'}));
   (K_.otopsi||[]).forEach(o=>H.push({tur:'Araştırma', baslik:`#${o.no} ${o.ad}`, alt:o.md_durum, git:'radar', altgit:'konular'}));
   (K_.kaynaklar||[]).forEach(k=>H.push({tur:'Kaynak', baslik:k.ad, alt:`${k.grup} · ${k.durum}`, git:'radar', altgit:'konular'}));
-  (V.rutinler||[]).forEach(r=>H.push({tur:'Rutin', baslik:r.ad, alt:`${r.aktif===false?'kapalı':'açık'} · ${r.siklik||''} ${r.saat||''} · ${r.ne||''}`, git:'kontrol', altgit:'rutinler'}));
+  (V.rutinler||[]).forEach(r=>H.push({tur:'Rutin', baslik:r.ad, alt:`${r.aktif===false?'kapalı':'açık'} · ${r.siklik||''} ${r.saat||''} · ${r.ne||''}`, git:'rutinler'}));
   (V.istekler||[]).forEach(x=>H.push({tur:'İstek', baslik:x.metin, alt:x.durum, git:'kontrol', altgit:'istekler'}));
   (V.hizli||[]).forEach(x=>H.push({tur:'Hızlı tarama', baslik:x.metin||'görsel', alt:(x.sonuclar||[]).map(s=>s.baslik||'').join(' · '), git:'radar', altgit:'hizli'}));
   Object.entries((V.kapanis||{}).kartlar||{}).forEach(([id,k])=>H.push({tur:'Kapanış', baslik:k.ad||id, alt:k.oneri||'', git:'bugun'}));
-  return H;
+  return H.filter(x => !IC_BOLUM.includes(x.git) || bolumAcik(x.git));  // a hit the person cannot open dropped them on Today
 }
 const kucult = s => String(s||'').toLocaleLowerCase('tr').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ı/g,'i');
 $('#ara').addEventListener('input', e => {
@@ -614,7 +664,7 @@ function obje2d(canvas, ayar={}){  // fallback: a plain bone-coloured octahedron
 let secilenIs = 'serbest', miniKuruldu = false, ckEtiket = '', ckEkler = [];
 /* Tur 22 (findings 5, 8, 10): the Assistant answers in the open project's thread. A free sentence starts the plan's
    intent step (/api/v2/assistant/request); replies are codes rendered here in the person's language. */
-let ckBeyin = {}, ckPid = '', ckOneri = '';
+let ckBeyin = {}, ckPid = '', ckOneri = '', ckOneriIs = false;
 // finding 7: one count for 'waiting for you' everywhere: the person's own requests; the internal change log is folded
 const bekleyenIstek = () => ((V && V.bekleyen_degisiklik) || []).filter(x => !x.sistem);
 window.bekleyenIstek = bekleyenIstek;
@@ -630,17 +680,28 @@ function ckDurum(m){
   return `${eski ? esc(T('ckCevapsiz')) : T((V && V.ajan_okuyan)===false ? 'okunmadiAjanYok' : 'okunmadi')} · <button type="button" class="metin-dug" data-ckyeniden="${esc(m.id || '')}">${esc(T('ckSimdiIsle'))}</button>`;
 }
 const ckKurulum = k => { if(!k) return '';
-  if(k.yol === 'abonelik' || k.yol === 'dis_ag') return `<div style="margin-top:6px"><button type="button" class="dug kucuk" data-ckkur="${esc(k.taki)}">${esc(T(k.yol === 'abonelik' ? 'ckKurAbonelik' : 'ckKurDisAg', k.ad || ''))}</button><div class="soluk" style="font-size:var(--t-2);margin-top:4px">${esc(T('ckKurNot'))}</div></div>`;
+  if(k.yol === 'abonelik' || k.yol === 'dis_ag') return `<div style="margin-top:6px"><button type="button" class="dug kucuk" data-ckkur="${esc(k.taki)}">${esc(T(k.yol === 'abonelik' ? 'ckKurAbonelik' : 'ckKurDisAg', k.ad || ''))}</button><div class="soluk" style="font-size:var(--t-2);margin-top:4px">${esc(T('ckKurNot'))} ${placeButton(T('ckKurNot'))}</div></div>`;
   return `<div style="margin-top:6px"><button type="button" class="cip kucuk" data-ckbagla="1">${esc(k.yol === 'bagla' ? T('ckKurBagla', k.ad || '') : T('yardimciBagla'))}</button></div>`; };
-function ckYanit(y, _i, hepsi){
+const CK_CEVAPSIZ_MS = 11 * 60 * 1000;  // longer than the gate's own wait: this one will not come any more
+const ckBekliyor = (y, hepsi, m, anahtar) => { const ad = (y.beyin || {}).ad || y.ad || '';
+  if(Date.now() - new Date(y.tarih) < CK_CEVAPSIZ_MS) return `<div class="soluk" style="margin-top:6px">${esc(T(anahtar, ad))}</div>`;
+  return `<div class="soluk" style="margin-top:6px">${esc(T('ckCevapGelmedi', ad))} ${m && m.id ? `<button type="button" class="cip kucuk" data-ckyeniden="${esc(m.id)}">${esc(T('ckYenidenDene'))}</button>` : ''}</div>`; };
+const ckCevapVar = hepsi => hepsi.some(x => x.kod === 'beyin' || x.kod === 'beyin_hata');
+function ckYanit(y, _i, hepsi, m){
   const bas = ad => `<div class="balon ajan" data-kod="${esc(y.kod || '')}"><span class="t">${esc(ad)} · ${saatTarih(y.tarih)}</span>`;
   if(y.kod === 'plan_acildi'){ const b = y.beyin || {}, cevap = hepsi.some(x => x.kod === 'beyin' || x.kod === 'beyin_hata');
     let s = bas('Ellipix') + esc(T('ckPlanAcildi', y.soru || 0, y.paket || '')) + ` <button type="button" class="cip kucuk" data-ckplan="${esc(y.plan || '')}">${esc(T('ckSorulariAc'))}</button>`;
-    if(b.durum === 'calisiyor' && !cevap) s += `<div class="soluk" style="margin-top:6px">${esc(T('ckDusunuyor', b.ad || ''))}</div>`;
+    if(b.durum === 'calisiyor' && !cevap) s += ckBekliyor(y, hepsi, m, 'ckDusunuyor');
     else if(b.durum === 'mcp') s += `<div class="soluk" style="margin-top:6px">${esc(T('ckMcpSira', b.ad || ''))}</div>`;
     else if(b.durum === 'yok') s += `<div class="soluk" style="margin-top:6px">${esc(T(b.gizli ? 'ckBeyinYokGizli' : 'ckBeyinYok'))}</div>` + (ckBeyin.hazir ? '' : ckKurulum(b.kurulum));
     return s + '</div>'; }
-  if(y.kod === 'beyin_hata') return bas('Ellipix') + esc(T('ckBeyinHata', y.ad || '', y.hata || '')) + ` <button type="button" class="cip kucuk" data-ckbagla="1">${esc(T('ckOnar'))}</button></div>`;
+  if(y.kod === 'soru_alindi'){ const b = y.beyin || {};  // a question: the answer comes under it, no plan opens (G18)
+    if(b.durum === 'calisiyor') return ckCevapVar(hepsi) ? '' : bas('Ellipix') + ckBekliyor(y, hepsi, m, 'ckSoruCevap') + '</div>';
+    return bas('Ellipix') + `<span class="soluk">${esc(b.durum === 'mcp' ? T('ckMcpSira', b.ad || '') : T('ckBeyinYok'))}</span>` + (ckBeyin.hazir ? '' : ckKurulum(b.kurulum)) + '</div>'; }
+  if(y.kod === 'islendi') return ckCevapVar(hepsi) ? '' : bas('Ellipix') + esc(T('ckIslendiAjan', y.ad || '')) + ckBekliyor(y, hepsi, m, 'ckDusunuyor') + '</div>';
+  if(y.kod === 'islenemedi') return bas('Ellipix') + esc(y.ad ? T('ckMcpSira', y.ad) : T('ckIslenemedi')) + ckKurulum(y.kurulum) + (m && m.id ? ` <button type="button" class="cip kucuk" data-ckyeniden="${esc(m.id)}">${esc(T('ckSimdiIsle'))}</button>` : '') + '</div>';
+  if(y.kod === 'beyin_hata') return bas('Ellipix') + esc(T('ckHata_' + (['kota','giris','model','ag','donmus'].includes(y.hata_kod) ? y.hata_kod : 'diger'), y.ad || '')) + (m && m.id ? ` <button type="button" class="cip kucuk" data-ckyeniden="${esc(m.id)}">${esc(T('ckYenidenDene'))}</button>` : '') + ` <button type="button" class="cip kucuk" data-ckbagla="1">${esc(T(['kota','model'].includes(y.hata_kod) ? 'ckBaskaSec' : 'ckOnar'))}</button>` + (y.hata ? `<details style="margin-top:6px"><summary class="soluk">${esc(T('ckAyrinti'))}</summary><span class="soluk" style="font-size:var(--t-2)">${esc(y.hata)}</span></details>` : '') + '</div>';
+  if(y.kod === 'beyin' && m && m.id && hepsi.some(x => x.kod === 'soru_alindi')) return bas(y.yazan || AD()) + esc(kisalt(y.metin || '', 800)) + `<div style="margin-top:6px"><button type="button" class="cip kucuk" data-ckisac="${esc(m.id)}">${esc(T('ckIsOlarakAc'))}</button></div></div>`;
   return bas(y.kod === 'beyin' ? (y.yazan || AD()) : AD()) + esc(kisalt(y.metin || '', 800)) + '</div>';
 }
 // finding 8: the header says who really answers (not the setup wizard's wish) and lets the person pick per project
@@ -670,19 +731,35 @@ function ckOneriCiz(metin, o){
 }
 // "+ Ekle" and the empty canvas hand a sentence to the same proposal (one path, finding 2)
 window.asistanOner = async (metin, pid) => { cekmeceAc(); $('#ck-metin').value = metin;
-  try{ if(pid) return await ckIstek(metin, pid); const j = await post('/api/v2/assistant/request', {metin, dil: A.dil}); ckOneriCiz(metin, j.data.oneri); }catch(_){ tost(tost.sonHata || T('hata')); } };
-async function ckIstek(metin, pid, yeniAd){
-  const j = await post('/api/v2/assistant/request', {metin, proje: pid, yeni_ad: yeniAd || '', dil: A.dil}), d = j.data || {};
-  ckPid = d.proje || ckPid; ckOneri = ''; $('#ck-metin').value = '';
+  try{ if(pid) return await ckIstek(metin, pid); await ckProjesiz(metin); }catch(_){ tost(tost.sonHata || T('hata')); } };
+// no project open: a question is answered right here; anything else gets the proposal
+async function ckProjesiz(metin, isAc){
+  const j = await post('/api/v2/assistant/request', {metin, dil: A.dil, is_ac: !!isAc}), d = j.data || {};
+  ckOneriIs = !!isAc;
+  if(!d.soru) return ckOneriCiz(metin, d.oneri);
+  $('#ck-metin').value = ''; await tazele(true); cekmeceAc();
+  if(((d.yanit || {}).beyin || {}).durum === 'calisiyor') ckBekle(d.mesaj);
+}
+async function ckIstek(metin, pid, yeniAd, isAc){
+  const j = await post('/api/v2/assistant/request', {metin, proje: pid, yeni_ad: yeniAd || '', dil: A.dil, is_ac: !!(isAc || ckOneriIs)}), d = j.data || {};
+  ckPid = d.proje || ckPid; ckOneri = ''; ckOneriIs = false; $('#ck-metin').value = '';
   await tazele(true); cekmeceAc();
   if(((d.yanit || {}).beyin || {}).durum === 'calisiyor') ckBekle(d.mesaj);
   return d;
 }
-// the brain answers in the background; the drawer picks the answer up when it lands (2 min at most)
+// "Open as a job" on a card and the Apply line write a message only: from here it goes to the agent (G29)
+const ckOtoGiden = new Set();
+function ckOtoIsle(){ const yeni = Date.now() - 120000;
+  for(const m of (V && V.mesajlar) || []){
+    if(!['kart-is', 'uygula'].includes(m.etiket) || m.okundu || (m.yanitlar || []).length || ckOtoGiden.has(m.id) || new Date(m.tarih) < yeni) continue;
+    ckOtoGiden.add(m.id);
+    fetch('/api/v2/assistant/process', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({mesaj: m.id})}).then(() => ckBekle(m.id)).catch(() => {});
+  } }
+// the brain answers in the background; the drawer picks the answer up when it lands (the gate's own wait at most)
 function ckBekle(mid){ let n = 0;
   const t = setInterval(async () => { await tazele(true).catch(() => {});
     const m = ((V && V.mesajlar) || []).find(x => x.id === mid), bitti = m && (m.yanitlar || []).some(x => x.kod === 'beyin' || x.kod === 'beyin_hata');
-    if(bitti || ++n > 40){ clearInterval(t); if($('#cekmece').classList.contains('acik')) cekmeceAc(); } }, 3000); }
+    if(bitti || ++n > 210){ clearInterval(t); if($('#cekmece').classList.contains('acik')) cekmeceAc(); } }, 3000); }
 function cekmeceAc(is){
   if(is) secilenIs = is;
   $('#ck-ad').textContent = AD();
@@ -695,7 +772,7 @@ function cekmeceAc(is){
   // finding 5: the open project's own thread; other projects' messages fold under one line, never mixed in
   const pid = ckProje(), tum = (V && V.mesajlar)||[]; // the drawer can open before the first data load lands
   const M = tum.filter(m => (m.proje||'') === pid).slice(-12), digerN = tum.length - tum.filter(m => (m.proje||'') === pid).length;
-  $('#ck-gecmis').innerHTML = (digerN ? `<div class="soluk" style="font-size:var(--t-3);margin-bottom:8px" data-rota="ck-diger">${esc(T('ckDiger', digerN))}</div>` : '') + M.map(m=>`<div class="balon sen" data-mesaj="${esc(m.id||'')}"><span class="t">${saatTarih(m.tarih)}${m.etiket?' · '+esc(m.etiket):''} · ${ckDurum(m)}</span>${esc(kisalt(gorunen(m.metin),600))}${(m.ekler||[]).map(ekResim).join('')}</div>${(m.yanitlar||[]).map(ckYanit).join('')}`).join('');
+  $('#ck-gecmis').innerHTML = (digerN ? `<div class="soluk" style="font-size:var(--t-3);margin-bottom:8px" data-rota="ck-diger">${esc(T('ckDiger', digerN))}</div>` : '') + M.map(m=>`<div class="balon sen" data-mesaj="${esc(m.id||'')}"><span class="t">${saatTarih(m.tarih)}${m.etiket?' · '+esc(m.etiket):''} · ${ckDurum(m)}</span>${esc(kisalt(gorunen(m.metin),600))}${(m.ekler||[]).map(ekResim).join('')}</div>${(m.yanitlar||[]).map((y,i,h) => ckYanit(y,i,h,m)).join('')}`).join('');
   if((V && V.ajan_okuyan)===false && !ckBeyin.hazir) $('#ck-gecmis').insertAdjacentHTML('afterbegin', `<div class="sol-cizgi" id="ck-ajanyok" style="font-size:var(--t-3);margin-bottom:8px">${T('ajanYokNot')} <button type="button" class="cip kucuk" data-ckbagla="1">${T('yardimciBagla')}</button></div>`);
   ckBeyinAl(pid);
   $('#cekmece').classList.add('acik'); $('#perde').classList.add('acik');
@@ -719,7 +796,9 @@ $('#cekmece').addEventListener('click', async e => {
   if(b.dataset.ckbagla){ cekmeceKapat(); git('baglantilar', 'ajanlar'); }
   if(b.dataset.ckplan) planGoster(b.dataset.ckplan);
   if(b.dataset.ckkur){ b.disabled = true; try{ const j = await post('/api/v2/assistant/setup', {taki: b.dataset.ckkur}); tost(T('ckKuruldu', ((j.data || {}).secilen || {}).ad || '')); await ckBeyinAl(ckProje()); cekmeceAc(); }catch(_){ tost(tost.sonHata || T('hata')); b.disabled = false; } }
-  if(b.dataset.ckyeniden){ const m = ((V && V.mesajlar) || []).find(x => x.id === b.dataset.ckyeniden); if(m) window.asistanOner(gorunen(m.metin), m.proje || ckProje()); }
+  if(b.dataset.ckyeniden){ b.disabled = true; try{ await post('/api/v2/assistant/process', {mesaj: b.dataset.ckyeniden}); await tazele(true); cekmeceAc(); ckBekle(b.dataset.ckyeniden); }catch(_){ tost(tost.sonHata || T('hata')); b.disabled = false; } }
+  if(b.dataset.ckisac){ const m = ((V && V.mesajlar) || []).find(x => x.id === b.dataset.ckisac); if(!m) return; b.disabled = true;
+    try{ if(m.proje) await ckIstek(gorunen(m.metin), m.proje, '', true); else await ckProjesiz(gorunen(m.metin), true); }catch(_){ tost(tost.sonHata || T('hata')); b.disabled = false; } }
   if(b.dataset.ckyer){ const y = b.dataset.ckyer, pid = y === 'sec' ? ($('#ck-oneri-proje') || {}).value : y; if(!pid || !ckOneri) return;
     b.disabled = true; try{ await ckIstek(ckOneri, pid, y === 'yeni' ? ($('#ck-yeni-ad') || {}).value : ''); }catch(_){ tost(tost.sonHata || T('hata')); b.disabled = false; } }
 });
@@ -741,7 +820,7 @@ $('#ck-gonder').onclick = async () => {
   if(secilenIs === 'serbest' && !ckEkler.length && metin.length >= 3){
     try{ const pid = ckProje();
       if(pid) await ckIstek(metin, pid);
-      else { const j = await post('/api/v2/assistant/request', {metin, dil: A.dil}); ckOneriCiz(metin, j.data.oneri); } }
+      else await ckProjesiz(metin); }
     catch(_){ tost(tost.sonHata || T('hata')); }
     yan.remove(); b.disabled = false; return;
   }

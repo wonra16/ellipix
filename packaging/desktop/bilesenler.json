@@ -11,7 +11,7 @@
     "app/desk",
     "python"
    ],
-   "boyut": 93583909,
+   "boyut": 97660124,
    "kontroller": {
     "lisans": {
      "durum": "gecti",
@@ -19,12 +19,12 @@
     },
     "kaynak": {
      "durum": "gecti",
-     "ayrinti": "Ellipix deposu @ edc16767; apps/desk depoyla birebir; python-3.14.8-embed-amd64.zip sha256 sabitlenenle aynı"
+     "ayrinti": "Ellipix deposu @ 3abe4ccc; apps/desk depoyla birebir; python-3.14.8-embed-amd64.zip sha256 sabitlenenle aynı"
     },
     "surum": {
      "durum": "gecti",
-     "ayrinti": "0.3.7 (python 3.14.8, node 24.21.0)",
-     "sha256": "cfb0c9168572612165a1b8229501ed8ea063bab04de081c27ed81b05c04bd979"
+     "ayrinti": "0.3.8 (python 3.14.8, node 24.21.0)",
+     "sha256": "03efcbc8e9571acc19de6e64df3f9aace5dab4919cc2b2ac991428eab9f39a2e"
     },
     "guvenlik": {
      "durum": "uygulanmaz",
@@ -32,8 +32,8 @@
     },
     "test": {
      "durum": "gecti",
-     "ayrinti": "masa paketteki Python ile boş veri klasöründe açıldı, /v2 cevap verdi (0.6 sn)",
-     "tarih": "2026-10-29"
+     "ayrinti": "masa paketteki Python ile boş veri klasöründe açıldı, /v2 cevap verdi (0.5 sn)",
+     "tarih": "2026-11-01"
     }
    },
    "dogrulandi": true
@@ -50,7 +50,7 @@
     "packages/connect",
     "packages/deneyim"
    ],
-   "boyut": 94760753,
+   "boyut": 94801169,
    "kontroller": {
     "lisans": {
      "durum": "gecti",
@@ -58,12 +58,12 @@
     },
     "kaynak": {
      "durum": "gecti",
-     "ayrinti": "Ellipix deposu @ edc16767; apps/mcp/src/rota_mcp depoyla birebir; packages/shared/src/rota_shared depoyla birebir; node-v24.21.0-win-x64.zip sha256 sabitlenenle aynı; packages/connect depoyla birebir; packages/deneyim depoyla birebir"
+     "ayrinti": "Ellipix deposu @ 3abe4ccc; apps/mcp/src/rota_mcp depoyla birebir; packages/shared/src/rota_shared depoyla birebir; node-v24.21.0-win-x64.zip sha256 sabitlenenle aynı; packages/connect depoyla birebir; packages/deneyim depoyla birebir"
     },
     "surum": {
      "durum": "gecti",
-     "ayrinti": "0.3.7 (python 3.14.8, node 24.21.0)",
-     "sha256": "54f5cdba30ce5139c4b7ea7d9a8b1b6a5c0974f9d2315740764e92bcea36e874"
+     "ayrinti": "0.3.8 (python 3.14.8, node 24.21.0)",
+     "sha256": "00eebc9dde1764c66fef83e9b5cde311eb97a70323792c1cd78506060bcfe015"
     },
     "guvenlik": {
      "durum": "gecti",
@@ -72,7 +72,7 @@
     "test": {
      "durum": "gecti",
      "ayrinti": "MCP sunucusu paketteki Python ile yüklendi; node v24.21.0; bağlanma komutu çalıştı",
-     "tarih": "2026-10-29"
+     "tarih": "2026-11-01"
     }
    },
    "dogrulandi": true,
@@ -91,10 +91,10 @@
   }
  ],
  "paket": {
-  "surum": "0.3.7",
+  "surum": "0.3.8",
   "python": "3.14.8",
   "node": "24.21.0",
-  "commit": "edc1676728f89693ccd1ffa452d4d2482d84789f",
-  "dogrulama_tarihi": "2026-10-29T12:53:11"
+  "commit": "3abe4cccbeec1bbc259b0e63edc113c534daeb74",
+  "dogrulama_tarihi": "2026-11-01T01:53:07"
  }
 }

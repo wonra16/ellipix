@@ -64,7 +64,7 @@ function hazirHtml() {
   if (A.ozen === "ajan") alt = aj ? `${TS("caOkuyan")}: <b>${esc(aj.ad)}</b> · ${TS("caAjanAlt")}` : TS("caAjanYok");
   else if (!A.okuyucular) alt = "…";
   else if (oku) alt = `${TS("caOkuyan")}: <b>${esc(oku.ad)}</b>${oku.model ? ` · <span class="mono">${esc(oku.model)}</span>` : ""}${A.ozen === "hizli" ? `<span class="ca-uyari">${TS("caHizliUyari")}</span>` : ""}`;
-  else alt = TS("caModelYok") + (o.dis_ag ? "" : " " + TS("caDisAgKapali"));
+  else alt = TS("caModelYok") + (o.dis_ag ? "" : " " + TS("caDisAgKapali") + (window.placeButton ? " " + window.placeButton(TS("caDisAgKapali")) : ""));
   return `<label class="etiket" for="caNiyet">${TS("caNiyetEtiket")}</label>
     <textarea id="caNiyet" rows="3" placeholder="${esc(TS("caNiyetYer"))}">${esc(A.niyet)}</textarea>
     <div class="etiket">${TS("caOzen")}</div>

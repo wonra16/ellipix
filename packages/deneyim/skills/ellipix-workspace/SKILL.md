@@ -3,7 +3,7 @@ name: ellipix-workspace
 description: Work in the user's Ellipix workspace from any agent. Use when the task touches a project, plan, canvas, work item, Radar finding or the decision ledger, or the user says "Ellipix", "tuval", "plan", "iş", "projeye çevir", "prova", "planı parlat". Preview big work, claim first, finish with evidence.
 license: PolyForm-Noncommercial-1.0.0
 metadata:
-  rota-version: "1.1.10"
+  rota-version: "1.1.12"
   rota-tier: "core"
   rota-trust: "markdown_only"
 ---

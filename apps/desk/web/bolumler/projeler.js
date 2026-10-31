@@ -24,6 +24,7 @@ en:{ tuvaldeAc:'Open on canvas', ayrinti:'Details', sb_bas:'Start from a templat
   kapi_1:'I approve the idea →', kapi_3:'I approve the decision →', kapi_4:'I approve the plan →', kapi_5:'I like the first sample, go on →', kapi_8:'I shared it →',
   yapilacak:'To do', yapilan:'Done', hepsiYapildi:'All done.', yeniAdim:'Add a new step…', ben:'Me', ekle:'Add', tamam:n=>`${n}% done`,
   kunye:'Details', sonOlanlar:'Recently done', pBaslangic:'Started', basarOlcut:'Success criterion', kaynaklar:'Sources used', raporlar:'Reports',
+  kz_bas:'What this job saved you', kz_alt:'The work delivered, the time it took, and what having it done outside would roughly cost.', kz_is:'Work', kz_tur:'Outside it is', kz_aralik:'Outside price range', kz_toplam:'Done outside, roughly', kz_sure:'Time it took', kz_fiyatsiz:n=>`${n} job(s) have no guide price yet`, kz_bilinmiyor:'not known', kz_kaynak:(a,t)=>`Source: ${a}, ${t}.`, kz_tl:(a,b)=>`${a} – ${b} ₺`, kz_pazar:{tr:'Turkey',global:'Abroad'}, kz_aylik:'Monthly service', kz_ay:'month', kz_armut:'Armut',
   ad_bas:'How the tools are doing', ad_alt:'Every tool used in this project: how often, how often it worked, what it cost and took on average.', ad_arac:'Tool', ad_kullanim:'Uses', ad_yaradi:'Worked', ad_tl:'Average cost', ad_sure:'Average time', ad_bilinmiyor:'not known', ad_dk:n=>`${n} min`, ad_tlDeger:n=>`${n} ₺`, ad_sn:n=>`${n} s`, ad_nedenler:'Why these tools', projeDosya:'Project file', ajanMasasi:'Agent desk', paylasimKlasor:'📂 Open sharing folder',
   hemenBasla:'▶ Start now', durdur:'⏸ Pause', devam:'▶ Continue', notYaz:'✎ Note (keep going)', oneAl:'▲ Earlier', geriAl:'▼ Later', siradaN:(i,n)=>`Queue ${i}/${n}`,
   durdurNeden:'Why are you pausing? (required, short)', hizliNotPh:'Note to the agent: keep going, but take this into account…', notuKaydet:'Save note',
@@ -65,6 +66,7 @@ tr:{ tuvaldeAc:'Tuvalde aç', ayrinti:'Ayrıntı', sb_bas:'Şablondan başla', s
   kapi_1:'Planı onayla', kapi_3:'Kararı onaylıyorum →', kapi_4:'Planı onaylıyorum →', kapi_5:'İlk örneği beğendim, devam →', kapi_8:'Paylaştım →',
   yapilacak:'Yapılacaklar', yapilan:'Yapılanlar', hepsiYapildi:'Hepsi yapıldı.', yeniAdim:'Yeni adım ekle…', ben:'Ben', ekle:'Ekle', tamam:n=>`%${n} tamam`,
   kunye:'Künye', sonOlanlar:'Son yapılanlar', pBaslangic:'Başlangıç', basarOlcut:'Başarı ölçütü', kaynaklar:'Kullanılan kaynaklar', raporlar:'Raporlar',
+  kz_bas:'Bu iş sana ne kazandırdı', kz_alt:'Teslim edilen iş, ne kadar sürdüğü ve dışarıda yaptırsan yaklaşık ne tutacağı.', kz_is:'İş', kz_tur:'Dışarıda karşılığı', kz_aralik:'Dışarıda fiyat aralığı', kz_toplam:'Dışarıda yaptırsan yaklaşık', kz_sure:'Ne kadar sürdü', kz_fiyatsiz:n=>`${n} işin henüz rehber fiyatı yok`, kz_bilinmiyor:'bilinmiyor', kz_kaynak:(a,t)=>`Kaynak: ${a}, ${t}.`, kz_tl:(a,b)=>`${a} – ${b} ₺`, kz_pazar:{tr:'Türkiye',global:'Yurt dışı'}, kz_aylik:'Aylık hizmet', kz_ay:'ay', kz_armut:'Armut',
   ad_bas:'Araçlar nasıl gidiyor', ad_alt:'Bu projede kullanılan her araç: kaç kez kullanıldı, kaçında işe yaradı, ortalama ne tuttu ve ne kadar sürdü.', ad_arac:'Araç', ad_kullanim:'Kullanım', ad_yaradi:'İşe yaradı', ad_tl:'Ortalama tutar', ad_sure:'Ortalama süre', ad_bilinmiyor:'bilinmiyor', ad_dk:n=>`${n} dk`, ad_tlDeger:n=>`${n} ₺`, ad_sn:n=>`${n} sn`, ad_nedenler:'Neden bu araçlar', projeDosya:'Proje dosyası', ajanMasasi:'Ajan masası', paylasimKlasor:'📂 Paylaşım klasörünü aç',
   hemenBasla:'▶ Hemen başla', durdur:'⏸ Duraklat', devam:'▶ Devam et', notYaz:'✎ Not ekle', oneAl:'▲ Öne al', geriAl:'▼ Geriye al', siradaN:(i,n)=>`Sırada ${i}/${n}`,
   durdurNeden:'Neden durduruyorsun? (zorunlu, kısa)', hizliNotPh:'Ajana not: iş sürsün, ama bunu dikkate alsın…', notuKaydet:'Notu kaydet',
@@ -115,11 +117,11 @@ function sablonSerit(){
   return `<div class="sablon-serit"><span class="etiket">${T('sb_bas')}</span>${[...h, ...b].map(([id, ad]) => `<button class="cip kucuk" data-sbac="${esc(id)}">${esc(ad)}</button>`).join('')}</div>`;
 }
 function kart(p){
-  const ad = p.adimlar||[], bit = ad.filter(a=>a.yapildi).length, sir = ad.find(acikA_), as = Math.min(7, window.iskelet8(p)) + 1, n = okunmamisSen(p);  // the 8 steps of the strip
+  const ad = p.adimlar||[], oz = p.kart_ozet, bit = oz ? oz.bitti : ad.filter(a=>a.yapildi).length, say = oz ? oz.toplam : ad.length, sir = ad.find(acikA_) || (oz && oz.sira ? {kim: oz.sira.kim, metin: oz.sira.baslik} : null), as = Math.min(7, window.iskelet8(p, oz)) + 1, n = okunmamisSen(p);  // the 8 steps of the strip; a planned job counts its cards
   return `<article class="kart tik" data-tuvalac="${esc(p.id)}" data-tikla="1">
-    <div class="ust-sira"><span class="cip kucuk durgun ${p.durum==='durduruldu'?'kir-c':p.durum==='yapiliyor'?'an-c':''}">${esc(pd(p.durum))} · ${esc(T('isk_adlar')[as-1]||'')}</span><span class="etiket">${bit}/${ad.length}</span></div>
+    <div class="ust-sira"><span class="cip kucuk durgun ${p.durum==='durduruldu'?'kir-c':p.durum==='yapiliyor'||oz?'an-c':''}">${esc(pd(oz&&p.durum==='fikir'?'yapiliyor':p.durum))} · ${esc(T('isk_adlar')[as-1]||'')}</span><span class="etiket" data-ilerleme>${bit}/${say}</span></div>
     <div class="asamalar">${Array.from({length:8},(_,i)=>`<i class="${i+1<as?'dolu':i+1===as?'simdi':''}"></i>`).join('')}</div>
-    <h3>${esc(kisalt(p.ad,80))}</h3><p>${esc(kisalt(p.amac,160))}</p>
+    <h3>${esc(kisalt(p.ad,80))}</h3>${p.amac && p.amac !== p.ad ? `<p>${esc(kisalt(p.amac,160))}</p>` : ''}
     ${p.durum==='durduruldu' ? `<div class="sol-cizgi kir-c" style="font-size:var(--t-3)">⏸ ${esc((p.durdurma||{}).neden||'')}</div>` : sir?`<div class="sol-cizgi ${sir.kim==='sen'?'kir-c':''}"><div class="etiket">${kimEt(sir.kim==='sen'?'sen':'ajan')}</div><div style="font-size:var(--t-4);margin-top:4px">${esc(kisalt(soruMetni(sir.metin),130))}</div></div>`:''}
     <div class="alt-sira">${p.oncelik==='acil'&&p.durum==='yapiliyor'?`<span class="cip kucuk durgun kir-c">${T('acilEt')}</span>`:''}${p.paket?'<span class="cip kucuk durgun an-c">📂</span>':''}${n?`<span class="etiket kir">${T('notBekliyor', n)}</span>`:''}${window.gecmis&&gecmis.yeniSay(p.id)?`<button class="cip kucuk durgun sari-c" data-pac="${esc(p.id)}" data-gecmisgit="1" title="${esc(T('gc_onemliA'))}">● ${T('gc_onemli', gecmis.yeniSay(p.id))}</button>`:''}${window.pj2&&pj2.rozet(p.id)?`<span class="cip kucuk durgun kir-c">⧗ ${T('p2_onayRozet', pj2.rozet(p.id))}</span>`:''}</div>
     <div class="kart-dug"><button class="dug ikinci kucuk" data-tuvalac="${esc(p.id)}">${T('tuvaldeAc')}</button><button class="dug ikinci kucuk" data-pac="${esc(p.id)}">${T('ayrinti')}</button><button class="cip kucuk" data-sbyap="${esc(p.id)}">${T('sb_yap')}</button></div>
@@ -168,7 +170,7 @@ function rehberKutu(r, acik){
   if(!r || !(r.nasil||[]).length) return '';
   const tr = A.dil==='tr';
   return `<details class="rehber" ${acik?'open':''} style="margin-top:8px;border:1px solid var(--cizgi);border-radius:6px;padding:6px 10px;background:var(--yuzey,transparent)">
-    <summary style="cursor:pointer;font-weight:600">${tr?'Nasıl yaparım?':'How do I do this?'}${r.sure?` <span class="cip kucuk durgun">${esc(r.sure)}</span>`:''}</summary>
+    <summary style="cursor:pointer;font-weight:600">${tr?'Nasıl yaparım?':'How do I do this?'}</summary>
     <ol style="margin:6px 0 6px 18px;padding:0">${r.nasil.map(x=>`<li style="margin:2px 0">${esc(x)}</li>`).join('')}</ol>
     <div style="font-size:var(--t-3)"><b>${tr?'Ne çıkacak':'Result'}:</b> ${esc(r.cikti||'')}</div>
     ${r.yer && r.yer!=='-' ? `<div style="font-size:var(--t-3)"><b>${tr?'Dosya / yer':'File / place'}:</b> <code>${esc(r.yer)}</code></div>` : ''}
@@ -206,7 +208,7 @@ function sayfa(p){
         <div class="dugmeler"><button class="dug kucuk" data-sonlandir="${pid}">${T('arsiveKaldir')}</button><button class="cip kucuk" data-son-ac="${pid}">${T('vazgec')}</button></div></div>` : '';
   return `<div class="bolum-bas sayfa-bas" style="padding-top:0"><div>
       <div class="dugmeler" style="margin:0 0 10px"><span class="cip kucuk durgun ${p.durum==='yapiliyor'?'an-c':p.durum==='durduruldu'?'kir-c':''}">${esc(pd(p.durum))}</span>${p.oncelik==='acil'&&p.durum==='yapiliyor'?`<span class="cip kucuk durgun kir-c">${T('acilEt')}</span>`:''}${p.his?`<span class="cip kucuk durgun">♥ ${esc(p.his)}</span>`:''}${p.baslangic?`<span class="etiket">${guzelTarih(p.baslangic)}</span>`:''}</div>
-      <h1 class="b-sayfa">${esc(p.ad)}</h1><p class="neden">${esc(p.amac||'')}</p>
+      <h1 class="b-sayfa">${esc(p.ad)}</h1><p class="neden">${esc(p.amac||'')}</p>${window.icKaynakSatir ? window.icKaynakSatir(p) : ''}
       ${p.durum==='durduruldu'?`<div class="uyari-kutu" style="margin-top:10px">⏸ <b>${T('durduruldu')}:</b> ${esc((p.durdurma||{}).neden||'')} <span class="etiket">· ${saatTarih((p.durdurma||{}).tarih)} · ${T('calismaz')}</span></div>`:''}
       ${kontrol(p)}</div>
     <div class="bolum-sag" style="display:flex;flex-direction:column;gap:8px;align-items:flex-end">${kapi}${p.paket?`<button class="dug yesil kucuk" data-klasorac="${pid}">${T('paylasimKlasor')}</button>`:''}${window.pj2 ? pj2.klasor() : ''}<button class="cip kucuk" data-projemd="${pid}">${T('projeDosya')}</button><button class="cip kucuk" data-git="baglantilar" data-altgit="masa" data-masaproje="${pid}">${T('ajanMasasi')}</button></div></div>` + sayfaGovde(`
@@ -227,6 +229,7 @@ function sayfa(p){
   <section class="panel gc-kutu" id="gc-${pid}" ${acik.gecmis.has(p.id)?'':'hidden'} style="margin-top:12px"></section>
   <section class="panel gc-kutu" id="dg-${pid}" ${acik.dgecmis.has(p.id)?'':'hidden'} style="margin-top:12px" data-test="dosya-gecmisi"></section>
   <section class="panel ders-devri" id="dd-${pid}" hidden style="margin-top:12px"></section>
+  <section class="panel kazanc" id="kz-${pid}" hidden style="margin-top:12px" data-test="kazanc"></section>
   <section class="panel arac-durum" id="ad-${pid}" hidden style="margin-top:12px" data-test="arac-durum"></section>
   <section class="panel teslim-kutu" id="ts-${pid}" hidden style="margin-top:12px"></section>
   ${acik.pnot.has(p.id)?`<div class="panel" style="margin-top:12px">${balonlar((p.notlar||[]).filter(n=>n.tur!=='rapor'))}${(p.notlar||[]).some(n=>n.tur==='rapor')?`<details style="margin-top:10px"><summary class="etiket">${T('ak_raporlar', p.notlar.filter(n=>n.tur==='rapor').length)}</summary>${balonlar(p.notlar.filter(n=>n.tur==='rapor'))}</details>`:''}<textarea id="pn-${pid}" rows="3" placeholder="${esc(T('projeNotPh'))}" style="margin-top:12px"></textarea><div class="dugmeler"><button class="dug kucuk" data-pnot="${pid}">${T('notuKaydet')}</button></div></div>`:''}
@@ -256,7 +259,7 @@ function sonYapilan(bitA){
 function oneriKart(o){
   const bek = o.durum==='bekliyor', oid = esc(o.id);
   return `<div class="panel">
-    <div class="dugmeler" style="margin:0 0 8px">${o.tur?`<span class="cip kucuk durgun">${esc(o.tur)}</span>`:''}${o.sure?`<span class="cip kucuk durgun">${esc(o.sure)}</span>`:''}${o.maliyet?`<span class="cip kucuk durgun">${esc(o.maliyet)}</span>`:''}${!bek?`<span class="cip kucuk durgun ${o.durum==='onaylandi'?'an-c':''}">${o.durum==='onaylandi'?T('onaylandiDurum'):T('reddedildiDurum')}</span>`:''}</div>
+    <div class="dugmeler" style="margin:0 0 8px">${o.tur?`<span class="cip kucuk durgun">${esc(o.tur)}</span>`:''}${o.maliyet?`<span class="cip kucuk durgun">${esc(o.maliyet)}</span>`:''}${!bek?`<span class="cip kucuk durgun ${o.durum==='onaylandi'?'an-c':''}">${o.durum==='onaylandi'?T('onaylandiDurum'):T('reddedildiDurum')}</span>`:''}</div>
     <h3 class="b-orta" style="font-size:var(--t-7)">${esc(o.baslik)}</h3>
     <div style="max-width:860px;margin-top:8px">${esc(o.ne_yapacagiz||'')}</div>
     ${o.neden?`<div class="soluk" style="font-size:var(--t-4);margin-top:8px"><b>${T('nedenSimdi')}:</b> ${esc(o.neden)}</div>`:''}
@@ -293,7 +296,7 @@ function akSende(r){
   const karar = r.karar ? `<div style="margin-top:8px">${sec.map(o=>`<button class="cip" style="margin:0 6px 6px 0" data-akkarar="${id}" data-deger="${esc(o)}">${esc(o)}</button>`).join('')}
       <div class="mini-form"><input id="akc-${esc(r.id)}" placeholder="${esc(sec.length?T('kararPh'):T('pj_cevabin')+'…')}"><button class="dug kucuk" data-akkarar="${id}">${T('kaydet')}</button></div></div>`
     : `<div class="dugmeler" style="margin-top:8px"><button class="dug yesil kucuk" data-akyap="${id}">${T('ak_yaptim')}</button><button class="cip kucuk" data-akis="${id}" data-deger="beklet">${T('ak_beklet')}</button></div>`;
-  return `<div class="sol-cizgi kir-c" style="padding:10px 0 10px 14px">${akTasi(r)}<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:baseline"><b style="font-weight:600">${esc(r.karar?insanDili(r.metin):r.metin)}</b>${r.sure?`<span class="cip kucuk durgun">${esc(sureYaz(r.sure))}</span>`:''}</div>
+  return `<div class="sol-cizgi kir-c" style="padding:10px 0 10px 14px">${akTasi(r)}<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:baseline"><b style="font-weight:600">${esc(r.karar?insanDili(r.metin):r.metin)}</b></div>
     <div class="etiket" style="margin-top:4px"><button class="cip kucuk" data-pac="${esc(r.p)}">${esc(kisalt(r.pad,46))} →</button> · ${yasEt(r.yas)}</div>${r.karar?soruBaglam(r):''}${rehberKutu(r.rehber)}${karar}</div>`;
 }
 /* Owner's complaint (S-H1, 21 Oct): questions arrived without context ("According to the owner's note..."). Every question card now says,
@@ -382,6 +385,26 @@ async function dersDevri(p){
     <div class="etiket" style="margin-top:4px">${T('dd_ortak')}: ${esc((d.ortak||[]).join(', '))}</div>
     <div class="dugmeler"><button class="dug ikinci kucuk" data-dd-karar="${esc(d.ad)}" data-dd-proje="${esc(p.id)}" data-deger="al">${T('dd_al')}</button><button class="cip kucuk" data-dd-karar="${esc(d.ad)}" data-dd-proje="${esc(p.id)}" data-deger="gec">${T('dd_gec')}</button></div></div>`).join('')}`;
 }
+/* #480: what this job saved you (GET /api/v2/kazanc): done work, time, sourced outside price range; never tokens */
+const kzTL = n => Number(n).toLocaleString(document.documentElement.lang==='en'?'en-US':'tr-TR');
+const kzSecim = {};  // the market the person picked for this project; first look follows the screen language (owner 29 Oct)
+async function kazanc(p){
+  const k = document.getElementById('kz-'+p.id); if(!k) return;
+  const pazar = kzSecim[p.id] || (document.documentElement.lang==='en' ? 'global' : 'tr');
+  let d = null; try{ const r = await fetch('/api/v2/kazanc?proje='+encodeURIComponent(p.id)+'&pazar='+pazar); d = r.ok ? (await r.json()).data : null; }catch(_){ d = null; }
+  if(!d || !d.isler.length){ k.hidden = true; return; }
+  const en = document.documentElement.lang==='en';
+  k.hidden = false; k.setAttribute('aria-labelledby', 'kz-bas-'+p.id);
+  const aralik = (a, b) => d.para === 'USD' ? `$${kzTL(a)} – $${kzTL(b)}` : T('kz_tl', kzTL(a), kzTL(b));
+  k.innerHTML = `<h2 class="b-kucuk" id="kz-bas-${esc(p.id)}">${T('kz_bas')}</h2><p class="soluk" style="margin:4px 0 8px">${T('kz_alt')}</p>
+    <div class="dugmeler" style="margin:0 0 8px" role="group" aria-label="${T('kz_tur')}">${['tr','global'].map(m=>`<button type="button" class="cip kucuk${m===pazar?' an-c':''}" aria-pressed="${m===pazar}" data-kzpazar="${m}">${T('kz_pazar')[m]}</button>`).join('')}</div>
+    <div class="dugmeler" style="gap:24px;margin-bottom:8px"><div><div class="etiket">${T('kz_toplam')}</div><b style="font-size:var(--t-2)">${d.toplam_min==null?T('kz_bilinmiyor'):esc(aralik(d.toplam_min, d.toplam_max))}</b></div>${d.aylik_min==null?'':`<div><div class="etiket">${T('kz_aylik')}</div><b style="font-size:var(--t-2)">${esc(aralik(d.aylik_min, d.aylik_max))} / ${T('kz_ay')}</b></div>`}
+    <div><div class="etiket">${T('kz_sure')}</div><b style="font-size:var(--t-2)">${adSure(d.sure_sn)}</b></div></div>
+    <div class="tablo"><table><thead><tr><th scope="col">${T('kz_is')}</th><th scope="col">${T('kz_aralik')}</th></tr></thead>
+    <tbody>${d.isler.map(x=>`<tr><th scope="row" style="font-weight:normal">${esc(x.baslik)}<div class="etiket">${T('kz_tur')}: ${x.tur?esc(en?x.ad_en:x.ad_tr):T('kz_bilinmiyor')}</div></th><td style="white-space:nowrap">${x.tur?`<a href="${esc(x.kaynak)}" target="_blank" rel="noopener">${esc(aralik(x.min, x.max))}${x.birim==='job'?'':' / '+T('kz_ay')}</a>${x.armut?`<div class="etiket">${T('kz_armut')}: ${esc(T('kz_tl', kzTL(x.armut[0]), kzTL(x.armut[1])))}</div>`:''}`:T('kz_bilinmiyor')}</td></tr>`).join('')}</tbody></table></div>
+    <p class="etiket" style="margin-top:8px">${d.fiyatsiz?esc(T('kz_fiyatsiz', d.fiyatsiz))+' · ':''}${esc(en?d.not_en:d.not_tr)} ${esc(T('kz_kaynak', d.kaynak_ad, d.tarih))}</p>`;
+  k.querySelectorAll('[data-kzpazar]').forEach(b => { b.onclick = () => { kzSecim[p.id] = b.dataset.kzpazar; kazanc(p); }; });
+}
 /* Pillar 2: per tool used in this project (GET /api/v2/run, numbers computed by the desk) */
 function adSure(sn){ return sn==null ? T('ad_bilinmiyor') : sn>=60 ? T('ad_dk', Math.round(sn/60)) : T('ad_sn', Math.round(sn)); }
 async function aracDurum(p){
@@ -412,7 +435,7 @@ BOLUM.projeler = {
     const p = window.projeOdak && (V.projeler||[]).find(x=>x.id===window.projeOdak); if(!p) return;
     const g = document.getElementById('gc-'+p.id); if(g && !g.hidden && window.gecmis) gecmis.ac(g, p.id);
     const dg = document.getElementById('dg-'+p.id); if(dg && !dg.hidden && window.dosyaGecmisi) dosyaGecmisi.ac(dg, p.id);
-    dersDevri(p); aracDurum(p); if(window.teslimMasa) teslimMasa(p); },
+    dersDevri(p); kazanc(p); aracDurum(p); if(window.teslimMasa) teslimMasa(p); },
   async degisti(e){ const oz = e.target.dataset && e.target.dataset.ozenproje;  // T17: the project's care level
     if(oz !== undefined){ try{ await post('/api/v2/care', {proje: oz, ozen: e.target.value}); tost(T('oz_kaydedildi', T(e.target.value ? 'oz_' + e.target.value : 'oz_hesabaUy'))); await tazele(true); }catch(err){ tost(err.message || T('hata')); } return; }
     const yb = e.target.dataset && e.target.dataset.yalniz;  // #441: optional, off by default

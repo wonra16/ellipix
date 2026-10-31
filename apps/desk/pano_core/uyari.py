@@ -43,7 +43,10 @@ def _plan_uyari(store: Any, req: dict[str, Any]) -> dict[str, Any] | None:
 def _onay_uyari(store: Any, result: dict[str, Any]) -> dict[str, Any] | None:
     """After POST /api/v2/plan/onayla: 2 = production cards wait for the frame (still frame first, then video)."""
     ids = {c["id"] for c in (result.get("data") or {}).get("cards", [])}
-    locked = [c for c in oku(store, "kartlar", []) if c["id"] in ids and c.get("durum") == "kilitli"]
+    # a card waiting for another card (bag_kilit) is plan order, not the frame lock
+    locked = [
+        c for c in oku(store, "kartlar", []) if c["id"] in ids and c.get("durum") == "kilitli" and c.get("kilit_acan")
+    ]
     return {"no": 2, "n": len(locked)} if locked else None
 
 

@@ -25,7 +25,8 @@ from rota_shared import yetenek
 
 SONUCLAR = ("tamam", "basarisiz", "degisti")  # done, failed, replaced by another card
 YOLLAR = ("ajan", "kisi", "tarif", "baglanti")  # agent ran it, the person did, outside tool by recipe, a connection
-TURLER = ("gorsel", "video", "svg", "metin", "json")  # what a delivered part is (merge gate)
+# a delivered part (merge gate)
+TURLER = ("gorsel", "video", "svg", "metin", "json", "docx", "xlsx", "pptx", "pdf", "ses")
 YARI_OMUR_GUN = 60.0
 ONSEL = (1.0, 1.0)  # Beta prior: one success, one failure (a new card starts at 50 %)
 AGIRLIK = 4.0  # the most the run log moves a card, in picker points
@@ -103,6 +104,8 @@ def temiz(r: Any) -> dict[str, Any]:
             r.get("dosya"), "dosya", bos=True, kucuk=False
         ),  # a delivered part, relative to the project folder
     }
+    if isinstance(r.get("kullanildi"), bool):  # read from the agent's session by the desk: was the tool really called
+        out["kullanildi"] = r["kullanildi"]
     aday = r.get("adaylar")
     if aday is not None:  # the picker's list when the card was chosen: what a decision model learns from
         if not isinstance(aday, list) or len(aday) > yetenek.EN_COK:
@@ -151,7 +154,8 @@ def ogren(gunluk: Iterable[dict[str, Any]], simdi: datetime, proje: str | None =
     whole workspace (every run counts). With a proje, a card that is not genel learns only from that project's runs
     (kapsam "proje"); a card never used there and not promoted is left out, so one project's luck does not move
     another's picks."""
-    rows = [r for r in gunluk if isinstance(r, dict) and r.get("kart")]
+    # a tool chosen but never called taught nothing: the person's yes was about the work, not about it (31 Oct)
+    rows = [r for r in gunluk if isinstance(r, dict) and r.get("kart") and r.get("kullanildi") is not False]
     basari = basari_projeleri(rows)
     genel = {k for k, v in basari.items() if len(v) >= TERFI}
     if proje is not None:

@@ -59,6 +59,7 @@
       "properties": {
         "bulgu": { "type": "string", "minLength": 1 },
         "sana_ne_demek": { "type": "string", "minLength": 1 },
+        "alinti": { "type": "string" },
         "sonraki_adim": { "type": "string", "minLength": 1 },
         "guven": {
           "type": "object",

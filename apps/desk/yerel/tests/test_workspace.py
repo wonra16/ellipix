@@ -233,6 +233,7 @@ def test_the_work_folder_suggestion_is_a_new_empty_folder_never_an_old_one(
     (home / "Projects" / "eski").mkdir(parents=True)
     (home / "Documents" / "Ellipix").mkdir(parents=True)
     (home / "Documents" / "Ellipix" / "dolu.md").write_text("x", encoding="utf-8")  # taken: the next name is used
+    monkeypatch.setenv("ELLIPIX_HOME", str(home))  # the temp home decides Documents
     monkeypatch.setattr(Path, "home", classmethod(lambda cls: home))
     monkeypatch.setattr(runtime, "platform_home", lambda: tmp_path / "app")  # never the person's own settings
     s, out = ajan_bagla.folder({"islem": "bilgi"}, tmp_path / "veri")
@@ -254,6 +255,7 @@ def test_downloads_is_not_a_work_folder_and_a_new_folder_is_offered(
     home = tmp_path / "home"
     (home / ad).mkdir(parents=True)
     (home / "Projeler" / "film").mkdir(parents=True)
+    monkeypatch.setenv("ELLIPIX_HOME", str(home))  # the temp home decides Documents
     monkeypatch.setattr(Path, "home", classmethod(lambda cls: home))
     monkeypatch.setattr(runtime, "platform_home", lambda: tmp_path / "app")
     monkeypatch.setattr(runtime, "save_config", lambda **kw: None)

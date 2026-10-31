@@ -762,7 +762,7 @@ function ciz(){
   for(let i=0;i<ASAMA.length-1;i++)p+=`<path class="kalin" d="M${LX[i]+244},${UST+110} L${LX[i+1]+16},${UST+110}" stroke-width="3" marker-end="url(#ok)" style="stroke:var(--ok);display:${V.olcek<.62?"block":"none"}"/>`;
   svg.innerHTML=p+(V.gecici||"");
   if(hay)hay.ds.forEach(h=>{const el=document.createElement("div");el.className="dugum hayal";el.style.left=h.x+"px";el.style.top=h.y+"px";const y=uye(h.yapan),t=TIP[h.tip];
-    el.innerHTML=`<div class="tur"><span class="ikon">${t.ik}</span>Öneri · ${h.tip==="is"||h.tip==="ajan"||h.tip==="insan"?(y?(y.tur==="ajan"?"Ajan işi":"İnsan işi"):"İş"):t.ad}<span class="mal mono">${h.tur==="uygulama"?"bağlantı":tl(h.maliyet)}</span></div><h4>${esc(h.baslik)}</h4><div class="alt">${y?`<span class="rozet hayalet"><span class="av">${y.ad[0]}</span>${y.ad}</span>`:""}<span class="cip">${h.gun?h.gun.toLocaleString("tr-TR")+" gün":"anında"}</span></div>`;dunya.appendChild(el);});
+    el.innerHTML=`<div class="tur"><span class="ikon">${t.ik}</span>Öneri · ${h.tip==="is"||h.tip==="ajan"||h.tip==="insan"?(y?(y.tur==="ajan"?"Ajan işi":"İnsan işi"):"İş"):t.ad}<span class="mal mono">${h.tur==="uygulama"?"bağlantı":tl(h.maliyet)}</span></div><h4>${esc(h.baslik)}</h4><div class="alt">${y?`<span class="rozet hayalet"><span class="av">${y.ad[0]}</span>${y.ad}</span>`:""}</div>`;dunya.appendChild(el);});
   if(hay)hayaletIsaretle(hay,dunya);
   if(V.kenar&&dug(V.kenar[0])&&dug(V.kenar[1])){const m=orta(dug(V.kenar[0]),dug(V.kenar[1])),k=document.createElement("div");k.className="kenar-dug";k.style.left=m[0]+"px";k.style.top=m[1]+"px";
     k.innerHTML=`<button data-kekle="1" title="Araya iş ekle" aria-label="Araya iş ekle">+</button><button class="sil" data-ksil="1" title="Bağlantıyı kaldır (Del)" aria-label="Bağlantıyı kaldır">✕</button>`;dunya.appendChild(k);}
@@ -794,7 +794,7 @@ function panelCiz(on,z,db){
     on.forEach(o=>{h+=`<div class="oneri"><span class="ik">${o.tur==="kenar"?"→":o.tur==="ata"?"@":"◈"}</span><div class="metin">${o.metin}<div class="dugler"><button class="kab" data-o="${o.id}">Kabul et</button><button class="gec" data-g="${o.id}">Geç</button></div></div></div>`;});
     if(on.length>1)h+=`<button class="dug2" style="margin-top:10px" id="hepsi">Hepsini kabul et (${on.length})</button>`;}
   h+=`<div class="lejant"><span><i></i>Bağımlılık</span><span><i class="o"></i>Tuval önerisi</span><span><i class="k"></i>Sırası gelmedi</span><span><i class="y"></i>Kritik yol</span></div>`;
-  h+=`<p class="mono" style="margin-top:10px;font-size:11.5px;color:var(--gri2)">Teslime kalan: ${z.toplam.toLocaleString("tr-TR")} gün${db?` · darboğaz: ${esc(dug(db.id).baslik)}`:""}</p>`;
+  h+=`<p class="mono" style="margin-top:10px;font-size:11.5px;color:var(--gri2)">${db?`Darboğaz: ${esc(dug(db.id).baslik)}`:""}</p>`;
   ob.innerHTML=h;
   const sb=$("#secBlok"),d=dug(V.secili),bu=burada();
   if(V.kaynak){const ks=V.kaynak==="*"?Object.keys(KAYNAK):dug(V.kaynak).kay;
@@ -862,8 +862,8 @@ function listeCiz(z){
 function takvimCiz(z){
   const gunler={};S.dugumler.forEach(d=>{const g=Math.floor(z.es[d.id]||0);(gunler[g]=gunler[g]||[]).push(d);});
   const son=Math.max(0,...Object.keys(gunler).map(Number));let h=`<div class="tk">`;
-  for(let g=0;g<=son;g++){h+=`<div class="tk-gun"><b>${g+1}. gün</b><div class="kartlar">${(gunler[g]||[]).map(d=>`<span class="tk-kart ${z.yol.has(d.id)?"yol":""}">${esc(d.baslik)} <span class="cip">${d.durum==="bitti"?"bitti":d.gun.toLocaleString("tr-TR")+" gün"}</span></span>`).join("")||'<span class="etiket" style="padding:8px">Boş</span>'}</div></div>`;}
-  $("#takvim").innerHTML=h+`</div><p class="etiket" style="margin-top:14px">Günler bağımlılıklardan hesaplanır. Takvim bağlantısı açıkken yalnız dolu/boş bilgisi okunur.</p>`;
+  for(let g=0;g<=son;g++){h+=`<div class="tk-gun"><b>${g+1}. sıra</b><div class="kartlar">${(gunler[g]||[]).map(d=>`<span class="tk-kart ${z.yol.has(d.id)?"yol":""}">${esc(d.baslik)}${d.durum==="bitti"?' <span class="cip">bitti</span>':""}</span>`).join("")||'<span class="etiket" style="padding:8px">Boş</span>'}</div></div>`;}
+  $("#takvim").innerHTML=h+`</div><p class="etiket" style="margin-top:14px">Sıra bağımlılıklardan gelir.</p>`;
 }
 
 /* ---------- interaction ---------- */

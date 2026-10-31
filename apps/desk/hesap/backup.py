@@ -44,9 +44,12 @@ SKIP_NAMES = {
     "bulut.json",
     "ellipix-calisiyor.json",
     "rotahq-calisiyor.json",
+    ".baslatiliyor",
     "corrections.jsonl",
 }
 SKIP_SUFFIX = (".tmp", ".lock", ".pyc")
+# G37: the secret that signs the browser sign-in (server.SECRET_FILE) and its kept older copies never leave
+SKIP_PREFIX = (".insan-oturum",)
 MAX_FILE = 64 * 1024 * 1024
 # The one limit for a whole backup: what build() makes, restore() takes, and the desk server lets in (server.py).
 MAX_BACKUP = 512 * 1024 * 1024
@@ -66,25 +69,50 @@ def crypto_available() -> bool:
 
 def skipped(rel: str) -> bool:
     parts = rel.split("/")
-    return parts[0] in SKIP_DIRS or parts[-1] in SKIP_NAMES or parts[-1].endswith(SKIP_SUFFIX)
+    return (
+        parts[0] in SKIP_DIRS
+        or parts[-1] in SKIP_NAMES
+        or parts[-1].endswith(SKIP_SUFFIX)
+        or parts[-1].startswith(SKIP_PREFIX)
+    )
 
 
-def folder_files(data: str) -> dict[str, bytes]:
-    out: dict[str, bytes] = {}
+def folder_files(data: str, left_out: list[str] | None = None) -> dict[str, bytes]:
+    """With left_out (the daily backup), what would not fit stays out, older copies and the biggest first, and is named
+    there: the person's work always gets a backup, whatever one video weighs."""
+    found: dict[str, tuple[str, int]] = {}
     for root, dirs, names in os.walk(data):
         rel_root = os.path.relpath(root, data).replace(os.sep, "/")
         dirs[:] = [d for d in dirs if not (rel_root == "." and d in SKIP_DIRS)]
         for n in names:
             rel = n if rel_root == "." else f"{rel_root}/{n}"
             full = os.path.join(root, n)
-            if skipped(rel) or os.path.getsize(full) > MAX_FILE:
+            if skipped(rel):
                 continue
-            with open(full, "rb") as f:
-                out[rel] = f.read()
+            size = os.path.getsize(full)
+            if size <= MAX_FILE:
+                found[rel] = (full, size)
+            elif left_out is not None:
+                left_out.append(rel)
+    if left_out is not None:
+        total = sum(size for _, size in found.values())
+
+        def goes_first(k: str) -> tuple[bool, int]:  # older copies before the work: a delivery outlives its own history
+            return k.startswith("dosya-gecmisi/") or "/eski/" in k, found[k][1]
+
+        for rel in sorted(found, key=goes_first, reverse=True):
+            if total <= MAX_BACKUP - MAX_BACKUP // 50:  # the zip's own headers need room too
+                break
+            total -= found.pop(rel)[1]
+            left_out.append(rel)
+    out: dict[str, bytes] = {}
+    for rel, (full, _) in found.items():
+        with open(full, "rb") as f:
+            out[rel] = f.read()
     return out
 
 
-def build(files: dict[str, bytes], password: str = "") -> bytes:
+def build(files: dict[str, bytes], password: str = "", left_out: Iterable[str] = ()) -> bytes:
     manifest = {
         "bicim": FORMAT,
         "surum": VERSION,
@@ -94,6 +122,7 @@ def build(files: dict[str, bytes], password: str = "") -> bytes:
             {"yol": k, "boyut": len(v), "sha256": hashlib.sha256(v).hexdigest()} for k, v in sorted(files.items())
         ],
         "haric": sorted(SKIP_DIRS | SKIP_NAMES),
+        "disarida": sorted(left_out),
     }
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
@@ -285,8 +314,10 @@ def auto_backup(data: str, today: str | None = None) -> str:
     day = today or time.strftime("%Y-%m-%d")
     target = os.path.join(folder, f"ellipix-{day}.ellipix")
     if not os.path.exists(target):
+        left_out: list[str] = []
+        raw = build(folder_files(data, left_out), left_out=left_out)  # before the file opens: a failure leaves nothing
         with open(target + ".tmp", "wb") as f:
-            f.write(build(folder_files(data)))
+            f.write(raw)
         os.replace(target + ".tmp", target)
     rotate(folder)
     return target
@@ -311,12 +342,21 @@ def rotate(folder: str) -> list[str]:
     return old
 
 
+def _left_out(path: str) -> list[str]:
+    try:
+        with zipfile.ZipFile(path) as z:
+            return list(json.loads(z.read("manifest.json")).get("disarida") or [])
+    except (OSError, ValueError, KeyError, zipfile.BadZipFile):  # an encrypted or older backup names nothing
+        return []
+
+
 def listing(data: str) -> list[dict[str, Any]]:
     folder = backup_dir(data)
     if not os.path.isdir(folder):
         return []
     out = []
-    for n in sorted(os.listdir(folder), reverse=True):
+    # by time, not name: a backup from before the rename ("rotahq-...") must not stay "the last one" for good
+    for n in sorted(os.listdir(folder), key=lambda x: os.path.getmtime(os.path.join(folder, x)), reverse=True):
         p = os.path.join(folder, n)
         if n.endswith(EXTENSIONS) and os.path.isfile(p):
             out.append(
@@ -324,6 +364,7 @@ def listing(data: str) -> list[dict[str, Any]]:
                     "ad": n,
                     "boyut": os.path.getsize(p),
                     "zaman": datetime.fromtimestamp(os.path.getmtime(p)).isoformat(timespec="minutes"),
+                    "disarida": _left_out(p),
                 }
             )
     return out

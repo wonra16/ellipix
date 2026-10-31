@@ -85,6 +85,7 @@ def rotalar() -> dict[tuple[str, str], str]:
         ("POST", "/api/v2/uretim/baslat"): "production_start",
         ("GET", "/api/v2/getir/araclar"): "own_tools_list: the brought tools the person turned on (#444)",
         ("GET", "/api/v2/capability-search"): "capability_search: the shipped catalog and the person's sources (read)",
+        ("POST", "/api/v2/sounds/search"): "sound_search: read only, the sounds on this computer with their licence",
         ("POST", "/api/v2/connection-propose"): "connection_propose: one Connect / Not needed question; never connects",
         ("GET", "/api/v2/radar/url-read"): "url_read (K3): one page through the Radar access router; never own session",
         ("POST", "/api/v2/radar/quick"): "quick_scan (K3): a Radar quick scan of a topic or link, and its results",

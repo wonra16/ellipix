@@ -13,10 +13,12 @@
         return '';
       }
       window.projeOdak = id;
-      return P().ciz('projeler');
+      const html = await P().ciz('projeler');
+      return window.studyo ? `<div class="work-layout"><div class="work-main">${html}</div><aside class="work-side" data-work-side aria-label="${esc(YEREL.studyo ? T('st_panel') : '')}"></aside></div>` : html;
     },
     sonra(kok, a){
       const m = document.querySelector('#menu [data-b="projeler"]'); if(m) m.classList.add('on');
+      const side = kok && kok.querySelector('[data-work-side]'); if(side) window.studyo.mount(side, alt.proje);
       return P().sonra && P().sonra(kok, a);
     },
     async tikla(e, t){
